@@ -125,12 +125,12 @@ def test_subjects_needed_on_normal_subject_means(monkeypatch):
 
 
 # ------------------------------------------------ round 2: tests aimed at the mutants FC found alive
-def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0):
+def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0, rise_step=0.0, off_sd=(8, 6)):
     """Small stand-in for the raw chunks: EMG onset 2 s; IMU onset = EMG + (true lead + shift + noise)."""
     rng = np.random.default_rng(seed)
     nc, nr = len(ss.CONFIGS), len(ss.RISES)
-    off = rng.normal(0, 8, (n_sub, nc, 3, 10)) + rng.normal(0, 6, (n_sub, nc, 3, 1))
-    emg = np.full((n_sub, nr, 3, 10), 2.0)
+    off = rng.normal(0, off_sd[0], (n_sub, nc, 3, 10)) + rng.normal(0, off_sd[1], (n_sub, nc, 3, 1))
+    emg = np.full((n_sub, nr, 3, 10), 2.0) + rise_step * np.arange(nr)[None, :, None, None]
     imu = np.empty((n_sub, nc, 2, 3, 10))
     for li, lead in enumerate(ss.LEADS):
         imu[:, :, li] = 2.0 + (lead + off + shift + rng.normal(0, noise, off.shape)) / 1000.0
@@ -330,3 +330,98 @@ def test_sensitivity_matches_the_main_gate_at_the_protected_margin(tmp_path, mon
         m, q = ss.subject_stats(lead + (margin - 6.0))
         p = ss.gate_blocks(m, q, ss.N_SUB)
         assert cell.strip().startswith(f"{int(p.sum())}/{p.size} =")
+
+
+def _write_fake_raw(tmp_path, d, n_studies):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    by_study = {k: v.reshape((n_studies, 16) + v.shape[1:]) for k, v in d.items()}
+    np.savez(raw / "raw_000000.npz", studies=np.arange(n_studies), head="h", numpy="x", **by_study)
+    return raw
+
+
+def _cells(line):
+    return [c.strip().split(" =")[0] for c in line.split("|")[3:-1]]
+
+
+def test_sensitivity_rows_use_each_rise_each_config_and_the_74_67_ms_lead(tmp_path):
+    """Every row of the sensitivity table against an independent recomputation (FC PR #16 round 2, item 7).
+
+    The fake data has a different EMG onset per rise (+0.4 ms each) and different offsets per config, so a
+    row that reads the wrong rise, the wrong config's offsets, or the 68.67 ms lead instead of 74.67 ms
+    gives other pass counts.
+    """
+    ns = 6
+    d = _fake_data(n_sub=16 * ns, shift=-3.0, noise=2.0, seed=11, rise_step=0.0004, off_sd=(30, 22))
+    raw = _write_fake_raw(tmp_path, d, ns)
+    out = tmp_path / "s.md"
+    ss.main(["sensitivity", "--raw", str(raw), "--out", str(out), "--studies", str(ns), "--first", "0"])
+    lines = [ln for ln in out.read_text().splitlines() if "ms rise, with bias" in ln or "no detector" in ln]
+    assert len(lines) == len(ss.CONFIGS) * (len(ss.RISES) + 1)
+    seen = set()
+    for ci, c in enumerate(ss.CONFIGS):
+        want = [
+            (f"{r} ms rise, with bias", (d["imu"][:, ci, 0] - d["emg"][:, ri]) * 1000.0)
+            for ri, r in enumerate(ss.RISES)
+        ] + [("no detector", ss.LEADS[0] + d["off"][:, ci])]
+        for name, lead in want:
+            (line,) = [ln for ln in lines if ln.startswith(f"| {ss.cfg_name(c)} | {name} |")]
+            exp = []
+            for m in ss.SENS_MARGINS:
+                mean, miss = ss.subject_stats(lead + (m - 6.0))
+                p = ss.gate_blocks(mean, miss, ss.N_SUB)
+                exp.append(f"{int(p.sum())}/{p.size}")
+            assert _cells(line) == exp, (ss.cfg_name(c), name)
+            seen.add(tuple(exp))
+    # the rows are not all the same: the check above can tell the rises, configs and leads apart
+    assert len(seen) > 20
+
+
+def test_sensitivity_margin_grid_is_the_documented_one():
+    assert ss.SENS_MARGINS == (5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 9.0)
+    assert ss.LEADS[0] == 74.67  # the lead the no-detector row uses, 6 ms above the 68.67 ms gate
+    assert ss.LEADS[0] - sim.GATE_MS == pytest.approx(6.0)
+
+
+def _committed_sensitivity():
+    root = Path(__file__).resolve().parents[1] / "results" / "sd_stress"
+    text = (root / "sensitivity.md").read_text()
+    rows = {}
+    for ln in text.splitlines():
+        if ln.startswith("| ") and "ms rise" in ln or ln.startswith("| ") and "no detector" in ln:
+            parts = [x.strip() for x in ln.split("|")[1:-1]]
+            rows[(parts[0], parts[1])] = [tuple(map(int, c.split(" =")[0].split("/"))) for c in parts[2:]]
+    return root, text, rows
+
+
+def test_committed_sensitivity_table_matches_the_main_tables_at_6_ms():
+    """At the protected 6 ms margin the committed sensitivity table is the main scored result."""
+    import json
+
+    root, text, rows = _committed_sensitivity()
+    head = [ln for ln in text.splitlines() if ln.startswith("| SD |")][0]
+    assert [x.strip() for x in head.split("|")[3:-1]] == [f"{m:g} ms" for m in ss.SENS_MARGINS]
+    assert "1000 studies per cell" in text
+    assert len(rows) == len(ss.CONFIGS) * (len(ss.RISES) + 1)
+    D = json.loads((root / "scored.json").read_text())
+    i6 = ss.SENS_MARGINS.index(6.0)
+    for c in D["cells"]:
+        if c["lead"] == ss.LEADS[0]:
+            key = (ss.cfg_name(tuple(D["configs"][c["cfg"]])), f"{c['rise']} ms rise, with bias")
+            assert rows[key][i6] == (c["raw"]["k"], c["raw"]["m"]), key
+    for t in D["true"]:
+        if t["lead"] == ss.LEADS[0]:
+            key = (ss.cfg_name(tuple(D["configs"][t["cfg"]])), "no detector")
+            assert rows[key][i6] == (t["k"], t["m"]), key
+
+
+def test_committed_sensitivity_values_quoted_in_the_docs():
+    """The counts docs/sd_stress.md quotes: 0.8 is reached at different margins in the two 12/4/10 rows."""
+    _, _, rows = _committed_sensitivity()
+    mi = {m: i for i, m in enumerate(ss.SENS_MARGINS)}
+    wd = rows[("12/4/10", "10 ms rise, with bias")]
+    nd = rows[("12/4/10", "no detector")]
+    assert wd[mi[8.0]] == (796, 1000) and wd[mi[9.0]][0] == 871  # with bias: 0.796 at 8 ms, 0.871 at 9 ms
+    assert nd[mi[7.5]] == (780, 1000) and nd[mi[8.0]] == (811, 1000)  # no detector: 0.780 -> 0.811
+    b = rows[("8/6/10", "10 ms rise, with bias")]
+    assert b[mi[6.0]] == (807, 1000) and b[mi[5.5]] == (738, 1000)

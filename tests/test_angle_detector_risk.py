@@ -1,7 +1,7 @@
 """Fast checks for scripts/angle_detector_risk.py (SYNTHETIC model; no recorded data).
 
-The full Monte Carlo (about 100 s) is not run here; ``python scripts/angle_detector_risk.py --check``
-reruns it and compares with the committed results and doc.
+The full Monte Carlo and the fine k sweep (several minutes on 3 processes) are not run here;
+``python scripts/angle_detector_risk.py --check`` reruns it and compares with the committed results and doc.
 """
 
 import importlib.util
@@ -325,6 +325,26 @@ def test_r3_deceleration_grid_unit():
     u = m["max_dec"] / unit
     assert np.allclose(u, np.round(u), atol=1e-6)
     assert unit == pytest.approx(2746.58, abs=0.01)
+
+
+def test_r3_fine_sweep_counts_at_least_the_coarse_failures():
+    """Final cleanup (FC PR #14 round 3 item 4): the 401 x 64^2 grid maximum is a lower bound and undercounts.
+
+    Nothing here pins the exact count: a finer grid can only raise a maximum, so the committed fine-grid
+    result must fail at least as many k as the coarse one (4 of 41) and stay under the bound.
+    """
+    R = json.loads((ROOT / "results" / "angle_detector_risk.json").read_text())
+    r3 = R["r3"]
+    coarse, fine = r3["sweep"], r3["sweep_fine"]
+    assert fine["n"] == coarse["n"] == 41 and len(fine["rows"]) == 41
+    assert fine["n_t10_fail"] >= coarse["n_t10_fail"] >= 1
+    assert fine["n_coarse_only_fail"] == 0  # a k that fails on the coarse grid also fails on the fine one
+    assert set(coarse["fail_ks"]) <= set(fine["fail_ks"])
+    assert fine["t10_max_ms"] >= coarse["t10_max_ms"]
+    assert fine["t10_max_ms"] <= r3["lattice_bound_ms"]["two_channel"]
+    assert r3["t10_worst_ms"] >= fine["t10_max_ms"] - 1e-12
+    for a, b in zip(coarse["rows"], fine["rows"]):
+        assert a["k"] == b["k"] and b["t10_err_max_ms"] >= a["t10_err_max_ms"] - 1e-12
 
 
 def test_r3_loosening_bases():
