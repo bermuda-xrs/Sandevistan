@@ -1,0 +1,6 @@
+[22:45:07] round 3: sweep over k across the 46.3 mm range (c
+[22:45:13] final cleanup: fine sweep 4001 x 512 x 512 at 41 k (3 processes)
+[09:54:47] round 3: options on the same footing
+[09:54:59] round 3: clean pools for the deceleration limits
+[09:55:22] round 3: random-draw maxima at the rounded k
+wrote results/angle_detector_risk.json and docs/angle_detector_risk.md

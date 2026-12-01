@@ -176,7 +176,8 @@ def test_random_walk_noise_not_passed(kind, seed):
     check_invalid(r, "T0 sample")
 
 
-# ---- fix round 2: pin every threshold from both sides (noise-free traces, exact margins) -----------------
+# ---- fix round 2: bracket the thresholds (noise-free traces). These are brackets, not exact values: see the
+# mutation paragraph in docs/t10-assist-arrived.md for the mutants that still survive -----------------
 def clean(trace):
     """The same noise-free trace in every repeat."""
     return np.tile(trace, (REPS, 1))
@@ -192,7 +193,7 @@ def test_floor_is_strict():
     check_invalid(r, "floor")
 
 
-def test_rise_before_T0_pinned_both_sides():
+def test_rise_before_T0_bracketed():
     # offset on the T0 sample: 0.079 of the step is valid, 0.118 is not (QUIET_TOL = 0.10)
     ok = t10.assist_arrived(ramp_before_T0(8))
     assert ok["status"] == "PASS" and 0.07 < ok["start_offset"] / ok["step"] < 0.09
@@ -213,7 +214,7 @@ def test_glitch_only_counts_on_the_T0_sample(offset_samples, status):
 
 
 @pytest.mark.parametrize("late, status", [(0.14, "PASS"), (0.17, "INVALID")])
-def test_late_change_pinned_both_sides(late, status):
+def test_late_change_bracketed(late, status):
     # tail 0.129 of the step is valid, 0.162 is not (SETTLE_TOL = 0.15)
     r = t10.assist_arrived(clean(step_at(20, 1 - late) + step_at(560, late)))
     assert r["status"] == status
@@ -286,6 +287,28 @@ def test_burst_length_limit_pinned(ms, status):
 def test_huge_spike_is_not_a_crossing():
     # the median, not the mean: 1000x the step on one sample of one repeat
     r = t10.assist_arrived(burst(0.5, amp=1000.0))
+    check_invalid(r, "does not hold")
+
+
+# ---- non-zero baseline (final cleanup; FC PR #15 round 2 item 5: no test used one) ----------------------
+BASELINE = 5.0  # a constant offset on every sample: thresholds are fractions of the step, not of the level
+
+
+def test_baseline_offset_normal_step_still_passes():
+    r = t10.assist_arrived(clean(BASELINE + ramp(20, 100)))
+    assert r["status"] == "PASS" and r["t50"] == pytest.approx(70.5) and r["reasons"] == []
+
+
+def test_baseline_offset_quiet_check_is_relative_to_the_step():
+    # ramp starting 30 ms before T0: 0.28 of the step on the T0 sample, INVALID at baseline 0 (FC #13).
+    # A quiet tolerance scaled by the plateau level (5 + 1) instead of the step would let it through.
+    r = t10.assist_arrived(clean(BASELINE + ramp(-30, 100)))
+    check_invalid(r, "T0 sample")
+
+
+def test_baseline_offset_spike_does_not_hold():
+    # the crossing-hold level is base + 0.75 x 0.5 x step; without the baseline it would be 0.375
+    r = t10.assist_arrived(BASELINE + burst(4))
     check_invalid(r, "does not hold")
 
 

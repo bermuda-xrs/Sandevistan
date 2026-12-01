@@ -25,6 +25,7 @@ import math
 import re
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -1273,6 +1274,13 @@ def _log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
 
 
+FINE_NPH, FINE_NM = 4001, 512  # fine sweep grid (final cleanup)
+
+
+def _fine_one(kk):
+    return dict(k=kk, **exact_worst(kk, nph=FINE_NPH, nm=FINE_NM))
+
+
 def round3(rng, trajs) -> dict:
     out: dict = dict(
         pr9_merge="335d4e586dd51cf818e0153672a31d0e37d90ea0",
@@ -1308,6 +1316,23 @@ def round3(rng, trajs) -> dict:
         d200_min_deg=min(r["d200_err_min_deg"] for r in sw),
         d200_max_deg=max(r["d200_err_min_deg"] for r in sw),
         rows=sw,
+    )
+    # 2b. the same 41 k on a much finer grid: the coarse grid maximum is only a lower bound of the supremum
+    # and undercounts the failing k (final cleanup, FC PR #14 round 3 item 4). The drop-at-200 ms value is
+    # NOT taken from this grid: its worst case sits on a narrow phase set that a 4001-point grid can miss.
+    _log(f"final cleanup: fine sweep {FINE_NPH} x {FINE_NM} x {FINE_NM} at {len(ks)} k (3 processes)")
+    with ProcessPoolExecutor(max_workers=3) as ex_pool:
+        fine = list(ex_pool.map(_fine_one, [float(kk) for kk in ks]))
+    fworst = max(fine, key=lambda r: r["t10_err_max_ms"])
+    out["sweep_fine"] = dict(
+        n=len(fine),
+        grid=f"{FINE_NPH} phases x {FINE_NM} x {FINE_NM} mounts",
+        t10_max_ms=fworst["t10_err_max_ms"],
+        t10_max_k=fworst["k"],
+        n_t10_fail=sum(not r["t10_ok"] for r in fine),
+        fail_ks=[r["k"] for r in fine if not r["t10_ok"]],
+        n_coarse_only_fail=sum(1 for a, b in zip(sw, fine) if not a["t10_ok"] and b["t10_ok"]),
+        rows=[dict(k=r["k"], t10_err_max_ms=r["t10_err_max_ms"], t10_ok=r["t10_ok"]) for r in fine],
     )
     out["lattice_bound_ms"] = dict(two_channel=lattice_bound(), one_channel=lattice_bound(pivot=False))
     # 3. k rounding: the crossing sup depends on where k*d and (k-1)*d fall on the count grid
@@ -1433,7 +1458,8 @@ def derive(R) -> None:
     ex = r3["exact"]
     key = [ex[k] for k in ("k_lo", "k_lo_rounded", "k_1", "k_hi", "k_hi_rounded", "k_hi_100mm")]
     sw = r3["sweep"]
-    r3["t10_worst_ms"] = max(sw["t10_max_ms"], max(r["t10_err_max_ms"] for r in key))
+    swf = r3["sweep_fine"]
+    r3["t10_worst_ms"] = max(sw["t10_max_ms"], swf["t10_max_ms"], max(r["t10_err_max_ms"] for r in key))
     r3["t10_over_ms"] = r3["t10_worst_ms"] - U_T_S * 1e3
     r3["d200_worst_deg"] = min(sw["d200_min_deg"], min(r["d200_err_min_deg"] for r in key))
     r3["d200_over_deg"] = -r3["d200_worst_deg"] - GUARD_DEG
@@ -1661,6 +1687,7 @@ def r3_tables(r3, r2) -> dict:
             f"{'passes' if o['passes_all'] else '**fails**'} | {lbs} |"
         )
     ks = ", ".join(f"{x:.4f}" for x in r3["sweep"]["fail_ks"])
+    ks_fine = ", ".join(f"{x:.4f}" for x in r3["sweep_fine"]["fail_ks"])
     ksens = []
     for v in r3["k_sens"]:
         ksens.append(
@@ -1687,6 +1714,7 @@ def r3_tables(r3, r2) -> dict:
         r3_budget_table="\n".join(rows),
         r3_options_table="\n".join(opt),
         r3_fail_ks=ks,
+        r3_fail_ks_fine=ks_fine,
         r3_ksens_table="\n".join(ksens),
         r3_pool_two=pool(r3["clean_two"], 58000.0),
         r3_pool_one=pool(r3["clean_one"], 38500.0),

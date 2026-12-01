@@ -78,13 +78,14 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
 #   not moved yet at T0, so a larger offset means the torque started before T0 (a ramp that starts 30 ms
 #   before T0 reaches half of its final value about 20 ms after T0), or the baseline is drifting or has a
 #   spike on that sample (random-walk noise, FC #11). The check rejects timing that is not causal from T0;
-#   it is not a correction of an early reading. Clean ramps starting up to 10 ms before T0 stay valid (the
-#   offset is 0.098 of the step), 11 ms and more are INVALID. On the 4000 committed synthetic runs the offset
+#   it is not a correction of an early reading. For a 100 ms rise, clean ramps starting up to 10 ms before T0
+#   stay valid (the offset is 0.098 of the step) and 10.5 ms or more are INVALID; the boundary scales with the
+#   rise time (scripts/final_cleanup_t10_probes.py). On the 4000 committed synthetic runs the offset
 #   is at most 0.0485 of the step, so 10 % keeps 2x headroom (work/margins4000.py).
 #   COST: the tolerance is not scaled by the noise, and nor is the crossing-holds check below. Valid runs
 #   with white per-trial sensor noise are INVALID from about 15 % noise (10 repeats: 3.6 % at 15 %, 12.5 % at
 #   20 %, 27.1 % at 25 %; 20 repeats: 0.2 %, 2.6 %, 8.1 %; 0 of 1500 on the guard before, up to 25 %) and
-#   the effect is not confined to step/SD of 10-20: INVALID runs were seen at step/SD up to 31 (SYNTHETIC,
+#   the effect is not confined to step/SD of 10-20: INVALID runs were seen at step/SD up to 32 (SYNTHETIC,
 #   work/fr_sweep.py, 5 seeds x 300 runs per cell; spec table for the full numbers). INVALID is not FAIL:
 #   repeat the run, preferably with 20 repeats. A single-sample glitch above 1.0 x the step in 1 of 10
 #   repeats on the T0 sample alone makes a valid assist INVALID (the sample before or after does not).
@@ -92,9 +93,9 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
 # TAIL: the 50 ms after the plateau window (T0 + 550 .. 600 ms, the end of the record). Its mean may differ
 #   from the plateau mean by at most SETTLE_TOL of the step, in both directions (FC #10: a 60 % step at
 #   551 ms was invisible). On the 4000 committed synthetic runs it is at most 0.0908 of the step (ripple, as
-#   for the plateau halves; 1.65x headroom). A change that arrives in the last 5 ms of the record is
-#   invisible (60 % of the step at 594 ms is INVALID, at 595 ms or later PASS), and anything after
-#   T0 + 600 ms is not recorded.
+#   for the plateau halves; 1.65x headroom). A late change that arrives in the last 7.5 x P/L ms of the
+#   record is invisible (P = plateau step, L = size of the change): 5 ms for a 60 % step (INVALID at 594 ms,
+#   PASS from 595 ms), 7.5 ms for L = P, 12.5 ms for L = 0.6 P. Anything after T0 + 600 ms is not recorded.
 # CONFIRM_MS, CONFIRM_LEVEL (FC #12): the first sample at or above the t50 threshold counts only if the
 #   median of the next 10 ms is at or above 75 % of the threshold level (base + 0.75 x 0.5 x step). A
 #   one-sample spike in one repeat (8x the step in 1 of 10 repeats gives 0.8 of the step in the mean) has
@@ -102,7 +103,7 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
 #   touches the threshold early is not rejected (at 100 % about 16 % of runs with 10 % per-trial sensor
 #   noise were INVALID, measured, SYNTHETIC). A spike that sits on a trace already above 37.5 % of the step
 #   can still move t50 earlier, by up to the time the trace needs to climb from 37.5 % to 50 %: a ramp 40/140
-#   (t50 110 ms, FAIL) with one spike at 90 ms or later reads PASS (work/fix2_probes.py). A burst
+#   (t50 110 ms, FAIL) with one spike at 87.5 to 100 ms reads PASS (final_cleanup_t10_probes.py). A burst
 #   of half of CONFIRM_MS (5 ms) or longer is not caught (4 ms is).
 #   Not applied to t10/t90, which never decide pass/fail.
 K_NOISE = 10.0
