@@ -1,0 +1,231 @@
+diff --git a/README.md b/README.md
+index 3249da4..561eac1 100644
+--- a/README.md
++++ b/README.md
+@@ -139,8 +139,14 @@ Values at this checkout (synthetic):
+ 
+ The 4.00 ms in `tests/test_harness.py` is the same bias at 8x3x5, seeds 0-5: -3.996 ms, 95% CI
+ [-4.258, -3.734]. Those 720 trials are a subset of the 2880 in the 16x3x10 study. They differ from
+-the other 2160 by -0.092 ms [-0.469, +0.284] (paired over 6 seeds, p = 0.556), so no difference is
+-shown: 3.9 and 4.00 are one bias read at two sample sizes (synthetic;
++the other 2160 (2159 detected) by -0.092 ms [-0.469, +0.284] (paired over 6 seeds, p = 0.556), so no
++difference is shown: 3.9 and 4.00 are one bias read at two sample sizes. The interval of the
++difference is 0.75 ms wide, so a difference as small as 0.07 ms is not excluded either.
++
++One of the 2880 trials is missed and left out of every 16x3x10 number here, including those of
++`bias_guard_band.py`: seed 1, S11-D3 T02, rejected by the EMG baseline-rest check. It is not one of the
++8x3x5 trials. Its subject mean uses 29 of 30 trials. Leaving out its whole session or its whole
++subject instead moves the bias over seeds from -3.927 to -3.918 or -3.923 ms (synthetic;
+ `scripts/synthetic_source_spread.py`, part 5).
+ 
+ These replace the stale base-608a151 values (bias +0.35 ms, u = 0.17 ms), and the values from before
+@@ -215,7 +221,9 @@ list items) than its 4-word pool with zeros, so those were the same stream: sess
+ 
+ In theory it is 10.55 ms with the old seeding and 8.91 ms with independent streams.
+ `tests/test_synthetic_source_seeds.py` guards this: no raw word of any stream is used twice, at any
+-offset, within a seed or across the 9 seeds it checks, and the gain, onset and noise draws are checked too.
++offset, within a seed or across the 12 seeds it checks (neighbouring seeds, strides 8 and 64, seeds equal
++modulo 2**32 or 10**6; reuse with seeds outside that list is not checked), and the gain, onset and noise
++draws are checked too.
+ `scripts/mutate_synthetic_source.py` breaks the source and shows that each of those tests can fail.
+ 
+ **Seeded outputs from before #7 do not reproduce.** Every `SyntheticSource` and `MinJerkSource` trial is a
+diff --git a/scripts/mutate_synthetic_source.py b/scripts/mutate_synthetic_source.py
+index 66ab818..28ef54a 100644
+--- a/scripts/mutate_synthetic_source.py
++++ b/scripts/mutate_synthetic_source.py
+@@ -3,8 +3,8 @@
+ Copies ``src`` and the test file to a temporary directory, breaks ``SyntheticSource`` in one way per
+ mutant, runs the tests and prints which fail. Exits 1 if the unmutated copy fails, if a mutant gets
+ through, or if a test never fails. M0 is the seeding before #7. M5 and M7 reuse a stream with an
+-offset; M3, M8 and M18 reuse streams across seeds; M9-M15, M17 and M18 touch only the gain, onset or noise
+-draws.
++offset; M3, M8, M18 and M19-M21 reuse streams across seeds; M9-M15, M17 and M18 touch only the gain, onset or
++noise draws. M19-M21 are Fact Checker's PR #8 mutants N1, N2 and N8.
+ 
+ Usage (repo root):  python scripts/mutate_synthetic_source.py [--out out.md]     (a few minutes, 1 process)
+ """
+@@ -104,6 +104,12 @@ MUTANTS: dict[str, list[tuple[str, str]] | str] = {
+     "M17 EMG noise SD 1.05": [(EMG, EMG.replace("(0, 1,", "(0, 1.05,"))],
+     "M18 onset time ignores the seed (cross-seed reuse)": [
+         (ONSET, ONSET.replace("rng.", "np.random.default_rng([s, ss, t, 9])."))],
++    "M19 subject tree rooted at seed + 8 x subject (cross-seed, stride 8)": [
++        (ROOT_SS, "[np.random.SeedSequence(self.seed + 8 * k) for k in range(self.n_subjects)]")],
++    "M20 subject tree rooted at seed + 64 x subject (cross-seed, stride 64)": [
++        (ROOT_SS, "[np.random.SeedSequence(self.seed + 64 * k) for k in range(self.n_subjects)]")],
++    "M21 seed reduced modulo 10**6 (cross-seed)": [
++        (ROOT_SS, ROOT_SS.replace("self.seed", "self.seed % 10**6"))],
+ }
+ HEAD = "    def __iter__(self) -> Iterator[Trial]:\n"
+ TAIL = "    def _trial(self, rng, s, ss, t, offset_ms, gain) -> Trial:\n"
+diff --git a/scripts/synthetic_source_spread.py b/scripts/synthetic_source_spread.py
+index eedde52..c2575d1 100644
+--- a/scripts/synthetic_source_spread.py
++++ b/scripts/synthetic_source_spread.py
+@@ -13,7 +13,9 @@ Then, at this checkout only, with the detectors at default settings:
+      and of the planned 16x3x10 study, seed 0.
+   5. the lead bias at that 8x3x5 size and at the planned 16x3x10 (seeds 0-5), and whether they differ.
+      The 8x3x5 trials are a subset of the 16x3x10 trials (a trial does not depend on the study size;
+-     asserted here), so the subset is compared with the remaining trials.
++     asserted here), so the subset is compared with the remaining trials. Missed trials (NaN lead) are
++     excluded, as in bias_guard_band.py; each one is listed with the reason, and the bias is recomputed
++     with its whole session or whole subject left out instead, to show what the exclusion changes.
+ The in-family bias and guard band come from ``scripts/bias_guard_band.py``.
+ 
+ Usage (repo root):  python scripts/synthetic_source_spread.py [--pool-seeds 40] [--out out.md]
+@@ -32,7 +34,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ 
+ from emg_onset_lead import (  # noqa: E402
+     PLANNED_SHAPE,
++    EmgOnsetDetector,
++    EmgParams,
+     Harness,
++    ImuOnsetDetector,
++    ImuParams,
+     LatencyConfig,
+     LeadStats,
+     SampleSize,
+@@ -96,10 +102,13 @@ def bias_by_size() -> dict:
+     Mean of the per-trial errors; CIs are t intervals over the 6 seed means.
+     """
+     n_subj, n_sess = PLANNED_SHAPE
+-    inner, outer, full, planned = [], [], [], []
++    inner, outer, full, planned, misses = [], [], [], [], []
+     for seed in range(6):
+-        res = Harness.run(SyntheticSource(n_subjects=n_subj, n_sessions=n_sess, n_trials=N_TRIALS, seed=seed))
++        src = SyntheticSource(n_subjects=n_subj, n_sessions=n_sess, n_trials=N_TRIALS, seed=seed)
++        res = Harness.run(src)
+         e = np.array([r.lead_ms - r.true_lead_ms for r in res]).reshape(n_subj, n_sess, N_TRIALS)
++        for s, ss, k in zip(*np.nonzero(np.isnan(e))):
++            misses.append(miss_detail(src, res, seed, e, int(s), int(ss), int(k)))
+         mask = np.zeros_like(e, bool)
+         mask[:8, :, :5] = True
+         small = Harness.run(SyntheticSource(n_subjects=8, n_sessions=3, n_trials=5, seed=seed))
+@@ -114,15 +123,45 @@ def bias_by_size() -> dict:
+         h = stats.t.ppf(0.975, x.size - 1) * x.std(ddof=1) / np.sqrt(x.size)
+         return float(x.mean()), float(x.mean() - h), float(x.mean() + h)
+ 
++    planned_alt = {"session": list(planned), "subject": list(planned)}
++    for m in misses:
++        for k in planned_alt:
++            planned_alt[k][m["seed"]] = m["bias_without_" + k]
+     m_in, m_out, m_full = ([np.nanmean(x) for x in part] for part in (inner, outer, full))
+     diff = np.array(m_in) - np.array(m_out)
+     return dict(inner=ci(m_in), outer=ci(m_out), full=ci(m_full), planned=ci(planned), diff=ci(diff),
+                 p=float(stats.ttest_1samp(diff, 0.0).pvalue),
+                 n_inner=sum(x.size for x in inner), n_outer=sum(x.size for x in outer),
+-                missed=int(sum(np.isnan(x).sum() for x in full)),
++                missed=int(sum(np.isnan(x).sum() for x in full)), misses=misses,
++                n_outer_detected=int(sum(np.isfinite(x).sum() for x in outer)),
++                planned_without_session=ci(planned_alt["session"]),
++                planned_without_subject=ci(planned_alt["subject"]),
+                 pooled_inner=float(np.nanmean(np.concatenate(inner))))
+ 
+ 
++def miss_detail(src, res, seed, e, s, ss, k) -> dict:
++    """Why one trial has no lead; that seed's bias (mean of subject means) without its session or subject."""
++    i = (s * src.n_sessions + ss) * src.n_trials + k
++    t = next(x for j, x in enumerate(src) if j == i)
++    r = res[i]
++    assert (r.subject_id, r.session_id, r.trial_id) == (t.subject_id, t.session_id, t.trial_id)
++    # Same detector calls as Harness.run (default parameters, 50 ms chunks).
++    emg = EmgOnsetDetector.run(t.emg, t.fs_emg, EmgParams(), max(1, round(0.05 * t.fs_emg)))
++    imu = ImuOnsetDetector.run(t.angle_or_imu, t.fs_imu, ImuParams(), max(1, round(0.05 * t.fs_imu)))
++    sess = np.nanmean(e, axis=2)
++    keep = np.ones(sess.shape, bool)
++    keep[s, ss] = False
++    subj_wo_sess = np.array([sess[a][keep[a]].mean() for a in range(sess.shape[0])])
++    return dict(seed=seed, trial=f"{r.subject_id} {r.session_id} {r.trial_id}",
++                in_8x3x5=bool(s < 8 and k < 5),
++                emg_rest_ok=emg.baseline_rest_ok, imu_rest_ok=imu.baseline_rest_ok,
++                emg_onset=emg.onset_s is not None, imu_onset=imu.onset_s is not None,
++                true_lead_ms=float(r.true_lead_ms), bias_with=float(sess.mean()),
++                bias_without_session=float(subj_wo_sess.mean()),
++                bias_without_subject=float(np.delete(sess.mean(axis=1), s).mean()),
++                subject_mean_n=int(np.isfinite(e[s]).sum()))
++
++
+ def delay(n_subj: int, n_sess: int, n_trials: int) -> dict:
+     res = Harness.run(SyntheticSource(n_subjects=n_subj, n_sessions=n_sess, n_trials=n_trials, seed=0))
+     return LeadStats.summarize(res, LatencyConfig(), n_boot=30)["confirmation_delay_ms"]
+@@ -167,7 +206,21 @@ def report(pool_seeds: int) -> str:
+         m, lo, hi = b[key]
+         L.append(f"| {name} | {n if n else ''} | {m:+.3f} | [{lo:+.3f}, {hi:+.3f}] |")
+     L += ["", f"t test of the difference over 6 seeds: p = {b['p']:.3f}. 8x3x5 pooled over trials "
+-          f"{b['pooled_inner']:+.3f} ms. Missed trials: {b['missed']}."]
++          f"{b['pooled_inner']:+.3f} ms. Missed trials: {b['missed']} "
++          f"(the other trials: {b['n_outer_detected']} of {b['n_outer']} detected).", ""]
++    for m in b["misses"]:
++        L.append(f"- Missed: seed {m['seed']}, {m['trial']} (true lead {m['true_lead_ms']:.2f} ms; in 8x3x5: "
++                 f"{m['in_8x3x5']}). EMG rest OK {m['emg_rest_ok']}, IMU rest OK {m['imu_rest_ok']}, "
++                 f"EMG onset found {m['emg_onset']}, IMU onset found {m['imu_onset']}. Its subject mean uses "
++                 f"{m['subject_mean_n']} of 30 trials. Seed {m['seed']} bias {m['bias_with']:+.4f} ms with "
++                 f"the "
++                 f"trial left out; {m['bias_without_session']:+.4f} without its session; "
++                 f"{m['bias_without_subject']:+.4f} without its subject.")
++    for k in ("session", "subject"):
++        m, lo, hi = b["planned_without_" + k]
++        L.append(f"- 16x3x10 bias over seeds with the missed trial's whole {k} left out instead: {m:+.4f} ms "
++                 f"[{lo:+.4f}, {hi:+.4f}] (as excluded: {b['planned'][0]:+.4f} [{b['planned'][1]:+.4f}, "
++                 f"{b['planned'][2]:+.4f}]).")
+     return "\n".join(L) + "\n"
+ 
+ 
+diff --git a/tests/test_synthetic_source_seeds.py b/tests/test_synthetic_source_seeds.py
+index b626c12..ea453d8 100644
+--- a/tests/test_synthetic_source_seeds.py
++++ b/tests/test_synthetic_source_seeds.py
+@@ -10,8 +10,10 @@ Two kinds of check:
+ - **Streams** (``_record``). Every generator the source makes is replaced by one that remembers where
+   its stream started and how many values it handed out. Two streams overlap if any raw 64-bit word
+   they consume is the same, so a stream reused with an offset is caught, not only one restarted from
+-  its first draw. Seeds are pooled, so reuse across seeds is caught too. The number of values handed
+-  out must equal the number in the trials, so a draw that bypasses the recorded generators fails.
++  its first draw. The ``STREAM_SEEDS`` are pooled, so reuse between any two of them is caught too:
++  neighbouring seeds, strides 8 and 64, seeds equal modulo 2**32 or 10**6. Reuse between seeds outside
++  that list is not checked. The number of values handed out must equal the number in the trials, so a
++  draw that bypasses the recorded generators fails (but see ``test_every_draw_comes_from_a_recorded_stream``).
+ - **Outputs** (``_draws``). The subject, session and trial offsets, the gain, the onset time, the EMG
+   noise and the angle noise are read back from the trials.
+ 
+@@ -30,8 +32,10 @@ N_SEEDS, N_SUBJ, N_SESS, N_TRIALS = 64, 16, 3, 10
+ SHORT = dict(duration_s=0.01, fs_emg=200.0, fs_imu=150.0)  # 2 EMG and 2 angle samples
+ NOISY = dict(duration_s=0.1, fs_emg=200.0, fs_imu=150.0)  # 20 EMG and 15 angle samples, all before the onset
+ SOURCES = [SyntheticSource, MinJerkSource]
+-# Consecutive seeds (a tree rooted at seed + subject), and seeds equal modulo 2**32 (a truncated seed).
+-STREAM_SEEDS = [0, 1, 2, 3, 7, 2**32 - 1, 2**32, 2**32 + 1, 2**40]
++# Pairs that a seed-mixing bug would map onto each other: consecutive seeds (a tree rooted at seed +
++# subject), strides 8 and 64 (0 and 8, 0 and 64), seeds equal modulo 2**32 (a truncated seed) and
++# modulo 10**6. Cross-seed reuse is checked only between seeds in this list.
++STREAM_SEEDS = [0, 1, 2, 3, 7, 8, 64, 10**6, 2**32 - 1, 2**32, 2**32 + 1, 2**40]
+ 
+ 
+ class _Recorder(np.random.Generator):
+@@ -176,11 +180,25 @@ def test_no_stream_overlaps_another_within_or_across_seeds(cls, monkeypatch):
+ @pytest.mark.parametrize("cls", SOURCES)
+ def test_every_draw_comes_from_a_recorded_stream(cls, monkeypatch):
+     """The overlap check sees every draw: 1 per subject, 2 per session (offset, gain), and per trial 2
+-    (jitter, onset) plus one per EMG and angle sample."""
++    (jitter, onset) plus one per EMG and angle sample.
++
++    This test is deliberately brittle. It counts only values drawn with ``normal`` or ``uniform`` from
++    generators made by ``np.random.default_rng``, so it also fails for a correct change that
++    - builds generators another way (``np.random.Generator(np.random.PCG64(seed))``, a spawned
++      ``SeedSequence`` passed to ``Generator``), or
++    - draws with another method (``standard_normal``, ``random``, ``integers``), or
++    - draws a different number of values (a new noise channel, a new per-trial parameter).
++    That is accepted, because it is the only guard against draws that bypass the recorded
++    generators: a deep-copied generator (``copy.deepcopy(rng)``) reuses words that the overlap test
++    never sees. After such a change, route the new generators through ``np.random.default_rng``, add
++    the new draw method to ``_Recorder``, or update the expected count here, and rerun
++    ``scripts/mutate_synthetic_source.py``.
++    """
+     made, trials = _record(cls, 0, monkeypatch)
+     n_samples = sum(t.emg.size + t.angle_or_imu.size for t in trials)
+     want = N_SUBJ + 2 * N_SUBJ * N_SESS + 2 * N_SUBJ * N_SESS * N_TRIALS + n_samples
+-    assert sum(r.n_values for r in made) == want
++    got = sum(r.n_values for r in made)
++    assert got == want, f"{got} recorded draws, {want} expected: see this test's docstring"
+ 
+ 
+ @pytest.mark.parametrize("cls", SOURCES)

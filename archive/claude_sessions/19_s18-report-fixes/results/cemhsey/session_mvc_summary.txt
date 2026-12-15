@@ -1,0 +1,3 @@
+S1-S3 Day 1 Session 1 MVC field: 28.17-31.60 (n files 9)
+S1-S3 Day 1 Session 2 MVC field: 7.25-8.97 (n files 9)
+ratio of medians 3.63

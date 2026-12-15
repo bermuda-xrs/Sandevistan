@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+FAILED tests/test_row12_power_sim_seeds.py::test_variance_components_match_design
+FAILED tests/test_row12_power_sim_seeds.py::test_no_session_offset_correlated_with_subject
+2 failed, 5 passed in 3.22s

@@ -1,0 +1,6 @@
+DONE
+Read 14 sources (biceps/elbow first). None splits EMG->movement-onset lead variance into subject, session and trial levels in one design; each level comes from a different study.
+Between-subject: 8 -> 12 ms nominal (range 8-16, stress 20), low-moderate confidence. Basis: Vint 2001 elbow flexion SD 8.7-12.9 ms at a 69-84 ms mean; Norman & Komi 1979 13 ms.
+Between-session: 6 -> 4 ms (range 2.5-6), low-moderate confidence. Basis: Howatson 2009 CV 3.1-6.5% (2.3-4.9 ms) and Almosnino 2009 between-day SEM 2.5-4.8 ms.
+Trial: keep 10 ms (range 3-20), low confidence. No direct source; force-onset studies imply 1.4-8 ms; gate power is insensitive to this level (4.5% of subject-mean variance).
+SYNTHETIC/ANALYTIC: under 12/4/10, power at 16 subjects falls 0.821 -> 0.582 (28 subjects for 0.8); false pass is unaffected. Protected values unchanged. See REPORT.md and out/derive_out.txt.

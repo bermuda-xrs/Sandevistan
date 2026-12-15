@@ -1,0 +1,33 @@
+FC diff: SN5_BenchC_rules Rev S (HE, 2026-11-19) vs Rev R / FC Rev R outputs / FC compare outputs  (FC, 2026-11-19 KST)
+Regression: fc_out_revS.json == fc_out_revR.json (identical); compare rerun shared keys identical, 286/286 vs HE;
+HE script in /tmp/authA18 byte-identical outputs, exit 0; HE json Rev R->S: only 'revS' added, 0 keys changed;
+doc token diff Rev R->S: no Rev R number removed or changed.
+
+#12 L448  #29 citation
+  HE : "(iv) margins survive well under 1 ms of arrest time"
+  FC : WRONG (Major). (iv) comm 0.0279 deg converged margin consumed by 0.33 ms arrest (168.8 deg/s at 210 ms);
+       e-stop 0.0747 deg by 0.90 ms (165.5 deg/s).
+  Fix: "(iv)'s 210 ms margins are used up by 0.33 ms (comm) / 0.90 ms (e-stop) of arrest time"
+
+#11 L448  T2 window (208.2, 210.1] ms
+  HE : 0.1 ms Euler crossings, nominal T_h
+  FC : numbers VERIFIED on that basis. Converged DOP853: (b) 208.368 / 208.313, (iv) 210.450 / 210.165 ms
+       -> window 208.31-210.17 ms (1.85 ms wide = 2.3 % of the assumed 160-240 ms B-A15 band).
+       Shifts ~0.65 ms per 10 % T_h: T_h x0.8 207.01-208.85; x1.2 209.63-211.50 ms.
+       No statistic / resolution named. MISLEADING as a fixed trigger (Major).
+
+#8 room post  L435 title
+  HE post: "(a), (b), (i) and (ii)"
+  doc    : "(a), (b), (i), (ii) and (iii)"  (correct; (iii) comm 142/210 = 10.110 deg Euler 0.1 ms, 10.107 DOP853, lost)
+  FC : post WRONG (Minor), doc VERIFIED.
+
+#13 appendix  edit_revS.py
+  FC : rerun on Rev R md does not reproduce shipped md (3 lines differ: change-log item 2, L442, T2 sentence). Minor.
+
+#20 L468 checklist  208.2 / 210.1 ms: no basis tag; converged 208.31 / 210.17. Minor.
+
+Verified with values:
+  #28 STO-step rise 3.6047 % (comm slow 142) .. 5.7060 % (e-stop fast 160); P10-governing 3.60 / 4.03 %
+  #26 P10 = grid max, slow|early: (b) 5.540/5.811, (iv) 5.763/6.020 N*m arm
+  D-3/D-4 body mentions L329, L352, L431, L436, L440, L442, L448, L450, L468: all in Notion convention
+  Reconfirmation 2026-11-19: matches Seren's room post (process)

@@ -1,0 +1,7 @@
+r10: trials 360000, NaN 53, detected 359947, |err|>20ms 11 (min err -1397.0), mean err -0.257, SD 5.70, IQR/1.349 3.01
+   analytic (SD incl outliers 5.70): subj-mean SD 8.968; power 16/24/32/48 = [np.float64(0.788), np.float64(0.919), np.float64(0.971), np.float64(0.997)]; n(0.8)=17
+   analytic (robust SD 3.01): subj-mean SD 8.924; power 16/24/32/48 = [np.float64(0.791), np.float64(0.921), np.float64(0.972), np.float64(0.997)]; n(0.8)=17
+r20: trials 360000, NaN 53, detected 359947, |err|>20ms 12 (min err -1396.7), mean err -1.384, SD 5.56, IQR/1.349 2.61
+   analytic (SD incl outliers 5.56): subj-mean SD 8.965; power 16/24/32/48 = [np.float64(0.626), np.float64(0.789), np.float64(0.886), np.float64(0.969)]; n(0.8)=25
+   analytic (robust SD 2.61): subj-mean SD 8.920; power 16/24/32/48 = [np.float64(0.629), np.float64(0.792), np.float64(0.888), np.float64(0.97)]; n(0.8)=25
+mean of 16-subject study-mean offset +0.202 ms, SE 0.130, z +1.55

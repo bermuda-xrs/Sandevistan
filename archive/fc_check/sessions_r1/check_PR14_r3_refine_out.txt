@@ -1,0 +1,13 @@
+PR #9 @335d4e58: budget 0.19048 ms, U_t 0.1599868 ms, guard 0.0262708 deg, fs 15 kHz, bits 17
+midpoint k = np.float64(1.0), k-1 = 0.000e+00
+  k 0.7743: 4001x512x512 crossing 0.16083 ms -> FAIL (U_t 0.15999); drop -0.02630
+  k 0.8141: 4001x512x512 crossing 0.16021 ms -> FAIL (U_t 0.15999); drop -0.02355
+  k 0.8540: 4001x512x512 crossing 0.15910 ms -> pass (U_t 0.15999); drop -0.02630
+  k 0.8938: 4001x512x512 crossing 0.15808 ms -> pass (U_t 0.15999); drop -0.02630
+  k 0.9734: 4001x512x512 crossing 0.15630 ms -> pass (U_t 0.15999); drop -0.02630
+  k 1.0398: 4001x512x512 crossing 0.16035 ms -> FAIL (U_t 0.15999); drop -0.02630
+  k 1.0797: 4001x512x512 crossing 0.15946 ms -> pass (U_t 0.15999); drop -0.02630
+  k 1.1195: 4001x512x512 crossing 0.15863 ms -> pass (U_t 0.15999); drop -0.02630
+  k 1.2257: 4001x512x512 crossing 0.16121 ms -> FAIL (U_t 0.15999); drop -0.02630
+  k 1.2655: 4001x512x512 crossing 0.16043 ms -> FAIL (U_t 0.15999); drop -0.02630
+[elapsed 238 s, exit 0]

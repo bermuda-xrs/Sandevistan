@@ -1,0 +1,117 @@
+== 0. constants ==
+PLANNED_SHAPE (16, 3)
+IMU 150 Hz period ms 6.666666666666667
+EMG 2000 Hz period ms 0.5
+
+== 1. planned=(22,1): direct LeadStats.summarize on SyntheticSource (detector in loop) ==
+22x1 lead 120, default planned                           planned={'subjects': 16, 'sessions_per_subject': 3, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=False LB=117.00 miss=0.000 pass=False
+22x1 lead 120, planned=(22,1)                            planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=117.00 miss=0.000 pass=True
+22x1 lead 74.67, default planned                         planned={'subjects': 16, 'sessions_per_subject': 3, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=False LB=71.46 miss=0.000 pass=False
+22x1 lead 74.67, planned=(22,1)                          planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=71.46 miss=0.000 pass=True
+22x1 lead 90, default planned                            planned={'subjects': 16, 'sessions_per_subject': 3, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=False LB=87.12 miss=0.000 pass=False
+22x1 lead 90, planned=(22,1)                             planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=87.12 miss=0.000 pass=True
+16x3 lead 120, default                                   planned={'subjects': 16, 'sessions_per_subject': 3, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 16, 'sessions_per_subject_max': 3} shape_ok=True LB=115.03 miss=0.000 pass=True
+22x2 lead 120, planned=(22,1)                            planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 2} shape_ok=False LB=117.08 miss=0.000 pass=False
+21x1 lead 120, planned=(22,1)                            planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 21, 'sessions_per_subject_max': 1} shape_ok=False LB=116.90 miss=0.000 pass=False
+23x1 lead 120, planned=(22,1)                            planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 23, 'sessions_per_subject_max': 1} shape_ok=False LB=117.16 miss=0.000 pass=False
+22x1 lead 68.67 (boundary), planned=(22,1)               planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=65.44 miss=0.000 pass=False
+22x1 lead 60, planned=(22,1)                             planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=57.01 miss=0.000 pass=False
+22x1 trials: 220
+22x1 lead 120, 11 trials forced missed, planned=(22,1)   planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=116.68 miss=0.050 pass=True
+22x1 lead 120, 22 trials forced missed, planned=(22,1)   planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=117.19 miss=0.100 pass=True
+22x1 lead 120, 23 trials forced missed, planned=(22,1)   planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=116.83 miss=0.105 pass=False
+22x1 lead 120, 44 trials forced missed, planned=(22,1)   planned={'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True} actual={'subjects': 22, 'sessions_per_subject_max': 1} shape_ok=True LB=116.64 miss=0.200 pass=False
+labels with planned=(22,1): {'subjects': 22, 'sessions_per_subject': 1, 'min_days': 3, 'electrodes_redonned_between_sessions': True}
+stats.py:190: "emg_extra_is": "t_win/2",
+stats.py:191: "confirmation_delay_ms": delay_mean if latency.triggered else 0.0},
+stats.py:192: "confirmation_delay_ms": delay_report,
+stats.py:193: "study": {"planned": {"subjects": planned[0], "sessions_per_subject": planned[1],
+stats.py:194: "min_days": 3, "electrodes_redonned_between_sessions": True},
+stats.py:195: "actual": {"subjects": len(input_sessions),
+cli.py:75: session_id=f"{row.session_id}-seed{seed}") for row in part]
+cli.py:76: results.extend(part)
+cli.py:77: summary = LeadStats.summarize(results, lat, a.confidence, seed=seeds[0])
+cli.py:78: design_sd = SampleSize.design_subject_sd(8.0, 6.0, 10.0, PLANNED_SESSIONS, 10)
+
+== 2. Clopper-Pearson one-sided lower bound, n=1000, alpha 0.05 ==
+largest k with LB<=0.05: 62 (0.062), LB=0.04993; k=63 LB=0.05083
+  k=50: LB=0.03916
+  k=60: LB=0.04812
+  k=63: LB=0.05083
+  k=64: LB=0.05174
+  k=65: LB=0.05264
+If true false-pass rate = 0.05: P(rule declares valid) = P(k<=62) = 0.9616; P(k>=65) = 0.0207
+  true rate 0.060: P(declared valid) = 0.6369
+  true rate 0.064: P(declared valid) = 0.4303
+  true rate 0.070: P(declared valid) = 0.1768
+
+== 3. fixed-order (gatekeeping) Stage 2 FWER ==
+global null: both on boundary                                rho=+0.00 P(test1 reject)=0.0502 P(both reject)=0.00245 SE=0.00003
+global null: both on boundary                                rho=+0.50 P(test1 reject)=0.0500 P(both reject)=0.01226 SE=0.00008
+global null: both on boundary                                rho=+0.90 P(test1 reject)=0.0499 P(both reject)=0.03180 SE=0.00012
+global null: both on boundary                                rho=-0.50 P(test1 reject)=0.0500 P(both reject)=0.00006 SE=0.00001
+H01 false (end moderately above gate), H02 true              rho=+0.00 P(test1 reject)=0.0000 P(both reject)=0.00000 SE=0.00000
+H01 false (end moderately above gate), H02 true              rho=+0.50 P(test1 reject)=0.0000 P(both reject)=0.00000 SE=0.00000
+H01 false (end moderately above gate), H02 true              rho=+0.90 P(test1 reject)=0.0000 P(both reject)=0.00000 SE=0.00000
+H01 false (end far above gate), H02 true boundary            rho=+0.00 P(test1 reject)=1.0000 P(both reject)=0.05006 SE=0.00015
+H01 false (end far above gate), H02 true boundary            rho=+0.50 P(test1 reject)=1.0000 P(both reject)=0.05006 SE=0.00015
+H01 false (end far above gate), H02 true boundary            rho=+0.90 P(test1 reject)=1.0000 P(both reject)=0.05003 SE=0.00015
+H01 true boundary, H02 false                                 rho=+0.00 P(test1 reject)=0.0500 P(both reject)=0.04997 SE=0.00015
+H01 true boundary, H02 false                                 rho=+0.50 P(test1 reject)=0.0500 P(both reject)=0.04996 SE=0.00015
+H01 true boundary, H02 false                                 rho=+0.90 P(test1 reject)=0.0499 P(both reject)=0.04993 SE=0.00015
+H01 true (end far below gate), H02 true                      rho=+0.50 P(test1 reject)=0.0000 P(both reject)=0.00000 SE=0.00000
+
+== 4. (d) self-paced: 1 - row12 power at true lead 74.67 ==
+rise  10 ms: power 0.836; P(not LB-pass) = 0.164 (= veto + inconclusive)
+rise  20 ms: power 0.668; P(not LB-pass) = 0.332 (= veto + inconclusive)
+rise  30 ms: power 0.400; P(not LB-pass) = 0.600 (= veto + inconclusive)
+rise  40 ms: power 0.236; P(not LB-pass) = 0.764 (= veto + inconclusive)
+rise  80 ms: power 0.012; P(not LB-pass) = 0.988 (= veto + inconclusive)
+rise  10 ms: row12 false pass at true lead 68.67 = 0.048
+rise  20 ms: row12 false pass at true lead 68.67 = 0.024
+
+== 5. visits ==
+16x3 = 48 ; 22x1 = 22 ; 40x5 = 200
+
+== 6. subject/session SD -> required n, single session, trial SD 10, 10 trials, design lead 74.67 ==
+subject SD 8, session SD 6: SD of subject mean 10.488; n for power 0.8 = 21 (power 0.812); power at n=22 = 0.829
+subject SD 10, session SD 6: SD of subject mean 12.083; n for power 0.8 = 27 (power 0.807); power at n=22 = 0.728
+subject SD 8, session SD 9: SD of subject mean 12.450; n for power 0.8 = 29 (power 0.812); power at n=22 = 0.706
+subject SD 10, session SD 9: SD of subject mean 13.820; n for power 0.8 = 35 (power 0.808); power at n=22 = 0.627
+
+== 6b. same, with don SD 3 added (r3 sensitivity base 8/6/3) ==
+subject SD 8, session SD 6, don SD 3: SD 10.909; n for power 0.8 = 22; power at n=22 = 0.8025
+subject SD 10, session SD 6, don SD 3: SD 12.450; n for power 0.8 = 29; power at n=22 = 0.7060
+subject SD 8, session SD 9, don SD 3: SD 12.806; n for power 0.8 = 30; power at n=22 = 0.6848
+subject SD 10, session SD 9, don SD 3: SD 14.142; n for power 0.8 = 36; power at n=22 = 0.6104
+
+== 3b. fixed-order, sign-corrected partial null: H01 false = end-of-span well above gate ==
+H01 false (end above gate, mu=+2), H02 true boundary         rho=+0.00 P(test1 reject)=0.6381 P(both reject)=0.03195 SE=0.00012
+H01 false (end above gate, mu=+2), H02 true boundary         rho=+0.50 P(test1 reject)=0.6385 P(both reject)=0.04704 SE=0.00015
+H01 false (end above gate, mu=+2), H02 true boundary         rho=+0.90 P(test1 reject)=0.6386 P(both reject)=0.04997 SE=0.00015
+H01 false (end above gate, mu=+3), H02 true boundary         rho=+0.00 P(test1 reject)=0.9124 P(both reject)=0.04586 SE=0.00015
+H01 false (end above gate, mu=+3), H02 true boundary         rho=+0.50 P(test1 reject)=0.9123 P(both reject)=0.04982 SE=0.00015
+H01 false (end above gate, mu=+3), H02 true boundary         rho=+0.90 P(test1 reject)=0.9121 P(both reject)=0.05006 SE=0.00015
+H01 false (end above gate, mu=+4), H02 true boundary         rho=+0.00 P(test1 reject)=0.9908 P(both reject)=0.04961 SE=0.00015
+H01 false (end above gate, mu=+4), H02 true boundary         rho=+0.50 P(test1 reject)=0.9906 P(both reject)=0.05002 SE=0.00015
+H01 false (end above gate, mu=+4), H02 true boundary         rho=+0.90 P(test1 reject)=0.9908 P(both reject)=0.04993 SE=0.00015
+
+== 2b. CP bound convention ==
+lower end of one-sided 95% CP bound (alpha .05): largest k with LB<=0.05 is 62 (0.062), LB=0.04993; k=63 LB=0.05083
+lower end of two-sided 95% CP interval (alpha .025): largest k with LB<=0.05 is 64 (0.064), LB=0.04963; k=65 LB=0.05052
+
+== 7. SNR 3 vs k=6: miss fraction of the protected detector on SyntheticSource (smoothstep bursts), 16x3x10, seed 0, true lead 74.67 ==
+emg_snr 15.0: miss fraction 0.000 (480 trials); mean detected lead error -4.15 ms
+emg_snr  5.0: miss fraction 0.000 (480 trials); mean detected lead error -4.97 ms
+emg_snr  3.0: miss fraction 0.000 (480 trials); mean detected lead error -4.15 ms
+
+== 4b. (d) Gaussian approximation of the self-paced veto at true lead 74.67, 16x3, subject-mean SD from SDs 8/6/3, 10 trials, NO detector bias ==
+bias +0 ms: P(LB pass)=0.8098 P(veto UB<68.67)=0.00001 P(inconclusive)=0.1902; P(GO incl. best-case)=1.0000
+bias -3 ms: P(LB pass)=0.3512 P(veto UB<68.67)=0.00186 P(inconclusive)=0.6469; P(GO incl. best-case)=0.9981
+bias -8 ms: P(LB pass)=0.0065 P(veto UB<68.67)=0.21120 P(inconclusive)=0.7823; P(GO incl. best-case)=0.7888
+subject-mean SD used: 9.074
+
+== 4c. (d) same Gaussian approximation at the boundary true lead 68.67: false GO if inconclusive counts as GO ==
+bias +0 ms: P(LB pass = false pass)=0.0499 P(veto)=0.0498 P(inconclusive)=0.9004; P(GO incl. best-case)=0.9502
+bias -3 ms: P(LB pass = false pass)=0.0019 P(veto)=0.3515 P(inconclusive)=0.6466; P(GO incl. best-case)=0.6485
+bias -8 ms: P(LB pass = false pass)=0.0000 P(veto)=0.9572 P(inconclusive)=0.0428; P(GO incl. best-case)=0.0428

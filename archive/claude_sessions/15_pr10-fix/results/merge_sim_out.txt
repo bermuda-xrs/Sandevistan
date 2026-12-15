@@ -1,0 +1,9 @@
+main=afafe8b h10=90493dc h11=126e56d h12=38cc50a
+order=10 11 12 -> #10:clean #11:clean #12:clean tree=074b894
+order=10 12 11 -> #10:clean #12:clean #11:clean tree=074b894
+order=11 10 12 -> #11:clean #10:clean #12:clean tree=074b894
+order=11 12 10 -> #11:clean #12:clean #10:clean tree=074b894
+order=12 10 11 -> #12:clean #10:clean #11:clean tree=074b894
+order=12 11 10 -> #12:clean #11:clean #10:clean tree=074b894
+refine paragraph count: 1; '0.14 ms' count: 0; '0.17 ms' count: 2
+refine_wait_sd.py identical across heads: 1 distinct

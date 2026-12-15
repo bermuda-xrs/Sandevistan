@@ -1,0 +1,22 @@
+pr15 pr14: merge pr15 clean
+pr15 pr14: merge pr14 clean
+pr15 pr14 tree: 60b6daee822d2fbb3136e1fc516900c46fcb8e19
+pr14 pr15: merge pr14 clean
+pr14 pr15: merge pr15 clean
+pr14 pr15 tree: 60b6daee822d2fbb3136e1fc516900c46fcb8e19
+main fast-forward/merge-tree #15 alone: clean
+files touched by both #14 and #15: README.md docs/ba15-testplan.md docs/t10-assist-arrived.md scripts/ba15_testplan.template.md scripts/dataset_rates_check.py scripts/t10_protocol.py tests/test_synthetic_source_seeds.py tests/test_t10_guard.py 
+== ruff head
+All checks passed!
+
+2 files would be reformatted, 2 files already formatted
+== pytest head
+....................xxxx................................................ [ 97%]
+.....                                                                    [100%]
+214 passed, 7 xfailed in 129.16s (0:02:09)
+== pytest merged (pr15 then pr14)
+.............x......................................xxxx................ [ 85%]
+.....................................                                    [100%]
+246 passed, 7 xfailed in 182.62s (0:03:02)
+All checks passed!
+exit 0

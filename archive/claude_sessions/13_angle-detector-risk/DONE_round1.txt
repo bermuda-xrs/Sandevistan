@@ -1,0 +1,6 @@
+DONE
+Scope: "angle detector" = the joint-angle chain that scores "drop past 10 deg" in the B-A15/B9 test (PR #9); see SCOPE.md.
+Draft PR #14 (research/angle-detector-risk @ 1df8a94), CI test 3.11/3.12 success on push and PR; not merged.
+SYNTHETIC: PR #9 chain meets its own budget (0.140 of 0.160 ms; 0.0236 of 0.0263 deg); device-joint-only angle is badly wrong (10 deg reads = 7.90-13.60 deg forearm at 46.3 mm).
+SYNTHETIC: time rule flags arms peaking at 4.69-8.39 deg; speed-zero catch time unmeasurable to U_t; gain/zero errors missing from the budget.
+SYNTHETIC: stuck encoder misses 97.5% of real drops (26.2% after checks) -> need an independent second angle reading; open items in REPORT.md.

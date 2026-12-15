@@ -1,0 +1,115 @@
+{
+  "confidence": 0.95,
+  "criterion_path": "total",
+  "latency": {
+    "imu_path_ms": 18.67,
+    "emg_extra_ms": 50.0,
+    "total_ms": 68.67,
+    "triggered": false,
+    "emg_extra_is": "t_win/2",
+    "confirmation_delay_ms": 0.0
+  },
+  "confirmation_delay_ms": {
+    "mean": 49.641740377506785,
+    "min": 47.80375524244418,
+    "max": 51.658334926778515,
+    "n": 6
+  },
+  "study": {
+    "planned": {
+      "subjects": 16,
+      "sessions_per_subject": 3,
+      "min_days": 3,
+      "electrodes_redonned_between_sessions": true
+    },
+    "actual": {
+      "subjects": 2,
+      "sessions_per_subject_max": 1
+    },
+    "matches_planned_shape": false,
+    "plan_status": "unverified",
+    "plan_note": "16 subjects x 3 sessions is unverified until real data supply between-subject and within-subject variance. Use SampleSize with those pilot variances; synthetic power is not a substitute."
+  },
+  "gates": {
+    "lower_bound": false,
+    "planned_shape": false,
+    "missed_trials": true,
+    "max_missed_fraction": 0.1,
+    "miss_fraction": 0.0
+  },
+  "sessions": [
+    {
+      "subject_id": "S01",
+      "session_id": "S01-D1",
+      "n_trials": 3,
+      "n_missed": 0,
+      "sd_lead_ms": 13.056955017100558,
+      "mean_lead_ms": 78.35852831312191,
+      "lower_bound_ms": 56.346402452463686,
+      "required_ms": 68.67,
+      "margin_ms": -12.323597547536316,
+      "pass": false
+    },
+    {
+      "subject_id": "S02",
+      "session_id": "S02-D1",
+      "n_trials": 3,
+      "n_missed": 0,
+      "sd_lead_ms": 13.716563437071393,
+      "mean_lead_ms": 98.3252483509957,
+      "lower_bound_ms": 75.20111869311737,
+      "required_ms": 68.67,
+      "margin_ms": 6.531118693117364,
+      "pass": true
+    }
+  ],
+  "subjects": [
+    {
+      "subject_id": "S01",
+      "n_sessions": 1,
+      "mean_lead_ms": 78.35852831312191,
+      "lower_bound_ms": 56.346402452463686,
+      "required_ms": 68.67,
+      "margin_ms": -12.323597547536316,
+      "pass": false,
+      "bound_basis": "trials"
+    },
+    {
+      "subject_id": "S02",
+      "n_sessions": 1,
+      "mean_lead_ms": 98.3252483509957,
+      "lower_bound_ms": 75.20111869311737,
+      "required_ms": 68.67,
+      "margin_ms": 6.531118693117364,
+      "pass": true,
+      "bound_basis": "trials"
+    }
+  ],
+  "pooled": {
+    "n_subjects": 2,
+    "n_sessions": 2,
+    "n_trials": 6,
+    "n_missed": 0,
+    "n_total": 6,
+    "miss_fraction": 0.0,
+    "method": "t_on_subject_means",
+    "bootstrap_lower_bound_ms": 78.35852831312191,
+    "mean_lead_ms": 88.3418883320588,
+    "lower_bound_ms": 25.30943389094979,
+    "required_ms": 68.67,
+    "margin_ms": -43.36056610905021,
+    "pass": false,
+    "true_lead_ms_mean": 91.62100190752977
+  },
+  "pass": false,
+  "demo": {
+    "single_seed": true,
+    "seeds": [
+      0
+    ],
+    "design_subject_sd_ms": 8.906926143924924,
+    "fs_emg_hz": 2000.0,
+    "fs_imu_hz": 150.0,
+    "note": "Single-seed demo. The subject-mean SD is one draw; under the synthetic variances it is expected to be 8.91 ms (subject/session/trial SDs 8/6/10 ms, 3 sessions x 10 trials per subject), not whatever this seed happened to show."
+  }
+}

@@ -1,0 +1,6 @@
+DONE
+Fix round 2 on draft PR #15 (https://github.com/bermuda-xrs/Sandevistan/pull/15): head 82103483384e53a8fbc9af99a4e0659a7b8359a5; CI 4/4 success (3.11/3.12, push and pull_request); nothing merged, normal push only.
+Mutation claim fixed by strengthening tests: FC's 40 mutants, 38 killed and 2 equivalent (0 differences on 4000 random traces); the spec now states round 1 ran only 14.
+False-reject region restated from a new sweep (starts near 15 % noise, up to 49.7 % at 30 % with 10 repeats, seen up to step/SD 32); margin corrected to 0.0908; -30 ms ramp explained as non-causal from T0 (about 20 ms to half), not an early reading.
+Round-2 nits done: PR9 47.95 % label, U_t stop-contact figure 8.97-11.77 %, attribution wording, data rate 0.84 MB/s (ASSUMPTION A21), IRB wording; PR10 400/9 Hz, ValueError timing, pooled-mean label, 20.001 Hz row. No protected value or PR #9 threshold touched; JSON gained keys only.
+FC scripts rerun at this head all as expected (PR13, PR15 T10 and mutation, PR8 mutation, PR9 and HE, PR10); full suite 232 passed, 7 xfailed; open: sham schedule, per-trial t50 logging (Charlie).

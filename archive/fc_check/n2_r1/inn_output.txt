@@ -1,0 +1,31 @@
+1) share eta vs decoder scale error a (k=1)
+  a=0.60 eta=0.375
+  a=0.80 eta=0.444
+  a=1.00 eta=0.500
+  a=1.20 eta=0.545
+  a=1.40 eta=0.583
+  a=1.67 eta=0.625
+2) amplitude-normalizer response
+  electrode attenuation 0.6x: true action needed=raise gain; normalizer gain-> 66.55 (diverged)
+  lighter task 0.6x load: true action needed=none; normalizer gain-> 77.50 (diverged)
+3) forearm gravity torque 1.71 N*m; unseen 0.5 kg cup at 0.35 m 1.72 N*m (+100%)
+4) dither estimate of k*a (true 1.0 and 0.6), relative SD over 400 sims
+  hold   20s true 1.0: median 0.948, rel SD 7.847
+  hold   20s true 0.6: median 0.519, rel SD 1.785
+  hold   60s true 1.0: median 0.910, rel SD 0.435
+  hold   60s true 0.6: median 0.557, rel SD 0.450
+  hold  120s true 1.0: median 0.951, rel SD 0.286
+  hold  120s true 0.6: median 0.551, rel SD 0.316
+  hold  240s true 1.0: median 0.917, rel SD 0.188
+  hold  240s true 0.6: median 0.557, rel SD 0.196
+  cv=0.1: hold 120s rel SD 0.178
+  cv=0.25: hold 120s rel SD 0.583
+5) torque swing from dither at 5 N*m exo torque, depth 0.10: 0.5 N*m
+6) depth 0.20
+  hold 60s true 1.0: median 0.925, rel SD 0.187
+  hold 60s true 0.6: median 0.551, rel SD 0.203
+  hold 120s true 1.0: median 0.935, rel SD 0.130
+  hold 120s true 0.6: median 0.567, rel SD 0.144
+  hold 240s true 1.0: median 0.940, rel SD 0.092
+  hold 240s true 0.6: median 0.562, rel SD 0.104
+  240s depth .2: false 'attenuated' 0.055, missed attenuation 0.000

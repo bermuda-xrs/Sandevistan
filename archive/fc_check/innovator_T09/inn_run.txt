@@ -1,0 +1,37 @@
+G=10.2971 N*m  T_assist=5.1485  J=0.33314
+VALIDATE estop max rate (assist start): 48.896
+baseline T09 t_off=199.726 ms margin=0.274 ms
+baseline rd40 estop start=assist: drop=8.742 deg, w@200ms=119.5 deg/s
+baseline rd40 emg start=assist: drop=3.857 deg, w@200ms=75.7 deg/s
+baseline rd40 estop start=clamp: drop=9.079 deg, w@200ms=130.9 deg/s
+baseline rd40 emg start=clamp: drop=3.868 deg, w@200ms=77.3 deg/s
+
+OPT1 max EMG-path rate for drop<=10 deg, start=assist: 2000.00 N*m/s
+OPT1 max EMG-path rate for drop<=10 deg, start=clamp: 220.08 N*m/s
+OPT1 rate=60.00: T09 t_off=149.82 ms margin=50.18 ms, worst EMG drop=5.645 deg
+OPT1 rate=80.00: T09 t_off=124.86 ms margin=75.14 ms, worst EMG drop=6.906 deg
+OPT1 rate=198.07: T09 t_off=80.24 ms margin=119.76 ms, worst EMG drop=9.777 deg
+
+OPT2 provisional ramp rate=20: t_off=300.45 ms margin=-100.45 ms worst drop=4.514 deg; false-alarm dip over 50 ms=1.00 N*m
+OPT2 provisional ramp rate=30: t_off=200.63 ms margin=-0.63 ms worst drop=6.768 deg; false-alarm dip over 50 ms=1.50 N*m
+OPT2 provisional ramp rate=40: t_off=150.73 ms margin=49.27 ms worst drop=8.939 deg; false-alarm dip over 50 ms=2.00 N*m
+OPT2b provisional 10 then 40: t_off=187.50 ms margin=12.50 ms worst drop=5.157 deg, false-alarm dip=0.490 N*m
+OPT2b provisional 20 then 40: t_off=175.30 ms margin=24.70 ms worst drop=6.441 deg, false-alarm dip=0.980 N*m
+OPT2b provisional 20 then 48.9: t_off=152.50 ms margin=47.50 ms worst drop=7.208 deg, false-alarm dip=0.980 N*m
+
+OPT3 concave c=400 rmax=100: t_off=172.40 ms margin=27.60; drop@200=2.86 deg w@200=72 deg/s; drop@250 if no catch=7.80
+OPT3 concave c=600 rmax=150: t_off=150.00 ms margin=50.00; drop@200=3.93 deg w@200=88 deg/s; drop@250 if no catch=9.70
+
+--- robustness ---
+EMG path r=40 start=assist: drop@200=3.86 w@200=76 deg/s drop@250(no catch)=8.74
+EMG path r=40 start=clamp: drop@200=3.87 w@200=77 deg/s drop@250(no catch)=9.07
+EMG path r=60 start=assist: drop@200=5.35 w@200=95 deg/s drop@250(no catch)=11.17
+EMG path r=60 start=clamp: drop@200=5.65 w@200=105 deg/s drop@250(no catch)=12.25
+EMG path r=80 start=assist: drop@200=6.29 w@200=104 deg/s drop@250(no catch)=12.58
+EMG path r=80 start=clamp: drop@200=6.91 w@200=120 deg/s drop@250(no catch)=14.21
+estop r=40 assist drop@250=15.78
+OPT1 r=60 t_det+20%: margin=40.18 ms
+OPT1 r=60 rate-10%: margin=39.09 ms
+OPT1 r=60 Tres-50%: margin=47.56 ms
+OPT1 r=60 1ms tick: margin=49.18 ms
+COMBO prov10 then 60: t_off=141.70 margin=58.30 drop@200=6.83

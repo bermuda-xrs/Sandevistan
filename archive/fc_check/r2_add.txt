@@ -1,0 +1,8 @@
+P2 missed 134 of 240 -> pass False
+P3 shape {'subjects': 2, 'sessions_per_subject_max': 1} matches False -> pass False
+P4 detect_lead - lead mean 546.81 ms; EMG confirm minus back-dated onset mean 51.49 ms (min 50.04, max 53.00)
+P5 fallback fired 0 of 240
+P6 true move 1.50 s -> detected onset 1.5
+P6 true move 0.90 s -> detected onset None
+P6 true move 0.60 s -> detected onset None
+P3b shape {'subjects': 3, 'sessions_per_subject_max': 1} matches False -> pass False

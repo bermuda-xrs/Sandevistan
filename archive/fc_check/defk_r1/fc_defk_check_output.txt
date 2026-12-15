@@ -1,0 +1,125 @@
+==============================================================================
+0. Lever: arm torque = k * joint torque (RevU L192, L384). k range 0.4137713245416833 - 1.5862286754583168 ; k_lo + k_hi = 2.0
+  10 N*m arm / k_hi = 6.3043 joint (RevU L206 T_cl_lim 6.304) ; need*k_hi = 7.6742 arm (HE's 7.67, not in RevU)
+  slip 5.148 joint * k_hi = 8.165 arm ; 8 arm / k_hi = 5.043 joint
+==============================================================================
+A. Elbow gravity torque (forearm horizontal), 80 kg body
+  Winter: forearm 1.457 + hand(wrist-knuckle 0.1 m) 1.509 = 2.966 N*m
+  Winter: forearm 1.457 + hand(wrist-knuckle 0.1186 m) 1.553 = 3.011 N*m
+  Winter: forearm 1.457 + hand(wrist-knuckle 0.13 m) 1.581 = 3.038 N*m
+  Winter as HE (hand COM 0.06 m past wrist): 3.011 N*m
+  de Leva male (73 kg/1.741 m lengths, 80 kg mass): forearm 1.563 + hand 1.613 = 3.176 N*m
+   de Leva lengths scaled to H 1.7: 3.101
+   de Leva lengths scaled to H 1.8: 3.284
+  cup 0.5 kg at 0.33 m: 1.618
+  cup 0.5 kg at 0.337 m: 1.652
+  cup 0.5 kg at 0.35 m: 1.716
+  1x load: Winter/HE 4.727 ; de Leva + cup at hand COM 4.828 ; N3 range 4.35-4.81
+  -> elbow (anatomical) torque, i.e. RevU 'arm' side. Innovator x1.5862 'to arm' double counts; on k=1 joint=arm.
+==============================================================================
+B. Proportional law tau_a = k*a*tau_h_hat, tau_h + tau_a = L -> share = ka/(1+ka)
+  share k1 a1 0.500; k1 a1.4 0.5833; k1 a1.2 0.5455
+  k for 0.5 @a1.4 0.7143; k for 0.45 @a1.4 0.5844; floor->0.58; share 0.58 a1 0.3671 a1.4 0.4481
+  margin left 0.0519; a where 0.58 hits 0.5 1.7241, hits 0.45 1.4107
+  k 0.71 a1.4 0.4985; k 0.50 a1.4 0.4118; k for 0.40 @a1.4 0.4762, with margin (0.35) 0.3846
+  a 1.8 share 0.5108; a1.6 k at 0.5 0.6250, at 0.45 0.5114; bound for k 0.71 to hold 0.45: a<= 1.1524
+  a sweep 0.5-2.0, k 0.58 / k 1:
+   a 0.5: share 0.225 / 0.333
+   a 0.6: share 0.258 / 0.375
+   a 0.8: share 0.317 / 0.444
+   a 1.0: share 0.367 / 0.500
+   a 1.2: share 0.410 / 0.545
+   a 1.4: share 0.448 / 0.583
+   a 1.6: share 0.481 / 0.615
+   a 1.8: share 0.511 / 0.643
+   a 2.0: share 0.537 / 0.667
+  low-gain usefulness: a 0.6, k 0.58 share 0.258 (user keeps 0.742); k1 0.375
+  table (L = m*L1, arm side), tau_a = share*L:
+   0.5x L 2.363: k1.0 a1.0: 0.500 (1.182) | k0.71 a1.0: 0.415 (0.981) | k0.58 a1.0: 0.367 (0.868) | k0.5 a1.0: 0.333 (0.788) | k1.0 a1.4: 0.583 (1.379) | k0.71 a1.4: 0.498 (1.178) | k0.58 a1.4: 0.448 (1.059) | k0.5 a1.4: 0.412 (0.973)
+   0.75x L 3.545: k1.0 a1.0: 0.500 (1.773) | k0.71 a1.0: 0.415 (1.472) | k0.58 a1.0: 0.367 (1.301) | k0.5 a1.0: 0.333 (1.182) | k1.0 a1.4: 0.583 (2.068) | k0.71 a1.4: 0.498 (1.767) | k0.58 a1.4: 0.448 (1.589) | k0.5 a1.4: 0.412 (1.460)
+   1.0x L 4.727: k1.0 a1.0: 0.500 (2.363) | k0.71 a1.0: 0.415 (1.963) | k0.58 a1.0: 0.367 (1.735) | k0.5 a1.0: 0.333 (1.576) | k1.0 a1.4: 0.583 (2.757) | k0.71 a1.4: 0.498 (2.356) | k0.58 a1.4: 0.448 (2.118) | k0.5 a1.4: 0.412 (1.946)
+   1.25x L 5.909: k1.0 a1.0: 0.500 (2.954) | k0.71 a1.0: 0.415 (2.453) | k0.58 a1.0: 0.367 (2.169) | k0.5 a1.0: 0.333 (1.970) | k1.0 a1.4: 0.583 (3.447) | k0.71 a1.4: 0.498 (2.945) | k0.58 a1.4: 0.448 (2.648) | k0.5 a1.4: 0.412 (2.433)
+   1.5x L 7.090: k1.0 a1.0: 0.500 (3.545) | k0.71 a1.0: 0.415 (2.944) | k0.58 a1.0: 0.367 (2.603) | k0.5 a1.0: 0.333 (2.363) | k1.0 a1.4: 0.583 (4.136) | k0.71 a1.4: 0.498 (3.534) | k0.58 a1.4: 0.448 (3.177) | k0.5 a1.4: 0.412 (2.920)
+   2.0x L 9.454: k1.0 a1.0: 0.500 (4.727) | k0.71 a1.0: 0.415 (3.925) | k0.58 a1.0: 0.367 (3.470) | k0.5 a1.0: 0.333 (3.151) | k1.0 a1.4: 0.583 (5.515) | k0.71 a1.4: 0.498 (4.713) | k0.58 a1.4: 0.448 (4.236) | k0.5 a1.4: 0.412 (3.893)
+  HE cap bite mult (cap 7.67 arm): a1 4.423x, a1.4 3.623x; L 20.91/17.13
+  N3 high 4.81 cup, a1.4: 3.558x
+==============================================================================
+C. Limits, no probe, 2x load, k=0.58 (arm assist -> joint = arm/k_lever)
+  a 1.0: arm 3.470 (8 arm OK) | k_hi: joint 2.188 need OK slip OK clamp OK
+  a 1.0: arm 3.470 (8 arm OK) | k=1 aligned: joint 3.470 need OK slip OK clamp OK
+  a 1.0: arm 3.470 (8 arm OK) | k_lo: joint 8.387 need OVER slip OVER clamp OVER
+  a 1.4: arm 4.236 (8 arm OK) | k_hi: joint 2.671 need OK slip OK clamp OK
+  a 1.4: arm 4.236 (8 arm OK) | k=1 aligned: joint 4.236 need OK slip OK clamp OK
+  a 1.4: arm 4.236 (8 arm OK) | k_lo: joint 10.239 need OVER slip OVER clamp OVER
+  first saturation of the joint envelope 4.838 (load multiple of L1):
+   a 1.0 k_hi: 4.423x
+   a 1.0 k=1: 2.788x
+   a 1.0 k_lo: 1.154x
+   a 1.4 k_hi: 3.623x
+   a 1.4 k=1: 2.284x
+   a 1.4 k_lo: 0.945x
+  If firmware does NOT divide by the lever (commands T_j = k*a*tau_h): kappa_eff = k*a*k_lever
+   k_lever 0.4138: share a1 0.194, a1.4 0.251
+   k_lever 1.0000: share a1 0.367, a1.4 0.448
+   k_lever 1.5862: share a1 0.479, a1.4 0.563
+   k needed for share 0.45 at a1.4 and k_hi: 0.3684
+==============================================================================
+D. k=0.58 + probe. Open-loop peak assist = share*L + D, D = 0.2*tau_h0 (Innovator rule) or 0.46 fixed
+ D1. N3-addendum model, reproduced (L0 4.6 taken as joint, kappa = k, arm = joint*k_hi):
+   k 0.5: probe 1.227, peak 4.293 joint / 6.81 arm
+   k 0.58: probe 1.165, peak 4.542 joint / 7.20 arm
+   k 0.75: probe 1.051, peak 4.994 joint / 7.92 arm
+   k 1.0: probe 0.920, peak 5.520 joint / 8.76 arm
+ D2. Same model, a = 1 and 1.4, loads 0.5-2x, L0 4.6 / HE 4.727 / N3 high 4.813:
+   L0 4.600 a 1.0: 0.5x 1.135/1.80 (fix 1.304); 1x 2.271/3.60 (fix 2.149); 1.5x 3.406/5.40 (fix 2.993); 2x 4.542/7.20 (fix 3.837)
+   L0 4.600 a 1.4: 0.5x 1.285/2.04 (fix 1.491); 1x 2.569/4.08 (fix 2.521); 1.5x 3.854/6.11 (fix 3.552); 2x 5.138/8.15 (fix 4.583)
+   L0 4.727 a 1.0: 0.5x 1.167/1.85 (fix 1.328); 1x 2.334/3.70 (fix 2.195); 1.5x 3.500/5.55 (fix 3.063); 2x 4.667/7.40 (fix 3.930)
+   L0 4.727 a 1.4: 0.5x 1.320/2.09 (fix 1.519); 1x 2.640/4.19 (fix 2.578); 1.5x 3.960/6.28 (fix 3.637); 2x 5.280/8.38 (fix 4.696)
+   L0 4.813 a 1.0: 0.5x 1.188/1.88 (fix 1.343); 1x 2.376/3.77 (fix 2.227); 1.5x 3.564/5.65 (fix 3.110); 2x 4.752/7.54 (fix 3.994)
+   L0 4.813 a 1.4: 0.5x 1.344/2.13 (fix 1.538); 1x 2.688/4.26 (fix 2.617); 1.5x 4.032/6.40 (fix 3.695); 2x 5.376/8.53 (fix 4.774)
+ D3. Verified reading: L elbow (arm) torque; peak is arm torque; joint = peak/k_lever; felt arm = peak
+   L0 4.727 a 1.0 0.5x: probe 0.299; peak arm 1.167 (fixed 1.328) 8arm OK | k_hi j 0.736/0.837 OK | k1 j 1.167/1.328 OK | k_lo j 2.820/3.209 OK
+   L0 4.727 a 1.0 1.0x: probe 0.598; peak arm 2.334 (fixed 2.195) 8arm OK | k_hi j 1.471/1.384 OK | k1 j 2.334/2.195 OK | k_lo j 5.640/5.305 >SLIP
+   L0 4.727 a 1.0 1.5x: probe 0.898; peak arm 3.500 (fixed 3.063) 8arm OK | k_hi j 2.207/1.931 OK | k1 j 3.500/3.063 OK | k_lo j 8.459/7.402 >SLIP
+   L0 4.727 a 1.0 2.0x: probe 1.197; peak arm 4.667 (fixed 3.930) 8arm OK | k_hi j 2.942/2.478 OK | k1 j 4.667/3.930 OK | k_lo j 11.279/9.499 >SLIP
+   L0 4.727 a 1.4 0.5x: probe 0.261; peak arm 1.320 (fixed 1.519) 8arm OK | k_hi j 0.832/0.958 OK | k1 j 1.320/1.519 OK | k_lo j 3.190/3.671 OK
+   L0 4.727 a 1.4 1.0x: probe 0.522; peak arm 2.640 (fixed 2.578) 8arm OK | k_hi j 1.664/1.625 OK | k1 j 2.640/2.578 OK | k_lo j 6.380/6.231 >SLIP
+   L0 4.727 a 1.4 1.5x: probe 0.783; peak arm 3.960 (fixed 3.637) 8arm OK | k_hi j 2.496/2.293 OK | k1 j 3.960/3.637 OK | k_lo j 9.570/8.791 >SLIP
+   L0 4.727 a 1.4 2.0x: probe 1.043; peak arm 5.280 (fixed 4.696) 8arm OK | k_hi j 3.329/2.961 OK | k1 j 5.280/4.696 >SLIP | k_lo j 12.760/11.350 >SLIP
+   L0 4.813 a 1.0 0.5x: probe 0.305; peak arm 1.188 (fixed 1.343) 8arm OK | k_hi j 0.749/0.847 OK | k1 j 1.188/1.343 OK | k_lo j 2.871/3.247 OK
+   L0 4.813 a 1.0 1.0x: probe 0.609; peak arm 2.376 (fixed 2.227) 8arm OK | k_hi j 1.498/1.404 OK | k1 j 2.376/2.227 OK | k_lo j 5.742/5.382 >SLIP
+   L0 4.813 a 1.0 1.5x: probe 0.914; peak arm 3.564 (fixed 3.110) 8arm OK | k_hi j 2.247/1.961 OK | k1 j 3.564/3.110 OK | k_lo j 8.614/7.517 >SLIP
+   L0 4.813 a 1.0 2.0x: probe 1.218; peak arm 4.752 (fixed 3.994) 8arm OK | k_hi j 2.996/2.518 OK | k1 j 4.752/3.994 OK | k_lo j 11.485/9.652 >SLIP
+   L0 4.813 a 1.4 0.5x: probe 0.266; peak arm 1.344 (fixed 1.538) 8arm OK | k_hi j 0.847/0.970 OK | k1 j 1.344/1.538 OK | k_lo j 3.248/3.718 OK
+   L0 4.813 a 1.4 1.0x: probe 0.531; peak arm 2.688 (fixed 2.617) 8arm OK | k_hi j 1.695/1.650 OK | k1 j 2.688/2.617 OK | k_lo j 6.496/6.324 >SLIP
+   L0 4.813 a 1.4 1.5x: probe 0.797; peak arm 4.032 (fixed 3.695) 8arm OK | k_hi j 2.542/2.330 OK | k1 j 4.032/3.695 OK | k_lo j 9.745/8.931 >SLIP
+   L0 4.813 a 1.4 2.0x: probe 1.062; peak arm 5.376 (fixed 4.774) 8arm OK | k_hi j 3.389/3.009 OK | k1 j 5.376/4.774 >SLIP | k_lo j 12.993/11.537 >SLIP
+ D4. Exact k at which each limit is first crossed at 2x load (probe rule 0.2 tau_h; fixed 0.46):
+   N3-addendum model L0 4.6 (L as joint), a 1.0: rule: 4.838j 0.687, 5.148j 0.816, 8arm 0.771 || fix: 4.838j 0.908, 5.148j 1.039, 8arm 0.993
+   N3-addendum model L0 4.6 (L as joint), a 1.4: rule: 4.838j 0.491, 5.148j 0.583, 8arm 0.550 || fix: 4.838j 0.649, 5.148j 0.742, 8arm 0.709
+   N3-addendum model L0 4.813, a 1.0: rule: 4.838j 0.608, 5.148j 0.720, 8arm 0.680 || fix: 4.838j 0.834, 5.148j 0.949, 8arm 0.909
+   N3-addendum model L0 4.813, a 1.4: rule: 4.838j 0.435, 5.148j 0.514, 8arm 0.486 || fix: 4.838j 0.596, 5.148j 0.678, 8arm 0.649
+   verified, HE L1, a 1.0: rule: 4.838j@khi 3.250, 4.838j@k1 0.639, 4.838j@klo 0.015, 5.148j@khi 4.871, 5.148j@k1 0.756, 5.148j@klo 0.033, 8arm 4.202 || fix: 4.838j@khi 3.221, 4.838j@k1 0.863, 4.838j@klo 0.195, 5.148j@khi 4.407, 5.148j@k1 0.984, 5.148j@klo 0.215, 8arm 3.940
+   verified, HE L1, a 1.4: rule: 4.838j@khi 2.321, 4.838j@k1 0.456, 4.838j@klo 0.011, 5.148j@khi 3.479, 5.148j@k1 0.540, 5.148j@klo 0.023, 8arm 3.002 || fix: 4.838j@khi 2.301, 4.838j@k1 0.616, 4.838j@klo 0.139, 5.148j@khi 3.148, 5.148j@k1 0.703, 5.148j@klo 0.153, 8arm 2.814
+   verified, N3 high 4.813, a 1.0: rule: 4.838j@khi 2.946, 4.838j@k1 0.608, 4.838j@klo 0.010, 5.148j@khi 4.273, 5.148j@k1 0.720, 5.148j@klo 0.027, 8arm 3.736 || fix: 4.838j@khi 2.991, 4.838j@k1 0.834, 4.838j@klo 0.191, 5.148j@khi 4.012, 5.148j@k1 0.949, 5.148j@klo 0.210, 8arm 3.615
+   verified, N3 high 4.813, a 1.4: rule: 4.838j@khi 2.104, 4.838j@k1 0.435, 4.838j@klo 0.007, 5.148j@khi 3.052, 5.148j@k1 0.514, 5.148j@klo 0.020, 8arm 2.669 || fix: 4.838j@khi 2.137, 4.838j@k1 0.596, 4.838j@klo 0.136, 5.148j@khi 2.866, 5.148j@k1 0.678, 5.148j@klo 0.150, 8arm 2.582
+==============================================================================
+E. Share vs load under a curved EMG map / rest offset (decoder linear, calibrated at 1x anchor), k 0.58
+  a 1.0 linear                : 0.5x 0.367, 1x 0.367, 2x 0.367
+  a 1.0 quad c*th_anchor 0.25 : 0.5x 0.344, 1x 0.367, 2x 0.405
+  a 1.0 quad 0.5              : 0.5x 0.329, 1x 0.367, 2x 0.425
+  a 1.0 offset 12.8%          : 0.5x 0.395, 1x 0.367, 2x 0.353
+  a 1.0 offset 20%            : 0.5x 0.408, 1x 0.367, 2x 0.346
+  a 1.4 linear                : 0.5x 0.448, 1x 0.448, 2x 0.448
+  a 1.4 quad c*th_anchor 0.25 : 0.5x 0.423, 1x 0.448, 2x 0.488
+  a 1.4 quad 0.5              : 0.5x 0.407, 1x 0.448, 2x 0.506
+  a 1.4 offset 12.8%          : 0.5x 0.478, 1x 0.448, 2x 0.433
+  a 1.4 offset 20%            : 0.5x 0.493, 1x 0.448, 2x 0.426
+==============================================================================
+F. B-A15 drop (RevU L384 EOM, J th'' = k T + T_h - G sin th), e-stop rate 21, STO 148 ms, t_det 0, k_hi
+  clamp, modelled hold  : T0 6.304 hold 0.297 drop200 8.671 deg t10 208.37 ms margin 8.37
+  clamp, relaxed hold 0 : T0 6.304 hold 0.000 drop200 9.689 deg t10 201.90 ms margin 1.90
+  op k1 a1.4            : T0 3.787 hold 4.290 drop200 7.744 deg t10 218.03 ms margin 18.03
+  op k0.58 a1.4         : T0 2.909 hold 5.683 drop200 7.406 deg t10 223.11 ms margin 23.11
+  op k0.58 a1           : T0 2.383 hold 6.517 drop200 7.010 deg t10 229.32 ms margin 29.32
+  op k0.58 a1.4 at k_lever 1 (T0 = arm assist): drop200 5.077 t10 249.28

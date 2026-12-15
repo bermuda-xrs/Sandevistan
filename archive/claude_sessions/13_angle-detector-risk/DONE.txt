@@ -1,0 +1,5 @@
+DONE
+Fix round 3 (final) on draft PR #14 (research/angle-detector-risk), head 6c7069e2b683b83521ec4427657d0db3350b70b5; CI test 3.11/3.12 success on push and PR; not merged; normal fast-forward push (38b65ed..6c7069e), no force-push.
+SYNTHETIC, all FC round-2 minors fixed: k 1.5862 crossing row is a FAIL (0.16079 ms, was "pass"); 4 of 41 k across 46.3 mm fail (worst 0.16094 ms at k 1.2257; lattice-aware bound 0.16135 ms); 0.16004 vs 0.16025 explained (different rows + k rounding flips the supremum).
+PR #9 is merged (335d4e5, 10:49 KST, merge a7b41e0) - fixed in doc, REPORT, PR body; stale round-1/2 REPORT lines marked; loosening on both bases (0.1771 / 0.1766 ms); decel limits shown as draw-dependent grid maxima (2 of 16000 clean trials over 38,500); Rev C 0.1 deg stated accurately.
+PR #9 thresholds untouched, no protected value changed; arrest torque stays an ASSUMPTION. Local: ruff clean, 154 passed + 7 xfailed, --check OK. Details in REPORT.md (Fix round 3).

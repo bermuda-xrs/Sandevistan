@@ -1,0 +1,19 @@
+Session 14: PR #13 (T10) fix round 1 after Fact Checker PARTIAL. Requested via Seren 2026-11-26 01:18 KST. Model: Opus 5.5 high.
+First read and follow /workspace/claude_sessions/COMMON_RULES.md (all rules apply).
+
+PR: https://github.com/bermuda-xrs/Sandevistan/pull/13 (draft), branch docs/t10-assist-arrived, head 14648ba. Worktree: /workspace/sv-t10 (already on that branch; verify clean and at 14648ba, fetch origin first). Normal push to the same branch; keep draft; no force-push; no merge.
+FC verdict: /workspace/fc_check/sessions_r1/PR13_verdict.md and its check script check_PR13.py (same folder; scratch under src_PR13/). Read both fully.
+
+FIX:
+MAJOR (#8): assist_arrived() in scripts/t10_protocol.py false-PASSes when no assist arrives: torque stuck at 0, noise only, or a step to -1 all give t50 = 0.00 ms and PASS. Add a guard: a minimum step size (relative to measured baseline noise, e.g. step > k*noise and > an absolute floor; justify k, label it ASSUMPTION if not sourced) and correct direction (positive), and require the crossing to be after T0; otherwise the result is FAIL (or INVALID -> counts as not passed). Add pytest tests (in tests/, run in CI) for each case: zero, noise-only, reversed step -> not passed; plus a normal step still passes and existing numbers are unchanged. Show each new test fails if the guard is removed (mutation check).
+MINOR (a) (#9): the plateau comes from T0+0.35-0.55 s and the record ends at 0.6 s, so late responses read early (true t50 500 ms reads 375 ms). Either fix it (e.g. plateau from the commanded step or a validity check) or state the limit in the spec and make the code flag late-settling traces (not settled by T0+350 ms) as invalid/not passed. Test it with FC's slow-ramp case.
+MINOR (b) (#11): in docs/t10-assist-arrived.md add a line: 100 ms is RevC's engineering target; torque t50 is not FW2007's quantity (that is EMG->command, actuator excluded); see S6 REPORT_v2 (/workspace/claude_sessions/6_latency-budget/REPORT_v2.md) for the Farrell & Weir caveats. Cite precisely.
+MINOR (c): update the PR body via the REST API: the script was copied from session 6 and then ruff-formatted (not "unchanged"); describe the new guard and validity limit.
+LINT (#14): replace the file-wide "# ruff: noqa: E501" with per-line noqa on exactly the lines that need it.
+DO NOT add per-trial t50 logging (Charlie's decision, pending).
+Regenerate docs/t10/ with the script. Report whether the 4 committed output files change (they should not for the normal simulated cases; if they do, explain each change with numbers from code).
+Run FC's check_PR13.py (copy it, don't edit FC's folder) against the new head and report the result for #8/#9.
+Confirm CI green on the new head (check names + conclusions).
+Finish: REPORT.md (new head SHA, CI, per-item status, mutation results, any output changes, assumptions) and DONE.txt per COMMON_RULES. If the guard design is unclear or needs multiple rounds, pause per the standing rule.
+
+ADDENDUM FIX ROUND 3 (FINAL; Charlie decision 2026-11-26 10:45 KST, relayed by Seren): PR #13 is HELD for this final round. Read /workspace/fc_check/sessions_r1/PR13_r2_verdict.md and fix every remaining minor on branch docs/t10-assist-arrived (PR #13), especially the edge cases that still slip past the assist_arrived() validity check: make each one FAIL (or state precisely why it is out of scope), with a test per case that fails under mutation. Re-run FC's check script(s) against the new head. Do NOT add per-trial t50 logging (Charlie's pending decision). Normal push only, no force-push, keep draft, no merge. Confirm CI green. Use at most 2 processes. If anything cannot be fixed in one pass, stop per the standing rule (BLOCKED.md + DONE.txt "PAUSED <reason>"). When finished: append "Fix round 3" to REPORT.md (new head SHA, CI, per-item status, FC script result) and rewrite DONE.txt (first line DONE).

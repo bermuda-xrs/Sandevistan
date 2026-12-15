@@ -1,0 +1,88 @@
+2a3,4
+> **Revision 2 (2026-11-22, session 8), after Fact Checker's S6 verdict (PARTIAL, `/workspace/fc_check/sessions_r1/S6_verdict.md`). `REPORT.md` is the unchanged original.** Every number computed in the original is kept as it was. What changed is the wording and the sourcing, listed in "What changed in v2" at the end. Numbers taken from FC's own script are marked "FC".
+> 
+31,32c33,34
+< | L1 | Farrell TR, Weir RF (2007). "The optimal controller delay for myoelectric prostheses." *IEEE TNSRE* 15(1):111–118. doi:10.1109/TNSRE.2007.891391. PMID 17436883. Abstract, p. 111 (`src_cache/pm_17436883.txt`) | 20 able-bodied subjects did the Box and Block Test with a prosthetic simulator (PHABS) at 7 controller delays from about 0 to 300 ms and 2 hand speeds. Quote: "the optimal controller delay was found to range between approximately 100 ms for fast prehensors and 125 ms for slower prehensors … there is a linear degradation in performance with increasing delay." | **The only primary source for "100 ms".** It is a prosthesis study, not an exoskeleton study, and it reports an *optimum* with a linear decline, **not a threshold**. Only the abstract was read (PMC8173529 serves the abstract only). |
+< | L2 | Smith LH, Hargrove LJ, Lock BA, Kuiken TA (2011). "Determining the optimal window length for pattern recognition-based myoelectric control…" *IEEE TNSRE* 19(2):186–192. doi:10.1109/TNSRE.2010.2100828. PMC4241762. Sec. II eq. (1); Sec. V (`src_cache/pmc_4241762.txt`) | Defines controller delay as **D = ½Ta + ½Tinc + Td** (attributed to Farrell & Weir 2008, MEC, pp. 225–228; I did not read that primary because the repository serves a bot challenge). Sec. I: Farrell & Weir found "a noticeable reduction in controllability at delays greater than approximately 100 ms". Sec. V: an optimal 150–250 ms window corresponds to a total delay of 88–138 ms, which "agrees well with the optimal delay of 100–125 ms". Prehensor speeds in L1 were 221 and 123 deg/s. | **Delay convention:** the 100 ms is measured in the *half-window* (centroid) convention. That is the same convention as RevC's t_win/2 term. It contains no actuator rise term. |
+---
+> | L1 | Farrell TR, Weir RF (2007). "The optimal controller delay for myoelectric prostheses." *IEEE TNSRE* 15(1):111–118. doi:10.1109/TNSRE.2007.891391. PMID 17436883. Full author manuscript, PMC8173529 (https://pmc.ncbi.nlm.nih.gov/articles/PMC8173529/); text read from FC's copy `/workspace/fc_check/sessions_r1/src_S6/farrell2007_pmc.txt` | 20 able-bodied subjects did the Box and Block Test with a prosthetic simulator (PHABS) at 7 controller delays from about 0 to 300 ms and 2 hand speeds. Quote: "the optimal controller delay was found to range between approximately 100 ms for fast prehensors and 125 ms for slower prehensors … there is a linear degradation in performance with increasing delay." | **The only primary source for "100 ms".** It is a prosthesis study, not an exoskeleton study. **The 100 ms is a tolerance threshold**: the "optimal" delay is defined as "the maximum amount of time … without affecting quantitatively observed prosthesis performance" (Sec. I). It is the delay at which "90% of the population (mean + 1.282 SD) would show a change of less than three blocks": 99.8 ms, rounded to 100 ms, for the fast prehensor and 123 ms, rounded to 125 ms, for the slow one (Sec. IV). The three-block change is the authors' preset clinically significant change. The average subject reaches it at 138 ms (fast) and 173 ms (slow). The mixed model still "suggests that any delay will decrease the Box and Block Test score" (Sec. V), so 100 ms marks where most users stay under a set loss, not a point where loss begins. **What the delay covers:** "our controller delay (time from EMG development to motor drive signal) is only 1 ms", and up to 300 ms "was artificially added to the myo-pulse controller" (Sec. III.B). It is therefore a **pure EMG-to-motor-command delay that excludes the actuator**; actuator time was varied separately, through prehensor speed (Sec. III.B). The authors also say the value "may be higher for larger inertia components such as prosthetic elbows" (Sec. V.D). |
+> | L2 | Smith LH, Hargrove LJ, Lock BA, Kuiken TA (2011). "Determining the optimal window length for pattern recognition-based myoelectric control…" *IEEE TNSRE* 19(2):186–192. doi:10.1109/TNSRE.2010.2100828. PMC4241762. Sec. II eq. (1); Sec. V (`src_cache/pmc_4241762.txt`) | Defines controller delay as **D = ½Ta + ½Tinc + Td** (attributed to Farrell & Weir 2008, MEC, pp. 225–228; I did not read that primary because the repository serves a bot challenge). Sec. I: Farrell & Weir found "a noticeable reduction in controllability at delays greater than approximately 100 ms". Sec. V: an optimal 150–250 ms window corresponds to a total delay of 88–138 ms, which "agrees well with the optimal delay of 100–125 ms". Prehensor speeds in L1 were 221 and 123 deg/s. | **Delay convention (corrected):** D = ½Ta + … is the *half-window* formula of Farrell & Weir **2008**, which Smith uses to map window lengths onto the 2007 scale. **It is not how the 2007 paper's 100 ms was measured.** Smith's Sec. I describes the 2007 study as "a range of artificially induced controller delays for a myopulse-based control system". A half-window EMG delay is one of the things that added delay can stand for (Farrell & Weir 2007, Sec. III.B: "any combination of the variables that are eliminated by using the myo-pulse controller (e.g., EMG signal collection, analog filter time constant)"), but neither term contains an actuator rise. |
+34c36
+< | L4 | An J, Lee R, Peng J, Halilaj E, Kang I (2026). "Effects of Assistance Delay on Joint Mechanics and Energetics in Biological Torque Control of a Hip Exoskeleton." arXiv:2609.25417v1. p. 3 (Methods), p. 5 (Sec. B, Fig. 4) (`src_cache/arxiv2609.25417.txt`) | Hip exoskeleton, n = 8, total delays 40–320 ms. Pilot participants "reported discomfort at delays greater than 320 ms". The highest mean preference was at 250 ms (level ground), 180 ms (ramp ascent) and 40 ms (ramp descent). Delay affected joint work but not metabolic rate. | Exoskeleton-specific, but lower-limb and cyclic gait. It shows that tolerance depends on the task; **it does not support 100 ms** for elbow assist. This is a preprint. |
+---
+> | L4 | An J, Lee R, Peng J, Halilaj E, Kang I (2026). "Effects of Assistance Delay on Joint Mechanics and Energetics in Biological Torque Control of a Hip Exoskeleton." arXiv:2609.25417v1. p. 3 (Methods), p. 5 (Sec. B, Fig. 4) (`src_cache/arxiv2609.25417.txt`) | Hip exoskeleton, n = 8, total delays 40–320 ms. Pilot participants "reported discomfort at delays greater than 320 ms". The highest mean preference was at 250 ms (level ground), 180 ms (ramp ascent) and 40 ms (ramp descent). Delay affected joint work but not metabolic rate. | Exoskeleton-specific, but lower-limb and cyclic gait. **It neither supports nor sets 100 ms** for elbow assist: "no effect of Task (p = 0.234), Delay (p = 0.126) … was detected" on the ratings, and the ratings "did not identify a consistent group-level preference" (Sec. IV). The abstract says task-dependent differences in the delay response were not detected. This is a preprint. |
+40,42c42,44
+< **Verdict (a):** "100 ms" can be cited as *Farrell & Weir 2007's optimal controller delay for fast prosthetic prehensors, defined in the half-window convention (L1, L2)*. It is **not** a validated exoskeleton tolerance, and RevC itself flags it as unvalidated (A18, risk #7). Three consequences:
+< 1. Any comparison against 100 ms should use the **same (centroid / ½-window) convention**. See (c).
+< 2. The literature shows a linear decline with delay, not a cliff (L1), so 100 ms is not a safety bound.
+---
+> **Verdict (a):** "100 ms" can be cited as *Farrell & Weir 2007's tolerance threshold for fast prosthetic prehensors: an added pure delay from EMG to motor command, actuator excluded, below which 90% of users lose fewer than three blocks on Box and Block (L1)*. It is **not** a validated exoskeleton tolerance, and RevC itself flags it as unvalidated (A18, risk #7). Three consequences:
+> 1. The closest like-for-like quantity is the **EMG-to-command** delay: window + processing + communication, 57.000 ms with RevC's inputs (`derived_v2.py` → `out/derived_v2.md`). Comparing **torque t50** with 100 ms adds the torque loop, which the source does not count, so it is **stricter than the source**. A pass at torque t50 is conservative. See (c).
+> 2. The literature shows a linear decline with delay, not a cliff (L1), so 100 ms is a tolerance threshold for a set performance loss, not a safety bound.
+52,53c54,55
+< | H1 | Beck et al. 2023 (L5). **p. 7, Discussion**. Dephy ExoBoot (EB504), Raspberry Pi 4B commanding at 200 Hz over USB (p. 7, Methods) | "desired versus measured ExoBoot current" from lab sync tests | **27 ± 5 ms** (also: perturbation detection 14 ± 6 ms) |
+< | H2 | Chen T, Casas R, Lum PS (2019). "An Elbow Exoskeleton for Upper Limb Rehabilitation with Series Elastic Actuator and Cable-driven Differential." *IEEE T-RO* 35(6):1464–1474. doi:10.1109/TRO.2019.2930915. PMC6953725. Abstract; Results "SEA Module Bandwidth"; Discussion (`src_cache/pmc_6953725.txt`) | Bench torque step and bandwidth of an elbow exoskeleton | Torque rise time "approximately 0.1 s". System bandwidth **3.7 Hz**; single SEA **9.6 Hz** (45° phase margin). Discussion: "in line with the 3-4 Hz bandwidth reported by other arm exoskeletons" (secondary). |
+---
+> | H1 | Beck et al. 2023 (L5). **Materials and Methods, "ExoBoots"** (PMC10169237). Dephy ExoBoot (EB504), Raspberry Pi 4B commanding at 200 Hz over USB (same section) | "desired versus measured ExoBoot current" from lab sync tests | **27 ± 5 ms** (also: perturbation detection 14 ± 6 ms) |
+> | H2 | Chen T, Casas R, Lum PS (2019). "An Elbow Exoskeleton for Upper Limb Rehabilitation with Series Elastic Actuator and Cable-driven Differential." *IEEE T-RO* 35(6):1464–1474. doi:10.1109/TRO.2019.2930915. PMC6953725. Abstract; Results "SEA Module Bandwidth"; Discussion (`src_cache/pmc_6953725.txt`) | Bench torque step and bandwidth of an elbow exoskeleton | Torque rise time "approximately 0.1 s". **Elbow flexion/extension 3.9 Hz** (−3 dB, 3.94 ± 0.01 Hz); **single SEA 9.8 Hz** (−3 dB). The original report's two figures are other quantities: 3.7 Hz (3.68 ± 0.09 Hz) is forearm supination/pronation, and 9.6 Hz is the single SEA's 45° phase-margin crossover. 0.35/f_bw needs the −3 dB value. Discussion: "in line with the 3-4 Hz bandwidth reported by other arm exoskeletons" (secondary). |
+68,69c70,71
+< | H2: single SEA 9.6 Hz | 43.46 | 93.46 | +24.79 |
+< | H2: elbow exoskeleton 3.7 Hz | 101.59 | 151.59 | +82.92 |
+---
+> | H2: 9.6 Hz (single SEA, 45° phase margin; original input) | 43.46 | 93.46 | +24.79 |
+> | H2: 3.7 Hz (forearm SP DOF; original input) | 101.59 | 151.59 | +82.92 |
+71a74,80
+> **Chen's −3 dB elbow and SEA values (FC's numbers, added in v2; the rows above are unchanged).** Source: FC's `check_S6.py` → `check_S6_out.txt`, rerun for this revision with identical output (`/workspace/claude_sessions/8_seedfix-prs/out/check_S6_fc_rerun.txt`). SYNTHETIC model.
+> 
+> | Input | Total, RevC formula (ms) | vs 68.67 | t50 (ms) |
+> |---|---|---|---|
+> | Single SEA 9.8 Hz (−3 dB) | 92.71 | +24.04 | 73.79 |
+> | Elbow FE 3.9 Hz (−3 dB) | 146.74 | +78.07 | 93.66 |
+> 
+80c89
+< | Single SEA 9.6 Hz | 74.07 |
+---
+> | 9.6 Hz (single SEA, 45° phase margin) | 74.07 |
+83c92
+< | Elbow exoskeleton 3.7 Hz | 95.17 |
+---
+> | 3.7 Hz (forearm SP DOF) | 95.17 |
+87,88c96,97
+< - **The measured values I found for comparable hardware put the post-window path at about 32–44 ms** (H1 electric ankle exoskeleton; H2 single SEA). The arm-exoskeleton system bandwidth in H2 gives ~102 ms. Every one of these is above 18.67.
+< - A realistic total is therefore **about 82–93 ms in the RevC convention, and about 74–88 ms as t50** (SYNTHETIC model). In every case that is above the 68.67 ms gate input. The arm-exoskeleton SEA outlier (H2 at 3.7 Hz) is higher still.
+---
+> - **Literature hardware suggests the 18.67 ms term is optimistic; this is unverified until T7 and T10.** H1 is a measured command→current delay on an ankle ExoBoot over USB (32 ms post-window with t_proc). The H2 value (43.46 ms) is **not a measured latency**: it is a rehabilitation SEA bandwidth turned into a rise time by 0.35/f. The 3.7 Hz row gives ~102 ms the same way. None of them is comparable hardware in a strict sense.
+> - With those inputs the total is **about 82–93 ms in the RevC convention, and about 74–88 ms as t50** (SYNTHETIC model), above the 68.67 ms gate input in each case. This is an illustration of sensitivity, not a measured range for this device.
+107,109c116,119
+< 1. **It matches the convention of both reference numbers.**
+<    - For a step through the chain, t50 equals the sum of the elements' centroid delays: 62.26 ms simulated vs 62.305 ms analytic (§A, §B S0b). The two agree to within 0.05 ms; the match is approximate because the loop response is not symmetric.
+<    - The budget's t_win/2 term and Farrell & Weir's D = ½Ta + … (L2) are both centroid quantities. So a T10 t50 is directly comparable with the 68.67 ms gate input and with the 100 ms reference.
+---
+> 1. **It matches the convention of the 68.67 ms formula, and it is conservative against the 100 ms.**
+>    - For a step through the chain, t50 equals the sum of the elements' centroid delays: 62.26 ms simulated vs 62.305 ms analytic (§A, §B S0b). The two agree to within 0.05 ms. The 0.05 ms gap is a discretization artifact of the simulation, not loop asymmetry (FC closed form: 62.31 vs 62.305).
+>    - The budget's t_win/2 term is a centroid quantity, so a T10 t50 is directly comparable with the 68.67 ms gate input (within the model).
+>    - It is **not** the same quantity as the 100 ms. Farrell & Weir 2007's 100 ms is a pure EMG-to-motor-command delay that excludes the actuator (L1), while torque t50 includes the torque loop. Comparing torque t50 with 100 ms is stricter than the source. For a like-for-like check, use the EMG-to-command part.
+122a133,134
+>    The exact SDs depend on the carrier spectrum. FC's independent Monte Carlo with an FIR carrier gave 2.64 / 6.66 / 29.80 ms, ensemble t50 SD 2.19 (10) / 1.50 (20), and a single-trial P(t50 > 68.67) of 0.103 against 0.079 below; the conclusions are the same (FC, `check_S6_out.txt`; SYNTHETIC).
+> 
+138c150
+< - Several sources were readable only as abstracts: L1, L3, and Lenzi 2012. The Farrell & Weir 2008 delay definition is cited secondhand via L2.
+---
+> - Several sources were readable only as abstracts: L3 and Lenzi 2012 (L1 was wrongly listed here in the original; its full text is in PMC). The Farrell & Weir 2008 delay definition is cited secondhand via L2.
+140a153,168
+> 
+> ## What changed in v2 (FC S6 verdict item numbers)
+> No S6 script was changed and no S6 output was regenerated; `out/` is as it was, plus `out/derived_v2.md`.
+> 
+> | FC item | Change |
+> |---|---|
+> | #6 | Chen: elbow FE 3.9 Hz and single SEA −3 dB 9.8 Hz stated as the source values; the original 3.7 / 9.6 rows relabelled (numbers unchanged); FC's results for 9.8 / 3.9 Hz added and marked as FC's |
+> | #7 | Beck location corrected to Materials and Methods, "ExoBoots" |
+> | #10 | An 2026: no delay or task preference effect was detected |
+> | #12 | Farrell & Weir: 100 ms stated as a 90th-percentile tolerance threshold; full text cited |
+> | #13, #15 | The "same half-window convention" claim withdrawn; the 100 ms is a pure EMG-to-motor-command delay excluding the actuator, so torque t50 vs 100 ms is stricter than the source |
+> | #2–3 | The 0.05 ms gap attributed to discretization, not loop asymmetry |
+> | #17 | Carrier dependence of the Monte Carlo SDs stated with FC's values |
+> | #18 | Verdict (b) reframed: literature hardware suggests optimism, unverified until T7/T10 |
+> 
+> New derived number in v2: EMG-to-command share 57.000 ms with RevC inputs (`derived_v2.py` → `out/derived_v2.md`). Not resolved: Farrell & Weir 2008 (MEC) remains unread.

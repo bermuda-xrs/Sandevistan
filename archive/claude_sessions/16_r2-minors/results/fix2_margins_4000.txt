@@ -1,0 +1,6 @@
+guard calls with 1000 rows: 4
+max record-end vs plateau |tail|/step: 0.0908  headroom to tolerance: 1.65x
+max T0 sample |offset|/step: 0.0485  headroom to tolerance: 2.06x
+max plateau halves |drift|/step: 0.0810  headroom to tolerance: 1.85x
+INVALID: 0 of 4000
+min step/baseline SD: 55.66367688291624

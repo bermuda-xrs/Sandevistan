@@ -1,0 +1,19 @@
+angle_detector_risk: 43 base consts; added ['FINE_NM', 'FINE_NPH']; removed []; changed []
+   U_T_S = 0.0001599868492362151
+   GUARD_DEG = 0.026270778655533122
+   W10_MIN_PR9 = 160.37267871298388
+   FS_REQ = 15000.0
+   Q_REQ = 0.00274658203125
+t10_protocol: 13 base consts; added []; removed []; changed []
+   QUIET_TOL = 0.1
+   SETTLE_TOL = 0.15
+   CONFIRM_LEVEL = 0.75
+   CONFIRM_MS = 10.0
+   K_NOISE = 10.0
+   MIN_STEP = 0.5
+   T10_PASS_MS = 100.0
+   FS = 2000.0
+sd_stress: 17 base consts; added []; removed []; changed []
+   LEADS = (74.67, 68.67)
+   SENS_MARGINS = (5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 9.0)
+   N_SUB = 16

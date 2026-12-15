@@ -1,0 +1,58 @@
+Mr terms {'limb': 0.307008, 'pay': 0.7, 'dev': 0.043} sum 1.050008 (pkg 1.050008)
+J terms {'limb': 0.078092, 'pay': 0.245, 'dev': 0.005545, 'rotor': 0.0045} sum 0.333137 (pkg 0.33314)
+alpha 17.4533 rad/s^2 ; omega 3.14159 rad/s
+Tg 10.2971 Ti 5.8143 total 16.1114 need 8.0557 ; felt margin -0.0557 SF 0.9931 ; peak SF 1.2414
+gravity max over 5-130: 10.2971 at 90 deg
+decomposition of need (x0.5): limb grav 1.5054, pay grav 3.4323, dev grav 0.2108 | limb inert 0.6815, pay inert 2.1380, dev inert 0.0484, rotor inert 0.0393
+variant no rotor (joint-output basis)        need 8.0164 -> felt margin -0.0164
+variant human only (limb+payload)            need 7.7572 -> felt margin +0.2428
+hold 0.5*Mr*g 5.1485 ; Rev C cross 0.5(Tg+J_noRotorNoCarr*a) 7.9714
+old minjerk: T 0.9375 s, peak accel 591.2 deg/s^2, max|Tc| 4.8380 (old 4.838)
+profile: D 53.21 deg T 0.5543 s ; need 7.9731 at 79.9 deg ; peak power 19.15 W ; starts 72
+power coincident 25.31 W
+band ratio 1.1053
+ k 0.4138 joint need 19.468 lim False clamp False felt slip-hi 2.354 felt clamp 2.609 fw cap 19.333 speed 74.5
+ k 0.6000 joint need 13.426 lim False clamp False felt slip-hi 3.414 felt clamp 3.783 fw cap 13.333 speed 108.0
+ k 0.8000 joint need 10.070 lim False clamp False felt slip-hi 4.552 felt clamp 5.043 fw cap 10.000 speed 144.0
+ k 1.0000 joint need 8.056 lim False clamp False felt slip-hi 5.690 felt clamp 6.304 fw cap 8.000 speed 180.0
+ k 1.1000 joint need 7.323 lim False clamp False felt slip-hi 6.259 felt clamp 6.935 fw cap 7.273 speed 198.0
+ k 1.2000 joint need 6.713 lim False clamp False felt slip-hi 6.828 felt clamp 7.565 fw cap 6.667 speed 216.0
+ k 1.3000 joint need 6.197 lim False clamp True felt slip-hi 7.396 felt clamp 8.196 fw cap 6.154 speed 234.0
+ k 1.4000 joint need 5.754 lim False clamp True felt slip-hi 7.965 felt clamp 8.826 fw cap 5.714 speed 252.0
+ k 1.5000 joint need 5.370 lim False clamp True felt slip-hi 8.534 felt clamp 9.456 fw cap 5.333 speed 270.0
+ k 1.5862 joint need 5.079 lim True clamp True felt slip-hi 9.025 felt clamp 10.000 fw cap 5.043 speed 285.5
+lim k_min 1.5649 clamp k_min 1.2778 ; slip-hi felt >8 above k 1.4061 ; static hold margin -0.0008
+required low 8.458 hi 9.349 back-driven 10.359 ; fixed felt hi at khi 14.829 bd 16.431
+ cap 8: span allowed slip-hi only 0.8557 ; incl back-driven 0.7723 ; no 1.05 margin 0.8985 ; need max fixed (hi) 4.346 (bd) 3.922 ; klo_min 1.8537
+ cap 10: span allowed slip-hi only 1.0696 ; incl back-driven 0.9654 ; no 1.05 margin 1.1231 ; need max fixed (hi) 5.432 (bd) 4.903 ; klo_min 1.4829
+per-k felt hi 9.349 bd 10.359
+ per-k set from measured k=1.0, true k=1.0471: felt slip-hi 9.789, back-driven 10.847 (vs 10)
+ per-k set from measured k=1.0, true k=1.0706: felt slip-hi 10.009, back-driven 11.090 (vs 10)
+ per-k set from measured k=1.0, true k=1.1009: felt slip-hi 10.292, back-driven 11.404 (vs 10)
+guard k 0.9529: nj 8.454 low 8.877 fixed felt hi 15.562
+assist felt 0.49654 ; payload felt 1.9800 ; accel felt 980.84
+assist fixed8 0.2697 fixed10(bd) 0.3043 perk8 0.4279 perk10(bd) 0.4827 ; payload fixed10 0.8679 perk10 1.8998
+Tm_pk 0.3182 (SF 3.143) Tm_cont 0.2007 derate 0.9220 cont SF 1.608 ; motor rpm 1427.6 avail 1461.3 SF 1.0236 ; I 3.182 R_hot 0.8476
+rotor counted twice: in need 0.5*Jref*a = 0.0393 arm N*m and again in motor term J_rot*a_j*N
+P_in 38.18 ; P_m_spec 44.40 ; stall at joint 25.65 ; speed at SF1.2 153.54 deg/s
+Kt for speed SF 1.2: 0.0820 (I then 3.88 A)
+ shaft steel 250: T 10.359 d_req 12.995 mm ; tau@13 48.03 MPa SF 3.004
+ shaft Al 276 typical: T 10.359 d_req 12.573 mm ; tau@13 48.03 MPa SF 3.316
+ shaft Al 6061-T6 min 241 (AA ASD T11.1 35 ksi): T 10.359 d_req 13.149 mm ; tau@13 48.03 MPa SF 2.899
+proof 1.5xT 15.538
+== own sensitivity (felt margin 8 - need)
+ de Leva male fa 1.62% COM .4574 L .2689, hand .61% (COM WJC+79%*86.2mm~0.068)    need 8.1619 margin -0.1619
+ payload offset 0.10 m                                                            need 8.5032 margin -0.5032
+ payload offset 0.06 m                                                            need 7.6222 margin +0.3778
+ L_fa 0.25                                                                        need 7.4354 margin +0.5646
+ L_fa 0.29                                                                        need 8.6958 margin -0.6958
+ rg 0.28                                                                          need 8.0448 margin -0.0448
+ com 0.40                                                                         need 7.9846 margin +0.0154
+ m_body 60                                                                        need 7.5090 margin +0.4910
+ m_body 100                                                                       need 8.6024 margin -0.6024
+ device 0.6 kg on forearm                                                         need 8.2699 margin -0.2699
+ J_rot 0                                                                          need 8.0164 margin -0.0164
+lever stack at s=d=100: 0.0352 ; at s=d=141.3 (stop): 0.0249 ; + sampling 0.0093 = 0.0445 vs 0.0471
+cuff force at 10/8 N*m: 100 mm 100/80 N ; 141.3 mm 70.8/56.6 N ; 250 mm 40.0/32.0 N
+arm-borne mass sum 1.258
+hard stop angle WC 0.5228 RSS 0.3274 deg SF 1.913

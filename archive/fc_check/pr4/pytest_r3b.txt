@@ -1,0 +1,28 @@
+..........................xx..............................x............. [ 71%]
+.........................xxxx                                            [100%]
+============================= slowest 15 durations =============================
+8.53s call     tests/test_harness.py::test_recovers_known_lead
+2.37s call     tests/test_harness.py::test_summary_shape_and_levels
+2.33s call     tests/test_harness.py::test_pass_fail_flips[120.0-True]
+2.32s call     tests/test_harness.py::test_sample_size_helper_and_unverified_plan
+2.30s call     tests/test_harness.py::test_pass_fail_flips[40.0-False]
+2.29s call     tests/test_harness.py::test_pass_fail_flips[62.0-False]
+1.98s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.02-5.0]
+1.97s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.04-5.0]
+1.97s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.01-3.0]
+1.97s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.01-5.0]
+1.97s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.08-5.0]
+1.96s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.15-5.0]
+1.93s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.02-3.0]
+1.93s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.04-3.0]
+1.91s call     tests/test_emg_grid.py::test_emg_onset_error_within_margin[0.08-3.0]
+=========================== short test summary info ============================
+XFAIL tests/test_emg_grid.py::test_emg_onset_smoothstep_burst[0.08] - Known gap: the EMG onset model is a linear amplitude ramp. A smoothstep (S-curve) burst of 80 ms reads late by ~10% of its rise (synthetic).
+XFAIL tests/test_emg_grid.py::test_emg_onset_smoothstep_burst[0.15] - Known gap: the EMG onset model is a linear amplitude ramp. A smoothstep (S-curve) burst of 150 ms reads late by ~10% of its rise (synthetic).
+XFAIL tests/test_harness.py::test_no_sign_bias_on_smoothstep_burst - Known gap: the linear-ramp EMG onset model reads a 40 ms smoothstep burst ~3.88 ms late (synthetic), so every seed's lead error is negative. See README 'EMG onset'.
+XFAIL tests/test_imu_out_of_family.py::test_imu_onset_out_of_family[skewed_bell_late_peak(0.5s)] - Known gap: skewed_bell_late_peak(0.5s) is outside the minimum-jerk / critically damped families; FC round 2 measured a mean IMU onset error of +142.8 ms (synthetic).
+XFAIL tests/test_imu_out_of_family.py::test_imu_onset_out_of_family[slow_creep_then_fast] - Known gap: slow_creep_then_fast is outside the minimum-jerk / critically damped families; FC round 2 measured a mean IMU onset error of +271.3 ms (synthetic).
+XFAIL tests/test_imu_out_of_family.py::test_imu_onset_out_of_family[cosine_ramp_0.5s] - Known gap: cosine_ramp_0.5s is outside the minimum-jerk / critically damped families; FC round 2 measured a mean IMU onset error of -42.3 ms (synthetic).
+XFAIL tests/test_imu_out_of_family.py::test_imu_onset_out_of_family[linear_ramp_0.5s] - Known gap: linear_ramp_0.5s is outside the minimum-jerk / critically damped families; FC round 2 measured a mean IMU onset error of -49.3 ms (synthetic).
+94 passed, 7 xfailed in 73.19s (0:01:13)
+EXIT 0

@@ -1,0 +1,4 @@
+DONE
+Session 25: blind read-only Claude opinion on 10 open N1/N7 decisions, plus COMPARISON.md written outside Claude.
+Model claude-opus-5-5, effort medium; 151 s wall; Read/Grep only (36 calls).
+Hashes: 285/285 unchanged; git state of 4 repos unchanged.

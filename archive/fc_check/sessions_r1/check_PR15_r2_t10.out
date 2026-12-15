@@ -1,0 +1,266 @@
+== A. diff scope 0700330..8210348 ==
+HEAD 82103483384e53a8fbc9af99a4e0659a7b8359a5
+README.md                            |  12 ++-
+ docs/ba15-testplan.md                |  25 +++--
+ docs/ba15_numbers.json               |  11 +-
+ docs/t10-assist-arrived.md           |  23 +++-
+ scripts/ba15_numcheck.py             |  21 +++-
+ scripts/ba15_testplan.template.md    |  21 ++--
+ scripts/dataset_rates_check.py       |  19 +++-
+ scripts/t10_protocol.py              |  83 ++++++++++++++-
+ tests/test_synthetic_source_seeds.py |   4 +-
+ tests/test_t10_guard.py              | 198 +++++++++++++++++++++++++++++++++++
+ 10 files changed, 380 insertions(+), 37 deletions(-)
+docs/t10 changed: none
+base..head files: ['M', 'README.md', 'M', 'docs/ba15-testplan.md', 'M', 'docs/ba15_numbers.json', 'M', 'docs/t10-assist-arrived.md', 'M', 'scripts/ba15_numcheck.py', 'M', 'scripts/ba15_testplan.template.md', 'M', 'scripts/dataset_rates_check.py', 'M', 'scripts/t10_protocol.py', 'M', 'tests/test_synthetic_source_seeds.py', 'M', 'tests/test_t10_guard.py']
+file-wide noqa present: False | per-line noqa count: 3
+
+== B. author rerun at head ==
+rerun    {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+commit   {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+rerun==committed==round-1: True
+  guard mean of 10, noise carrier 0.02: invalid 0/1000, min step 10.4462, min step/baseline SD 134.9 (need > 10), |drift|/step mean 0.0193 SD 0.0143 max 0.0733 (need <= 0.15), min t50 56.50 ms
+  guard mean of 20, noise carrier 0.02: invalid 0/1000, min step 10.6624, min step/baseline SD 198.4 (need > 10), |drift|/step mean 0.0138 SD 0.0106 max 0.0673 (need <= 0.15), min t50 58.00 ms
+  guard mean of 10, noise carrier 0.05: invalid 0/1000, min step 10.5363, min step/baseline SD 55.7 (need > 10), |drift|/step mean 0.0193 SD 0.0146 max 0.0810 (need <= 0.15), min t50 53.50 ms
+  guard mean of 20, noise carrier 0.05: invalid 0/1000, min step 10.7240, min step/baseline SD 78.5 (need > 10), |drift|/step mean 0.0132 SD 0.0103 max 0.0619 (need <= 0.15), min t50 56.00 ms
+stdout == session-14 saved stdout: True
+
+== C. independent chain + own guard ==
+mean of 10, noise carrier|0.02   mine invalid 0/1000, author invalid 0/1000, status agree True, n_pass mine 1000 json 1000 | min step 10.4462 min step/SD 134.9 | |drift|/step mean 0.0193 SD 0.0143 max 0.0733 | min t50 56.50
+mean of 20, noise carrier|0.02   mine invalid 0/1000, author invalid 0/1000, status agree True, n_pass mine 1000 json 1000 | min step 10.6624 min step/SD 198.4 | |drift|/step mean 0.0138 SD 0.0106 max 0.0673 | min t50 58.00
+mean of 10, noise carrier|0.05   mine invalid 0/1000, author invalid 0/1000, status agree True, n_pass mine 1000 json 1000 | min step 10.5363 min step/SD 55.7 | |drift|/step mean 0.0193 SD 0.0146 max 0.0810 | min t50 53.50
+mean of 20, noise carrier|0.05   mine invalid 0/1000, author invalid 0/1000, status agree True, n_pass mine 1000 json 1000 | min step 10.7240 min step/SD 78.5 | |drift|/step mean 0.0132 SD 0.0103 max 0.0619 | min t50 56.00
+ALL 4000: min step 10.4462, max |drift|/step 0.0810; headroom to SETTLE_TOL 1.85x
+  mean of 10, noise carrier|0.02   max |T0 offset|/step 0.0205  max |tail|/step 0.0908  hold all True
+  mean of 20, noise carrier|0.02   max |T0 offset|/step 0.0149  max |tail|/step 0.0537  hold all True
+  mean of 10, noise carrier|0.05   max |T0 offset|/step 0.0485  max |tail|/step 0.0867  hold all True
+  mean of 20, noise carrier|0.05   max |T0 offset|/step 0.0383  max |tail|/step 0.0539  hold all True
+ALL 4000 (new rows): max |T0 offset|/step 0.0485, max |tail|/step 0.0908
+P(z>5)=2.867e-07; samples after T0 = 1200; union bound = 0.000344
+
+== D. adversarial probes of author assist_arrived() at head (my guard alongside) ==
+zero torque                                                        INVALID t50     0.00 step         0 SD        0 drift/step +nan mine INVALID  ['step 0 not > 10 x baseline SD 0', 'step 0 not > floor 0.5', 't50 crossing 0.00 ms is not after T0']
+constant offset 3.0, no step                                       INVALID t50     0.00 step         0 SD        0 drift/step +nan mine INVALID  ['step 0 not > 10 x baseline SD 0', 'step 0 not > floor 0.5', 't50 crossing 0.00 ms is not after T0']
+white noise only SD 0.001                                          INVALID t50     0.00 step -2.512e-05 SD 0.000306 drift/step -1.782 mine INVALID  ['step -2.512e-05 not > 10 x baseline SD 0.0003064', 'step -2.512e-05 not > floor 0.5', 't50 crossing 0.00 ms is not after T0', 'not settled by T0+350 ms: drift 4.476e-05 > 0.15 x step', 'not at baseline on the T0 sample: offset 0.0001831 > 0.1 x step', 'changes after T0+550 ms: tail 7.428e-05 off the plateau by > 0.15 x step', 't50 crossing does not hold (spike): median of the next 10 ms is below it']
+white noise only SD 0.02                                           INVALID t50     0.00 step -0.0005024 SD  0.00613 drift/step -1.782 mine INVALID  ['step -0.0005024 not > 10 x baseline SD 0.006127', 'step -0.0005024 not > floor 0.5', 't50 crossing 0.00 ms is not after T0', 'not settled by T0+350 ms: drift 0.0008952 > 0.15 x step', 'not at baseline on the T0 sample: offset 0.003661 > 0.1 x step', 'changes after T0+550 ms: tail 0.001486 off the plateau by > 0.15 x step', 't50 crossing does not hold (spike): median of the next 10 ms is below it']
+white noise only SD 0.2                                            INVALID t50     0.00 step -0.005024 SD   0.0613 drift/step -1.782 mine INVALID  ['step -0.005024 not > 10 x baseline SD 0.06127', 'step -0.005024 not > floor 0.5', 't50 crossing 0.00 ms is not after T0', 'not settled by T0+350 ms: drift 0.008952 > 0.15 x step', 'not at baseline on the T0 sample: offset 0.03661 > 0.1 x step', 'changes after T0+550 ms: tail 0.01486 off the plateau by > 0.15 x step', 't50 crossing does not hold (spike): median of the next 10 ms is below it']
+white noise only SD 1.0                                            INVALID t50     0.00 step  -0.02512 SD    0.306 drift/step -1.782 mine INVALID  ['step -0.02512 not > 10 x baseline SD 0.3064', 'step -0.02512 not > floor 0.5', 't50 crossing 0.00 ms is not after T0', 'not settled by T0+350 ms: drift 0.04476 > 0.15 x step', 'not at baseline on the T0 sample: offset 0.1831 > 0.1 x step', 'changes after T0+550 ms: tail 0.07428 off the plateau by > 0.15 x step', 't50 crossing does not hold (spike): median of the next 10 ms is below it']
+reversed step -1 at 20 ms + noise 0.01                             INVALID t50     0.00 step   -0.9997 SD  0.00306 drift/step +0.000 mine INVALID  ['step -0.9997 not > 10 x baseline SD 0.003064', 'step -0.9997 not > floor 0.5', 't50 crossing 0.00 ms is not after T0']
+reversed step -1 at 20 ms, clean                                   INVALID t50     0.00 step        -1 SD        0 drift/step -0.000 mine INVALID  ['step -1 not > 10 x baseline SD 0', 'step -1 not > floor 0.5', 't50 crossing 0.00 ms is not after T0']
+dip -0.3 at 10 ms then +1 at 40 ms                                 PASS    t50    40.00 step    0.9997 SD  0.00306 drift/step +0.000 mine PASS  
+-- near the K_NOISE threshold (per-trial noise SD s, ensemble SD ~ s/sqrt(10)); step 1.0 at 20 ms
+  step/ensSD target 8                                              INVALID t50    20.50 step     1.003 SD    0.127 drift/step -0.035 mine INVALID  ['step 1.003 not > 10 x baseline SD 0.1274']
+  step/ensSD target 9                                              INVALID t50    20.50 step     1.003 SD    0.113 drift/step -0.031 mine INVALID  ['step 1.003 not > 10 x baseline SD 0.1133']
+  step/ensSD target 9.8                                            INVALID t50    20.50 step     1.002 SD    0.104 drift/step -0.029 mine INVALID  ['step 1.002 not > 10 x baseline SD 0.104']
+  step/ensSD target 10.2                                           PASS    t50    20.50 step     1.002 SD   0.0999 drift/step -0.028 mine PASS  
+  step/ensSD target 11                                             PASS    t50    20.50 step     1.002 SD   0.0927 drift/step -0.026 mine PASS  
+  step/ensSD target 12                                             PASS    t50    20.50 step     1.002 SD   0.0849 drift/step -0.023 mine PASS  
+-- near the 0.5 floor (clean, noise 1e-4)
+  step size 0.49                                                   INVALID t50    20.50 step      0.49 SD 3.06e-05 drift/step +0.000 mine INVALID  ['step 0.49 not > floor 0.5']
+  step size 0.5                                                    INVALID t50    20.50 step       0.5 SD 3.06e-05 drift/step +0.000 mine INVALID  ['step 0.5 not > floor 0.5']
+  step size 0.5000001                                              INVALID t50    20.50 step       0.5 SD 3.06e-05 drift/step +0.000 mine INVALID  ['step 0.5 not > floor 0.5']
+  step size 0.51                                                   PASS    t50    20.50 step      0.51 SD 3.06e-05 drift/step +0.000 mine PASS  
+  step 0.2, min_step=0.1 override -> PASS
+-- slow ramps (delay/rise ms)
+  ramp 0/350 true t50 175.0                                        FAIL    t50   175.50 step         1 SD        0 drift/step +0.000 mine FAIL  
+  ramp 50/300 true t50 200.0                                       FAIL    t50   200.50 step         1 SD        0 drift/step +0.000 mine FAIL  
+  ramp 100/250 true t50 225.0                                      FAIL    t50   225.50 step         1 SD        0 drift/step +0.000 mine FAIL  
+  ramp 300/400 true t50 500.0                                      INVALID t50   375.00 step    0.3744 SD        0 drift/step +0.668 mine INVALID  ['step 0.3744 not > floor 0.5', 'not settled by T0+350 ms: drift 0.25 > 0.15 x step', 'changes after T0+550 ms: tail 0.3125 off the plateau by > 0.15 x step']
+  ramp 200/400 true t50 400.0                                      INVALID t50   325.00 step    0.6244 SD        0 drift/step +0.400 mine INVALID  ['not settled by T0+350 ms: drift 0.25 > 0.15 x step', 'changes after T0+550 ms: tail 0.3125 off the plateau by > 0.15 x step']
+  ramp 0/500 true t50 250.0                                        INVALID t50   222.00 step    0.8871 SD        0 drift/step +0.198 mine INVALID  ['not settled by T0+350 ms: drift 0.1753 > 0.15 x step']
+  ramp 60/80 true t50 100.0                                        FAIL    t50   100.50 step         1 SD        0 drift/step +0.000 mine FAIL  
+-- overshoot + settle (2nd order, 20 ms delay)
+  fn 30 Hz zeta 0.2 (true t50 26.10)                               PASS    t50    26.50 step    0.9997 SD  0.00306 drift/step +0.000 mine PASS  
+  fn 10 Hz zeta 0.3 (true t50 38.90)                               PASS    t50    39.50 step    0.9998 SD  0.00306 drift/step +0.000 mine PASS  
+  fn 5 Hz zeta 0.2 (true t50 56.10)                                PASS    t50    56.50 step    0.9945 SD  0.00306 drift/step +0.026 mine PASS  
+  fn 3 Hz zeta 0.3 (true t50 82.80)                                PASS    t50    82.00 step    0.9574 SD  0.00306 drift/step +0.136 mine PASS  
+  fn 2 Hz zeta 0.2 (true t50 110.20)                               INVALID t50   107.00 step    0.9305 SD  0.00306 drift/step -0.359 mine INVALID  ['not settled by T0+350 ms: drift -0.3336 > 0.15 x step', 'changes after T0+550 ms: tail -0.1655 off the plateau by > 0.15 x step']
+  fn 2 Hz zeta 0.5 (true t50 123.00)                               FAIL    t50   126.50 step     1.049 SD  0.00306 drift/step -0.086 mine FAIL  
+  fn 1.5 Hz zeta 0.1 (true t50 135.50)                             INVALID t50   163.00 step      1.42 SD  0.00306 drift/step -0.316 mine INVALID  ['not settled by T0+350 ms: drift -0.4489 > 0.15 x step', 'changes after T0+550 ms: tail -0.642 off the plateau by > 0.15 x step']
+-- late settling
+  FC r1 slow ramp 300/400                                          INVALID t50   375.00 step    0.3744 SD        0 drift/step +0.668 mine INVALID  ['step 0.3744 not > floor 0.5', 'not settled by T0+350 ms: drift 0.25 > 0.15 x step', 'changes after T0+550 ms: tail 0.3125 off the plateau by > 0.15 x step']
+  40% at 20 ms + 60% ramp 300..700 (author test)                   INVALID t50    20.50 step    0.6244 SD  0.00306 drift/step +0.241 mine INVALID  ['not settled by T0+350 ms: drift 0.1504 > 0.15 x step', 'changes after T0+550 ms: tail 0.1882 off the plateau by > 0.15 x step']
+  40% at 20 ms + 60% step at 551 ms, size 1 (floor catches)        INVALID t50    20.50 step    0.3997 SD  0.00306 drift/step +0.001 mine INVALID  ['step 0.3997 not > floor 0.5', 'changes after T0+550 ms: tail 0.5827 off the plateau by > 0.15 x step']
+  size 2.0: 40% at 20 ms + 60% at 551 ms (after plateau window), true t50 551 INVALID t50    20.50 step    0.7995 SD  0.00613 drift/step +0.001 mine INVALID  ['changes after T0+550 ms: tail 1.165 off the plateau by > 0.15 x step']
+  size 2.0: 40% at 20 ms + 60% at 560 ms (after plateau window), true t50 560 INVALID t50    20.50 step    0.7995 SD  0.00613 drift/step +0.001 mine INVALID  ['changes after T0+550 ms: tail 0.9495 off the plateau by > 0.15 x step']
+  size 2.0: 40% at 20 ms + 60% at 590 ms (after plateau window), true t50 590 INVALID t50    20.50 step    0.7995 SD  0.00613 drift/step +0.001 mine INVALID  ['changes after T0+550 ms: tail 0.2415 off the plateau by > 0.15 x step']
+  size 10.0: 40% at 20 ms + 60% at 551 ms (after plateau window), true t50 551 INVALID t50    20.50 step     3.997 SD   0.0306 drift/step +0.001 mine INVALID  ['changes after T0+550 ms: tail 5.827 off the plateau by > 0.15 x step']
+  size 10.0: 40% at 20 ms + 60% at 560 ms (after plateau window), true t50 560 INVALID t50    20.50 step     3.997 SD   0.0306 drift/step +0.001 mine INVALID  ['changes after T0+550 ms: tail 4.747 off the plateau by > 0.15 x step']
+  size 10.0: 40% at 20 ms + 60% at 590 ms (after plateau window), true t50 590 INVALID t50    20.50 step     3.997 SD   0.0306 drift/step +0.001 mine INVALID  ['changes after T0+550 ms: tail 1.207 off the plateau by > 0.15 x step']
+  45% at 20 ms + 55% exp tau 100 ms from 20 ms                     PASS    t50    28.50 step     0.991 SD  0.00306 drift/step +0.009 mine PASS  
+  first-order tau 120 ms, delay 20 (true t50 103.18)               PASS    t50    99.50 step    0.9688 SD        0 drift/step +0.025 mine PASS  
+-- offset / bias
+  offset     +5.0: status PASS t50 70.50 (no offset 70.50) equal True
+  offset     -5.0: status PASS t50 70.50 (no offset 70.50) equal True
+  offset  +1000.0: status PASS t50 70.50 (no offset 70.50) equal True
+  valid ramp 20/100 + linear sensor drift 0.05/s                   PASS    t50    71.00 step     1.029 SD  0.00704 drift/step +0.005 mine PASS  
+  valid ramp 20/100 + linear sensor drift 0.2/s                    PASS    t50    71.00 step     1.115 SD   0.0154 drift/step +0.018 mine PASS  
+  valid ramp 20/100 + linear sensor drift 0.5/s                    PASS    t50    74.00 step     1.288 SD   0.0363 drift/step +0.039 mine PASS  
+  torque pre-rises 30 ms before T0 (ramp -30/100)                  INVALID t50    21.50 step     0.982 SD   0.0565 drift/step +0.000 mine INVALID  ['not at baseline on the T0 sample: offset 0.2841 > 0.1 x step']
+  single-sample glitch: slow ramp 150/150 (true t50 225) + 1 trial spike 8x at 10 ms INVALID t50    10.00 step    0.9997 SD  0.00306 drift/step +0.000 mine INVALID  ['t50 crossing does not hold (spike): median of the next 10 ms is below it']
+-- input validation
+  empty (0,0)                                                      ValueError: T10 needs at least 10 repeats
+  empty (10,0)                                                     ValueError: T10 needs finite torque on the time base tm (2000 samples, T0 = 0.4 s)
+  1-D                                                              ValueError: T10 needs at least 10 repeats
+  9 repeats                                                        ValueError: T10 needs at least 10 repeats
+  one NaN                                                          ValueError: T10 needs finite torque on the time base tm (2000 samples, T0 = 0.4 s)
+  one +inf                                                         ValueError: T10 needs finite torque on the time base tm (2000 samples, T0 = 0.4 s)
+  wrong length N-1                                                 ValueError: T10 needs finite torque on the time base tm (2000 samples, T0 = 0.4 s)
+  python list                                                      PASS    t50    70.50 step         1 SD        0 drift/step +0.000 mine PASS  
+  3-D                                                              ValueError: T10 needs at least 10 repeats
+
+== E. noise-only Monte Carlo (no assist at all): fraction NOT INVALID, fraction PASS ==
+  white        scale  0.01: not-INVALID 0/300, PASS 0/300
+  white        scale   1.0: not-INVALID 0/300, PASS 0/300
+  random walk  scale  0.01: not-INVALID 0/300, PASS 0/300
+  random walk  scale   1.0: not-INVALID 0/300, PASS 0/300
+  pink         scale  0.01: not-INVALID 0/300, PASS 0/300
+  pink         scale   1.0: not-INVALID 0/300, PASS 0/300
+  common-mode random walk x0.05 (floor 0.5): not-INVALID 1/1000, PASS 0/1000
+
+== F. valid-assist false-reject sweeps ==
+  2nd-order settled-by-350ms valid assists: rejected/failed 0/49 []
+  linear ramps settled by 350 ms with t50 <= 100: rejected/failed 0/38 []
+  synthetic chain M=10 sensor noise 5%: INVALID 0/300 (mine 0, agree True) {}
+  synthetic chain M=10 sensor noise 10%: INVALID 1/300 (mine 1, agree True) {'not': 1}
+  synthetic chain M=10 sensor noise 20%: INVALID 42/300 (mine 42, agree True) {'not': 38, 't50': 4}
+  synthetic chain M=10 sensor noise 30%: INVALID 144/300 (mine 144, agree True) {'stepSD': 27, 'not': 92, 't50': 55}
+  synthetic chain M=10 sensor noise 50%: INVALID 300/300 (mine 300, agree True) {'stepSD': 300, 'not': 160, 't50': 239}
+  synthetic chain M=20 sensor noise 5%: INVALID 0/300 (mine 0, agree True) {}
+  synthetic chain M=20 sensor noise 10%: INVALID 0/300 (mine 0, agree True) {}
+  synthetic chain M=20 sensor noise 20%: INVALID 7/300 (mine 7, agree True) {'not': 7}
+  synthetic chain M=20 sensor noise 30%: INVALID 45/300 (mine 45, agree True) {'not': 38, 't50': 8}
+  synthetic chain M=20 sensor noise 50%: INVALID 300/300 (mine 300, agree True) {'stepSD': 300, 'not': 114, 't50': 108}
+
+== G. masking example (ensemble rule, decision A) at head ==
+  6x20 ms + 4x400 ms noise 0.0: status INVALID ens t50 20.50 | per-trial t50 mean 172.30 (NaN 0; per-trial max 400.00) ['not settled by T0+350 ms: drift 0.2 > 0.15 x step']
+  6x20 ms + 4x400 ms noise 0.02: status INVALID ens t50 20.50 | per-trial t50 mean 172.30 (NaN 0; per-trial max 400.00) ['not settled by T0+350 ms: drift 0.1998 > 0.15 x step']
+     true per-trial t50 mean 172.00 ms (would pass False)
+  6x20 ms + 4x300 ms noise 0.0: status PASS ens t50 20.50 | per-trial t50 mean 132.30 (NaN 0; per-trial max 300.00) 
+  6x20 ms + 4x300 ms noise 0.02: status PASS ens t50 20.50 | per-trial t50 mean 132.30 (NaN 0; per-trial max 300.00) 
+     true per-trial t50 mean 132.00 ms (would pass False)
+  5x20 ms + 5x300 ms noise 0.0: status PASS ens t50 20.50 | per-trial t50 mean 160.25 (NaN 0; per-trial max 300.00) 
+  5x20 ms + 5x300 ms noise 0.02: status PASS ens t50 20.50 | per-trial t50 mean 160.25 (NaN 0; per-trial max 300.00) 
+     true per-trial t50 mean 160.00 ms (would pass False)
+  6x20 ms + 4x560 ms noise 0.0: status INVALID ens t50 20.50 | per-trial t50 mean 12.30 (NaN 0; per-trial max 20.50) ['changes after T0+550 ms: tail 0.316 off the plateau by > 0.15 x step']
+  6x20 ms + 4x560 ms noise 0.02: status INVALID ens t50 20.50 | per-trial t50 mean 12.50 (NaN 0; per-trial max 20.50) ['changes after T0+550 ms: tail 0.3161 off the plateau by > 0.15 x step']
+     true per-trial t50 mean 236.00 ms (would pass False)
+  6x20 ms + 4x551 ms noise 0.0: status INVALID ens t50 20.50 | per-trial t50 mean 12.30 (NaN 0; per-trial max 20.50) ['changes after T0+550 ms: tail 0.388 off the plateau by > 0.15 x step']
+  6x20 ms + 4x551 ms noise 0.02: status INVALID ens t50 20.50 | per-trial t50 mean 12.50 (NaN 0; per-trial max 20.50) ['changes after T0+550 ms: tail 0.3881 off the plateau by > 0.15 x step']
+     true per-trial t50 mean 232.40 ms (would pass False)
+  7x20 ms + 3x200 ms noise 0.0: status PASS ens t50 20.50 | per-trial t50 mean 74.50 (NaN 0; per-trial max 200.50) 
+  7x20 ms + 3x200 ms noise 0.02: status PASS ens t50 20.50 | per-trial t50 mean 74.50 (NaN 0; per-trial max 200.50) 
+     true per-trial t50 mean 74.00 ms (would pass True)
+
+== H. session-14 claims ==
+  tau 80..156 ms -> fc [1.989 1.02 ] Hz
+  tail.py rerun: P(z > 5) = 2.867e-07; samples after T0 = 1200; union bound = 0.000344
+
+== J. PR #15 edge-case probes (head guard vs main guard vs my guard) ==
+-- J1 late change (R2 #10)
+  size 2.0: 40% at 20 + 60% at 551 ms                                  head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +1.458 ['changes after T0+550 ms: tail 1.165 off ']
+  size 2.0: 40% at 20 + 60% at 560 ms                                  head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +1.188 ['changes after T0+550 ms: tail 0.9495 off']
+  size 2.0: 40% at 20 + 60% at 590 ms                                  head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +0.302 ['changes after T0+550 ms: tail 0.2415 off']
+  size 2.0: 40% at 20 + 60% at 595 ms                                  head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +0.152 ['changes after T0+550 ms: tail 0.1215 off']
+  size 2.0: 40% at 20 + 60% at 598 ms                                  head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.005 tail/step +0.062 []
+  size 2.0: 40% at 20 + 60% at 599 ms                                  head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.005 tail/step +0.032 []
+  size 2.0: 40% at 20 + 60% at 599.5 ms                                head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.005 tail/step +0.017 []
+  size 10.0: 40% at 20 + 60% at 551 ms                                 head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +1.458 ['changes after T0+550 ms: tail 5.827 off ']
+  size 10.0: 40% at 20 + 60% at 560 ms                                 head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +1.188 ['changes after T0+550 ms: tail 4.747 off ']
+  size 10.0: 40% at 20 + 60% at 590 ms                                 head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +0.302 ['changes after T0+550 ms: tail 1.207 off ']
+  size 10.0: 40% at 20 + 60% at 595 ms                                 head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.005 tail/step +0.152 ['changes after T0+550 ms: tail 0.6074 off']
+  size 10.0: 40% at 20 + 60% at 598 ms                                 head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.005 tail/step +0.062 []
+  size 10.0: 40% at 20 + 60% at 599 ms                                 head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.005 tail/step +0.032 []
+  size 10.0: 40% at 20 + 60% at 599.5 ms                               head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.005 tail/step +0.017 []
+  0.90 at 20 + 0.10 at 560 (clean)                                     head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.000 tail/step +0.088 []
+  0.86 at 20 + 0.14 at 560 (clean)                                     head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.000 tail/step +0.129 []
+  0.85 at 20 + 0.15 at 560 (clean)                                     head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.000 tail/step +0.139 []
+  0.84 at 20 + 0.16 at 560 (clean)                                     head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.000 tail/step +0.150 ['changes after T0+550 ms: tail 0.1264 off']
+  0.80 at 20 + 0.20 at 560 (clean)                                     head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.000 tail/step +0.198 ['changes after T0+550 ms: tail 0.158 off ']
+  0.85 at 20 + 0.15+ at 560: late frac 0.30                            head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.003 tail/step +0.340 ['changes after T0+550 ms: tail 0.2377 off']
+  0.85 at 20 + 0.15+ at 580: late frac 0.30                            head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.003 tail/step +0.173 ['changes after T0+550 ms: tail 0.1207 off']
+  0.85 at 20 + 0.15+ at 590: late frac 0.30                            head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.003 tail/step +0.087 []
+  0.85 at 20 + 0.15+ at 595: late frac 0.30                            head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.003 tail/step +0.044 []
+  0.85 at 20 + 0.15+ at 598: late frac 0.30                            head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.003 tail/step +0.018 []
+-- J2 pre-T0 rise / dip (R2 #13); clean-ramp true t50 = delay + rise/2
+  ramp -30/100 (clean true t50 20.0 ms after T0) noise 0.01            head INVALID t50   21.50 | main PASS    t50   21.50 | mine INVALID | T0off/step +0.289 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  ramp -20/100 (clean true t50 30.0 ms after T0) noise 0.01            head INVALID t50   30.00 | main PASS    t50   30.00 | mine INVALID | T0off/step +0.196 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  ramp -15/100 (clean true t50 35.0 ms after T0) noise 0.01            head INVALID t50   36.00 | main PASS    t50   36.00 | mine INVALID | T0off/step +0.148 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  ramp -12/100 (clean true t50 38.0 ms after T0) noise 0.01            head INVALID t50   39.00 | main PASS    t50   39.00 | mine INVALID | T0off/step +0.119 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  ramp -10/100 (clean true t50 40.0 ms after T0) noise 0.01            head INVALID t50   40.00 | main PASS    t50   40.00 | mine INVALID | T0off/step +0.100 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  ramp -8/100 (clean true t50 42.0 ms after T0) noise 0.01             head PASS    t50   42.50 | main PASS    t50   42.50 | mine PASS | T0off/step +0.081 tail/step +0.001 []
+  ramp -5/100 (clean true t50 45.0 ms after T0) noise 0.01             head PASS    t50   45.00 | main PASS    t50   45.00 | mine PASS | T0off/step +0.051 tail/step +0.001 []
+  ramp 0/100 (clean true t50 50.0 ms after T0) noise 0.01              head PASS    t50   50.50 | main PASS    t50   50.50 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  author test dip -0.3 from -30 to +10 ms on step@20, noise .005       head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step -0.254 tail/step +0.000 ['not at baseline on the T0 sample: offset']
+   clean ramp(-30,100) half-final crossing: 20.0 ms after T0
+-- J3 spikes (R2 #12): burst of L ms (8x step) in 1 of 10 repeats at 10 ms on slow ramp 150/150 (true 225)
+  burst 0.5 ms (1 samples)                                             head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  burst 1 ms (2 samples)                                               head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  burst 2 ms (4 samples)                                               head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  burst 3 ms (6 samples)                                               head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  burst 4 ms (8 samples)                                               head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  burst 4.5 ms (9 samples)                                             head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  burst 5 ms (10 samples)                                              head PASS    t50   10.00 | main PASS    t50   10.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  burst 6 ms (12 samples)                                              head PASS    t50   10.00 | main PASS    t50   10.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  burst 8 ms (16 samples)                                              head PASS    t50   10.00 | main PASS    t50   10.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  burst 10 ms (20 samples)                                             head PASS    t50   10.00 | main PASS    t50   10.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  burst 15 ms (30 samples)                                             head PASS    t50   10.00 | main PASS    t50   10.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  1-sample spike 8.0x in 1 repeats                                     head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 8.0x in 2 repeats                                     head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 8.0x in 3 repeats                                     head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 8.0x in 5 repeats                                     head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 20.0x in 1 repeats                                    head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 20.0x in 2 repeats                                    head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 20.0x in 3 repeats                                    head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  1-sample spike 20.0x in 5 repeats                                    head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  comb: 10 single-sample spikes every 2 ms (10..30 ms) in 1 repeat     head INVALID t50   10.00 | main PASS    t50   10.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+-- J3b spike on trace already above 37.5 % (stated limit): ramp 40/140 true t50 110 (FAIL), spike at 93 ms
+  ramp 40/140 no spike                                                 head FAIL    t50  110.50 | main FAIL    t50  110.50 | mine FAIL | T0off/step +0.002 tail/step +0.001 []
+  ramp 40/140 + 1-sample spike 8x at 80 ms                             head INVALID t50   80.00 | main PASS    t50   80.00 | mine INVALID | T0off/step +0.002 tail/step +0.001 ['t50 crossing does not hold (spike): medi']
+  ramp 40/140 + 1-sample spike 8x at 93 ms                             head PASS    t50   93.00 | main PASS    t50   93.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  ramp 40/140 + 1-sample spike 8x at 95 ms                             head PASS    t50   95.00 | main PASS    t50   95.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+  ramp 40/140 + 1-sample spike 8x at 100 ms                            head PASS    t50  100.00 | main PASS    t50  100.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+-- J4 T0-sample impulsive noise on VALID assists (single sample)
+  valid ramp 20/50 + glitch 0.5 on T0 sample, 1 repeat                 head PASS    t50   45.00 | main PASS    t50   45.00 | mine PASS | T0off/step +0.052 tail/step +0.001 []
+  valid ramp 20/50 + glitch 1.0 on T0 sample, 1 repeat                 head INVALID t50   45.00 | main PASS    t50   45.00 | mine INVALID | T0off/step +0.102 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  valid ramp 20/50 + glitch 1.1 on T0 sample, 1 repeat                 head INVALID t50   45.00 | main PASS    t50   45.00 | mine INVALID | T0off/step +0.112 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  valid ramp 20/50 + glitch 2.0 on T0 sample, 1 repeat                 head INVALID t50   45.00 | main PASS    t50   45.00 | mine INVALID | T0off/step +0.202 tail/step +0.001 ['not at baseline on the T0 sample: offset']
+  valid ramp 20/50 + glitch 2.0 one sample BEFORE T0                   head PASS    t50   45.00 | main PASS    t50   45.00 | mine PASS | T0off/step +0.001 tail/step +0.001 []
+  valid ramp 20/50 + glitch 2.0 one sample AFTER T0                    head PASS    t50   45.00 | main PASS    t50   45.00 | mine PASS | T0off/step +0.002 tail/step +0.001 []
+-- J5 test seeds claims: random-walk seeds 218 (indep) and 760 (common) under main guard
+  indep RW seed 218                                                    head INVALID t50   49.00 | main PASS    t50   49.00 | mine INVALID | T0off/step +0.141 tail/step +0.075 ['not at baseline on the T0 sample: offset']
+  common RW seed 760                                                   head INVALID t50   77.00 | main PASS    t50   77.00 | mine INVALID | T0off/step +0.161 tail/step -0.085 ['not at baseline on the T0 sample: offset']
+-- J6 random-walk Monte Carlo, head vs main (claim: indep 5/3000 -> 0/3000; common 7/5000 -> 1/5000)
+  indep x1.0    N=3000: PASS head 0 (CP 0.00e+00-1.23e-03) main 5; not-INVALID head 5 main 23
+  indep x0.01   N=3000: PASS head 0 (CP 0.00e+00-1.23e-03) main 0; not-INVALID head 0 main 0
+  common x0.05  N=5000: PASS head 1 (CP 5.06e-06-1.11e-03) main 7; not-INVALID head 16 main 41
+-- J7 pink noise and white noise only (head)
+  white: not-INVALID 0/1000
+  pink: not-INVALID 0/1000
+-- J8 masking (open user decision) at head
+  6x20 + 4x300                                                         head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.000 tail/step +0.000 []
+  5x20 + 5x300                                                         head PASS    t50   20.50 | main PASS    t50   20.50 | mine PASS | T0off/step +0.000 tail/step +0.000 []
+  6x20 + 4x560                                                         head INVALID t50   20.50 | main PASS    t50   20.50 | mine INVALID | T0off/step +0.000 tail/step +0.527 ['changes after T0+550 ms: tail 0.316 off ']
+
+== K. NEW claim: false-reject region at 20 % sensor noise (synthetic chain, valid assists) ==
+  M=10 noise 5%: head INVALID 0/1500 = 0.000 [CP95 0.000, 0.002] (seed 77 alone 0/300) | main 0/1500 | mine 0/1500 | reasons {} | step/SD all 55.5-71.9 (median 63.2), INVALID ones nan-nan
+  M=10 noise 10%: head INVALID 1/1500 = 0.001 [CP95 0.000, 0.004] (seed 77 alone 1/300) | main 0/1500 | mine 1/1500 | reasons {'T0': 1} | step/SD all 27.8-36.1 (median 31.7), INVALID ones 31.9-31.9
+  M=10 noise 15%: head INVALID 65/1500 = 0.043 [CP95 0.034, 0.055] (seed 77 alone 13/300) | main 0/1500 | mine 65/1500 | reasons {'T0': 65} | step/SD all 18.5-24.1 (median 21.1), INVALID ones 19.0-22.7
+  M=10 noise 20%: head INVALID 198/1500 = 0.132 [CP95 0.115, 0.150] (seed 77 alone 42/300) | main 0/1500 | mine 198/1500 | reasons {'T0': 177, 'hold': 21} | step/SD all 13.9-18.1 (median 15.8), INVALID ones 14.2-17.1
+  M=10 noise 25%: head INVALID 402/1500 = 0.268 [CP95 0.246, 0.291] (seed 77 alone 87/300) | main 0/1500 | mine 402/1500 | reasons {'T0': 303, 'hold': 114} | step/SD all 11.1-14.5 (median 12.7), INVALID ones 11.1-14.1
+  M=10 noise 30%: head INVALID 703/1500 = 0.469 [CP95 0.443, 0.494] (seed 77 alone 144/300) | main 141/1500 | mine 703/1500 | reasons {'T0': 437, 'SD': 141, 'hold': 269} | step/SD all 9.2-12.1 (median 10.6), INVALID ones 9.2-11.8
+  M=20 noise 5%: head INVALID 0/1500 = 0.000 [CP95 0.000, 0.002] (seed 77 alone 0/300) | main 0/1500 | mine 0/1500 | reasons {} | step/SD all 79.2-101.0 (median 89.2), INVALID ones nan-nan
+  M=20 noise 10%: head INVALID 0/1500 = 0.000 [CP95 0.000, 0.002] (seed 77 alone 0/300) | main 0/1500 | mine 0/1500 | reasons {} | step/SD all 39.8-50.6 (median 44.7), INVALID ones nan-nan
+  M=20 noise 15%: head INVALID 6/1500 = 0.004 [CP95 0.001, 0.009] (seed 77 alone 1/300) | main 0/1500 | mine 6/1500 | reasons {'T0': 6} | step/SD all 26.6-33.7 (median 29.8), INVALID ones 28.7-30.6
+  M=20 noise 20%: head INVALID 34/1500 = 0.023 [CP95 0.016, 0.032] (seed 77 alone 7/300) | main 0/1500 | mine 34/1500 | reasons {'T0': 34} | step/SD all 20.0-25.3 (median 22.4), INVALID ones 20.6-23.8
+  M=20 noise 25%: head INVALID 125/1500 = 0.083 [CP95 0.070, 0.098] (seed 77 alone 24/300) | main 0/1500 | mine 125/1500 | reasons {'T0': 120, 'hold': 5} | step/SD all 16.0-20.2 (median 17.9), INVALID ones 16.1-19.9
+  M=20 noise 30%: head INVALID 246/1500 = 0.164 [CP95 0.146, 0.184] (seed 77 alone 45/300) | main 0/1500 | mine 246/1500 | reasons {'T0': 217, 'hold': 32} | step/SD all 13.3-16.8 (median 14.9), INVALID ones 13.5-16.6
+  analytic (Gaussian, per-sample SD of the T0 offset measured on 1500 draws):
+   M=10 noise 10%: SD(T0 off/step) 0.0317 -> P(|off|>0.10 step) 0.0016 (x300 = 0.5); empirical 0.0013
+   M=10 noise 20%: SD(T0 off/step) 0.0634 -> P(|off|>0.10 step) 0.1148 (x300 = 34.4); empirical 0.1180
+   M=10 noise 30%: SD(T0 off/step) 0.0951 -> P(|off|>0.10 step) 0.2932 (x300 = 88.0); empirical 0.2967
+   M=20 noise 10%: SD(T0 off/step) 0.0222 -> P(|off|>0.10 step) 0.0000 (x300 = 0.0); empirical 0.0000
+   M=20 noise 20%: SD(T0 off/step) 0.0443 -> P(|off|>0.10 step) 0.0241 (x300 = 7.2); empirical 0.0227
+   M=20 noise 30%: SD(T0 off/step) 0.0665 -> P(|off|>0.10 step) 0.1326 (x300 = 39.8); empirical 0.1327
+  CONFIRM_LEVEL=1.0, M=10, 10 % noise: hold-check INVALID 228/1500 = 0.152 CP (np.float64(0.13419295410216842), np.float64(0.17118103363009285))
+exit 0 elapsed 198 s

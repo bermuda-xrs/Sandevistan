@@ -1,0 +1,6 @@
+ba15 numcheck OK: every number in docs/ba15-testplan.md reproduces
+
+real	0m4.891s
+user	0m4.368s
+sys	0m0.040s
+exit 0

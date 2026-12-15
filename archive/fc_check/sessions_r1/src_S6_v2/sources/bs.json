@@ -1,0 +1,58 @@
+{
+  "_embedded" : {
+    "bitstreams" : [ {
+      "id" : "0a470926-d2d9-4b97-bf17-90d24c0d595f",
+      "uuid" : "0a470926-d2d9-4b97-bf17-90d24c0d595f",
+      "name" : "Farrell2 2008.pdf",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "Farrell2 2008.pdf",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 0
+        } ]
+      },
+      "bundleName" : "ORIGINAL",
+      "sizeBytes" : 410715,
+      "checkSum" : {
+        "checkSumAlgorithm" : "MD5",
+        "value" : "6c11255f05b1458964286a8dd9078b4a"
+      },
+      "sequenceId" : 3,
+      "type" : "bitstream",
+      "_links" : {
+        "content" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bitstreams/0a470926-d2d9-4b97-bf17-90d24c0d595f/content"
+        },
+        "bundle" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bitstreams/0a470926-d2d9-4b97-bf17-90d24c0d595f/bundle"
+        },
+        "accessStatus" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bitstreams/0a470926-d2d9-4b97-bf17-90d24c0d595f/accessStatus"
+        },
+        "format" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bitstreams/0a470926-d2d9-4b97-bf17-90d24c0d595f/format"
+        },
+        "thumbnail" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bitstreams/0a470926-d2d9-4b97-bf17-90d24c0d595f/thumbnail"
+        },
+        "self" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bitstreams/0a470926-d2d9-4b97-bf17-90d24c0d595f"
+        }
+      }
+    } ]
+  },
+  "page" : {
+    "number" : 0,
+    "size" : 20,
+    "totalPages" : 1,
+    "totalElements" : 1
+  },
+  "_links" : {
+    "self" : {
+      "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/f8827c03-14a0-4e62-8d3e-9765d135d84b/bitstreams"
+    }
+  }
+}

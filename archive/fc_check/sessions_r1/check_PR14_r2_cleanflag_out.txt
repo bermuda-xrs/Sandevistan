@@ -1,0 +1,6 @@
+decel lattice unit 2746.5820 deg/s^2; PR 38452.148 = 14.0000 units; PR 57678.22 = 21.0000 units; FC 41199 = 15.000
+  one channel, 1 count, 16000 clean: flagged at 38500: 0/16000 = 0.000% CI 0.000-0.023%; P(>=1 of 59) 0.000
+  one channel, 1 count, 16000 clean: flagged at 41500: 0/16000 = 0.000% CI 0.000-0.023%; P(>=1 of 59) 0.000
+  one channel, 1 count, 16000 clean: flagged at 50000: 0/16000 = 0.000% CI 0.000-0.023%; P(>=1 of 59) 0.000
+  two channel, 24000 clean: flagged at 55000: 1/24000 = 0.004% CI 0.000-0.023%
+  two channel, 24000 clean: flagged at 58000: 0/24000 = 0.000% CI 0.000-0.015%

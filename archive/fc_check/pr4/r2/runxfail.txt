@@ -1,0 +1,10 @@
+E       AssertionError: mean 8.55 ms, 95% CI [7.86, 9.25]
+E       assert (-6.0 < 7.860744594602112 and 9.246898734442167 < 6.0)
+E       AssertionError: mean 14.30 ms, 95% CI [13.44, 15.16]
+E       assert (-6.0 < 13.435263562686085 and 15.164217093631184 < 6.0)
+E       assert np.float64(3.8790539974498617) < 3.0
+E       assert np.float64(142.801235985609) < 6.0
+E       assert np.float64(271.30448068846215) < 6.0
+E       assert np.float64(42.25229957321888) < 6.0
+E       assert np.float64(49.34201995965973) < 6.0
+7 failed in 14.97s

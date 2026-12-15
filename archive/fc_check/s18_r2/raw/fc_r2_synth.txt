@@ -1,0 +1,5 @@
+gate 68.67
+MinJerkSource n valid/total 130 130 median 77.40 IQR 18.15 p5 57.89 p95 101.98 share>=gate 0.754 err mean -4.19 | realised true lead mean 82.75 median 82.31 min 43.31 max 125.36
+  cluster bootstrap 95% CI median (own seed) 72.00-82.84
+SyntheticSource n valid/total 130 130 median 77.53 IQR 19.44 p5 57.88 p95 103.13 share>=gate 0.754 err mean -4.11 | realised true lead mean 82.75 median 82.31 min 43.31 max 125.36
+  cluster bootstrap 95% CI median (own seed) 71.85-82.59

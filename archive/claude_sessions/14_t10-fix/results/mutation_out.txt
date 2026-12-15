@@ -1,0 +1,27 @@
+== none: 14 passed, 0 failed
+== guard_removed: 6 passed, 8 failed
+   FAILED test_zero_torque_not_passed
+   FAILED test_noise_only_not_passed
+   FAILED test_reversed_step_not_passed
+   FAILED test_step_below_floor_not_passed
+   FAILED test_step_buried_in_noise_not_passed
+   FAILED test_crossing_at_T0_not_passed
+   FAILED test_fc_slow_ramp_invalid
+   FAILED test_two_stage_late_response_not_passed
+== noise_check_removed: 9 passed, 4 failed
+   FAILED test_zero_torque_not_passed
+   FAILED test_noise_only_not_passed
+   FAILED test_reversed_step_not_passed
+   FAILED test_step_buried_in_noise_not_passed
+== floor_removed: 12 passed, 1 failed
+   FAILED test_step_below_floor_not_passed
+== after_T0_removed: 12 passed, 1 failed
+   FAILED test_crossing_at_T0_not_passed
+== settle_removed: 11 passed, 2 failed
+   FAILED test_fc_slow_ramp_invalid
+   FAILED test_two_stage_late_response_not_passed
+== sign_removed: 12 passed, 1 failed
+   FAILED test_reversed_step_not_passed
+== sign_and_after_T0_removed: 11 passed, 2 failed
+   FAILED test_reversed_step_not_passed
+   FAILED test_crossing_at_T0_not_passed

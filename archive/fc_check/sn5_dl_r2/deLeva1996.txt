@@ -1,0 +1,481 @@
+             Pergamon
+
+
+
+
+                                                   TECHNICAL                 NOTE
+
+
+
+               ADJUSTMENTS              TO ZATSIORSKY-SELUYANOV’S                        SEGMENT          INERTIA
+                                                  PARAMETERS
+
+                                                        Paolo de Leva
+                           Kinesiology Department, Indiana University, Bloomington,       IN 47405, U.S.A.
+
+          Abstract-Zatsiorsky     et al. (in Contemporary Problems ofBiomechanics,  pp. 272-291, CRC Press, Massachusetts.
+           1990a) obtained, by means of a gamma-ray scanning technique, the relative body segment masses, center of mass
+          (CM) positions, and radii of gyration for samples of college-aged Caucasian males and females. Although these
+          data are the only available and comprehensive set of inertial parameters regarding young adult Caucasians. the)
+          have been rarely utilized for biomechanical analyses of subjects belonging to the same or a similar population. The
+          main reason is probably that Zatsiorsky et al. used bony landmarks as reference points for locating segment CMs
+          and defining segment lengths. Some of these landmarks were markedly distant from the joint centers currently used
+          by most researchers as reference points. The purpose of this study was to adjust the mean relative CM positions
+          and radii of gyration reported by Zatsiorsky et al., in order to reference them to the joint centers or other
+          commonly used landmarks, rather than the original landmarks. The adjustments were based on a number of
+          carefully selected sources of anthropometric data. Copyright 0 1996 Elsevier Science Ltd.
+          Keywords:    Segment inertia parameters; Living subject; Adjustment; Joint center; Reference point.
+
+
+
+       NOMENCLATURE        AND   DEFINITION     OF TERMS               LMAL               lateral malleolus--the most laleral point
+                                                                                          on the lateral malleolus.
+ACR                   acromion-the      most lateral point on the      MET3               3rd metacarpale-a        point on the dorsal
+                      lateral margin of the acromial process of                           sulcus between the tip of the third metacar-
+                      the scapula.                                                        pal (knuckle) and the base of the third
+AJC, EJC, HJC,        respectively, the joint centers of ankle, el-                       finger.
+  KJC, SJC. WJC       bow, hip, knee, shoulder, and wrist (see de      MIDG, MIDH,        mid-gonion, mid-hip, and mid-shoulder--
+                      Leva, 1996).                                       MIDS             the points midway between the gonions.
+BB                    bispinous breadth-the        distance between                       hip joint centers, and shoulder joint
+                      the two iliospinales.                                               centers, respectively.
+CERV                  cervicale-the superior palpable point of         OMPH               omphalion--the center of the navel (Gor-
+                      the spine of the seventh cervical vertebra                          don (‘r al.. 1989).
+                      (Gordon et al., 1989).                           RAD                radiale--the most proximal point on the
+DAC3                  3rd dactylion--the tip of the 3rd digit.                            lateral edge of the radius (Gordon (‘T al..
+GON                   gonion-the most lateral point on the pos-                            1989).
+                      terior angle of the mandible (jawbone;           SPHY               sphyrion (or tibia1 sphyrionr the distal
+                      Gordon et al., 1989)                                                tip of the tibia.
+HEEL                  (pternion)-the    posterior point of the heel    STYL               stylion--the distal tip of thr styloid pro-
+                      (Gordon et al., 1989).                                              cess of the radius.
+HSP mt.               the intersection of the projections on the       SUPR               suprasternale--the most caudal point on
+                      frontal plane of the hip segmentation                               the margin of the jugular uotch of the
+                      planes (HSPs; Zatsiorsky et al. 1990a).                             sternum (breastbone).
+HSPs                  hip segmentation planes-the boundaries           TIB                tibiale-the    most proximal pomt on the
+                      between thighs and trunk, defined as                                medial margin of the head of the tibia.
+                      planes passing through the respective ilio-      TTIP               (acropodion)--the     tip of the longest toe
+                      spinales, parallel to the trunk sagittal axis,                      (first or second; Gordon (1’1ill.. 1989).
+                      and forming a 37” angle with the sagittal        VERT               vertex--the most cranial point of the
+                      plane (Zatsiorsky et al., 1990a).                                   head, when the head is oriented in the
+IL10                  iliospinale (or anterior iliospinale)-the  in-                      Frankfort plane.
+                      ferior point of one of the anterior superior     XYPH               xyphion (or substernale) ~--the midpoint
+                      iliac spines.                                                       of the sulcus between the body of the
+                                                                                          sternum (breastbone) and the xyphoid pro-
+                                                                                          cess(Zatsiorsky, personal communication.
+                                                                                           1991).
+  Received in @a/ form 20 November 1995.
+  Current address: Paolo de Leva, Laboratorio di Biomec-                 Note: Except for MIDG, MIDH, MIDS. and unless other-
+canica. ISEF Statale di Roma, P. Lauro de Bosis, 6, 00194              wise specified, the definitions correspond to those given by
+Rome, Italy.                                                           Chandler et al. (1975).
+
+                                                                   1223
+1224                                                         Technical Note
+
+                        INTRODUCTION                                   et al. (1990a). Equation (1) is based on the assumption that the
+                                                                       individual values of rrel were identical for all subjects.
+ Quantitative biomechanical analyses of human movement typi-               For each segment, fabs could be estimated by applying the
+ cally require the estimate of the body segment inertia parameters     following equation:
+ (BSIPs: mass, position of the center of mass, and principal radii
+ of gyration, or moments of inertia). When body mass and stature
+ are the only known anthropometric parameters for a subject,           where f is the mean segment moment of inertia about the
+mean BSIPs obtained measuring cadavers of elderly males (e.g.,         considered axis, and rii is the mean segment mass (both reported
+ Clauser et al., 1969, partly adjusted by Hinrichs, 1990) are widely   by Zatsiorsky et al., 1990a; for segment masses of males, see also
+ used for estimating the subject’s inertial characteristics. Due to    Zatsiorsky and Seluyanov, 1983 and Zatsiorsky et al., lYYOb,
+ lack of other sources, even female subject’s inertial character-      1993).
+ istics are sometimes estimated using the same mean BSIPs. Yet,            Although for a single segment rabs is, by definition, equal to
+ de Leva (1993) showed that generalization of cadaver data to          fi,      equation (2) can be shown to be valid only if the radius of
+college athletes is likely to cause large errors in the calculated     gyration of the considered segment is identical for all subjects.
+position of their body centers of mass (CMs). For instance, when       Since the latter condition was not true, and the more massive
+ the Clauser et al. BSIPs, partly adjusted by Hinrichs (lYYO), were    segments tend to have a longer radius of gyration, equation (2) is
+ used for locating the CMs of both female and male athletes in         likely to overestimate systematically the value of r,,,,. However,
+layout position, the mean errors in the longitudinal direction         the error in estimating segment lengths by using equations (1)
+were, respectively, 53 mm (SD. = 18) and 38 mm (SD. = 13),             and (2) is trifling. In fact, the mean segment lengths of the male
+ with respect to the true CM positions determined with a high          sample could be also estimated by dividing mean absolute by
+precision reaction board. On the contrary, the mean BSIPs              mean relative segment CM positions. This second method is
+ reported by Zatsiorsky et al. (1990a) were found by de Leva to be     based on the assumption that, for each segment, the individual
+ validly generalizable to college athletes: using the latter para-     relative CM positions were identical for all subjects. The mean
+meters, the errors described above were reduced to 16mm                relative values were known; the mean absolute values, in cen-
+(SD. = 17) and - 4 mm (S.D. = 13), respectively. Similar re-           timeters, were obtained by plugging mean body mass and stat-
+ sults were obtained for other body positions.                         ure into the multiple regression equations reported by Zat-
+    Zatsiorsky et al. (1990a) determined with a gamma-ray scan-        siorsky et al. (1990a), unfortunately for the male subjects only
+ner the BSIPs of 100 male and 15 female Caucasian subiects
+                                                                       (the regression equations reported for the female subjects predict
+(mean ages: 24 and 19 years, respectively), most of which were         relative  CM positions). The differences between the segment
+ undergraduates in a physical education college. The BSIPs of          lengths estimated using equations (1) and (2), and those esti-
+ their male sample have been available since 1983 (Zatsiorsky          mated using multiple regression equations ranged from - 0.8%
+ and Seluyanov, 1983; Zatsiorsky et al., 1990a,b, 1993) and no
+                                                                       to 1.9% (mean 0.7%); the absolute differences ranged from
+other comprehensive studies have been published about the               - 4.3 to 4.1 mm (mean 1.5 mm). These differences are trifling
+inertial characteristics of college-aged Caucasians. Yet, surpris-     compared to the errors typically accepted when mean segment
+ingly the Zatsiorsky et al. data have been rarely preferred to         inertia parameters from the literature, such as those reported at
+cadaver data, even for estimating the inertial properties of
+                                                                       the end of this note (Table 4), are generalized to an individual
+healthy young adult Caucasians. The main reason is probably            subject (de Leva, 1993). For the sake of consistency, the segment
+that Zatsiorsky’s group used bony landmarks as reference points        lengths of both the male and female samples were estimated
+for locating segment CMs and defining segment lengths (e.g. the
+iliospinale was the proximal reference point for the thigh). Some      using equations (1) and (2).
+                                                                           For each segment, equations (1) and (2) were applied twice,
+of these points are remarkably distant from the centers of the
+neighboring joints. As a consequence, when a subject flexes his        using the values of r;,i and T about the sagittal and transverse
+                                                                       axes (those about the longitudinal axes were not used because of
+joints the distances of these reference points from the respective     their lower relative precision, due to their smaller magnitude).
+proximal or distal segment CMs significantly decrease. These           The two results were averaged, and reported in Table 1. The
+and other related changes, which make it impossible to accurate-
+ly locate segment CMs, can be minimized only by using joint            differences between the two estimates of the length of each
+                                                                       segment ranged from 0.0 to 2.1 mm.
+centers as reference points.
+    The purpose of this paper was to adjust the mean relative CM
+positions and radii of gyration reported by Zatsiorsky’s group,        Estimating    joint   center   positions
+in order to reference them mainly to the positions of joint centers       de Leva (1996) reported the percent longitudinal distances of
+rather than bony landmarks. In some cases the original land-           the main joint centers from neighboring bony landmarks, rela-
+marks were either considered adequate, or substituted with             tive to the lengths of the respective proximal and/or distal
+other commonly used bony landmarks. When possible, readers             segments. de Leva’s proportions were multiplied by the respect-
+were offered the possibility to select among different landmarks       ive mean segment lengths of the Zatsiorsky et nl. subjects, to
+for defining a reference point.                                        obtain the absolute distances listed in Table 2. Among the
+                                                                       needed segment lengths, only those of the forearm and shank
+                                                                       were directly obtained from Table 1. In fact, the definitions given
+         ADJUSTMENT      PROCEDURES       AND   RESULTS                by Zatsiorsky et al. for the upper arm, hand, and thigh lengths
+                                                                       did not coincide with those given by de Leva. The latter three
+Segment lengths                                                        lengths were estimated for the Zatsiorsky et al. samples, accord-
+                                                                       ing to de Leva’s definitions, as explained in the paragraphs
+   Zatsiorsky et al. (1983,1990a,b, 1993) did not report the mean      dedicated to the respective segments.
+lengths of their subjects’ segments. These lengths were needed            Two different estimates were available for the positions of the
+for the adjustments. They could not be computed from the               centers of the elbow, wrist, and knee (Table 2). The respective
+original data, stored by the authors in a format that is not           means were calculated and used for the adjustments to the
+readable by modern computers (Zatsiorsky, personal commun-             segment CM percentages.
+ication, 1991), and were estimated as follows:
+                           r= rabs/);s,>                       (1)     Selecting    the trunk    endpoints
+
+where Tis the mean length of a segment, & is the mean absolute            Several different couples of reference points can be selected for
+radius of gyration of that segment about a given axis, computed        locating trunk CM and computing trunk length. These points
+as explained below, and r;,, is the respective mean ratio between      are assumed to lay on the segment longitudinal axis, and repres-
+segment radius of gyration and length, as reported by Zatsiorsky       ent the cranial and caudal endpoints of the trunk model. The
+                                                         Technical Note                                                                     I225
+
+                          Table 1. Estimated mean segment lengths for the Zatsiorsky er al. male and
+                          female subjects. The segment lengths are defined as the longitudinal distances
+                                             between the respective segment endpoints
+
+                                                                                       Longitudinal   length (mm)
+
+                          Segment                 Endpoints                               Females         Males
+
+                          Head                    Vertex, cervicale                         243.7         242.9
+                          Whole trunk             Cervicale, HSP intersection               690.1         709.3
+                          Upper part of trunk     Cervicale, xyphion                        228.0         242.1
+                          Middle part of trunk    Xyphion, omphalion                        205.3         215.5
+                          Lower part of trunk     Omphalion, HSP intersection               256.8         251.7
+                          Upper arm               Acromion, radiale                         235.9’        244.8*
+                          Forearm                 Radiale, stylion                          247.1         251.3
+                          Hand                    Stylion, 3rd dactylion                    172.0         189.9
+                          Thigh                   Iliospinale, tibiale                      496.2         520.2
+                          Shank                   Tibiale, sphyrion                         393.8         393.4
+                          Foot                    Heel, toe tip                             228.3         258.1
+
+                             *Measured with the upper arm abducted by 90 ‘; in this position, the acromion
+                          is markedly closer to the radiale than in the standard anatomical position
+                          (adducted arm).
+
+
+
+                   Table 2. Estimated longitudinal positions of the main joint centers for the Zatsiorsky er (11.
+                                   subjects (the positive sign indicates the proximal direction,
+
+                                        Longitudinal position
+                                                 (mm)
+                   Joint center         Females         Males       Relative to          Calculated using
+
+                   Shoulder              - 33.7         - 34.5      Acromion             Acromion-radiale*
+                   Elbow                   13.9           14.3      Radiale              Acromion-radiale*
+                   Elbow                   16.6           16.8      Radiale              Radiale-stylion
+                   Wrist                  - 1.5          - 1.5      Stylion              Radiale-stylion
+                   Wrist                  - 2.2          - 2.4      Stylion              Stylion-3rd metacarpale
+                   Hip                      2.8            3.2      Trochanterion        Trochanterion-tibiale
+                   Knee                    29.4           33.5      Tibiale              Trochanterion-tibiale
+                   Knee                    35.0           35.0      Tibiale              Tibiale-sphyrion
+                   Ankle                 - 12.6         - 12.6      Sphyrion             Tibiale-sphyrion
+
+                      *Estimated for subjects holding their arm in the standard anatomical position (adducted)
+
+
+
+trunk length is defined as the distance between the two end-          longitudinal axis of either the cervicale or the suprasternale is
+points. Despite their name, the endpoints do not coincide neces-      used as trunk cranial endpoint, rather than MIDS.
+sarily with the most cranial and caudal points of the actual             For allowing readers to select their preferred reference points.
+trunk, and do not Iay necessarily on the segmentation planes          the adjustments to the trunk parameters were performed using
+selected by Zatsiorsky’s group for defining the boundaries be-        three different couples of reference points: cervicale p&&ion
+tween trunk and other segments (see Fig. 1). Zatsiorsky’s group       and MIDH, suprasternale projection and MIDB, and MIDS
+used the intersection of the frontal projections of the hip seg-      and MIDH (see Table 4). The adjustments for the upper and
+mentation planes (HSP intersection) as the caudal endpoint of         lower parts of the trunk followed the same rationale (see Table
+the trunk (Zatsiorsky, personal communication, 1992). Unfortu-        4). The parameters for the middle part of the trunk did not
+nately, the HSP intersection cannot be easily located on a sub-       require adjustments.
+ject (see definition of HSPs); it is a purely theoretical point,
+which does not coincide with any physical landmarks. In the           Combining     anthropometric    data fkm     differrent   .s~urct~~
+author’s opinion, the mid-hip (MIDH), a point midway between
+the hip joint centers (HJCs), is the most convenient choice for          Besides the segment lengths and the joint center positions
+defining the trunk caudal endpoint. In fact, it can be easily         reported in Tables I and 2, other anthropometric data were
+computed from the positions of the HJCs, the only points of the       needed for the adjustments to the inertial parameters of trunk
+trunk that can be used as proximal reference points of the thighs     and thigh.
+as well (de Leva, 1996).                                                 The subjects analyzed by Zatsiorsky et al. were ethnically
+   Similarly, the mid-shoulder (MIDS), a point midway between         Russian. No data were found in the literature concerning the
+the shoulder joint centers (SJCs), would be the most convenient       specific anthropometric characteristics of the Russian popula-
+choice for defining the trunk cranial endpoint, unless the SJCs       tion, mainly composed of Caucasian (white) individuals. How-
+were free to change their position relative to the chest, to          ever, the anthropometric parameters relative to several other
+a remarkable extent. Typically, the trunk CM can be located           Caucasian ethnic groups were available in a comprehensive
+with higher accuracy if the normal projection on the trunk            reference publication edited by a staff of the Webb Associates
+1226                                                                Technical Note
+
+(1978) summarizing the results of 61 surveys performed                          following equation:
+throughout the world. The Caucasian samples for which at least
+the mean stature and trochanteric height were reported in the                                                 s = 7&l,.                        (3)
+Webb Associates’ book were selected (the two parameters were                    where r, and r, are trunk lengths defined and computed as
+ needed for normalizing the data). Among them, nine male sam-                   follows:
+ples (98% white U.S. Air Force personnel, Greek and Italian                        (a) For both males and females. the mean trunk length
+military, French Army, German Air Force, British and New                        & could be easily determined by summing the mean lengths of
+Zealand Royal Air Force, Czechoslovakian lumbermen,                             the three parts of the trunk, obtained from Table 1. It was
+Swedish industrial workers) and four female samples (100%                       therefore defined as the distance between the cervicale (cranial
+white U.S.A. citizens, 100% white U.S. Air Force personnel,
+ British and Swedish citizens) were selected. The mean ages                     endpoint of the upper part of the trunk) and the HSP intersec-
+                                                                                tion (caudal endpoint of the lower part).
+ ranged from 21 to 36yr for the female samples, and from 22 to                     (b) The mean trunk length i, was computed for the female
+ 33 yr for six of the male samples (they were not reported for the              and male subjects by adding the percent distance between cer-
+German, Czechoslovakian, and Swedish samples). The sample
+ sizes ranged from 87 to 10042 subjects.                                        vicale and iliospinale (6,) to the percent distance between ilios-
+                                                                                pinale and HSP intersection (dz). In turn, J, was equal to the
+    The anthropometric parameters needed for the adjustments                    difference between the trochanterion-cervicale      and trochan-
+were the mean stature, the mean cervicale, acromion, supraster-                 terion-iliospinale   normalized distances reported in Table 3;
+nale, iliospinale, and trochanterion heights, and the mean bispi-
+nous breadth (BB). Except for stature and trochanterion height,                 & was calculated as follows, according to the definition of the
+none of these parameters was measured for all of the selected                   HSP intersection:
+male or female samples. Indeed, the BB was not reported in any                                            J2 = r;i(2 tan 37 ),                 (4)
+of the surveys of male populations summarized in the Webb
+Associates’ book; it was found in a report by Clauser et al.                    where 6 is the percent bispinous breadth reported in Table 3.
+(1969), based on the analysis of 13 male cadavers (mean age:                    The computed values of (I1 were included in Table 3.
+49 yr).                                                                            The scaling coefficients computed with equation (3) were
+   The positions of the trunk landmarks (cervicale, acromion,                   s = 690.1/79.95% = 863.2 mm for females and s = 709.31
+suprasternale, iliospinale, and trochanterion) were originally                  81.57% = 869.6 mm for males. The scaled distances between
+reported as heights relative to the floor for standing subjects.                trunk landmarks were reported in Table 3.
+For each sample, the longitudinal positions of the landmarks
+relative to the trochanterion were obtained by subtracting the                  Adjustments    to the CM percentuyes
+trochanterion height from the landmark heights. The positions
+relative to trochanterion were then normalized, to ensure com-                     The main adjustments to the segment CM percentages
+parability between the different sources, by expressing them as                 for males were performed as graphically shown in Fig. 1.
+percentages of the respective trochanterion-vertex longitudinal                 Some calculations were too complex to be described in detail
+distance. The latter distance was obtained by subtracting tro-                  in Fig. I, and will be explained in the ensuing paragraphs.
+chanteric height from stature. The BB, which was the only                       Identical procedures were used also to adjust the CM percent-
+considered transverse dimension, was normalized with the same                   ages for females. With similar methods, secondary adjustments
+method. The distances between trochanterion and cervicale or                    were performed for the whole trunk, forearm, hand, and
+suprasternale, theoretically best suited to be used as yardsticks               calf, using alternative sets of reference points. The calculations
+for normalizing trunk data, were not considered due to lack of                  shown in Fig. 1 were similar to those performed by
+data. For the same reason, it was not possible to use a transverse              Hinrichs (1990) for adjusting the Clauser et al. (1969) percent-
+dimension for normalizing the BB.                                               ages. The results for both females and males were reported in
+   Eventually, the normalized values available for each distance                Table 4.
+(landmark positions and BB) were averaged, separately for fe-                      Head. For estimating the longitudinal          position of the
+males and males. The results were reported in Table 3.                          gonion, used as caudal endpoint for the head, the ratio between
+                                                                                the gonion-cervicale and the vertex-cervicale longitudinal dis-
+Scaling   the anthropometric   data from   the literature                       tances was needed. It was obtained. separately for females and
+                                                                                males, from the anthropometric data of Gordon et aI. (1989)
+   The mean normalized distances reported in Table 3 were                       collected on two mixed-race samples of US. Army personnel,
+multiplied by a scaling coefficient for estimating their absolute               composed of 2208 females (51.6% white) and 1774 males (66.1%
+value for the Zatsiorsky et al. subjects. The scaling coefficient               white). The computed ratios were 0.1784 for females, and 0.1629
+was determined, separately for males and females, using the                     for males.
+
+
+               Table 3. Means and scaled means of some normalized distances between trunk landmarks. The normalized
+               values were calculated using data from different anthropometric surveys of Caucasian populations. The
+               scaling coefficients for females and males were proportional respectively to the mean trunk lengths of the
+                     Zatsiorsky et nl. female and male samples (N = number of surveys, SD. = standard deviation)
+
+                                                            Means for females                            Means for males
+
+                                                 Normalized                     Scaled             Normalized                Scaled
+               Distance                       (% of troth.-vertex)              (mm)            (% of troth.-vertex)         (mm)
+               Troch.-cervicale*           71.55 (N = 3, S.D. = 0.3)            617.6         69.75 (N = 7, S.D. = 0.9)          606.5
+               Troth.-acromion*            61.91 (N = 2, S.D. = 0.0)            534.4         63.62 (A’ = 8, SD. = 2.5)          553.2
+               Troth.-suprasternale*       61.64 (N = 2, S.D. = OS)             532.1         61.53 (N = 9, SD. = 0.6)           535.1
+               Troth.-iliospinale*         11.39 (N = 1)                         98.3          7.69 (N = 2, S.D. = 0.6)           66.9
+               Bispinous breadth           29.83 (N = 1)                        257.5         29.40 (A’ = 1)                     255.7
+               Iliospinale-HSP int.*       19.79t                               170.8         19.517                             169.7
+
+                  *Projection on the trunk longitudinal axis.
+                  tDetermined by dividing the normalized bispinous breadth by 2tan37 ? (see text).
+                                                       Technical Note
+
+
+
+
+                                                                                                                    42.28’&
+
+
+
+
+THICJH                                   45.4990 (z)
+                                          236.6 mm
+
+
+
+
+SHANK
+                x
+           393.4 mm crl)
+                                    CM   1
+                                         40.47% @}
+                                           159.2 mm
+
+
+
+
+         Fig. 1. A graphic description of the main adjustments to the relative CM positions for males. The adjusted
+                                                                                                                     44.59%
+
+                                                                                                                     55.41%
+
+
+
+
+         distances are shown on the right of the shaded area. For all segments, except trunk and upper arm (see text).
+         tbe shaded area indicates the longitudinal distances between original (OR its left) and new (on its right)
+         reference points. All percent values are relative to the segment lengths indicated on their left. i* = see text:
+         C = Clauser et al., 1969; D = de Leva, 1995; G = Gordon et ai., 1989: TI = Table i; T3 = Table .1-
+                                                 Z = Zatsiorsky et ni.. 199&i).
+Table 4. Adjusted parameters for females (F; body mass = 61.9 kg, stature = 173.5 m) and males (M; 73.0 kg, 1.741 m). Segment masses are relative to body mass; segment CM positions are
+referenced either to proximal or cranial endpoints (origin). Both segment CM positions and radii of gyration (r) are relative to the respective segment lengths. A set of easy-to-use endpoints is
+considered in the first part of the table; for some segments, alternative endpoints are considered in the second part (UPT, MPT, and LPT are the Upper, Middle, and Lower Parts of Trunk)
+
+                                                 Longitudinal                                          Longitudinal
+                                                    length                       Mass*                  CM position             Sagittal r            Transverse r            Longitudinal r
+            Endpoints                                (mm)                         w-1                       (%I                   (%I                     W)                        (%I
+Segment     Origin          Other                F            M           F§             WI            F            M       F                M       F           M            F            M
+
+Head      VERTt            MIDGt               200.2        203.3        6.68             6.94        58.94      59.76     33.0          36.2       35.9        37.6         31.8        31.2
+Trunk     SUPRt            MIDH$               529.3        531.9       42.57            43.46        41.51      44.86     35.7          37.2       33.9        34.7         17.1        19.1
+UPT       SUPRt            XYPHt               142.5        170.7       15.45            15.96        20.77      29.99     74.6          71.6       50.2        45.4         71.8        65.9
+MPT*      XYPHt            OMPHt               205.3        215.5       14.65            16.33        45.12      45.02     43.3          48.2       35.4        38.3         41.5        46.8
+LPT       OMPHt            MIDHf               181.5        145.7       12.47            11.17        49.20      61.15     43.3          61.5       40.2        55.1         44.4        58.7
+Upper arm SK*              E-G                 275.1        281.7        2.55             2.71        57.54      57.72     27.8          28.5       26.0        26.9         14.8        15.8
+Forearm   ETC$             WJCS                264.3        268.9        1.38             1.62        45.59      45.74     26.1          27.6       25.7        26.5          9.4        12.1
+Hand      WJCS             MET3t                78.0         86.2        0.56             0.61        74.74      79.00     53.1          62.8       45.4        51.3         33.5        40.1
+Thigh     HJCf             KJCS                368.5        422.2       14.78            14.16        36.12      40.95     36.9          32.9       36.4        32.9         16.2        14.9
+Shank     KJCS             LMALt               432.3        434.0        4.81             4.33        44.16      44.59     27.1          25.5       26.7        24.9          9.3        10.3
+Foot*     HEEL?            TTIPT               228.3        258.1        1.29             1.37        40.14      44.15     29.9          25.7       27.9        24.5         13.9        12.4
+Using alternative endpoints:
+Head*        VERTt           CERVt             243.7        242.9        6.68             6.94        48.41      50.02     27.1          30.3       29.5        31.5         26.1        26.1
+Trunk        CERVt           MIDHS             614.8        603.3       42.57            43.46        49.64      51.38     30.7          32.8       29.2        30.6         14.7        16.9
+Trunk        MIDSS           MIDHI             497.9        515.5       42.51            43.46        37.82      43.10     37.9          38.4       36.1        35.8         18.2        19.7
+UPT*         CERVt           XYPHt             228.0        242.1       15.45            15.96        50.50      50.66     46.6          50.5       31.4        32.0         44.9        46.5
+Forearm      EJCS            STYLt             262.4        266.9        1.38             1.62        45.92      46.08     26.3          27.8       25.9        26.7          9.5        12.2
+Hand         WJCS            DAC3$             170.1        187.9        0.56             0.61        34.27      36.24     24.4          28.8       20.8        23.5         15.4        18.4
+Hand*        STYLt           DAC3$             172.0        189.9        0.56             0.61        35.02      36.91     24.1          28.5       20.6        23.3         15.2        18.2
+Hand         STYLt           MET3t              79.9         88.2        0.56             0.6 1       75.34      79.48     51.9          61.4       44.3        50.2         32.7        39.2
+Shank        KJCS            AJC$              438.6        440.3        4.8 1            4.33        43.52      43.95     26.7          25.1       26.3        24.6          9.2        10.2
+Shank        KJCS            SPHYt             426.0        427.7        4.81             4.33        44.81      45.24     27.5          25.8       27.1        25.3          9.4        10.5
+                                                                                                  -                               -
+  * Not adjusted values.
+  t Normal projection on the segment longitudinal axis.
+  $ Assumed to lay on the segment longitudinal axis.
+  0 Zatsiorsky et al. (1990a).
+  7 Zatsiorsky et al. (1990b, 1993).
+                                                              Technical Note                                                          I229
+
+
+    Thigh. The thigh length was defined by Zatsiorsky et al. as          elsewhere only for males (Zatsiorsky et al., 1990h). However,
+the longitudinal distance between iliospinale and tibiale. How-          researchers frequently prefer to model the trunk as a single
+ever, for locating the hip and knee joint centers (HJC and KJC),         rigid segment, neglecting the errors caused by trunk flexion
+the longitudinal distance between trochanterion and tibiale was          (de Leva, 1993). The reason is that the iandmaks defining
+needed (see Table 2). For both males and females, the latter             the ‘joints’ between the trunk subsegments are difficult to
+distance was simply obtained by subtracting from the ilio-               locate. Thus, it was important to include in this paper
+spinale--tibiale distance (Table 1) the scaled trochanterion-            the parameters for the whole trunk. both for males and
+iliospinale distance reported in Table 3.                                females.
+    Since the HJC is slightly proximal to the trochanterion                 For the female subjects, the mean longitudinal distance of ihe
+(de Leva, 1996), the longitudinal distance between iliospinale           trunk CM from the cervicale was obtained as follows
+and HJC (see Fig. 1) was computed, for both males and females,
+by subtracting the HJC-trochanterion             distance (Table 2)
+from the scaled trochanterion--iliospinale      distance reported in
+Table 3.
+    Lowrr part oftrunk.    For both males and females, the distance      where r&. fi,, ti,, are, respectively, the mean percent masses of
+ between HSP intersection and MIDH, needed for adjusting the             the unner. middle. and lower subsegments of the trunk. reoorted
+lower trunk CM percentage (Fig. i), was obtained by subtract-            by Za&iomky et b. (199Oa), and jccML,d&, &, are ihe’ mean
+ing the iliospinale-HJC distance (computed as explained above)           longitudinal distances of the CMs of the three subseaments from
+ from the scaled iliospinale-HSP intersection distance reported          thecervicale. In turn,
+III Table 3.
+     Upper ~lnn. The upper arm length was defined by Zatsiorsky
+PI ul. as the longitudinal distance between Acromion and
+ radiaie. However. that distance was measured with the arm
+ abducted by 90’ relative to the longitudinal axis of the
+ trunk (Zatsiorsky. personal communication,               1993). That
+ position was probably required to clearly distinguish the               where &,, r,, &, are the mean subsegment lengths from Table 1,
+ upper arm mass from the trunk mass during the gamma-ray                 and pci~~,,,F,x,,, pcCM,are the mean ratios between subsegment
+ scanning. With the abducted arm the acromion-radiale distance           CM longitudinal positions and subsegment lengths, reported by
+ is markedly shorter than in the standard anatomical position            Zatsiorsky er al. (1990a). The subsegment CM longitudinal posl-
+ (adducted arm). In fact. the acromion is located on the                 tions were referenced to the respective subsegment cranial land-
+ scapula. distant from the SJC; thus, the radiale, located               marks (cervicale, xyphion, and omphalion).
+ on the elbow, markedly changes its position relative to the                The value computed with equation (5) for the female subjects
+ acromion when the arm rotates about the SJC, relative to the            was &-, = 305.2 mm, which corresponds to 44.23”~~~of the re-
+ scapula.                                                                spective total trunk length (690.1 mm, Table I t.
+     Using the Chandler rl nl. (1975) data, the standard ac-                Similar calculations, performed using the parameters reported
+ romion--radiale distance, measured with adducted arm, was               for males (Zatsiorsky and Seluyanov. 1983: Zatsiorsky YI nl..
+ found to be highly correlated (r > 0.8) to the iliospinale-tibiale      1990b, 1993), gave as the final result a trunk CM percentage of
+ and radialestylion distances. The ratios between the standard           44.13%, very close to the value of 43.70% reported by Zat-
+ acromion---radiale and the latter two distances were computed           siorsky rf nl. (1990b). The absolute distance between cervrcale
+ using anthropometric data from the same surveys that were               and trunk CM reported in Fig. 1 is the product of the latter
+ selected for estimating the trunk landmark positions (Table 3).         percentage by the total trunk length reported in Table 1 ~4170”~;.
+ The mean ratios between acromion-radiale             and iliospinale-   of 709.3 = 310.0mm).
+ tibialc were 0.6401 for females and 0.6551 for males. The mean
+ ratios between acromion- radiale and radiale-stylion             were   Adjusting   the radii   qf yq~rariort
+ 1.3374 for females and 1.2841 for males. For both females and
+ males, these ratios were multiplied, respectively, by the ilio-            Zatsiorsky et al. (1990a) reported the percent ratios between
+ spinale--tibiaie and radiale stylion distances reported in Table 1.     segment radii of gyration and segment lengths (relative radii of
+ Thus. two estimates of the standard acromion-radiale distances          gyration), for both males and females. These parameters were
+                                                                         adjusted by multiplying them by the ratios between the respect-
+ were obtained, for both the Zatsiorsky et aE. female and male
+ subjects. The respective means were 324.1 mm for females,               ive original (Table 1) and adjusted (Table 4) segment lengths.
+                                                                         The results are listed in Table 4.
+ and 331.8 mm for males {Fig. 1). Notice that both these
+ estimated distances were about 90 mm longer than the re-                   Since the relative radii of gyration of the whole trunk fol
+ spcctive acromion- radiale distances measured by Zatsiorky’s            females were not reported by Zatsiorsky et al. (199Oa), it was
+ group (Table I).                                                        necessary to compute their adjusted values (Table 4) from the
+     Nr&. The hand length was defined by Zatsiorsky et al. as the        adjusted parameters of the three trunk subsegments rTable 4).
+ longitudinal distance between stylion and 3rd dactylion. How-           using the Parallel Axes Theorem.
+ ever, for locating the wrist joint center, the longitudinal distance       Assuming that a subject’s segment radii of gyration arc
+ between stylion and 3rd metacarpale was needed (see Table 2).           proportional to the respective segment lengths, the relative seg-
+ For both males and females, this distance was assumed to be             ment masses and radii of gyration reported in Table 4 can be
+ equal IO 46.467’0 of the respective hand length, reported in Table      used to estimate the subject’s segment moments of inertia. The
+  1. This percentage was obtained from the anthropometric data           moment of inertia of a given segment about a given principal
+ of Clauser et NI. (19751.                                               axis is
+     The wl~k     trunk und its parts. Most of the longitudinal di-                                   1 = (.M~rn).(l.fy.
+ mensions needed for adjusting the CM percentages of the
+ whole trunk and of its upper part were either obtained from             where M is the body mass of the considered subject, ti IS the
+ Table 1. or determined by simple subtraction, using the scaled          mean relative mass of the segment (Table 4). I is the segment
+ values reported in Table 3. A more complex procedure was                length, which can be measured from a filmed or videotaped
+ required to compute the CM percentage for the whole trunk of            performance, and r is the mean relative radius of gyraticln of the
+ females.                                                                segment about the considered axis (Table 4).
+     Zatsiorskq (‘r al. (1990a) reported the inertial parameters
+ of the upper. middle. and lower parts of the trunk, for both            Acknowledgement-l     wish to thank Dr Jeslis Dapena for his
+ the male and female subjects; they did not report the parameters        constant support and several valuable suggestions. based on
+ of the whole trunk. The latter parameters were reported                 a detailed review of the procedures.
+1230                                                        Technical Note
+
+                          REFERENCES                                  Webb Associates’ Staff (1978) Anthropometric source book,
+                                                                        Vol. II. A handbook of anthropometric data (NASA RP-
+Chandler, R. F., Clauser, C. E., McConville, J. T.: Reynolds, H.        1024). National Aeronautics and Space Administration, Texas
+  M. and Young, J. W. (1975) Investigation of inertial properties       (NTIS No. N79-13711).
+  of the human body (AMRL TR 74-137). Wright-Patterson Air            Zatsiorsky V. M., Raitsin, L. M., Seluyanov, V. N., Aruin, A. S.
+  Force Base, Ohio (NTIS No. AD-A016 485).                              and Prilutzky, B. J. (1993) Biomechanical characteristics of
+Clauser, C. E., McConville, J. T. and Young J. W. (1969) Weight,        the human body. In Biomechanics     and Performance       in Sporr
+  volume and center of mass of segments of the human body               (Edited by Baumann, W.), pp. 71-83. Bundeninstitut fur
+  (AMRL TR 69-70). Wright-Patterson Air Force Base, Ohio                Sportwissenschaft, Germany.
+  (NTIS No. AD-710 622).                                              Zatsiorsky, V. and Seluyanov, V. (19833 The mass and inertia
+de Leva, P. (1996) Joint center longitudinal positions computed         characteristics of the main segments of the human body. In
+  from a selected subset of Chandler’s data. J. Biomechanics 29.        Biomechanics    VIII-B (Edited by Matsui, H. and Kobayashi,
+de Leva, P. (1993) Validity and accuracy of four methods for            K.), pp. 1152-l 159. Human Kinetic, Illinois.
+  locating the center of mass of young male and female athletes. In   Zatsiorsky, V. M., Seluyanov, V. N. and Chugunova, L. G.
+  ~~rer~afjo~a~   Society of Biu~c~nics         XIVth  Congrew-         (1990a) Methods of determining mass-inertial characteristics
+  Abstracts (Edited by Bouisset, S., Metral, S. and Monod, H.), pp.     of human body segments. In Contemporary             Problems      of
+  318-319. Universite Paris-Sud, France.                                Biomechanics (Edited by Chemyi G. G. and Regirer, S. A.),
+Gordon, C. C., Churchill, T., Clauser, C. E., Bradtmiller, B.,          pp. 272-291. CRC Press, Massachusetts.
+  McConville, J. T., Tebbetts, I. and Walker, R. A. (1989) 1988       Zatsiorsky, V., Seluyanov, V. and Chugunova, L. (1990b) In vivo
+  anthropometric survey of U.S. Army personnel: summary statis-         body segment inertial parameters determination using
+  tics interim report (NATICK/TR-89/027). U.S. Army Natick RD           a gamma-scanner method. In Biomechanics       ofHuman       Moue-
+  & E Center, Massachusetts.                                            ment:   Applications   in Rehabilitation,   Sports   and Ergonomics
+Hinrichs, R. N. (1990) Adjustments to the segment center of mass        (Edited by Berme, N. and Cappozzo, A.), pp. 186-202. Bertec,
+  proportions of Clauser et izl.(1969). J. B~o~~h~s 23,949951.          Ohio.
+

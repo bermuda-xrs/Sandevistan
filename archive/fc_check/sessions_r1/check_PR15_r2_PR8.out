@@ -1,0 +1,96 @@
+== A. Code identity (comments/docstrings only?)
+  src/emg_onset_lead/sources.py: AST(no docstrings) afafe8b == 8210348: False
+  scripts/row12_power_sim.py: AST(no docstrings) afafe8b == 8210348: True
+  tests/test_row12_power_sim_seeds.py: AST(no docstrings) afafe8b == 8210348: True
+  scripts/synthetic_source_spread.py: parts 1-4 functions unchanged: True
+
+== B. Pre-#7 outputs do not reproduce (README note)
+  FC generator, old seeding, seed 0 true-lead subject-mean SD (16x3x10): 9.40 ms
+  FC generator, new seeding, seed 0 true-lead subject-mean SD (16x3x10): 8.76 ms
+  SyntheticSource seed 0, trials identical before/after #7 (of 480): {'lead': 0, 'emg': 0, 'ang': 0, 'gain': 0}
+  MinJerkSource seed 0, trials identical before/after #7 (of 480): {'lead': 0, 'emg': 0, 'ang': 0, 'gain': 0}
+  repo seed 0 SD, 504c035 vs 8210348: 9.40 -> 8.76
+
+== C. Bias 3.9 vs 4.00 (README new paragraph)
+  8x3x5 trials are the same values inside 16x3x10: True; n 720 / 2160
+  8x3x5 mean -3.996 [-4.258, -3.734]; other -3.903 [-4.043, -3.763]; 16x3x10 planned -3.927 [-4.000, -3.854]
+  paired diff -0.092 [-0.469, +0.284], p = 0.556 (t, 5 df); Wilcoxon p = 1.000
+  difference detectable with 80% power at 6 seeds: 0.515 ms (seed SD of diff 0.359)
+  width of the difference CI: 0.754 ms; contains 0.07 (= 3.996-3.927 gap, rounded): True
+  missed trials (NaN lead) over seeds 0-5, 16x3x10: 1; detected among the other 2160: 2159
+  missed: seed 1, ids ('S11', 'S11-D3', 'T02') (index s10 ss2 t1), in 8x3x5: False; detected trials of its subject: 29/30
+  16x3x10 bias over seeds, as excluded (mean of session means): -3.9271 ms
+  16x3x10 bias over seeds, whole session left out: -3.9184 ms
+  16x3x10 bias over seeds, whole subject left out: -3.9233 ms
+  16x3x10 bias over seeds, subject mean = plain mean of 29 trials: -3.9265 ms
+  detector re-run on it (repo code, default params, 50 ms chunks): {'ids': ['S11', 'S11-D3', 'T02'], 'emg_rest': False, 'emg_onset': None, 'imu_rest': True, 'imu_onset': 1.8463364921266163, 'true_lead': 69.44576360168757}
+  bias_guard_band.components missed per seed 0-5: [0, 1, 0, 0, 0, 0]
+
+== D. Padding counts 32-bit words (README/docs/docstrings)
+  [2**40,1,2] fills the pool: [2**40,1,2]==[2**40,1,2,0]: False; [2**40,1]==[2**40,1,0]: True; [5,3]==[5,3,0]: True
+
+== E. S6 REPORT_v2 rev 3 numbers (pint, own closed forms)
+   9.8 Hz: post-window 42.71 ms; total TW/2+post 92.71 ms; vs 68.67 +24.04
+   3.9 Hz: post-window 96.74 ms; total TW/2+post 146.74 ms; vs 68.67 +78.07
+   9.6 Hz: post-window 43.46 ms; total TW/2+post 93.46 ms; vs 68.67 +24.79
+   3.7 Hz: post-window 101.59 ms; total TW/2+post 151.59 ms; vs 68.67 +82.92
+    30 Hz: post-window 18.67 ms; total TW/2+post 68.67 ms; vs 68.67 -0.00
+    30 Hz: t50 no AAF 62.30 ms; with AAF (0.832 ms) 63.13 ms
+   9.8 Hz: t50 no AAF 72.96 ms; with AAF (0.832 ms) 73.79 ms
+   3.9 Hz: t50 no AAF 92.83 ms; with AAF (0.832 ms) 93.66 ms
+  EMG->command: 50% 57.00 ms, 90% 97.00 ms, margin to 100 3.00
+  FW2008 Table I overlap/no vote, Ta 100, tau 7, Tnew 0: best 57.00 avg 57.00 worst 57.00
+  FW2008 Table I overlap/no vote, Ta 100, tau 7, Tnew 5: best 57.00 avg 59.50 worst 62.00
+  FW2008 Table I overlap/no vote, Ta 100, tau 7, Tnew 10: best 57.00 avg 62.00 worst 67.00
+
+== F. Test-file constants (theory and tolerances), own arithmetic
+  old-seeding theory 10.5515 ms; design 8.9069 ms
+  4 SE of subject SD (n=1024, normal): 0.707
+  4 SE of session SD (n=3072, normal): 0.306
+  4 SE of trial SD (n=30720, normal): 0.161
+  4 SE of subject-mean SD (n=1024, normal): 0.788
+  4 SE of a correlation at n=1024: 0.1250
+  4 SE of SD, U(0,1): gain n=768 0.0186; onset n=7680 0.0059
+  repeat test: 69376 normal values, 2112 uniform; P(false repeat) normal 6.79e-04, uniform 2.23e-06
+  count test, 16x3x10 SHORT (2+2 samples): want = 2992
+
+== G. Cross-seed reuse vs the 12 STREAM_SEEDS: exact subject-root collisions (own SeedSequence keys)
+  STREAM_SEEDS at head == FC list: True; n = 12
+  correct tree: subject roots shared between two STREAM_SEEDS: 0; with the r1 9 seeds: 0
+  N1/M19 stride 8: subject roots shared between two STREAM_SEEDS: 24; with the r1 9 seeds: 0
+  N2/M20 stride 64: subject roots shared between two STREAM_SEEDS: 15; with the r1 9 seeds: 0
+  N8/M21 mod 1e6: subject roots shared between two STREAM_SEEDS: 16; with the r1 9 seeds: 0
+  M3/F3 stride 1: subject roots shared between two STREAM_SEEDS: 102; with the r1 9 seeds: 87
+  N7 mod 2**31: subject roots shared between two STREAM_SEEDS: 48; with the r1 9 seeds: 48
+  probe stride 16: subject roots shared between two STREAM_SEEDS: 12; with the r1 9 seeds: 0
+  probe stride 100: subject roots shared between two STREAM_SEEDS: 0; with the r1 9 seeds: 0
+  probe mod 1e7: subject roots shared between two STREAM_SEEDS: 0; with the r1 9 seeds: 0
+  probe mod 1e5: subject roots shared between two STREAM_SEEDS: 16; with the r1 9 seeds: 0
+  probe mod 1000: subject roots shared between two STREAM_SEEDS: 16; with the r1 9 seeds: 0
+  strides 1..1000 that put two STREAM_SEEDS on a shared subject root: 22 / 1000; first 30 [1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 16, 19, 21, 28, 31, 32, 56, 57, 61, 62, 63, 64]
+  missed strides among 1..100: [10, 11, 12, 13, 15, 17, 18, 20, 22, 23, 24, 25, 26, 27, 29, 30, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 58, 59, 60, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
+  moduli (10^2..10^9, 2^8..2^40 step 4) under which two STREAM_SEEDS coincide: [100, 1000, 10000, 100000, 1000000, 256, 4096, 65536, 1048576, 16777216, 268435456, 4294967296, 68719476736, 1099511627776]
+
+== H. Farrell & Weir 2008 text checks (FC copy) and PDF identity
+  'state-select controllers without proportional control': FOUND
+  'intended change in class': FOUND
+  'less than 100 ms': FOUND
+  'worst-case controller delay below': FOUND
+  'majority of the analysis window': FOUND
+  'occurs instantly': FOUND
+  sha256 local PDF: dbf748daedf99782a96b729414fd43e13a51284153b09e54f718fe489410295d
+  md5 local PDF: 6c11255f05b1458964286a8dd9078b4a
+
+== I. Test file 0700330 -> 8210348: what changed besides docstrings
+  top-level names r1 22, r2 22; added []; removed []
+  changed (docstrings stripped): []
+  test functions at head: 6 -> parametrised items: 11
+  files changed r1->r2: ['README.md', 'docs/ba15-testplan.md', 'docs/ba15_numbers.json', 'docs/t10-assist-arrived.md', 'scripts/ba15_numcheck.py', 'scripts/ba15_testplan.template.md', 'scripts/dataset_rates_check.py', 'scripts/t10_protocol.py', 'tests/test_synthetic_source_seeds.py', 'tests/test_t10_guard.py']; any src/: False
+  spread script functions changed r1->r2: []
+
+== J. CI check runs on the head (GitHub API, read-only)
+  test (3.12): completed/success completed 2026-11-26T09:04:54Z annotations 1
+  test (3.11): completed/success completed 2026-11-26T09:04:40Z annotations 1
+  test (3.11): completed/success completed 2026-11-26T09:05:35Z annotations 1
+  test (3.12): completed/success completed 2026-11-26T09:06:42Z annotations 1
+exit 0 elapsed 214 s

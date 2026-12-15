@@ -1,0 +1,16 @@
+k_stab 0.58 k_probe_exact 0.5139945922967692 k_rec 0.51 k_fb 0.36
+need_recalc 4.838036096752376 lever_min_slip 0.9398388300393178 lever_min_clamp 0.7674231589571046
+k_hi {'lever': 1.5862, 'joint_need': 3.05, 'margin_slip': 0.6878, 'pass_slip': True, 'pass_clamp': True, 'arm_deliverable_slip': 8.1655, 'arm_deliverable_clamp': 10.0, 's_min': 0.0846, 's_min_tol': 0.0891, 's_min_over_rail': False}
+nominal {'lever': 1.266, 'joint_need': 3.8215, 'margin_slip': 0.347, 'pass_slip': True, 'pass_clamp': True, 'arm_deliverable_slip': 6.517, 'arm_deliverable_clamp': 7.9812, 's_min': 0.1061, 's_min_tol': 0.1116, 's_min_over_rail': False}
+aligned {'lever': 1.0, 'joint_need': 4.838, 'margin_slip': 0.064, 'pass_slip': True, 'pass_clamp': True, 'arm_deliverable_slip': 5.1477, 'arm_deliverable_clamp': 6.3043, 's_min': 0.1343, 's_min_tol': 0.1413, 's_min_over_rail': False}
+k_lo {'lever': 0.4138, 'joint_need': 11.6925, 'margin_slip': -0.5597, 'pass_slip': False, 'pass_clamp': False, 'arm_deliverable_slip': 2.13, 'arm_deliverable_clamp': 2.6085, 's_min': 0.3245, 's_min_tol': 0.3416, 's_min_over_rail': True}
+kx 0.5402672849281132 0.45609279810099596 0.5139945922967692 0.7025496332921127 0.6161020724212257
+a_cross {'1.00': {'a050': 1.0, 'a045': 0.8181818181818181}, '0.58': {'a050': 1.7241379310344829, 'a045': 1.4106583072100314}, '0.51': {'a050': 1.9607843137254901, 'a045': 1.6042780748663101}, '0.71': {'a050': 1.4084507042253522, 'a045': 1.1523687580025608}}
+clamp_hold {'drop200': 8.671, 't10': 208.368, 'margin': 8.368, 'T0': 6.304, 'Th': 0.297, 'lever': 1.586}
+clamp_relaxed {'drop200': 9.689, 't10': 201.905, 'margin': 1.905, 'T0': 6.304, 'Th': 0.0, 'lever': 1.586}
+op_k1_ahi {'drop200': 7.744, 't10': 218.031, 'margin': 18.031, 'T0': 3.787, 'Th': 4.29, 'lever': 1.586, 'share': 0.583, 'k': 1.0, 'a': 1.4}
+op_krecA_ahi {'drop200': 7.406, 't10': 223.106, 'margin': 23.106, 'T0': 2.909, 'Th': 5.683, 'lever': 1.586, 'share': 0.448, 'k': 0.58, 'a': 1.4}
+op_krec_ahi {'drop200': 7.283, 't10': 225.016, 'margin': 25.016, 'T0': 2.704, 'Th': 6.008, 'lever': 1.586, 'share': 0.417, 'k': 0.51, 'a': 1.4}
+op_krec_a1 {'drop200': 6.794, 't10': 232.855, 'margin': 32.855, 'T0': 2.193, 'Th': 6.819, 'lever': 1.586, 'share': 0.338, 'k': 0.51, 'a': 1.0}
+op_krec_ahi_lever1 {'drop200': 5.001, 't10': 251.785, 'margin': 51.785, 'T0': 4.289, 'Th': 6.008, 'lever': 1.0, 'share': 0.417, 'k': 0.51, 'a': 1.4}
+lever_min_probe {'1.00': 1.2466337438079294, '0.58': 1.0443653549119407, '0.51': 0.9971615301987578} arm_peak_max {'1.00': 6.417333333333334, '0.58': 5.376110375275938, '0.51': 5.133117852975495}

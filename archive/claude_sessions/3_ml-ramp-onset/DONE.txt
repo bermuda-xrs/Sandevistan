@@ -1,0 +1,6 @@
+DONE
+1. VERDICT: KILL (SYNTHETIC, 1000 studies/cell, 16x3x10). False pass at 68.67 ms has a one-sided 95% CP lower bound > 0.05 in 12 of 20 cells.
+2. All 10 exponential cells fail (false pass 0.083-0.145, lead bias +0.70 to +1.39 ms), and so do both smoothstep 10 ms cells (0.069-0.079). Smoothstep 20-80 ms survives (0.026-0.051).
+3. True onset = first crossing of 10% of the plateau, same for both shapes, fixed before gate results. With perfect EMG onsets the same studies give 0.044, so the estimator's bias is the cause; power in killed cells is inflated by it. FC diagnostic: the smoothstep 10 ms kills come from the filter/delay step (band-pass + whitener + delay subtraction); only exponential 80 ms is shown to be shape-driven, 10/40 ms are mixed, 20/30 ms untested for cause.
+4. Audit clean: 0/40000 gate mismatches, bit-identical re-runs, 104 tests passed and 7 xfailed. src/ and protected values unchanged; committed on research/ml-ramp-onset, not pushed.
+5. CAVEAT: Staude 2001 read at abstract level only (both papers); no ramp-profile equation could be verified, so the kill is for this implementation, seed set and grid. The incumbent RampOnset was not re-run under the 10% definition.

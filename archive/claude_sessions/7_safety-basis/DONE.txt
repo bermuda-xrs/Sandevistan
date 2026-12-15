@@ -1,0 +1,6 @@
+DONE
+B-A15 = the B9 human drop model (catch at exactly 200 ms, b_h = 0, hold constant); the 200 ms reaction time = S10/T09 and the 10 deg = S11/B9 (exo/calc_SN5.py:37-39). Sandevistan main 504c035 holds none of these.
+No primary source or readable standard gives 200 ms reaction, 200 ms catch or 10 deg. The ISO 13482 / ISO/TS 15066 / IEC 80601-2-78 clause texts could not be accessed (403 / no preview), so no clause is cited.
+Pruszynski 2009 (J Neurophysiol 102:992): elbow reflexes at 20-105 ms, voluntary EMG at 120-180 ms, so T09's "off before the user reacts" rationale fails (T09 stays a device requirement). Arm reversal at 170-193 ms mean (+-16-22 ms) for attentive young adults, step perturbation, horizontal plane.
+SYNTHETIC model (safety_basis.py, reproduces the RevM/RevS numbers exactly): D-2 rates pass B9 at the literature mean catch times but exceed 10 deg once the catch passes 208.3 ms (D-4 worst corner) / 211.0-214.6 ms (nominal); 2.1-17.0 % of catches would be later (36.8 % if +- is SE). B-A15's 200 ms catch is a central value, not a bound.
+b_h = 0 is conservative; the constant hold is unverified (direction depends on user state); 10 deg is an unsourced design criterion. No limits changed. A bench B-A15 test (unannounced ramp fault, vertical plane, older users) is needed. See REPORT.md and sources_log.md.

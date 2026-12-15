@@ -1,0 +1,34 @@
+current main: 070033072a1a4a5190e4db6ef59f176c75b4b944 (Merge pull request #13 from bermuda-xrs/docs/t10-assist-arrived)
+pr15 82103483384e53a8fbc9af99a4e0659a7b8359a5  pr14 6c7069e2b683b83521ec4427657d0db3350b70b5
+merge-base pr15/main: 070033072a1a4a5190e4db6ef59f176c75b4b944  pr14/main: afafe8b98bb91ad1026715b709e313169a0b2f14
+pr15 pr14: merge pr15 clean
+pr15 pr14: merge pr14 clean
+pr15 pr14 tree: a4acd73806347a577b85090bec3ffece556af03a
+pr14 pr15: merge pr14 clean
+pr14 pr15: merge pr15 clean
+pr14 pr15 tree: a4acd73806347a577b85090bec3ffece556af03a
+trees identical: yes
+merge-tree #15 alone on main: clean; #14 alone: clean
+files touched by both (vs main): 
+== wt_head: ruff
+All checks passed!
+== wt_head: pytest (py3.12)
+232 passed, 7 xfailed in 116.98s (0:01:56)
+== merge_pr15_pr14: ruff
+All checks passed!
+== merge_pr15_pr14: pytest (py3.12)
+276 passed, 7 xfailed in 117.57s (0:01:57)
+== merge_pr14_pr15: ruff
+All checks passed!
+== merge_pr14_pr15: pytest (py3.12)
+276 passed, 7 xfailed in 115.94s (0:01:55)
+== wt_head: pytest (python3 Python 3.13.5)
+232 passed, 7 xfailed in 124.98s (0:02:04)
+== ruff format --check on head (changed py files)
+    |
+
+2 files would be reformatted, 2 files already formatted
+== same on main
+    |
+
+2 files would be reformatted, 2 files already formatted

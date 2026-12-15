@@ -1,0 +1,27 @@
+CI runs on 5faa14c47ca641adda19862cf9bba0a27bec34f9
+Times converted from UTC to Asia/Seoul (KST, UTC+9).
+
+Run 44911159733  event=pull_request  conclusion=success
+  url: https://github.com/bermuda-xrs/Sandevistan/actions/runs/44911159733
+  created 2026-11-21 22:54:10 KST  updated 2026-11-21 22:56:47 KST
+  test (3.12) job 136867074104 success  2026-11-21 22:54:13 KST – 2026-11-21 22:56:12 KST
+    ruff check .: All checks passed!
+    pytest -q: 94 passed, 7 xfailed in 103.41s (0:01:43)
+  test (3.11) job 136867074317 success  2026-11-21 22:54:13 KST – 2026-11-21 22:56:46 KST
+    ruff check .: All checks passed!
+    pytest -q: 94 passed, 7 xfailed in 135.91s (0:02:15)
+
+Run 44911154633  event=push  conclusion=success
+  url: https://github.com/bermuda-xrs/Sandevistan/actions/runs/44911154633
+  created 2026-11-21 22:54:05 KST  updated 2026-11-21 22:56:39 KST
+  test (3.12) job 136867057905 success  2026-11-21 22:54:08 KST – 2026-11-21 22:56:39 KST
+    ruff check .: All checks passed!
+    pytest -q: 94 passed, 7 xfailed in 132.50s (0:02:12)
+  test (3.11) job 136867058089 success  2026-11-21 22:54:08 KST – 2026-11-21 22:56:29 KST
+    ruff check .: All checks passed!
+    pytest -q: 94 passed, 7 xfailed in 125.37s (0:02:05)
+
+Local at 5faa14c (Python 3.13, /workspace/fc_check/pr5/venv):
+  ruff 0.17.6: All checks passed!
+  pytest -q: 94 passed, 7 xfailed in 79.89s (0:01:19)
+  (r3 at 014a70c was 94 passed, 7 xfailed in 73 s on Py 3.13)

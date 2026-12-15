@@ -1,0 +1,6 @@
+DONE
+Draft PR #16 https://github.com/bermuda-xrs/Sandevistan/pull/16 (base main, head sim/sd-stress @ 358acf5ef9ae16ac25962d22682c65c4cd7fcfc1, not merged); CI: test (3.11) and test (3.12) success on push and pull_request runs.
+SYNTHETIC: 1000 studies/cell (ids 1000-1999, fixed before the run), configs 12/4/10 and subject SD 8,10,12,14,16 (6/10), rises 10-80 ms, with/without bias, Clopper-Pearson CIs; full results in docs/sd_stress.md and results/tables.md.
+At 12/4/10 the planned 16 subjects give power 0.569/0.418/0.223/0.127/0.010 (10/20/30/40/80 ms rise); 28.8 (27.4-32.1) subjects needed at 10 ms and 43.9 (40.5-49.1) at 20 ms; false pass stays at or below 0.05 at every SD.
+Local tests at the merge commit: ruff clean, 214 passed, 7 xfailed; 8/6/10 here reproduces the row-12 doc (Fisher p >= 0.11).
+Open: raw data made at c818622 before main was merged in (detector diff is validation-only; no re-simulation); Fact Checker review pending; see REPORT.md.

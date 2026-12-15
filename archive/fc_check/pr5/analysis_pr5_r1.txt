@@ -1,0 +1,171 @@
+PR #5 independent recomputation (Fact Checker, round 1)
+HEAD requested: 5faa14c47ca641adda19862cf9bba0a27bec34f9
+repo HEAD: 5faa14c47ca641adda19862cf9bba0a27bec34f9
+base (main): 67c4845f51612306084d1a3c106b04fcc2673730
+
+========================================================================
+1. DIFF SCOPE AND DETECT.PY AST
+========================================================================
+files vs 67c4845:
+  M	PLAN.md
+  M	README.md
+  M	src/emg_onset_lead/detect.py
+files vs 014a70c (same set expected):
+  M	PLAN.md
+  M	README.md
+  M	src/emg_onset_lead/detect.py
+stat vs base: PLAN.md                      |  3 ++-
+ README.md                    | 15 +++++++++++----
+ src/emg_onset_lead/detect.py |  7 ++++---
+ 3 files changed, 17 insertions(+), 8 deletions(-)
+detect.py AST identical (comments stripped by ast.parse): True
+detect.py raw identical: False
+detect.py bytes base=28129 head=28217
+base: short_burst_peak: float = 1.6 present: True
+  src/emg_onset_lead/cli.py 68.67 count=2
+  src/emg_onset_lead/latency.py 68.67 count=2
+head: short_burst_peak: float = 1.6 present: True
+  src/emg_onset_lead/cli.py 68.67 count=2
+  src/emg_onset_lead/latency.py 68.67 count=2
+pr4head: short_burst_peak: float = 1.6 present: True
+  src/emg_onset_lead/cli.py 68.67 count=2
+  src/emg_onset_lead/latency.py 68.67 count=2
+any other file changed vs base: False ''
+
+========================================================================
+2a. +20% NOISE: 31.5/h OF 47/h, ABOUT 67%
+========================================================================
+r3b level 1.2 ( +20% ): T=49.9166666667 h, n_above=1573, above/h=31.512521, k1.5=3121 rate1.5=62.524207, k1.6=2353 rate1.6=47.138564, share_above_at_1.6=0.668508, max_decayed=2.4650934367159443
+  31.5 claim: above/h rounded=31.51  (exact 31.512520868113523)
+  47/h claim: rate1.6 rounded=47     (exact 47.138564273789655)
+  63/h claim: rate1.5 rounded=63     (exact 62.524207011686144)
+  67% claim:  100*share=66.8508%
+r3b level 1.1 ( +10% ): T=99.8333333333 h, n_above=14, above/h=0.140234, k1.5=60 rate1.5=0.601002, k1.6=28 rate1.6=0.280467, share_above_at_1.6=0.500000
+r3b level 1.0 combined: T=499.1667 h, n_above=0, max_decayed=1.7282612409723215
+  factor 1.5: k=8 rate=0.016027/h  (doc 0.016 and 0.008)
+  factor 1.6: k=4 rate=0.008013/h  (doc 0.016 and 0.008)
+r3 level 1.2 ( +20% ): T=49.9166666667 h, n_above=1573, above/h=31.512521, k1.5=3121 rate1.5=62.524207, k1.6=2353 rate1.6=47.138564, share_above_at_1.6=0.668508, max_decayed=2.4650934367159443
+  31.5 claim: above/h rounded=31.51  (exact 31.512520868113523)
+  47/h claim: rate1.6 rounded=47     (exact 47.138564273789655)
+  63/h claim: rate1.5 rounded=63     (exact 62.524207011686144)
+  67% claim:  100*share=66.8508%
+r3 level 1.1 ( +10% ): T=99.8333333333 h, n_above=14, above/h=0.140234, k1.5=60 rate1.5=0.601002, k1.6=28 rate1.6=0.280467, share_above_at_1.6=0.500000
+r3 level 1.0 combined: T=499.1667 h, n_above=0, max_decayed=1.7282612409723215
+  factor 1.5: k=8 rate=0.016027/h  (doc 0.016 and 0.008)
+  factor 1.6: k=4 rate=0.008013/h  (doc 0.016 and 0.008)
+r3 vs r3b identical noise_l100_s1.json: True sha256_r3b=ca30410d6adb47b7
+r3 vs r3b identical noise_l100_s2.json: True sha256_r3b=49edc95ba32ff572
+r3 vs r3b identical noise_l110_s3.json: True sha256_r3b=6ad08a63f63ca106
+r3 vs r3b identical noise_l120_s4.json: True sha256_r3b=945fdefd1772b6b2
+
+========================================================================
+2b. PEAK MINIMUM 2.696x AND 2.3/1.2 AT SNR 3 / 40 ms
+========================================================================
+peaks.json n records=72 forced(fac=0)=24
+rng1, SNR>=5, 40-80 ms, fac=0: n_cells=9
+  LOWEST min=2.69594280762193  rounded 3dp=2.696  (doc 2.696x)
+  cell: snr=5.0 dur=40ms mode=rng1 fac=0.0 det=60 n_peaks=60 min=2.69594280762193 med=4.673503896894442
+  other stream (split) min at SNR>=5: 2.409597 (r3 cited 2.41x)
+SNR3/40ms rng1 fac=0: min=1.171699240762209 rounded1=1.2 (doc 1.2x); med=2.338672933901828 rounded1=2.3 (doc 2.3x); det=58 n_peaks=58
+factor-independence (min/med equal at fac 0, 1.5, 1.6 when n_peaks match):
+  mismatches in full-kept cells: 0
+
+========================================================================
+2c. SEEDS 0-9: 107-121/150; 65% GUARD; 70% PASS; FALSE-FAIL
+========================================================================
+n seed-cells=10 seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+k list=[115, 119, 118, 113, 115, 121, 115, 107, 120, 121]
+min k=107 max k=121  (doc 107-121)
+test seed 9 k=121 (doc 121)
+pooled 1164/1500 = 0.776000
+testgen_all same 40ms/SNR3 ks=[115, 119, 118, 113, 115, 121, 115, 107, 120, 121] identical_to_testgen_r3=True
+bound 65% of 150 = 97.5 so pass requires k >= 98 (k < 98 fails)
+false-fail P(X<98 | n=150, p=0.776000) = 2.126669e-04  (doc ~2.1e-4)
+  scientific 2 dp: 2.13e-04
+  p=0.8000: P(pass)=P(X>=98)=0.999991  P(fail)=8.886004e-06
+  p=0.7760: P(pass)=P(X>=98)=0.999787  P(fail)=2.126669e-04
+  p=0.7760: P(pass)=P(X>=98)=0.999787  P(fail)=2.126669e-04
+  p=0.7000: P(pass)=P(X>=98)=0.907932  P(fail)=9.206850e-02
+  p=0.6500: P(pass)=P(X>=98)=0.503426  P(fail)=4.965742e-01
+  p=0.6000: P(pass)=P(X>=98)=0.104986  P(fail)=8.950136e-01
+  p=0.5500: P(pass)=P(X>=98)=0.006509  P(fail)=9.934912e-01
+  p=0.5000: P(pass)=P(X>=98)=0.000108  P(fail)=9.998925e-01
+doc: '70% still passes ~91%' and 'catches a drop to about 60% or below'
+  at 70%: pass=0.9079 (90.79%)
+  at 65%: pass=0.5034 (bound is near the median)
+  at 60%: pass=0.1050 fail=0.8950
+  at 55%: pass=0.0065 fail=0.9935
+SD below test seed 121: (121-98)/sd_pooled=4.5043  (121-98)/sd_seed=4.7553  (doc ~4.6)
+107/150=0.713333 121/150=0.806667  (PLAN 71-81%)
+
+========================================================================
+2x. OTHER NUMBERS IN CHANGED DOC LINES (re-stated from this recompute + r3 raw)
+========================================================================
+Unchanged-but-adjacent in the edited README/detect hunks: 0.016/h, 0.008/h, ~1.73x,
+246->234 of 300, 499 h, 0.60/h, 0.28/h, 63/h, 47/h, 2.3x, 1.2x, short_burst_peak=1.6
+
+========================================================================
+4. LEFTOVER PHRASE SCAN
+========================================================================
+--- README.md ---
+  no about half
+  no >=2.7x
+  no 53/60
+  no 1.57x
+  no seen once ~10 h
+  HIT 67% @4883: ...0/h at 1.5x -> 0.28/h at 1.6x. At +20%: 63/h -> 47/h. About 67% of the 47/h at 1.6x   (31.5/h) comes from the pre-existing path (envelope st...
+  HIT 31.5 @4910: ...6x. At +20%: 63/h -> 47/h. About 67% of the 47/h at 1.6x   (31.5/h) comes from the pre-existing path (envelope still above threshold at the ...
+  HIT 2.696 @5278: ... lowest peak of a 20 ms-rise isolated burst at SNR >= 5 was 2.696x (SNR 5 / 40 ms). That is the measured minimum of one stream, not a bound....
+  HIT 107-121 @6573: ... or below, not small changes. Measured over test seeds 0-9: 107-121/150 (synthetic).  Results (synthetic only; full table in the PR): on FC'...
+--- PLAN.md ---
+  no about half
+  no >=2.7x
+  no 53/60
+  no 1.57x
+  no seen once ~10 h
+  no 67%
+  no 31.5
+  no 2.696
+  HIT 107-121 @4226: ...s a drop to about 60% or below, not small changes (measured 107-121/150 over seeds 0-9; synthetic). In-family bias (synthetic, `scripts/bias...
+--- detect.py ---
+  no about half
+  no >=2.7x
+  no 53/60
+  no 1.57x
+  no seen once ~10 h
+  no 67%
+  no 31.5
+  HIT 2.696 @3468: ...f 300. The lowest 40-80 ms burst peak at     # SNR >= 5 was 2.696x (one stream: 60 trials, default_rng(1); a measured minimum, not a bound; ...
+  no 107-121
+--- PR4 body ---
+  HIT about half @17171: ...1-14.4). At FC's 40 trials that cell's CI misses +/-6 ms in about half of seeds (FC: 26/50). The mean holds only over many trials. - A burst...
+  no >=2.7x
+  no 53/60
+  no 1.57x
+  HIT seen once ~10 h @17555: ...till above threshold at the commit is kept (unchanged path; seen once in ~10 h of synthetic noise). The EMG onset commits 0.1 s after the ho...
+  HIT seen once ~10 h @17568: ...reshold at the commit is kept (unchanged path; seen once in ~10 h of synthetic noise). The EMG onset commits 0.1 s after the hold. - Rare mi...
+  HIT 67% @2893: ...tor (+10%: 0.60/h -> 0.28/h; +20%: 63/h -> 47/h), and about 67% of the 47/h at 1.6x (31.5/h) comes from the pre-existing above-threshold-at-...
+  HIT 31.5 @2918: .../h; +20%: 63/h -> 47/h), and about 67% of the 47/h at 1.6x (31.5/h) comes from the pre-existing above-threshold-at-commit path, which the fa...
+  HIT 2.696 @3206: ..._rng(1)`): the lowest 20 ms-rise burst peak at SNR >= 5 was 2.696x (SNR 5 / 40 ms; one stream's measured minimum, not a bound). At SNR 3 / 4...
+  HIT 107-121 @6230: ...  At 1.6x over the test's seeds 0-9: 40 ms / SNR 3 detected 107-121/150 (121 on the test seed; 243/300 at 300 trials); every other cell >= 1...
+--- PR5 body ---
+  HIT about half @556: ...outside `short_burst_peak`'s control. The docs used to say "about half". 2. **Burst-peak minimum, not a bound.** The docs used to say short ...
+  HIT >=2.7x @652: ..., not a bound.** The docs used to say short bursts peak at ">= 2.7x at SNR >= 5". They now say this was one stream's measured minimum: 2.696...
+  no 53/60
+  no 1.57x
+  no seen once ~10 h
+  HIT 67% @359: ... noise floor.** At 1.6x the false-onset rate is 47/h. About 67% of that (31.5/h, synthetic) comes from the pre-existing path where the envel...
+  HIT 31.5 @372: ...** At 1.6x the false-onset rate is 47/h. About 67% of that (31.5/h, synthetic) comes from the pre-existing path where the envelope is still ...
+  HIT 2.696 @727: ...>= 5". They now say this was one stream's measured minimum: 2.696x at SNR 5 / 40 ms (60 trials per cell, `default_rng(1)`, synthetic). It is...
+  HIT 107-121 @1033: ...t 60% or below, not small changes. Measured over seeds 0-9: 107-121/150 (synthetic).  Checks: `ruff check .` is clean, and `pytest -q` passe...
+
+========================================================================
+0. MERGE COMMIT 67c4845
+========================================================================
+H=67c4845f51612306084d1a3c106b04fcc2673730
+P=608a151d16776a3c4a7bb52920b2e90f147bd681 014a70c400088817610d20cb9301f6283f32d04e
+subj=Merge pull request #4 from bermuda-xrs/fix/emg-onset-robust
+ci=2026-11-21 22:47:47 +0900
+ai=2026-11-21 22:47:47 +0900
+parent1=608a151d16776a3c4a7bb52920b2e90f147bd681
+parent2=014a70c400088817610d20cb9301f6283f32d04e

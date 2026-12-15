@@ -1,0 +1,21 @@
+k sweep: kappa, share, load | open(depth .2 tau_h): ratio, sd tc0/tc.3, sep miss/FA tc.3 | in-loop sd tc.3 | fixed D=0.46 sd tc.3 | open peak (rule) joint/arm
+ k 0.20 share 0.167 0.5x: ratio 0.989 sd 0.022/0.046 | miss 0.000 FA 0.000 | loop sd 0.054 | fixedD sd 0.038 | probe 0.38, peak 0.767/1.22
+ k 0.20 share 0.167 1x: ratio 0.991 sd 0.021/0.046 | miss 0.000 FA 0.000 | loop sd 0.056 | fixedD sd 0.078 | probe 0.77, peak 1.533/2.43
+ k 0.20 share 0.167 2x: ratio 0.990 sd 0.021/0.044 | miss 0.000 FA 0.000 | loop sd 0.058 | fixedD sd 0.167 | probe 1.53, peak 3.067/4.86
+ k 0.33 share 0.248 0.5x: ratio 0.991 sd 0.021/0.046 | miss 0.000 FA 0.000 | loop sd 0.060 | fixedD sd 0.035 | probe 0.35, peak 0.917/1.45
+ k 0.33 share 0.248 1x: ratio 0.989 sd 0.021/0.047 | miss 0.000 FA 0.000 | loop sd 0.063 | fixedD sd 0.069 | probe 0.69, peak 1.833/2.91
+ k 0.33 share 0.248 2x: ratio 0.990 sd 0.021/0.045 | miss 0.000 FA 0.000 | loop sd 0.059 | fixedD sd 0.151 | probe 1.38, peak 3.666/5.82
+ k 0.50 share 0.333 0.5x: ratio 0.990 sd 0.021/0.046 | miss 0.000 FA 0.000 | loop sd 0.068 | fixedD sd 0.030 | probe 0.31, peak 1.073/1.70
+ k 0.50 share 0.333 1x: ratio 0.989 sd 0.021/0.046 | miss 0.000 FA 0.000 | loop sd 0.069 | fixedD sd 0.063 | probe 0.61, peak 2.147/3.41
+ k 0.50 share 0.333 2x: ratio 0.990 sd 0.020/0.047 | miss 0.000 FA 0.000 | loop sd 0.068 | fixedD sd 0.136 | probe 1.23, peak 4.293/6.81
+ k 0.75 share 0.429 0.5x: ratio 0.990 sd 0.020/0.047 | miss 0.000 FA 0.000 | loop sd 0.081 | fixedD sd 0.025 | probe 0.26, peak 1.249/1.98
+ k 0.75 share 0.429 1x: ratio 0.990 sd 0.021/0.045 | miss 0.000 FA 0.000 | loop sd 0.081 | fixedD sd 0.054 | probe 0.53, peak 2.497/3.96
+ k 0.75 share 0.429 2x: ratio 0.990 sd 0.022/0.046 | miss 0.000 FA 0.000 | loop sd 0.082 | fixedD sd 0.108 | probe 1.05, peak 4.994/7.92 OVER-4.838
+ k 1.00 share 0.500 0.5x: ratio 0.991 sd 0.021/0.047 | miss 0.000 FA 0.000 | loop sd 0.094 | fixedD sd 0.021 | probe 0.23, peak 1.380/2.19
+ k 1.00 share 0.500 1x: ratio 0.990 sd 0.021/0.046 | miss 0.000 FA 0.000 | loop sd 0.093 | fixedD sd 0.044 | probe 0.46, peak 2.760/4.38
+ k 1.00 share 0.500 2x: ratio 0.990 sd 0.021/0.045 | miss 0.000 FA 0.000 | loop sd 0.090 | fixedD sd 0.095 | probe 0.92, peak 5.520/8.76 OVER-4.838 OVER-5.148 OVER-8arm
+Innovator open mode hard-codes assist L/2 (share 0.5) regardless of k; peak at 2x load L_max:  5.776 joint, 9.16 arm
+Intrinsic stiffness (Kurtzer/Pruszynski model 1.0-2.3 N*m/rad at 1-3 N*m) x 2 deg probe motion (Innovator's guess):
+  K 1.0: 0.035 N*m = 8.0% of 0.435 probe -> beta_eff 0.920 -> estimate bias x1.087
+  K 1.7: 0.059 N*m = 13.6% of 0.435 probe -> beta_eff 0.864 -> estimate bias x1.158
+  K 2.3: 0.080 N*m = 18.5% of 0.435 probe -> beta_eff 0.815 -> estimate bias x1.226

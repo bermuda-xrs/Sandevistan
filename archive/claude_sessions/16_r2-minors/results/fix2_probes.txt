@@ -1,0 +1,40 @@
+-- blind span: 40 % at 20 ms + 60 % at X ms (size 2, above the floor)
+  X=580 ms: INVALID t50 20.50 tail/step +0.600
+  X=585 ms: INVALID t50 20.50 tail/step +0.450
+  X=590 ms: INVALID t50 20.50 tail/step +0.300
+  X=592 ms: INVALID t50 20.50 tail/step +0.240
+  X=594 ms: INVALID t50 20.50 tail/step +0.180
+  X=595 ms: PASS t50 20.50 tail/step +0.150
+  X=596 ms: PASS t50 20.50 tail/step +0.120
+  X=597 ms: PASS t50 20.50 tail/step +0.090
+  X=598 ms: PASS t50 20.50 tail/step +0.060
+  X=599 ms: PASS t50 20.50 tail/step +0.030
+-- ramp -D/100 (torque starts D ms before T0): clean t50 after T0 from the ramp itself, status
+  D= 5: offset/step 0.0496 PASS     measured t50 45.50 ms; half of final value reached 45.50 ms after T0
+  D= 8: offset/step 0.0789 PASS     measured t50 42.50 ms; half of final value reached 42.50 ms after T0
+  D= 9: offset/step 0.0886 PASS     measured t50 41.50 ms; half of final value reached 41.50 ms after T0
+  D=10: offset/step 0.0983 PASS     measured t50 40.50 ms; half of final value reached 40.50 ms after T0
+  D=11: offset/step 0.1079 INVALID  measured t50 39.50 ms; half of final value reached 39.50 ms after T0
+  D=12: offset/step 0.1176 INVALID  measured t50 38.50 ms; half of final value reached 38.50 ms after T0
+  D=15: offset/step 0.1463 INVALID  measured t50 35.50 ms; half of final value reached 35.50 ms after T0
+  D=30: offset/step 0.2874 INVALID  measured t50 21.00 ms; half of final value reached 20.50 ms after T0
+-- spike on a rising trace: ramp 40/140 (true t50 110 ms after T0: FAIL), 1 repeat x8 for 1 sample at X ms
+  no spike: FAIL 110.5
+  spike at 60 ms: INVALID t50 60.00
+  spike at 70 ms: INVALID t50 70.00
+  spike at 80 ms: INVALID t50 80.00
+  spike at 85 ms: INVALID t50 85.00
+  spike at 90 ms: PASS t50 90.00
+  spike at 93 ms: PASS t50 93.00
+  spike at 95 ms: PASS t50 95.00
+  spike at 100 ms: PASS t50 100.00
+-- T0 sample glitch: 1.0x / 1.5x the step in 1 of 10 repeats on a valid ramp 20/100
+  amp 0.9 at T0-1: PASS (offset/step -0.000)
+  amp 0.9 at T0+0: PASS (offset/step +0.090)
+  amp 0.9 at T0+1: PASS (offset/step +0.000)
+  amp 1.0 at T0-1: PASS (offset/step -0.000)
+  amp 1.0 at T0+0: PASS (offset/step +0.100)
+  amp 1.0 at T0+1: PASS (offset/step +0.000)
+  amp 1.5 at T0-1: PASS (offset/step -0.000)
+  amp 1.5 at T0+0: INVALID (offset/step +0.150)
+  amp 1.5 at T0+1: PASS (offset/step +0.000)

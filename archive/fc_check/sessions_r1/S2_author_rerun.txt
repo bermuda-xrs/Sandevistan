@@ -1,0 +1,33 @@
+S2 author-script rerun in scratch copy src_S2/author (python3: numpy 2.5.5 / scipy 1.18.1; final_checks with venv-ci-3.12 + repo_31bf3c4/src), 2026-11-22 20:48 KST
+IDENTICAL  rise_real_reps.csv
+IDENTICAL  rise_real_fits.csv
+IDENTICAL  summary_real.md
+IDENTICAL  sens_real.txt
+IDENTICAL  real_psd.txt
+IDENTICAL  final_checks.txt
+IDENTICAL  band_infer.md
+IDENTICAL  summary_calib.md
+IDENTICAL  shape_null.md
+IDENTICAL  calib2/R1.csv
+IDENTICAL  calib2/R10.csv
+IDENTICAL  calib2/R20.csv
+IDENTICAL  calib2/R30.csv
+IDENTICAL  calib2/R40.csv
+IDENTICAL  calib2/R60.csv
+IDENTICAL  calib2/R80.csv
+IDENTICAL  calib2/R120.csv
+IDENTICAL  calib2/R160.csv
+IDENTICAL  calib/exponential_24.336_real.csv (regenerated, seed 2026 recovered by FC)
+IDENTICAL  calib/smoothstep_24.336_real.csv (regenerated, seed 2026 recovered by FC)
+calib2 seed 3001 recovered by FC (not recorded in REPORT). summary_calib.md/shape_null.md recomputed from author calib/*.csv (12 of 14 cells not regenerated).
+pytest 31bf3c4 full:
+== 3.11 31bf3c4
+.............................................xx......................... [ 60%]
+.....x......................................xxxx                         [100%]
+113 passed, 7 xfailed in 92.12s (0:01:32)
+All checks passed!
+== 3.12 31bf3c4
+.............................................xx......................... [ 60%]
+.....x......................................xxxx                         [100%]
+113 passed, 7 xfailed in 84.03s (0:01:24)
+All checks passed!

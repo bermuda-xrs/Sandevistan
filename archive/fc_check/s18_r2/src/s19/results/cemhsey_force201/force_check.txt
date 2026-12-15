@@ -1,0 +1,25 @@
+vs_day1 task rows 170, force-mismatched (>10%) 17
+  S6 day 2 task 1: force ref 0.083 cur 0.099 ratio 1.204 gain_log -0.085
+  S6 day 2 task 2: force ref 0.262 cur 0.300 ratio 1.146 gain_log -0.079
+  S6 day 3 task 1: force ref 0.083 cur 0.097 ratio 1.177 gain_log -0.322
+  S6 day 3 task 2: force ref 0.262 cur 0.291 ratio 1.114 gain_log 0.203
+  S6 day 4 task 1: force ref 0.083 cur 0.103 ratio 1.242 gain_log 0.108
+  S6 day 5 task 1: force ref 0.083 cur 0.106 ratio 1.288 gain_log -0.033
+  S6 day 5 task 2: force ref 0.262 cur 0.296 ratio 1.132 gain_log 0.345
+  S6 day 6 task 1: force ref 0.083 cur 0.101 ratio 1.228 gain_log 0.082
+  S6 day 6 task 2: force ref 0.262 cur 0.292 ratio 1.117 gain_log 0.608
+  S6 day 7 task 1: force ref 0.083 cur 0.103 ratio 1.246 gain_log 0.149
+  S6 day 7 task 2: force ref 0.262 cur 0.300 ratio 1.146 gain_log 0.831
+  S6 day 8 task 1: force ref 0.083 cur 0.114 ratio 1.386 gain_log 0.081
+  S6 day 8 task 2: force ref 0.262 cur 0.293 ratio 1.121 gain_log 0.705
+  S6 day 9 task 1: force ref 0.083 cur 0.099 ratio 1.205 gain_log 0.269
+  S6 day 9 task 2: force ref 0.262 cur 0.291 ratio 1.112 gain_log 0.910
+  S6 day 11 task 1: force ref 0.083 cur 0.106 ratio 1.282 gain_log 0.447
+  S6 day 11 task 2: force ref 0.262 cur 0.290 ratio 1.107 gain_log 1.015
+per-subject medians over task rows (all rows | force-matched rows only):
+  S1: rms_dlog 0.111 | 0.111 (n 30|30); mmd2 0.317 | 0.317; gain_log 0.061 | 0.061
+  S2: rms_dlog 0.102 | 0.102 (n 30|30); mmd2 1.231 | 1.231; gain_log 0.069 | 0.069
+  S3: rms_dlog 0.106 | 0.106 (n 30|30); mmd2 1.200 | 1.200; gain_log 0.023 | 0.023
+  S4: rms_dlog 0.091 | 0.091 (n 20|20); mmd2 1.233 | 1.233; gain_log 0.011 | 0.011
+  S5: rms_dlog 0.214 | 0.214 (n 30|30); mmd2 1.207 | 1.207; gain_log 0.119 | 0.119
+  S6: rms_dlog 0.302 | 0.378 (n 30|13); mmd2 1.269 | 1.305; gain_log 0.258 | 0.275

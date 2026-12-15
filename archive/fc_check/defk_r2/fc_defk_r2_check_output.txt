@@ -1,0 +1,82 @@
+==============================================================================
+0. S-N5 need basis: recompute from calc_SN5 (read-only import)
+  calc_SN5 arm_model(payload): J 0.333137 kg m^2 (about elbow), Mr 1.050008 kg m, G = Mr g 10.297061 N m
+  replay Tc max 4.838036097 at th 110.000 deg, alpha -0.000e+00; 0.5*G*sin110 4.838036097; 0.5*G (90 deg) 5.1485
+  matches RevU need 4.838036: True; G matches B-A15 G_design 10.29706: True; J matches B-A15 J: True
+  calc_SN5 shield cap min(T_cap_m 7.90, 8/k_ratio 1.266) = 6.3191 -> Tc is fed as device torque (arm = device in the dynamics)
+  joint need = 4.838/lever (if 4.838 is an elbow/arm torque):
+   k_hi 1.5862: joint need 3.050; vs slip 5.148 PASS (+68.8%); vs clamp PASS; arm passable at slip 8.165, at clamp 10.000
+   nom 1.2660: joint need 3.822; vs slip 5.148 PASS (+34.7%); vs clamp PASS; arm passable at slip 6.517, at clamp 7.981
+   k1 1.0000: joint need 4.838; vs slip 5.148 PASS (+6.4%); vs clamp PASS; arm passable at slip 5.148, at clamp 6.304
+   k_lo 0.4138: joint need 11.693; vs slip 5.148 FAIL (-56.0%); vs clamp FAIL; arm passable at slip 2.130, at clamp 2.609
+  slip fails below lever 0.9398; fraction of linear range 0.4487; clamp fails below 0.7674 (0.3016)
+  RevU L186 s_min literal 0.1343 m (/0.95 0.1413); /lever at k_lo 0.3245 (0.3416); rail 0.25 exceeded below lever 0.5653
+==============================================================================
+1. Pick
+  stability: k 0.45 @a1.4 0.5844; 0.5 0.7143
+  probe slip cross (lever1,a1.4,2x) L 4.727246: k 0.5402; need cross 0.4560; fixed0.46 slip 0.7024 need 0.6160
+  probe slip cross (lever1,a1.4,2x) L 4.813: k 0.5140; need cross 0.4345; fixed0.46 slip 0.6780 need 0.5959
+  probe slip cross (lever1,a1.4,2x) L 4.828: k 0.5096; need cross 0.4310; fixed0.46 slip 0.6740 need 0.5925
+  probe slip cross (lever1,a1.4,2x) L 5.0: k 0.4634; need cross 0.3927; fixed0.46 slip 0.6303 need 0.5562
+  L1 where k 0.51 just hits slip (lever1,a1.4,2x): 4.8267 N m
+  k0.51 shares a1 0.3377 a1.4 0.4166; margin 0.0834; a for 0.45 1.6043, 0.5 1.9608; a0.6 0.2343
+  a sweep: a0.5: 0.333/0.225/0.203; a0.6: 0.375/0.258/0.234; a1.0: 0.500/0.367/0.338; a1.2: 0.545/0.410/0.380; a1.4: 0.583/0.448/0.417; a1.5: 0.600/0.465/0.433; a1.6: 0.615/0.481/0.449; a1.8: 0.643/0.511/0.479; a2.0: 0.667/0.537/0.505
+  k1 a for .45 0.818 .5 1.000; k .71 .45 a<= 1.1524
+  2x lever1 joint peak table (probe 0.2 tau_h) L / k.58a1.4 / k.51a1.4 / k.58a1 / k.51a1:
+   2.630: 2.938 2.805 2.597 2.473
+   3.011: 3.363 3.211 2.973 2.832
+   3.090: 3.452 3.296 3.051 2.906
+   4.350: 4.859 4.639 4.295 4.091
+   4.727: 5.280 5.042 4.667 4.445
+   4.813: 5.376 5.133 4.752 4.526
+  max arm peak k1 a1.4 2x N3hi 6.417; k.51 5.133
+  lowest lever fitting slip (k.51 a1.4 2x N3hi): probe 0.9972; no probe 0.7790; k.58 no probe 0.8380
+  at k_lo with probe a1.4 2x: is there any k>0 fitting slip? peak at k->0 = 1.891 arm -> joint 4.570 (>5.148: False); no-probe a1.4 2x fits only k < 0.2077 (arm assist 0 at k=0)
+  k_lo, no probe: max share so 2x L1 fits slip: 0.2253 -> k(a1.4) 0.2077, k(a1) 0.2908
+==============================================================================
+2. Share tables k 0.51 (joint N m), cut at slip:
+   a1.0 0.5x L 2.364: k_hi 0.338(0.503) | nom 0.338(0.631) | k1 0.338(0.798) | k_lo 0.338(1.929)
+   a1.0 0.75x L 3.545: k_hi 0.338(0.755) | nom 0.338(0.946) | k1 0.338(1.197) | k_lo 0.338(2.894)
+   a1.0 1x L 4.727: k_hi 0.338(1.007) | nom 0.338(1.261) | k1 0.338(1.597) | k_lo 0.338(3.859)
+   a1.0 1.25x L 5.909: k_hi 0.338(1.258) | nom 0.338(1.576) | k1 0.338(1.996) | k_lo 0.338(4.823)
+   a1.0 1.5x L 7.091: k_hi 0.338(1.510) | nom 0.338(1.892) | k1 0.338(2.395) | k_lo 0.300(5.148)*
+   a1.0 2x L 9.454: k_hi 0.338(2.013) | nom 0.338(2.522) | k1 0.338(3.193) | k_lo 0.225(5.148)*
+   a1.4 0.5x L 2.364: k_hi 0.417(0.621) | nom 0.417(0.778) | k1 0.417(0.985) | k_lo 0.417(2.380)
+   a1.4 0.75x L 3.545: k_hi 0.417(0.931) | nom 0.417(1.167) | k1 0.417(1.477) | k_lo 0.417(3.569)
+   a1.4 1x L 4.727: k_hi 0.417(1.241) | nom 0.417(1.555) | k1 0.417(1.969) | k_lo 0.417(4.759)
+   a1.4 1.25x L 5.909: k_hi 0.417(1.552) | nom 0.417(1.944) | k1 0.417(2.462) | k_lo 0.360(5.148)*
+   a1.4 1.5x L 7.091: k_hi 0.417(1.862) | nom 0.417(2.333) | k1 0.417(2.954) | k_lo 0.300(5.148)*
+   a1.4 2x L 9.454: k_hi 0.417(2.483) | nom 0.417(3.111) | k1 0.417(3.938) | k_lo 0.225(5.148)*
+  first-crossing multiples of L1 (slip 5.148):
+   k1.0 a1.0 probe False: k_hi 3.45 nom 2.76 k1 2.18 k_lo 0.90
+   k1.0 a1.0 probe True: k_hi 2.88 nom 2.30 k1 1.81 k_lo 0.75
+   k0.58 a1.0 probe False: k_hi 4.71 nom 3.76 k1 2.97 k_lo 1.23
+   k0.58 a1.0 probe True: k_hi 3.50 nom 2.79 k1 2.21 k_lo 0.91
+   k0.51 a1.0 probe False: k_hi 5.11 nom 4.08 k1 3.22 k_lo 1.33
+   k0.51 a1.0 probe True: k_hi 3.67 nom 2.93 k1 2.32 k_lo 0.96
+   k1.0 a1.4 probe False: k_hi 2.96 nom 2.36 k1 1.87 k_lo 0.77
+   k1.0 a1.4 probe True: k_hi 2.59 nom 2.07 k1 1.63 k_lo 0.68
+   k0.58 a1.4 probe False: k_hi 3.85 nom 3.08 k1 2.43 k_lo 1.01
+   k0.58 a1.4 probe True: k_hi 3.09 nom 2.47 k1 1.95 k_lo 0.81
+   k0.51 a1.4 probe False: k_hi 4.15 nom 3.31 k1 2.61 k_lo 1.08
+   k0.51 a1.4 probe True: k_hi 3.24 nom 2.59 k1 2.04 k_lo 0.84
+  need line at lever1 k1 a1.4: 1.754x; k_lo 0.726x; 8 arm probe k.51 a1.4 3.174x
+  full-grid scan, k 0.51, a 1.4, 2x L1, probe: lowest lever fitting slip 0.9794; fraction of grid failing 0.4824
+==============================================================================
+3. Uncompensated firmware: kappa = k*a*lever. shares a1.4 (a1)
+   k0.58: k_hi 0.563(0.479) nom 0.507(0.423) k1 0.448(0.367) k_lo 0.251(0.194)
+   k0.51: k_hi 0.531(0.447) nom 0.475(0.392) k1 0.417(0.338) k_lo 0.228(0.174)
+   k0.36: k_hi 0.444(0.363) nom 0.390(0.313) k1 0.335(0.265) k_lo 0.173(0.130)
+  exact k for 0.45 at k_hi a1.4: 0.3684 -> floor 0.01 = 0.36; r1 FC 0.368 = exact value
+  k 0.36: aligned 2x probe a1.4 joint peak L1 4.426, N3hi 4.506
+  uncompensated, does probe check change? arm assist = k*a*lever*tau_h: at k_hi a1.4 k.36: share 0.444; 2x peak arm 5.251 joint 3.311
+==============================================================================
+4. B-A15 drop (RevU L384 EOM), e-stop 21 N m/s, STO 148 ms
+  clamp modelled      : T0 6.304 hold 0.297 drop200 8.671 t10 208.37 margin 8.37
+  clamp relaxed       : T0 6.304 hold 0.000 drop200 9.689 t10 201.90 margin 1.90
+  op k1 a1.4          : T0 3.787 hold 4.290 drop200 7.744 t10 218.03 margin 18.03
+  op k.58 a1.4        : T0 2.909 hold 5.683 drop200 7.406 t10 223.11 margin 23.11
+  op k.51 a1.4        : T0 2.704 hold 6.008 drop200 7.283 t10 225.02 margin 25.02
+  op k.51 a1          : T0 2.193 hold 6.819 drop200 6.794 t10 232.86 margin 32.86
+  op k.51 a1.4 lever1 : T0 4.289 hold 6.008 drop200 5.001 t10 251.79 margin 51.79
+  note: op k.51 lever1 T0 4.289 vs D-1 clamp start 6.304 (start below clamp)

@@ -1,0 +1,51 @@
+numpy 2.5.5, scipy 1.18.1, pint 0.26.2
+
+== A. SeedSequence padding (PR #6 wording)
+default_rng([7,3]) draws == default_rng([7,3,0]): True
+  state[5, 3] == state[5, 3, 0]: True
+  state[5, 3] == state[5, 3, 0, 0]: True
+  state[1, 2, 3] == state[1, 2, 3, 0]: True
+  state[1, 2, 3, 4] == state[1, 2, 3, 4, 0]: False
+  state[5, 3] == state[5, 3, 0, 0, 0]: False
+  state[0] == state[0, 0, 0, 0]: True
+  state0 == state[0]: True
+  pool_size=8: [1,2,3,4] == [1,2,3,4,0]: True -> padding is to the pool size, not to 4 per se
+  words not elements: [2**40,1] (3 words) == [2**40,1,0]: True | [2**40,1,2] (4 words) == [2**40,1,2,0]: False
+  conversion does not pad: _coerce_to_uint32_array([5,3]) = [5, 3] ; SeedSequence([5,3]).entropy = [5, 3]
+  spawn keys not padded: key (5,3) == (5,3,0): False
+  explicit fill with spawn key (get_assembled_entropy): SeedSequence(9,spawn_key=(1,)) == SeedSequence([9,0,0,0],spawn_key=(1,)): True
+
+== B. Design subject-mean SD (pint)
+design 8.9069 millisecond; via coefficient vector 8.9069 ms; legacy theory 10.5515 ms
+
+== C. Old vs new subject-mean SD, 16x3x10 per seed (own generator) + bit-exact check vs repo
+  old (wt_origin_main): FC generator vs repo SyntheticSource, 400 seeds x 480 trials: max|diff| = 2.842e-14 (exact equal: False)
+  new (wt_pr7): FC generator vs repo SyntheticSource, 400 seeds x 480 trials: max|diff| = 2.132e-14 (exact equal: False)
+  old seeds 0..39 n=640: SD 10.553 (claim 10.553) chi2 CI [10.005, 11.166] | subject-boot [9.942, 11.157] | seed-cluster boot [9.946, 11.088] | hierarchical boot [10.506, 11.833] | p vs legacy theory 10.551: 0.980 | p vs design: 1.16e-10 | z-dev +0.01 SE
+  new seeds 0..39 n=640: SD 9.138 (claim 9.138) chi2 CI [8.664, 9.669] | subject-boot [8.610, 9.633] | seed-cluster boot [8.646, 9.635] | hierarchical boot [9.280, 10.407] | p vs design 8.907: 0.345 | p vs design: 0.345 | z-dev +0.93 SE
+  old seeds 0..399 n=6400: SD 10.586 (claim 10.586) chi2 CI [10.406, 10.773] | subject-boot [10.402, 10.778] | seed-cluster boot [10.399, 10.759] | hierarchical boot [10.995, 11.413] | p vs legacy theory 10.551: 0.704 | p vs design: 1.51e-95 | z-dev +0.37 SE
+  new seeds 0..399 n=6400: SD 8.961 (claim 8.961) chi2 CI [8.808, 9.119] | subject-boot [8.800, 9.125] | seed-cluster boot [8.810, 9.104] | hierarchical boot [9.478, 9.842] | p vs design 8.907: 0.492 | p vs design: 0.492 | z-dev +0.68 SE
+  old 640 subj: corr(subj, sess0/1/2) = +1.000 / +0.007 / -0.058; median sess0/subj 0.750
+  new 640 subj: corr(subj, sess0/1/2) = +0.046 / +0.089 / +0.027; median sess0/subj 0.006
+  single-seed (16 subj) true-lead subject-mean SD, seeds 0-5:
+    old: 9.40, 7.97, 12.03, 10.95, 11.75, 9.10
+    new: 8.76, 7.98, 8.71, 6.89, 6.97, 9.53
+  16-subject SD 95% range under design: 5.75-12.06 ms
+
+== E. Stream distinctness (fix) — every node state, seeds 0..399 + test seeds
+  402 seeds: drawn streams 218688 (subject 6432, session 19296, trial 192960); internal nodes incl. roots 26130; distinct states 244818; collisions 0
+  legacy list seeding, 400 seeds: 217600 streams, collisions 6400 (expect 6400 = one per subject)
+  repo tree keys: subj (5, 0) session1 (5, 2, 0) trial(sess1,t=4) (5, 2, 5)
+
+== F. Harness-based numbers (repo detectors via subprocess; FC aggregation)
+  main: bias -3.930 [-4.054, -3.807] seed SD 0.118; u 0.139 (range 0.087-0.180); u_new 0.649; missed [0, 0, 0, 0, 0, 0]
+     gates k=1/2/3: 68.809 / 68.947 / 69.086; with u_new: 69.319 / 69.968 / 70.616; w: 0.139 / 0.277 / 0.416
+     detected-lead subject-mean SD seeds 0-5: 9.51, 7.89, 12.18, 10.90, 11.69, 9.24
+  pr7: bias -3.927 [-4.000, -3.854] seed SD 0.070; u 0.135 (range 0.097-0.166); u_new 0.637; missed [0, 1, 0, 0, 0, 0]
+     gates k=1/2/3: 68.805 / 68.940 / 69.075; with u_new: 69.307 / 69.944 / 70.580; w: 0.135 / 0.270 / 0.405
+     detected-lead subject-mean SD seeds 0-5: 8.76, 7.99, 8.47, 7.13, 6.86, 9.39
+     recovers_known_lead 8x3x5 pooled err -3.996; per seed -3.919, -3.926, -3.687, -4.382, -4.194, -3.866
+     harness true_lead == FC generator seeds 0-5: True
+
+== G. Legacy row-12 scheme (10.57 vs 10.55): SD of subject means, 12,000 subjects ([seed,i] seeds 1000-1249 x 48)
+  FC legacy re-draw: SD 10.499 [10.368, 10.634] vs theory 10.551  (row-12 generator draw order may differ; indicative)

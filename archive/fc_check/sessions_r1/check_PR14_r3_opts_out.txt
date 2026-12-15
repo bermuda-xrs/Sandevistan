@@ -1,0 +1,7 @@
+PR #9 @335d4e58: budget 0.19048 ms, U_t 0.1599868 ms, guard 0.0262708 deg, fs 15 kHz, bits 17
+  pivot 18 bit : crossing max 0.16109 ms at k 1.2257 (fails at [np.float64(0.7743), np.float64(0.8141), np.float64(1.0398), np.float64(1.2257), np.float64(1.2655)]); drop-at-200 min -0.02630 (fails at 14 k) -> FAILS somewhere
+  both 18 bit  : crossing max 0.15283 ms at k 1.1726 (fails at []); drop-at-200 min -0.02493 (fails at 0 k) -> passes at all 41 k
+  20 kHz       : crossing max 0.14440 ms at k 1.2257 (fails at []); drop-at-200 min -0.02355 (fails at 0 k) -> passes at all 41 k
+  latency 0    : crossing max 0.14204 ms at k 1.2257 (fails at []); drop-at-200 min -0.02355 (fails at 0 k) -> passes at all 41 k
+  interp       : crossing max 0.10835 ms at k 0.7477 (fails at []); drop-at-200 min -0.01754 (fails at 0 k) -> passes at all 41 k
+[elapsed 37 s, exit 0]

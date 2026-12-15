@@ -1,0 +1,80 @@
+A. Scale / features
+  Clancy 52 s: 1 min 1.154x, 5 min 5.769x, 20 min 23.077x
+  6527/27 = 241.7x ; 6527/80 = 81.6x
+  16 ch: upper-tri cross-spectral n(n+1)/2 = 136; real-valued complex Hermitian n^2 = 256
+  2 ch: upper-tri cross-spectral n(n+1)/2 = 3; real-valued complex Hermitian n^2 = 4
+  ratio n(n+1)/2: 2.21% ; ratio n^2: 1.56% ; channels only: 12.5%
+B. Prior on P worth (holds) = s1^2/sigma_between^2
+  s1 0.064, sigma_b 0.11: 0.339 holds
+  s1 0.064, sigma_b 0.14: 0.209 holds
+  s1 0.111, sigma_b 0.11: 1.018 holds
+  s1 0.111, sigma_b 0.14: 0.629 holds
+C. Huang 2023 gradient
+  gradient 0.00179/mm; 10 mm dP 0.0179
+  P 1.0: 10 mm probe tau error 1.79%; dP for 5% 0.0500; mm allowed 28.0; decoder error at 2x ref 1.25%
+  P 1.04: 10 mm probe tau error 1.72%; dP for 5% 0.0520; mm allowed 29.1; decoder error at 2x ref 1.20%
+  P 1.09: 10 mm probe tau error 1.64%; dP for 5% 0.0545; mm allowed 30.5; decoder error at 2x ref 1.14%
+  P 1.14: 10 mm probe tau error 1.57%; dP for 5% 0.0570; mm allowed 31.9; decoder error at 2x ref 1.09%
+  5 mm: probe err 0.82%
+  20 mm: probe err 3.28%
+D. Session-time savings (holds of 15 s per report; FC N3 r2 #9 used 2 levels x 4-8 holds, 30 s holds)
+  report 12-24 holds @15 s: 12 holds -> saving vs 1 hold+60 s rest: 1.75 min (excl. rest: 2.75 min)
+  report 12-24 holds @15 s: 24 holds -> saving vs 1 hold+60 s rest: 4.75 min (excl. rest: 5.75 min)
+  FC #9 2 levels x 4-8 = 8-16 @15 s: 8 holds -> saving vs 1 hold+60 s rest: 0.75 min (excl. rest: 1.75 min)
+  FC #9 2 levels x 4-8 = 8-16 @15 s: 16 holds -> saving vs 1 hold+60 s rest: 2.75 min (excl. rest: 3.75 min)
+  FC #9 8-16 @30 s: 8 holds -> saving vs 1 hold+60 s rest: 2.50 min (excl. rest: 3.50 min)
+  FC #9 8-16 @30 s: 16 holds -> saving vs 1 hold+60 s rest: 6.50 min (excl. rest: 7.50 min)
+E. TOST hold count, margin 0.054, true dP 0.018, alpha 0.05; sd(dP_hat)= s1*sqrt(2/m)
+  s1 0.064, power 0.5: m 17.1 holds/level/donning
+  s1 0.064, power 0.8: m 39.1 holds/level/donning
+  s1 0.064, power 0.9: m 54.1 holds/level/donning
+  s1 0.111, power 0.5: m 51.4 holds/level/donning
+  s1 0.111, power 0.8: m 117.6 holds/level/donning
+  s1 0.111, power 0.9: m 162.8 holds/level/donning
+  MC TOST power s1 0.064 m 17: 0.448; at true dP 0: 0.583
+  MC TOST power s1 0.111 m 50: 0.434; at true dP 0: 0.568
+  MC TOST power s1 0.064 m 39: 0.800; at true dP 0: 0.963
+  MC TOST power s1 0.111 m 116: 0.794; at true dP 0: 0.961
+  time 2 donnings x 3 levels x 17 holds x 15 s = 25.5 min
+  time 3 donnings x 3 levels x 17 holds x 15 s = 38.2 min
+  time 2 donnings x 2 levels x 17 holds x 15 s = 17.0 min
+  time 2 donnings x 3 levels x 50 holds x 15 s = 75.0 min
+  time 3 donnings x 3 levels x 50 holds x 15 s = 112.5 min
+  time 2 donnings x 2 levels x 50 holds x 15 s = 50.0 min
+F. Wildcard detection (two-sided alpha .05, power .8): m = 2 s1^2 ((1.96+0.842)/d)^2
+  d 0.11 s1 0.064: m 6; time 2 arms x 3 levels x m x 15 s = 9.0 min
+  d 0.11 s1 0.111: m 16; time 2 arms x 3 levels x m x 15 s = 24.0 min
+  d 0.06 s1 0.064: m 18; time 2 arms x 3 levels x m x 15 s = 27.0 min
+  d 0.06 s1 0.111: m 54; time 2 arms x 3 levels x m x 15 s = 81.0 min
+G. Torque at lever 0.4138 with assist L/2 (+1.2x probe); joint = arm/lever
+  L 4.352 lever 0.4138: L/2 joint 5.259; with probe 6.310
+  L 4.352 lever 1.0: L/2 joint 2.176; with probe 2.611
+  L 4.352 lever 1.266: L/2 joint 1.719; with probe 2.063
+  L 4.352 lever 1.5862: L/2 joint 1.372; with probe 1.646
+  L 4.352: lever needed for L/2 <=5.148: 0.4227, <=4.838: 0.4498; with probe <=5.148: 0.5072, <=4.838: 0.5397
+  L 4.813 lever 0.4138: L/2 joint 5.816; with probe 6.979
+  L 4.813 lever 1.0: L/2 joint 2.406; with probe 2.888
+  L 4.813 lever 1.266: L/2 joint 1.901; with probe 2.281
+  L 4.813 lever 1.5862: L/2 joint 1.517; with probe 1.821
+  L 4.813: lever needed for L/2 <=5.148: 0.4675, <=4.838: 0.4974; with probe <=5.148: 0.5610, <=4.838: 0.5969
+  %MVC (60.3): 4.36-7.98%; 2.2% = 1.327 N*m
+  unpowered device worn: open-phase drag <= 0.5 N*m arm (RevU P5) vs loads: 19.0%, 10.4%
+H. Kill-log K1/K2 (shot-noise model, guess pool): lambda from c2^2/c4, 100 ms windows, fs 2 kHz
+  100 ms windows: lambda-hat CV 220% (frac c4<=0 0.01); RMS CV 37%
+  240 s lambda-hat sd 21.9% of mean
+I. Idea 1 accuracy budget incl. the 1-hold gain refit (written after reading the report, before n4_calc.py)
+  s1 0.064: per-hold lnEMG sd 0.0314 -> 1-hold gain error 3.1% ; decoder at 2x, 10 mm: dP part 1.1% ; RSS 3.3% (budget 5%)
+  s1 0.064: per-hold lnEMG sd 0.0314 -> 1-hold gain error 3.1% ; decoder at 2x, 20 mm: dP part 2.3% ; RSS 3.9% (budget 5%)
+  s1 0.111: per-hold lnEMG sd 0.0544 -> 1-hold gain error 5.4% ; decoder at 2x, 10 mm: dP part 1.1% ; RSS 5.6% (budget 5%)
+  s1 0.111: per-hold lnEMG sd 0.0544 -> 1-hold gain error 5.4% ; decoder at 2x, 20 mm: dP part 2.3% ; RSS 5.9% (budget 5%)
+J. TOST at 80% power: time for 2 donnings x 3 levels x 15 s
+  s1 0.064: m 40 -> 60 min (3 donnings 90 min)
+  s1 0.111: m 118 -> 177 min (3 donnings 266 min)
+K. Wildcard: 9-24 min test is powered for dP 0.11; deciding the 0.06 kill needs 27-81 min; showing dP<0.06 needs an equivalence test:
+  s1 0.064: TOST at +-0.06, true 0, 80% power (approx one-sided z): m 15, 22 min
+  s1 0.111: TOST at +-0.06, true 0, 80% power (approx one-sided z): m 43, 64 min
+L. s1 values 0.064-0.111 came from FC N3 30 s holds; report uses 5 s holds. Rescale within-hold noise part by sqrt(30/5) (FC N3 r1 G within-day numbers):
+  white, jitter .03: s1 30 s 0.063 -> 5 s 0.075; TOST m 50% 23, 80% 52
+  tau_c .3, jitter .03: s1 30 s 0.075 -> 5 s 0.122; TOST m 50% 61, 80% 138
+  white, jitter .05: s1 30 s 0.103 -> 5 s 0.111; TOST m 50% 50, 80% 113
+  tau_c .3, jitter .05: s1 30 s 0.110 -> 5 s 0.146; TOST m 50% 87, 80% 198

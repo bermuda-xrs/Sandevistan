@@ -1,0 +1,1002 @@
+diff --git a/docs/ba15-testplan.md b/docs/ba15-testplan.md
+index 3221487..4eddc93 100644
+--- a/docs/ba15-testplan.md
++++ b/docs/ba15-testplan.md
+@@ -12,10 +12,11 @@
+ 
+ 1. **Window (Charlie, 1a):** one fixed relaxed-hold catch-time window for every subject, 201.90–203.72 ms (SYNTHETIC). No per-subject recompute.
+ 2. **Pass rule (Charlie, 2b):** show P(drop past 10°) ≤ 5 % at 95 % one-sided confidence with zero drops in 59 independent trials.
+-3. **Subjects:** with 10 trials each, 6 to 33 subjects for an ICC of 0 to 0.5; 59 for any ICC. Planning default: 33 subjects × 10 trials (ICC 0.5, ASSUMPTION).
++3. **Design (Charlie, 2026-11-26 01:25 KST): 59 subjects × one fault trial each.** Its false-pass chance is 4.85 % at any ICC (section 4). The earlier 33 × 10 default is in "Rejected alternatives" (section 4b).
+ 4. **Any drop:** stop, investigate, and the test has FAILED. No extension unless it was registered before trial 1.
+-5. **Dummy phase first:** 117 cells × 10 drops = 1,170 drops, about 19.5 h (ASSUMPTION: 1 min per reset), with a proven timing uncertainty of 0.160 ms (SYNTHETIC budget, section 3).
+-6. **Feasibility: this plan will almost certainly fail on the current design.** If the true drop probability is FC's 20 %–33 %, the chance of passing is at most 2.4e-05 (SYNTHETIC) (about one in 41,267) over every ICC, trials-per-subject and allowed-drop option in this plan. Section 6 says what that means.
++5. **Dummy phase first:** 117 cells × 10 drops = 1,170 drops, about 19.5 h (ASSUMPTION: 1 min per reset). Timing uncertainty is a requirement, at most 0.160 ms (SYNTHETIC budget, section 3), until it is measured on the rig.
++6. **OPEN SAFETY ITEM THAT BLOCKS PHASE B:** there is no sourced human tolerance limit for an arm hitting the 15° stop (section 2). Phase B cannot start until there is one.
++7. **Feasibility: this plan will almost certainly fail on the current design.** If the true drop probability is FC's 20 %–33 %, the chosen design passes with chance 1.9e-06 to 5.5e-11 (SYNTHETIC). Section 6 gives the bound over the other options and says what it means.
+ 
+ ## 1. What is tested
+ 
+@@ -42,9 +43,11 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ - **Rig safety (HE scoping; ASSUMPTIONS until built and proven on the dummy).** A person may not use the rig until every item is proven:
+   1. **Rig power cut, independent of the device e-stop.** One cut removes power from the rig's latch, hold emulator and drives, and works with the device e-stop bypassed or failed.
+   2. **Interlocked guard** over the 0.425 m sweep (payload tip 0.40 m plus 25 mm clearance). The tip sweeps 349 mm of arc between 65° and 115° (SYNTHETIC geometry). Opening the guard cuts rig power.
+-  3. **Passive lower stop** at 15° drop with a 10° absorber stroke, sized in the table below. A drop of 10° is 15 − 10 = 5° short of it; in the earliest cell the arm gets there 26.3 ms after its 10° crossing, and no cell reaches it before 228.2 ms (SYNTHETIC).
++  3. **Passive lower stop** at 15° drop with a 10° absorber stroke, sized in the table below. In the Phase B test cell an uncaught arm reaches it 26.58 ms after its 10° crossing, at 228.49 ms. The earliest contact of any cell is 228.16 ms, in (b) comm loss 21.00 N·m/s, STO 142 ms, 26.20 ms after that cell's own 10° crossing (SYNTHETIC).
+   4. **Upper runaway stop** at +15° above the start, for a device that drives upward.
+   5. **Torque trip** at 11.0 N·m at the arm (SYNTHETIC k·T0 basis, ASSUMPTION).
++  6. **Stop holder (requirement).** One person, named in the IRB protocol, whose only task during a trial is to hold the rig power cut and use it. Not the operator running the trial.
++  7. **Subject stop button (requirement).** A stop the subject holds in the free hand, which cuts rig power. "Subject asks to stop" must not depend on speech alone.
+ 
+ | SYNTHETIC rig case | Energy | Speed or force |
+ |---|---|---|
+@@ -56,6 +59,14 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 
+   The absorber is sized by the larger case. The no-hold free fall sets the lowest case; with the device driving at its cap the stroke must absorb 9.82 J, against 4.35 J for free fall (SYNTHETIC). The stop is hit at 342 °/s in the larger case, not the 229 °/s of free fall (SYNTHETIC).
+ 
++- **OPEN SAFETY ITEM THAT BLOCKS PHASE B: no human tolerance limit for hitting the 15° stop.**
++  - The absorber above is sized for the rig, not for a person.
++  - In Phase B an uncaught arm reaches the stop at 211 °/s in the test cell (SYNTHETIC). In the runaway case it is 342 °/s, with 84.4 N·m and 422 N at the contact (SYNTHETIC).
++  - With the S7 catch model (normal, SD 16 ms), the share of Phase B trials whose catch comes after the test cell's stop contact is 4.34 % (nominal-hold mean) to 6.69 % (zero-hold mean) (SYNTHETIC). FC's 4.53 %–6.96 % uses the earliest contact of any cell (SYNTHETIC).
++  - The stop rules halt at the first DROP, so at most one person hits the stop. But that person still takes it: the chance that the study ends on a stop contact is 9.05 % to 11.86 % (SYNTHETIC).
++  - **No sourced limit exists in this plan.** FC notes that ISO/TS 15066 has body-region limits but holds no clause text (`PR9_verdict.md` row 12); the S7 search could not read it either. No other source was found. **No limit is invented here.**
++  - **Phase B is blocked until** a sourced human tolerance for this contact (speed, force or energy at the forearm) is in the plan, and the stop is shown on the dummy to stay within it.
++
+ ## 3. Procedure
+ 
+ **Phase A: dummy arm, no people.**
+@@ -71,12 +82,14 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ | Trigger skew | at most 0.019 ms | 10 % |
+ | Release skew | at most 0.038 ms | 20 % |
+ | Encoder latency | at most 0.019 ms | 10 % |
++| Encoder bandwidth | at least 18.4 kHz | 0.35 / encoder latency (first-order rise time, ASSUMPTION) |
+ | Angle resolution | at most 0.0031° (17-bit: 131,072 counts, 0.00275°) | 10 % at the slowest 160.4 °/s crossing; 0.0171 ms |
+ | Spare | 0.019 ms | 10 % |
+ | **Used, U_t** | **at most 0.160 ms** | 0.0667 + 0.0190 + 0.0381 + 0.0190 + 0.0171 ms, against 0.190 ms |
+ | Headroom | 0.030 ms | 0.190 − 0.160 ms |
+ | Angle uncertainty | at most 0.0263° | encoder step plus 164.7 °/s times the timing terms |
+ 
++   Every term is a **requirement** until it is measured on the rig. If a measured term is over its share, Phase A stops until it is fixed. In Phase B, a trial whose measured release skew is over 0.038 ms is INVALID (SYNTHETIC limit). A late release holds the arm while the torque ramps down, which makes the trial easier. A drop in such a trial still triggers the stop rules. The torque and force channels have no bandwidth requirement yet (open item).
+    The sampling period of 0.0667 ms is also within the 0.1 ms timing resolution that Rev U row 14 asks for (a tenth of the 1.81 ms window, rounded down; SYNTHETIC).
+ 4. **Calibrate** the dummy. The flip values show how little the model can be off before a failing unit would read as passing; the calibration limits come from splitting the 0.5 ms model agreement (ASSUMPTION) equally over four inputs (25 % each):
+ 
+@@ -136,11 +149,12 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ | (iv) comm 19.95 N·m/s, STO 150 ms | 206.38 | 209.69 | 213.11 |
+ | (iv) comm 19.95 N·m/s, STO 160 ms | 209.25 | 212.74 | 216.33 |
+ 
++   18 of the 117 cells (6 types × 3 holds) repeat a setting already in the matrix, because the (b) −5 % rate equals the (iv) nominal rate: e-stop and comm loss at 19.00 N·m/s, all three STO values (SYNTHETIC count). They are kept as replication: 180 drops, 3.0 h. Dropping them leaves 99 distinct cells, 990 drops and 16.5 h. HE decides.
+    The 10 per cell is the Rev U row 14 floor; a trial SD of 0.15 ms and a wanted precision of 0.1 ms on the mean ask for 8.64 drops (both ASSUMPTIONS; SYNTHETIC formula).
+    **Per-trial pass:** crossing at or after 200.16 ms (200 ms plus U_t), **or** drop at 200 ms at most 9.974° (10° minus the angle uncertainty) (SYNTHETIC thresholds). Either reading may be used; a trial where only one passes is reported. **Per cell:** the mean crossing agrees with the model within ±0.5 ms (ASSUMPTION). Every model cell passes the per-trial rule with room: the worst model drop at 200 ms is 9.689° (SYNTHETIC).
+ 7. Any cell that fails stops Phase A. If the governing cell's crossing is outside the model by more than the agreement, the fixed window is wrong: stop and go to Charlie (via Seren).
+ 
+-**Gate to Phase B:** Phase A passed, IRB approval in hand, ICC / trials per subject / allowed drops registered, and Charlie's explicit go after reading section 6.
++**Gate to Phase B:** Phase A passed; **the open safety item of section 2 closed** (a sourced human tolerance for stop contact, met on the dummy); stop holder named and subject stop button fitted; IRB approval in hand; allowed drops registered (default zero); and Charlie's explicit go after reading section 6.
+ 
+ **Phase B: people.**
+ 1. One test cell only: e-stop fault, ramp 21.00 N·m/s, STO 148 ms, relaxed hold. It has the earliest model crossing, so a given catch time is hardest to pass there (ASSUMPTION: a subject's catch time does not depend on which path failed). **A pass covers only the cell tested.** To claim each path separately, each needs its own full sample.
+@@ -148,16 +162,16 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 3. Tell the subject to relax and to stop the arm only if it falls. Use no countdown and mask sound.
+ 4. Random wait of 1 to 4 s before onset, as in [PRU09]. Mix in sham releases (latch opens, no fault) at random, one sham per fault trial (ASSUMPTION). A relaxed arm still sags slowly in a sham, so shams are never scored.
+ 5. Fault onset is time zero. The catch time is from onset to arrest complete (arm speed zero), as in Rev U row 14.
+-6. Reset, rest, repeat up to 10 fault trials. Rest length is open.
+-7. No practice with the real fault. The unprepared user is the hazard, and [PRU09] subjects were practised. Trial number is logged so a learning trend can be seen.
++6. **One fault trial per subject** (Charlie's design), with the shams mixed in before and after it. Then the subject's session ends.
++7. No practice with the real fault. The unprepared user is the hazard, and [PRU09] subjects were practised. With one fault trial per subject, every fault is a first exposure.
+ 
+-**Trial score (fixed before trial 1).** Let t_c be the measured catch time and U_t the proven timing uncertainty.
++**Trial score (fixed before trial 1).** Let t_c be the measured catch time and U_t the measured timing uncertainty.
+ 
+ | Score | Rule |
+ |---|---|
+-| **DROP** | t_c + U_t > 201.90 ms (SYNTHETIC edge), with the proven U_t (0.160 ms, SYNTHETIC budget), **or** measured peak drop + angle uncertainty (0.0263°) > 10°, **or** the passive stop is touched |
++| **DROP** | t_c + U_t > 201.90 ms (SYNTHETIC edge), where U_t is the measured timing uncertainty, required to be at most 0.160 ms (SYNTHETIC budget requirement), **or** measured peak drop + angle uncertainty (0.0263°) > 10°, **or** the passive stop is touched |
+ | **NO DROP** | valid trial and none of the above |
+-| **INVALID** | rig fault (ramp slower than 21.00 N·m/s, STO later than 148 ms, lost sensor or clock), or EMG activity before onset showing the subject was not relaxed |
++| **INVALID** | rig fault (ramp slower than 21.00 N·m/s, STO later than 148 ms, release skew over 0.038 ms (SYNTHETIC limit), lost sensor or clock), or EMG activity before onset showing the subject was not relaxed |
+ 
+ - Using both time and angle makes the score stricter than either alone, so a pass holds for both readings of "drop past 10°" (ASSUMPTION: this is how 1a and 2b combine; for FC and Charlie to confirm).
+ - Not relaxed means the repo EMG onset detector, at its unchanged defaults, fires during the wait (ASSUMPTION).
+@@ -168,6 +182,8 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 
+ **Independent trials.** Zero drops in n shows P ≤ 5 % at 95 % one-sided confidence when the chance of zero drops at exactly 5 % is at most 5 % (the exact one-sided Clopper–Pearson bound [CP34]; zero-event case [HL83]). 59 is the smallest such n: at n = 59 the chance is 0.04849; one trial fewer gives 0.05105. **Verified.**
+ 
++**Chosen design (Charlie, 2026-11-26 01:25 KST): 59 subjects × one fault trial each, 59 fault trials in total.**
++
+ **Repeated trials in one subject are correlated.** The design effect is DE = 1 + (m − 1)·ICC, for m trials per subject. Effective sample size = trials / DE [DBB81, RS92]. We checked the formula on the published example in [KMP04] (DE 1.527, effective size 83.8; the paper gives the same DE and a rounded size). Subjects = ceil(n·DE/m). Entries are subjects (total fault trials):
+ 
+ | Trials per subject m | ICC 0 | ICC 0.05 | ICC 0.1 | ICC 0.2 | ICC 0.3 | ICC 0.5 | ICC 0.8 | ICC 1 |
+@@ -178,10 +194,32 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ | 10 | 6 (60) | 9 (90) | 12 (120) | 17 (170) | 22 (220) | 33 (330) | 49 (490) | 59 (590) |
+ | 20 | 3 (60) | 6 (120) | 9 (180) | 15 (300) | 20 (400) | 31 (620) | 48 (960) | 59 (1180) |
+ 
++**Why 59 × one is robust to the ICC.** The m = 1 row is 59 at every ICC. With one fault trial per subject, subjects' drop probabilities may differ in any way: the chance that one subject does not drop is still one minus the mean drop probability. So zero drops in 59 subjects at a true 5 % has chance 4.85 % at every ICC in the table, under both the beta-binomial and the worst-case mix (computed: 0.04849 to 0.04849). No ICC has to be assumed, estimated or registered. The other rows show what the ICC would cost with more trials per subject.
++
+ - **The earlier estimate of 6–33 subjects is reproduced**, for m = 10 and ICC 0, 0.2 and 0.5: 6, 17, 33. **It is not an upper bound.** It stops at ICC 0.5 and assumes m = 10. Over the full ICC range 0 to 1 it becomes 6 to 59. No source gives the ICC of arm drops (ASSUMPTION).
+-- **Is the design effect safe for a zero-drop test?** It is a variance correction, so we checked it exactly at P = 5 %, m = 10, against (a) a beta-binomial model [W75] and (b) the worst case over every possible mix of subject drop rates with that mean and ICC. The worst case (some subjects at one rate, the rest never dropping) is confirmed by a linear program (they agree within 1e-09):
+ 
+-| ICC | Design effect | Subjects, design effect (plan) | Subjects, beta-binomial | Subjects, worst case | False-pass chance, plan size, worst case |
++## 4b. Rejected alternatives
++
++**33 subjects × 10 fault trials (the earlier planning default, DE 5.5, 330 fault trials). Rejected by Charlie, 2026-11-26.** Reasons:
++1. **It is only valid if the drop ICC is at most 0.5, and that ICC must be fixed before trial 1.** A passing data set cannot tell you its ICC: with zero drops there is no variation to estimate it from. A pilot could measure the ICC of catch time. If catch times are normal (ASSUMPTION), a catch-time ICC of 0.25, 0.5, 0.75 or 0.9 gives a drop ICC of 0.08, 0.20, 0.41 or 0.62 at 5 %.
++2. **Above an ICC of 0.5104, its 330 trials are worth fewer than 59 independent ones, and the false-pass chance at a true 5 % goes over 5 %:**
++
++| True drop ICC | False pass, worst-case mix | False pass, beta-binomial | Chosen 59 × one |
++|---|---|---|---|
++| 0.5 | 3.69 % | 0.75 % | 4.85 % |
++| 0.6 | 6.24 % | 1.73 % | 4.85 % |
++| 0.8 | 12.21 % | 6.53 % | 4.85 % |
++| 1 | 18.40 % | 18.40 % | 4.85 % |
++
++3. **A high ICC is plausible here.** By the mapping in reason 1, a catch-time ICC of 0.75 to 0.9 already gives a drop ICC of 0.41 to 0.62.
++4. **Too small an ICC breaks it the other way.** Sizing for ICC 0 (6 subjects) when the truth is 0.5 gives a false-pass chance of 41.04 % (beta-binomial) to 54.87 % (worst case), not 5 %.
++5. Repeated faults teach the subject what is coming; the unprepared response is the hazard (section 3).
++
++For the record, the design-effect check for m = 10:
++
++**Is the design effect safe for a zero-drop test?** It is a variance correction, so we checked it exactly at P = 5 %, m = 10, against (a) a beta-binomial model [W75] and (b) the worst case over every possible mix of subject drop rates with that mean and ICC. The worst case (some subjects at one rate, the rest never dropping) is confirmed by a linear program (they agree within 1e-09):
++
++| ICC | Design effect | Subjects, design effect (rejected) | Subjects, beta-binomial | Subjects, worst case | False-pass chance, plan size, worst case |
+ |---|---|---|---|---|---|
+ | 0 | 1.00 | 6 | 6 | 6 | 4.61 % |
+ | 0.05 | 1.45 | 9 | 8 | 8 | 2.76 % |
+@@ -193,11 +231,8 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ | 1 | 10.00 | 59 | 59 | 59 | 4.85 % |
+ 
+ - The design effect is enough in every row. On a grid of ICC 0 to 1 in steps of one hundredth it stays enough for every m up to 46, and first falls short at the next m. **Do not use more than 46 trials per subject with this formula.**
+-- **Too small an ICC breaks the test.** Sizing for ICC 0 (6 subjects) when the truth is 0.5 gives a false-pass chance of 41.04 % (beta-binomial) to 54.87 % (worst case), not 5 %.
+-- **A passing data set cannot tell you its ICC:** with zero drops there is no variation to estimate it from. So the ICC must be fixed before trial 1. A pilot could measure the ICC of catch time. If catch times are normal (ASSUMPTION), a catch-time ICC of 0.25, 0.5, 0.75 or 0.9 gives a drop ICC of 0.08, 0.20, 0.41 or 0.62 at 5 %.
+ 
+-**Planning default:** 33 subjects × 10 trials = 330 fault trials (DE 5.5). The 10 trials come from Rev U row 14 and the ICC of 0.5 is the top of the earlier range; both are ASSUMPTIONS.
+-**Recommended alternative for Charlie:** 59 subjects × one trial. It needs no ICC assumption, has the fewest fault trials (59) and tests the unprepared first response. It needs more people and does not meet Rev U's ten-trials-per-subject floor.
++**The other trial counts per subject** in the table above carry the same ICC dependence and are rejected for the same reasons.
+ 
+ ## 5. Pass, fail and stop rules
+ 
+@@ -212,23 +247,21 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 5. **Where the drop falls** (from t_c; SYNTHETIC edges; decides who is told what, not a pass): above 201.90 and up to 203.72 ms, (b) has failed and (iv) becomes the candidate. (iv) needs Charlie's switch decision and its own new full test in its own cell. Above 203.72 ms both fail: escalate to Charlie (via Seren).
+ 6. **Retest** only after a documented design change, from zero. Trying again without a change until it passes gives a false-pass chance of 9.46 % over two tries and 13.85 % over three.
+ 
+-**Allowed-drop plans** (must replace the zero-drop plan before trial 1, never after a drop). m = 10, subjects by design effect:
++**Allowed-drop plans** (must replace the zero-drop plan before trial 1, never after a drop). With one trial per subject, subjects = trials at any ICC:
+ 
+-| Allowed drops c | n (independent) | Size at 5 % | Subjects, ICC 0 | Subjects, ICC 0.05 | Subjects, ICC 0.1 | Subjects, ICC 0.2 | Subjects, ICC 0.3 | Subjects, ICC 0.5 | Subjects, ICC 0.8 | Subjects, ICC 1 |
+-|---|---|---|---|---|---|---|---|---|---|---|
+-| 0 | 59 | 4.849 % | 6 | 9 | 12 | 17 | 22 | 33 | 49 | 59 |
+-| 1 | 93 | 4.998 % | 10 | 14 | 18 | 27 | 35 | 52 | 77 | 93 |
+-| 2 | 124 | 4.953 % | 13 | 18 | 24 | 35 | 46 | 69 | 102 | 124 |
+-
+-The design effect also covers the beta-binomial and the never/sometimes-drop mix for c = 1 and 2 at every ICC in the table (rows where it falls short: 0). For c above 0 that mix is not proven to be the worst case.
++| Allowed drops c | n (independent) | Size at 5 % | Subjects (one trial each) |
++|---|---|---|---|
++| 0 | 59 | 4.849 % | 59 |
++| 1 | 93 | 4.998 % | 93 |
++| 2 | 124 | 4.953 % | 124 |
+ 
+-**Registered extension that keeps the first look at 59** (also before trial 1 only). The overall false-pass chance is 0.0499997 for independent trials, and at most 0.0485 with the subject counts below under either clustered model (m = 10). It is costly because the first look already spends 0.0485:
++**Registered extension that keeps the first look at 59** (also before trial 1 only). The overall false-pass chance is 0.0499997; with one trial per subject it does not depend on the ICC. It is costly because the first look already spends 0.0485:
+ 
+-| Look | Pass if total drops at most | Total trials (independent) | Subjects, ICC 0 | Subjects, ICC 0.05 | Subjects, ICC 0.1 | Subjects, ICC 0.2 | Subjects, ICC 0.3 | Subjects, ICC 0.5 | Subjects, ICC 0.8 | Subjects, ICC 1 |
+-|---|---|---|---|---|---|---|---|---|---|---|
+-| 1 | 0 | 59 | 6 | 9 | 12 | 17 | 22 | 33 | 49 | 59 |
+-| 2 | 1 | 149 | 15 | 22 | 29 | 42 | 56 | 82 | 123 | 149 |
+-| 3 | 2 | 273 | 28 | 40 | 52 | 77 | 102 | 151 | 224 | 273 |
++| Look | Pass if total drops at most | Total subjects (one trial each) |
++|---|---|---|
++| 1 | 0 | 59 |
++| 2 | 1 | 149 |
++| 3 | 2 | 273 |
+ 
+ **Default: zero drops, no extension.** A registered extension also means more exposure after a known drop, so it needs explicit IRB approval.
+ 
+@@ -238,23 +271,27 @@ The design effect also covers the beta-binomial and the never/sometimes-drop mix
+ |---|---|
+ | Passive stop touched, pain, injury, or any adverse event | Stop the study. IRB report. Scored DROP if the stop was touched |
+ | Torque trip, ramp or STO outside the cell, lost sensor or clock | Stop the session, fix and re-prove on the dummy. Trial INVALID; drop rule still applies |
++| Subject presses the stop button | Rig power is cut. Stop that subject; the trial is INVALID and the drop rule still applies |
+ | Subject asks to stop | Stop that subject. Keep and report their valid trials. Recruit a replacement to reach the planned size |
+ | Dummy check at start or end of a day outside tolerance | Stop. That day's trials go to FC before they count |
+ | All planned trials done with no drop | Stop. PASS. No further trials |
+ 
+ ## 6. Feasibility before testing (SYNTHETIC)
+ 
+-**In plain words: if the true drop probability is 20 %–33 %, the chance of passing is effectively zero.** At most 2.4e-05, about one in 41,267 (SYNTHETIC), over every m, ICC and allowed-drop option in the tables, and the registered extension.
++**In plain words: if the true drop probability is 20 %–33 %, the chance of passing is effectively zero (SYNTHETIC).**
++- **Chosen design (59 × one):** 1.9e-06 at 20 % and 5.5e-11 at 33 % (SYNTHETIC), at any ICC.
++- **Every option in this plan's tables** (trials per subject, ICC, allowed drops and the registered extension): at most 2.4e-05, about one in 41,267 (SYNTHETIC). This bound holds **only for the tabulated options**.
++- **Any trial count per subject up to 46** (where the design-effect check holds), any ICC in steps of 1/2000, zero drops, best-case mix: at most 2.1e-03 at 20 % and 5.7e-04 at 33 %, both at m = 46, ICC 0.012, 2 subjects (SYNTHETIC). All of those options are rejected (section 4b).
+ 
+-Independent trials:
++Chosen design and the allowed-drop sizes (independent trials, one per subject):
+ 
+-| SYNTHETIC true drop probability | c = 0, n = 59 | c = 1, n = 93 | c = 2, n = 124 | Mean trials to first drop | Drop within one subject's 10 trials, ICC 0 / 0.5 |
+-|---|---|---|---|---|---|
+-| 20 % (FC low) | 1.9e-06 | 2.4e-08 | 4.9e-10 | 5.0 | 89.3 % / 46.2 % |
+-| 33 % (FC high) | 5.5e-11 | 3.1e-15 | 5.2e-19 | 3.0 | 98.2 % / 65.7 % |
+-| 48 % (window (b) edge) | 1.8e-17 | 3.6e-25 | 4.5e-32 | 2.1 | 99.9 % / 80.8 % |
++| SYNTHETIC true drop probability | c = 0, n = 59 (chosen) | c = 1, n = 93 | c = 2, n = 124 | Mean subjects to first drop |
++|---|---|---|---|---|
++| 20 % (FC low) | 1.9e-06 | 2.4e-08 | 4.9e-10 | 5.0 |
++| 33 % (FC high) | 5.5e-11 | 3.1e-15 | 5.2e-19 | 3.0 |
++| 48 % (window (b) edge) | 1.8e-17 | 3.6e-25 | 4.5e-32 | 2.1 |
+ 
+-With subjects inflated for the ICC (m = 10). "Best case" is the mix of subjects most favourable to passing:
++Rejected clustered designs, subjects inflated for the ICC (m = 10). "Best case" is the mix of subjects most favourable to passing:
+ 
+ | SYNTHETIC: ICC | Subjects (trials) | 20 %: beta-binomial / best case | 33 %: beta-binomial / best case | 48 %: beta-binomial / best case |
+ |---|---|---|---|---|
+@@ -267,8 +304,8 @@ With subjects inflated for the ICC (m = 10). "Best case" is the mix of subjects
+ | 0.8 | 49 (490) | 3.6e-08 / 1.6e-06 | 9.9e-14 / 6.2e-11 | 3.4e-21 / 4.9e-17 |
+ | 1 | 59 (590) | 1.9e-06 / 1.9e-06 | 5.5e-11 / 5.5e-11 | 1.8e-17 / 1.8e-17 |
+ 
+-- **More subjects do not help.** No row gives any real chance of passing. Under-sizing raises the chance only by breaking the plan: sized for ICC 0 with a true ICC of 0.5, a design that drops 20 % of the time would pass with chance 2.42 % (SYNTHETIC).
+-- **The first drop is expected almost at once:** on average at trial 3.0 to 5.0 (SYNTHETIC, independent). At ICC 0.5, the chance of a drop within the first two subjects is 71.09 % to 88.23 %.
++- **More subjects do not help.** No row gives any real chance of passing. Under-sizing raises the chance only by breaking the plan: sized for ICC 0 with a true ICC of 0.5, a design that drops 20 % of the time would pass with chance 2.42 % under the beta-binomial and 8.78 % under the best-case mix (SYNTHETIC).
++- **The first drop is expected almost at once:** on average at subject 3.0 to 5.0 (SYNTHETIC).
+ - **FC's 20 %–33 % is for the nominal hold, not this window.** We reproduce it: 19.86 %–32.57 % at mean 201.1 ms, SD 16 ms (SYNTHETIC; a linear extrapolation of [PRU09] outside its data). With the **relaxed** window Charlie chose and the same catch times it is 43.47 % at the (iv) edge and 47.95 % at the (b) edge (SYNTHETIC). Extending the trend to zero hold (mean 204.5 ms) gives 51.95 % and 56.44 % (SYNTHETIC). So FC's range is the optimistic case here.
+ - **No [PRU09] condition passes either.** Reading ± as SD and times as normal (ASSUMPTIONS), the best is 7.35 % drops and a 1.11 % chance of passing (SYNTHETIC):
+ 
+@@ -321,8 +358,8 @@ All rig channels are logged at 15 kHz or faster (the budget in section 3; one sa
+ | A2 | The 200 ms catch. No human data |
+ | A3 | Drop model: instant catch, zero elbow damping, HE's arm and device parameters, k = 1.5862 |
+ | A4 | Zero hold torque represents a relaxed user, and one window fits every subject (Charlie 1a) |
+-| A5 | ICC of drops (0.5 for planning) and that it is the same for all subjects |
+-| A6 | 10 fault trials per subject (Rev U row 14) |
++| A5 | ICC of drops: not needed by the chosen design; used only to compare designs (0.5 was the rejected default) |
++| A6 | Not an assumption: one fault trial per subject is Charlie's decision (2026-11-26). It is below the Rev U row 14 floor of 10 trials per subject (open item) |
+ | A7 | Subjects are independent and represent the users; subject population not set |
+ | A8 | Testing only the governing cell is enough; catch time does not depend on the path |
+ | A9 | Score combines catch time and angle, with uncertainty added against a pass |
+@@ -336,15 +373,18 @@ All rig channels are logged at 15 kHz or faster (the budget in section 3; one sa
+ | A17 | Dummy trial SD 0.15 ms, wanted precision 0.1 ms, 1 min per reset |
+ | A18 | Rig: stop at 15° with a 10° stroke, upper stop at +15°, contact radius 0.20 m, clearance 25 mm, absorber peak 1.5 × the ideal force, torque trip 10 % over k·T0, device-at-cap runaway case (HE) |
+ | A19 | **Firmware test mode** that sets ramp 21.00 N·m/s and STO 148 ms without changing the fault path. Open risk: **must be verified** |
++| A20 | Encoder bandwidth from the first-order rise-time rule, bandwidth = 0.35 / rise time, with the encoder-latency share as the rise time (HE's method) |
+ 
+ ## 9. Open items
+ 
+-1. Charlie: run Phase B at all, given section 6?
+-2. Charlie: 33 × 10 or 59 × one? ICC value? Which paths need their own sample?
+-3. FC / Charlie: confirm the combined score (A9).
+-4. HE: allowed ramp and STO overshoot on the rig; latch design; absorber proof on the dummy; Rev U row 14 still says the window is recomputed per hold torque.
+-5. HE / firmware: **the test mode (A19) must be verified**: ramp 21.00 N·m/s and STO 148 ms delivered as set, fault path unchanged.
+-6. IRB: criteria, consent, adverse events, rest times, sham ratio.
++1. **OPEN SAFETY ITEM, BLOCKS PHASE B:** a sourced human tolerance limit for stop contact (section 2), and proof on the dummy that the stop stays within it.
++2. Charlie: run Phase B at all, given section 6?
++3. Charlie: which paths need their own sample? (Design decided: 59 × one, 2026-11-26.)
++4. FC / Charlie: confirm the combined score (A9).
++5. HE: allowed ramp and STO overshoot on the rig; latch design and whether the release skew can be met; absorber proof on the dummy; bandwidth for the torque and force channels. Rev U row 14 still says the window is recomputed per hold torque and asks for 10 trials per subject; both differ from Charlie's decisions.
++6. HE / firmware: **the test mode (A19) must be verified**: ramp 21.00 N·m/s and STO 148 ms delivered as set, fault path unchanged.
++7. Before Phase B: name the stop holder (IRB protocol) and fit the subject stop button.
++8. IRB: criteria, consent, adverse events, rest times, sham ratio.
+ 
+ ## References
+ 
+diff --git a/docs/ba15_numbers.json b/docs/ba15_numbers.json
+index 73360fa..e9fb847 100644
+--- a/docs/ba15_numbers.json
++++ b/docs/ba15_numbers.json
+@@ -20,8 +20,12 @@
+   "imu_ms": 6.666666666666667,
+   "daq_khz": 10.0,
+   "lp_tol": 1e-09,
+-  "m": 10,
+-  "icc": 0.5,
++  "m_alt": 10,
++  "icc_alt": 0.5,
++  "m_chosen": 1,
++  "rate_dup": 19.0,
++  "sup_steps": 2000,
++  "rise_k": 0.35,
+   "k": 1.5862286754583168,
+   "T0": 6.304261267443454,
+   "tol": 0.05,
+@@ -644,6 +648,53 @@
+    0.4103997202795492,
+    0.5487394853101697
+   ],
++  "chosen": {
++   "m": 1,
++   "subjects": 59,
++   "false_pass": [
++    0.04849452524942322,
++    0.04849452524942322,
++    0.04849452524942322,
++    0.04849452524942285,
++    0.048494525249422445,
++    0.04849452524942322,
++    0.04849452524942322,
++    0.04849452524942322,
++    0.04849452524942322,
++    0.048494525249423354,
++    0.04849452524942322,
++    0.04849452524942322,
++    0.04849452524942179,
++    0.04849452524942322,
++    0.04849452524942322,
++    0.04849452524942322
++   ],
++   "false_pass_max": 0.048494525249423354,
++   "false_pass_min": 0.04849452524942179
++  },
++  "alt_icc_break": 0.5103578154425612,
++  "alt_risk": [
++   {
++    "icc": 0.5,
++    "worst": 0.03685650617146286,
++    "bb": 0.007458282144037128
++   },
++   {
++    "icc": 0.6,
++    "worst": 0.06237684596388959,
++    "bb": 0.017293003087461466
++   },
++   {
++    "icc": 0.8,
++    "worst": 0.12213579962318527,
++    "bb": 0.06529149868785285
++   },
++   {
++    "icc": 1.0,
++    "worst": 0.18402591023557605,
++    "bb": 0.18402591023557605
++   }
++  ],
+   "plan": {
+    "m": 10,
+    "icc": 0.5,
+@@ -875,6 +926,41 @@
+    },
+    "max_pass": 2.4232189392154877e-05,
+    "one_in": 41267.42259301374,
++   "sup_any_m": {
++    "lo": {
++     "P": 0.002099528077266507,
++     "m": 46,
++     "icc": 0.012,
++     "subjects": 2
++    },
++    "hi": {
++     "P": 0.00056568689239182,
++     "m": 46,
++     "icc": 0.012,
++     "subjects": 2
++    }
++   },
++   "chosen_pass": {
++    "FC low": 1.9156194260823675e-06,
++    "FC high": 5.4753685784642675e-11,
++    "window (b) edge": 1.849271040823579e-17
++   },
++   "contact": {
++    "nominal hold": {
++     "mean": 201.0837990382,
++     "p_contact_gov": 0.043388094884506546,
++     "p_contact_first15": 0.04526919268662099,
++     "p_drop": 0.47953702464245723,
++     "p_study_contact": 0.0904791343626839
++    },
++    "zero hold": {
++     "mean": 204.5,
++     "p_contact_gov": 0.0669184555116223,
++     "p_contact_first15": 0.0695632113620425,
++     "p_drop": 0.5644246290418442,
++     "p_study_contact": 0.11856048100739636
++    }
++   },
+    "first_drop": {
+     "FC low": 5.0,
+     "FC high": 3.0303030303030303,
+@@ -895,7 +981,8 @@
+     "FC high": 0.8822544369101374,
+     "window (b) edge": 0.9631047122991284
+    },
+-   "undersized": 0.024162145104534304
++   "undersized": 0.024162145104534304,
++   "undersized_best": 0.08781911563540795
+   },
+   "hw": {
+    "budget": {
+@@ -919,6 +1006,7 @@
+     "w200_max": 164.6653883405894,
+     "u_t_ms": 0.1599868492362151,
+     "headroom_ms": 0.03049799087925864,
++    "bw_enc_khz": 18.374165618000184,
+     "ok": true,
+     "ang_unc_deg": 0.026270778655533122,
+     "t10_min_pass_ms": 200.15998684923622,
+@@ -939,6 +1027,13 @@
+     ],
+     "n_b": 21,
+     "n_iv": 18,
++    "distinct": 99,
++    "dup_cells": 18,
++    "dup_types": 6,
++    "dup_drops": 180,
++    "dup_hours": 3.0,
++    "distinct_drops": 990,
++    "distinct_hours": 16.5,
+     "upper_edge_t10": 203.71646774451415,
+     "rows": [
+      {
+@@ -1280,7 +1375,11 @@
+     "ang_bottom": 65.0,
+     "ang_top": 115.0,
+     "sweep_mm": 349.06585039886596,
+-    "stop_gap_ms": 26.259983287751368,
++    "first15_cell": "b|comm|21.0|142.0|0.0",
++    "gap_first15_ms": 26.203404584970826,
++    "gap_gov_ms": 26.58141661339377,
++    "t_stop_gov": 228.4862650145485,
++    "w_stop_gov": 211.00891595461974,
+     "t_stop_min": 228.1648316889061,
+     "w_stop_max": 218.6351551841488
+    },
+diff --git a/scripts/ba15_numcheck.py b/scripts/ba15_numcheck.py
+index e5b8d3c..8ae8318 100644
+--- a/scripts/ba15_numcheck.py
++++ b/scripts/ba15_numcheck.py
+@@ -55,6 +55,7 @@ T_CAP_DEV = 7.898894154818326  # device chain cap, N*m (exo/benchC_rules_out.jso
+ BUDGET_FRAC = 0.10  # total timing uncertainty <= 1/10 of the smallest margin (Rev U row-8 rule, reused)
+ ALLOC = dict(sample=0.40, trigger=0.10, release=0.20, angle=0.10, enc_lat=0.10, spare=0.10)
+ FS_STEP_KHZ = 5  # sampling rate rounded up to this step
++RISE_K = 0.35  # first-order rise-time rule t_r * f_3dB (ASSUMPTION, HE's method)
+ INPUT_SHARE = 0.25  # each of 4 model inputs (net torque, J, G, k) may use this share of TOL_MODEL_MS
+ HOLD_FRACS = (0.0, 0.5, 1.0)  # dummy hold torque as a fraction of G - k*T0 (0 = relaxed)
+ # Dummy trial SD (ms), wanted precision of the mean (ms), Rev U row 14 floor of drops per cell, reset (min)
+@@ -75,7 +76,12 @@ FC_P = (0.20, 0.33)  # Fact Checker, S7_verdict.md row 12
+ REF = dict(window=(201.90484840282784, 203.7164677450151), n_allow=(59, 93, 124), subjects=(6, 17, 33),
+            fc_p=(0.19864655721181523, 0.3257000686903164), h0_p_worst=0.4795370246007952)
+ 
+-M_PLAN, ICC_PLAN = 10, Fr("0.5")  # ASSUMPTIONS (RevU row 14; upper end of the earlier 6-33 range)
++M_CHOSEN = 1  # Charlie's decision 2026-11-26 01:25 KST: 59 subjects x 1 fault trial
++# rejected alternative 33 x 10 (Rev U row 14 floor; top of the earlier 6-33 range)
++M_ALT, ICC_ALT = 10, Fr("0.5")
++# true ICCs at which the rejected design is checked
++ALT_TRUE_ICCS = [Fr(s) for s in ("0.5", "0.6", "0.8", "1")]
++SUP_ICC_STEPS, SUP_M_MAX = 2000, 46  # continuous-ICC sweep for the bound over every allowed m
+ ICCS = [Fr(s) for s in ("0", "0.05", "0.1", "0.2", "0.3", "0.5", "0.8", "1")]
+ MS = (1, 2, 5, 10, 20)
+ P_ROWS = (0.001, 0.01, 0.02, 0.05)
+@@ -239,6 +245,7 @@ def hardware(grid, mod) -> dict:
+                ang_time_ms=ang_t, w10_min=w10_min, w200_max=w200_max)
+     bud["u_t_ms"] = bud["period_ms"] + bud["trigger_ms"] + bud["release_ms"] + bud["enc_lat_ms"] + ang_t
+     bud["headroom_ms"] = B - bud["u_t_ms"]
++    bud["bw_enc_khz"] = RISE_K / bud["enc_lat_ms"]  # first-order rise time t_r = 0.35 / f (ASSUMPTION, HE)
+     bud["ok"] = bool(bud["u_t_ms"] <= B)
+     bud["ang_unc_deg"] = enc_res + w200_max * (bud["u_t_ms"] - ang_t) / 1e3
+     bud["t10_min_pass_ms"] = CATCH_MS + bud["u_t_ms"]
+@@ -252,6 +259,16 @@ def hardware(grid, mod) -> dict:
+                drops=n_cell * len(grid), hours=n_cell * len(grid) * T_RESET_MIN / 60,
+                holds=[hf * A["hold_nom"] for hf in HOLD_FRACS], n_b=sum(k[0] == "b" for k in grid) // 3,
+                n_iv=sum(k[0] == "iv" for k in grid) // 3)
++    settings = {}
++    for (o, p, r, sto, hf) in grid:
++        settings.setdefault((p, round(r, 9), sto, hf), []).append(o)
++    mat["distinct"] = len(settings)
++    mat["dup_cells"] = len(grid) - len(settings)
++    mat["dup_types"] = mat["dup_cells"] // len(HOLD_FRACS)
++    mat["dup_drops"] = mat["dup_cells"] * n_cell
++    mat["dup_hours"] = mat["dup_drops"] * T_RESET_MIN / 60
++    mat["distinct_drops"] = len(settings) * n_cell
++    mat["distinct_hours"] = mat["distinct_drops"] * T_RESET_MIN / 60
+     up = grid[("iv", "comm", RATE["iv"]["comm"] * (1 + TOL), STO["comm"][0], 0.0)]
+     mat["upper_edge_t10"] = up["t10"]
+     mat["rows"] = [dict(cell=f"{'(b)' if o == 'b' else '(iv)'} {p} {r:.2f} N·m/s, STO "
+@@ -284,7 +301,12 @@ def hardware(grid, mod) -> dict:
+     rig["ang_bottom"] = 90 - STOP_DEG - RIG["th_stroke"]
+     rig["ang_top"] = 90 + RIG["th_up"] + RIG["th_stroke"]
+     rig["sweep_mm"] = rig["r_tip"] * math.radians(rig["ang_top"] - rig["ang_bottom"]) * 1e3
+-    rig["stop_gap_ms"] = t_stop_min - min(v["t10"] for v in grid.values())
++    first15 = min(grid, key=lambda c: grid[c]["t_stop"])
++    gov = grid[("b",) + tuple(mod["gov_key"]) + (0.0,)]
++    rig["first15_cell"] = "|".join(map(str, first15))
++    rig["gap_first15_ms"] = grid[first15]["t_stop"] - grid[first15]["t10"]  # same cell
++    rig["gap_gov_ms"] = gov["t_stop"] - gov["t10"]
++    rig["t_stop_gov"], rig["w_stop_gov"] = gov["t_stop"], gov["w_stop"]
+     rig.update(t_stop_min=t_stop_min, w_stop_max=w_stop_max)
+     # flip values at the governing cell (hold 0): the parameter change that takes the drop at the
+     # 200 ms catch to exactly 10 deg, i.e. where the model would pass a unit that really fails
+@@ -459,37 +481,45 @@ def stats() -> dict:
+     out["grid"] = grid
+     out["range_he"] = [grid[f"10|{v:g}"]["subjects"] for v in (0, 0.2, 0.5)]
+     out["worst_lp_gap"] = max(abs(worst_zero(P0, r, m) - pmf_two(P0, r, m, 0)[0])
+-                              for m in (2, M_PLAN) for r in ICCS)
++                              for m in (2, M_ALT) for r in ICCS)
+     fine = [Fr(i, 100) for i in range(101)]
+ 
+     def covered(m):
+         return all(p_total_le(pmf_two(P0, r, m, 0), subjects(N0, m, r), 0) <= alpha for r in fine)
+ 
+     out["deff_ok_to_m"] = next(m for m in range(1, 200) if not covered(m + 1))
+-    out["allowed"] = {f"{c}|{float(r):g}": dict(deff=subjects(nc[c], M_PLAN, r),
+-                                                bb=subjects_model(pmf_bb, c, M_PLAN, r),
+-                                                two=subjects_model(pmf_two, c, M_PLAN, r))
++    out["allowed"] = {f"{c}|{float(r):g}": dict(deff=subjects(nc[c], M_ALT, r),
++                                                bb=subjects_model(pmf_bb, c, M_ALT, r),
++                                                two=subjects_model(pmf_two, c, M_ALT, r))
+                       for c in (0, 1, 2) for r in ICCS}
+     out["allowed_short"] = [k for k, v in out["allowed"].items() if v["deff"] < max(v["bb"], v["two"])]
+-    out["ext_subjects"] = {f"{float(r):g}": [subjects(n, M_PLAN, r) for n in ext] for r in ICCS}
++    out["ext_subjects"] = {f"{float(r):g}": [subjects(n, M_ALT, r) for n in ext] for r in ICCS}
+     out["ext_clustered_max"] = max(
+-        staged_pass_subjects(out["ext_subjects"][f"{float(r):g}"], f(P0, r, M_PLAN, 2))
++        staged_pass_subjects(out["ext_subjects"][f"{float(r):g}"], f(P0, r, M_ALT, 2))
+         for r in ICCS for f in (pmf_bb, pmf_two))
+     out["latent_icc"] = [0.25, 0.5, 0.75, 0.9]
+     out["latent"] = [icc_binary(r) for r in out["latent_icc"]]
+     out["range_icc"] = [0.0, 0.2, 0.5]
+-    k = subjects(N0, M_PLAN, ICC_PLAN)
+-    # plan sized for ICC 0 when the true ICC is ICC_PLAN: false-pass chance at p = P0
+-    k0 = subjects(N0, M_PLAN, Fr(0))
+-    out["misspec"] = [p_total_le(f(P0, ICC_PLAN, M_PLAN, 0), k0, 0) for f in (pmf_bb, pmf_two)]
+-    out["plan"] = dict(m=M_PLAN, icc=float(ICC_PLAN), subjects=k, trials=k * M_PLAN,
+-                       deff=float(deff(M_PLAN, ICC_PLAN)), subjects_any=subjects(N0, M_PLAN, Fr(1)),
+-                       trials_any=subjects(N0, M_PLAN, Fr(1)) * M_PLAN)
++    k = subjects(N0, M_ALT, ICC_ALT)
++    # plan sized for ICC 0 when the true ICC is ICC_ALT: false-pass chance at p = P0
++    k0 = subjects(N0, M_ALT, Fr(0))
++    out["misspec"] = [p_total_le(f(P0, ICC_ALT, M_ALT, 0), k0, 0) for f in (pmf_bb, pmf_two)]
++    out["chosen"] = dict(m=M_CHOSEN, subjects=subjects(N0, M_CHOSEN, Fr(0)),
++                         false_pass=[p_total_le(f(P0, r, M_CHOSEN, 0), N0, 0)
++                                     for r in ICCS for f in (pmf_bb, pmf_two)])
++    out["chosen"]["false_pass_max"] = max(out["chosen"]["false_pass"])
++    out["chosen"]["false_pass_min"] = min(out["chosen"]["false_pass"])
++    out["alt_icc_break"] = float((Fr(k * M_ALT, N0) - 1) / (M_ALT - 1))  # n_eff < N0 above this ICC
++    out["alt_risk"] = [dict(icc=float(r), worst=p_total_le(pmf_two(P0, r, M_ALT, 0), k, 0),
++                            bb=p_total_le(pmf_bb(P0, r, M_ALT, 0), k, 0)) for r in ALT_TRUE_ICCS]
++    out["plan"] = dict(m=M_ALT, icc=float(ICC_ALT), subjects=k, trials=k * M_ALT,
++                       deff=float(deff(M_ALT, ICC_ALT)), subjects_any=subjects(N0, M_ALT, Fr(1)),
++                       trials_any=subjects(N0, M_ALT, Fr(1)) * M_ALT)
+     return out
+ 
+ 
+ # ---------------------------------------------------------------- feasibility (SYNTHETIC)
+-def feasibility(mod) -> dict:
++def feasibility(mod, hw) -> dict:
+     ps = {"FC low": FC_P[0], "FC high": FC_P[1], "window (b) edge": mod["p_lo_same_mean"]}
+     nc = [n_allowed(c) for c in range(3)]
+     out = {"ps": ps, "indep": {k: [float(binom.cdf(c, n, p)) for c, n in enumerate(nc)]
+@@ -497,10 +527,10 @@ def feasibility(mod) -> dict:
+     out["clustered"] = {}
+     for k, p in ps.items():
+         for r in ICCS:
+-            n_s = subjects(N0, M_PLAN, r)
++            n_s = subjects(N0, M_ALT, r)
+             out["clustered"][f"{k}|{float(r):g}"] = dict(
+-                subjects=n_s, bb=p_total_le(pmf_bb(p, r, M_PLAN, 0), n_s, 0),
+-                two=p_total_le(pmf_two(p, r, M_PLAN, 0), n_s, 0))
++                subjects=n_s, bb=p_total_le(pmf_bb(p, r, M_ALT, 0), n_s, 0),
++                two=p_total_le(pmf_two(p, r, M_ALT, 0), n_s, 0))
+     # largest chance of passing over every option offered, for FC's range
+     best = []
+     for p in FC_P:
+@@ -512,11 +542,36 @@ def feasibility(mod) -> dict:
+                     best += [p_total_le(f(p, r, m, c), subjects(n, m, r), c) for c, n in enumerate(nc)]
+                     best.append(staged_pass_subjects(ext, f(p, r, m, 2)))
+     out["max_pass"], out["one_in"] = max(best), 1 / max(best)
++    # same bound over every m the plan's design-effect check allows (1..46) and a fine ICC sweep, c = 0
++    sup = {}
++    for p in FC_P:
++        top = (0.0, None)
++        for m in range(1, SUP_M_MAX + 1):
++            for i in range(SUP_ICC_STEPS + 1):
++                r = Fr(i, SUP_ICC_STEPS)
++                k = subjects(N0, m, r)
++                v = p_total_le(pmf_two(p, r, m, 0), k, 0)
++                if v > top[0]:
++                    top = (v, dict(m=m, icc=float(r), subjects=k))
++        sup["lo" if p == FC_P[0] else "hi"] = dict(P=top[0], **top[1])
++    out["sup_any_m"] = sup
++    out["chosen_pass"] = {k: (1 - p) ** N0 for k, p in ps.items()}
++    # stop contact in Phase B: catch later than the 15 deg stop (no-catch arm reaches it), S7 catch model
++    sd, means = mod["fc_sd"], {"nominal hold": mod["fc_mean"], "zero hold": mod["mean_h0"]}
++    rg = hw["rig"]
++    out["contact"] = {}
++    for lab, mu in means.items():
++        pc_gov = float(norm.sf(rg["t_stop_gov"], mu, sd))
++        pc_first = float(norm.sf(rg["t_stop_min"], mu, sd))
++        pd = float(norm.sf(mod["lo"], mu, sd))  # any DROP (catch after the (b) edge) halts the study
++        out["contact"][lab] = dict(mean=mu, p_contact_gov=pc_gov, p_contact_first15=pc_first, p_drop=pd,
++                                   p_study_contact=pc_gov / pd * (1 - (1 - pd) ** N0))
+     out["first_drop"] = {k: 1 / p for k, p in ps.items()}
+     out["drop_in_10"] = {k: 1 - (1 - p) ** 10 for k, p in ps.items()}
+-    out["drop_in_10_icc"] = {k: 1 - float(pmf_bb(p, ICC_PLAN, 10, 0)[0]) for k, p in ps.items()}
++    out["drop_in_10_icc"] = {k: 1 - float(pmf_bb(p, ICC_ALT, 10, 0)[0]) for k, p in ps.items()}
+     out["drop_in_2_subj"] = {k: 1 - (1 - v) ** 2 for k, v in out["drop_in_10_icc"].items()}
+-    out["undersized"] = p_total_le(pmf_bb(FC_P[0], ICC_PLAN, M_PLAN, 0), subjects(N0, M_PLAN, Fr(0)), 0)
++    out["undersized"] = p_total_le(pmf_bb(FC_P[0], ICC_ALT, M_ALT, 0), subjects(N0, M_ALT, Fr(0)), 0)
++    out["undersized_best"] = p_total_le(pmf_two(FC_P[0], ICC_ALT, M_ALT, 0), subjects(N0, M_ALT, Fr(0)), 0)
+     return out
+ 
+ 
+@@ -535,12 +590,14 @@ def compute() -> dict:
+     grid = build_grid()
+     mod, st = model(grid), stats()
+     hw = hardware(grid, mod)
+-    feas = feasibility(mod)
++    feas = feasibility(mod, hw)
+     inp = dict(win_lo=WINDOW_MS[0], win_hi=WINDOW_MS[1], p0=P0, conf=CONF, n0=N0, drop=DROP_LIM,
+                catch=CATCH_MS, stop=STOP_DEG, res=RES_MS, rate=RATE["b"]["estop"] * (1 + TOL),
+                rate_iv=RATE["iv"]["estop"] * (1 + TOL), sto=STO["estop"][0], sto_comm=STO["comm"][0],
+                tol_model=TOL_MODEL_MS, emg_hz=EMG_HZ, imu_hz=IMU_HZ, imu_ms=1e3 / IMU_HZ,
+-               daq_khz=1 / RES_MS, lp_tol=LP_TOL, m=M_PLAN, icc=float(ICC_PLAN), k=K_HI, T0=T0_DEV, tol=TOL,
++               daq_khz=1 / RES_MS, lp_tol=LP_TOL, m_alt=M_ALT, icc_alt=float(ICC_ALT), m_chosen=M_CHOSEN,
++               rate_dup=RATE["iv"]["estop"], sup_steps=SUP_ICC_STEPS, rise_k=RISE_K,
++               k=K_HI, T0=T0_DEV, tol=TOL,
+                g_unc=G_UNC, fc_lo=FC_P[0], fc_hi=FC_P[1], pru_sd=mod["fc_sd"],
+                rate_nom=RATE["b"]["estop"], sto_nom=STO["estop"][1], budget_pct=BUDGET_FRAC,
+                step_khz=FS_STEP_KHZ,
+@@ -565,32 +622,31 @@ def tables(R) -> dict:
+                      "|---" * (len(rs) + 1) + "|"]
+     t["subjects"] += [f"| {m} | " + " | ".join(
+         f"{g[f'{m}|{r}']['subjects']} ({g[f'{m}|{r}']['trials']})" for r in rs) + " |" for m in MS]
+-    t["check"] = ["| ICC | Design effect | Subjects, design effect (plan) | Subjects, beta-binomial "
++    t["check"] = ["| ICC | Design effect | Subjects, design effect (rejected) | Subjects, beta-binomial "
+                   "| Subjects, worst case | False-pass chance, plan size, worst case |", "|---" * 6 + "|"]
+     t["check"] += [f"| {r} | {v['deff']:.2f} | {v['subjects']} | {v['bb']} | {v['worst']} | "
+-                   f"{_pct(v['false_pass_worst'])} |" for r in rs for v in [g[f"{M_PLAN}|{r}"]]]
+-    t["allowed"] = ["| Allowed drops c | n (independent) | Size at 5 % | "
+-                    + " | ".join(f"Subjects, ICC {r}" for r in rs) + " |", "|---" * (len(rs) + 3) + "|"]
+-    t["allowed"] += [f"| {c} | {st[f'n{c}']} | {100 * st['size'][c]:.3f} % | "
+-                     + " | ".join(str(al[f"{c}|{r}"]["deff"]) for r in rs) + " |" for c in (0, 1, 2)]
+-    t["ext"] = ["| Look | Pass if total drops at most | Total trials (independent) | "
+-                + " | ".join(f"Subjects, ICC {r}" for r in rs) + " |", "|---" * (len(rs) + 3) + "|"]
+-    t["ext"] += [f"| {i + 1} | {i} | {n} | "
+-                 + " | ".join(str(st["ext_subjects"][r][i]) for r in rs) + " |"
+-                 for i, n in enumerate(st["ext"])]
++                   f"{_pct(v['false_pass_worst'])} |" for r in rs for v in [g[f"{M_ALT}|{r}"]]]
++    t["allowed"] = ["| Allowed drops c | n (independent) | Size at 5 % | Subjects (one trial each) |",
++                    "|---" * 4 + "|"]
++    t["allowed"] += [f"| {c} | {st[f'n{c}']} | {100 * st['size'][c]:.3f} % | {st[f'n{c}']} |"
++                     for c in (0, 1, 2)]
++    t["ext"] = ["| Look | Pass if total drops at most | Total subjects (one trial each) |", "|---" * 3 + "|"]
++    t["ext"] += [f"| {i + 1} | {i} | {n} |" for i, n in enumerate(st["ext"])]
++    t["alt_risk"] = ["| True drop ICC | False pass, worst-case mix | False pass, beta-binomial "
++                     f"| Chosen {N0} × one |", "|---" * 4 + "|"]
++    t["alt_risk"] += [f"| {r['icc']:g} | {_pct(r['worst'])} | {_pct(r['bb'])} | "
++                      f"{_pct(st['chosen']['false_pass_max'])} |" for r in st["alt_risk"]]
+     t["oc"] = ["| True drop probability | Pass, c = 0 (n = %d) | Pass, c = 1 (n = %d) "
+                "| Pass, c = 2 (n = %d) |" % (st["n0"], st["n1"], st["n2"]), "|---" * 4 + "|"]
+     t["oc"] += [f"| {100 * r['p']:g} % | " + " | ".join(_pct(x) for x in r["P"]) + " |" for r in st["oc"]]
+-    t["feas"] = ["| SYNTHETIC true drop probability | c = 0, n = %d | c = 1, n = %d | c = 2, n = %d "
+-                 "| Mean trials to first drop | Drop within one subject's 10 trials, ICC 0 / %g |"
+-                 % (st["n0"], st["n1"], st["n2"], st["plan"]["icc"]), "|---" * 6 + "|"]
++    t["feas"] = ["| SYNTHETIC true drop probability | c = 0, n = %d (chosen) | c = 1, n = %d | c = 2, n = %d "
++                 "| Mean subjects to first drop |" % (st["n0"], st["n1"], st["n2"]), "|---" * 5 + "|"]
+     t["feas"] += [f"| {100 * p:.0f} % ({k}) | " + " | ".join(f"{x:.1e}" for x in f["indep"][k])
+-                  + f" | {f['first_drop'][k]:.1f} | {100 * f['drop_in_10'][k]:.1f} % / "
+-                  f"{100 * f['drop_in_10_icc'][k]:.1f} % |" for k, p in f["ps"].items()]
++                  + f" | {f['first_drop'][k]:.1f} |" for k, p in f["ps"].items()]
+     t["feas_icc"] = ["| SYNTHETIC: ICC | Subjects (trials) | " + " | ".join(
+         f"{100 * p:.0f} %: beta-binomial / best case" for p in f["ps"].values()) + " |",
+         "|---" * (2 + len(f["ps"])) + "|"]
+-    t["feas_icc"] += [f"| {r} | {v0['subjects']} ({v0['subjects'] * M_PLAN}) | " + " | ".join(
++    t["feas_icc"] += [f"| {r} | {v0['subjects']} ({v0['subjects'] * M_ALT}) | " + " | ".join(
+         f"{f['clustered'][f'{k}|{r}']['bb']:.1e} / {f['clustered'][f'{k}|{r}']['two']:.1e}"
+         for k in f["ps"]) + " |" for r in rs for v0 in [f["clustered"][f"FC low|{r}"]]]
+     hw, ni = R["syn"]["hw"], R["in"]
+@@ -610,6 +666,8 @@ def tables(R) -> dict:
+         ("Trigger skew", f"at most {b['trigger_ms']:.3f} ms", pc(al["trigger"])),
+         ("Release skew", f"at most {b['release_ms']:.3f} ms", pc(al["release"])),
+         ("Encoder latency", f"at most {b['enc_lat_ms']:.3f} ms", pc(al["enc_lat"])),
++        ("Encoder bandwidth", f"at least {b['bw_enc_khz']:.1f} kHz",
++         f"{ni['rise_k']:g} / encoder latency (first-order rise time, ASSUMPTION)"),
+         ("Angle resolution", f"at most {b['ang_max_deg']:.4f}° ({b['bits']}-bit: {b['counts']:,} counts, "
+          f"{b['enc_res_deg']:.5f}°)", f"{pc(al['angle'])} at the slowest {b['w10_min']:.1f} °/s crossing; "
+          f"{b['ang_time_ms']:.4f} ms"),
+@@ -660,7 +718,10 @@ LITERALS = {"1": "counts, list items, N·m background load (PRU09)", "2": "count
+             "0": "zero drops, c = 0", "4": "PRU09 foreperiod upper limit, s", "5": "section number",
+             "6": "section number", "7": "section number", "8": "section number", "9": "section number",
+             "14": "row number (Rev U, S7 verdict)",
+-            "23": "Declaration of Helsinki paragraph", "90": "elbow start angle, deg"}
++            "23": "Declaration of Helsinki paragraph", "2026-11-26": "date of Charlie's design decision",
++            "01": "time of Charlie's decision (01:25 KST)", "25": "time of Charlie's decision (01:25 KST)",
++            "15066": "standard number, ISO/TS 15066", "12": "row number in FC's PR9_verdict.md",
++            "90": "elbow start angle, deg"}
+ SYN_KEYS = ("syn.", "in.win_", "in.fc_", "ref.lo_", "ref.hi_")
+ PLACEHOLDER = re.compile(r"\{\{([^{}|]+)(?:\|([^{}]*))?\}\}")
+ 
+diff --git a/scripts/ba15_testplan.template.md b/scripts/ba15_testplan.template.md
+index ce67074..dc2bd39 100644
+--- a/scripts/ba15_testplan.template.md
++++ b/scripts/ba15_testplan.template.md
+@@ -12,10 +12,11 @@
+ 
+ 1. **Window (Charlie, 1a):** one fixed relaxed-hold catch-time window for every subject, {{in.win_lo|.2f}}–{{in.win_hi|.2f}} ms (SYNTHETIC). No per-subject recompute.
+ 2. **Pass rule (Charlie, 2b):** show P(drop past {{in.drop|.0f}}°) ≤ {{in.p0|pct}} at {{in.conf|pct}} one-sided confidence with zero drops in {{in.n0}} independent trials.
+-3. **Subjects:** with {{in.m}} trials each, {{stat.range_he.0}} to {{stat.range_he.2}} subjects for an ICC of 0 to {{in.icc|g}}; {{stat.plan.subjects_any}} for any ICC. Planning default: {{stat.plan.subjects}} subjects × {{in.m}} trials (ICC {{in.icc|g}}, ASSUMPTION).
++3. **Design (Charlie, 2026-11-26 01:25 KST): {{in.n0}} subjects × one fault trial each.** Its false-pass chance is {{stat.chosen.false_pass_max|pct}} at any ICC (section 4). The earlier {{stat.plan.subjects}} × {{in.m_alt}} default is in "Rejected alternatives" (section 4b).
+ 4. **Any drop:** stop, investigate, and the test has FAILED. No extension unless it was registered before trial 1.
+-5. **Dummy phase first:** {{syn.hw.matrix.n_cells}} cells × {{syn.hw.matrix.n_cell}} drops = {{syn.hw.matrix.drops|,}} drops, about {{syn.hw.matrix.hours|.1f}} h (ASSUMPTION: {{in.reset_min|g}} min per reset), with a proven timing uncertainty of {{syn.hw.budget.u_t_ms|.3f}} ms (SYNTHETIC budget, section 3).
+-6. **Feasibility: this plan will almost certainly fail on the current design.** If the true drop probability is FC's {{in.fc_lo|pct}}–{{in.fc_hi|pct}}, the chance of passing is at most {{syn.feas.max_pass|.1e}} (SYNTHETIC) (about one in {{syn.feas.one_in|,.0f}}) over every ICC, trials-per-subject and allowed-drop option in this plan. Section 6 says what that means.
++5. **Dummy phase first:** {{syn.hw.matrix.n_cells}} cells × {{syn.hw.matrix.n_cell}} drops = {{syn.hw.matrix.drops|,}} drops, about {{syn.hw.matrix.hours|.1f}} h (ASSUMPTION: {{in.reset_min|g}} min per reset). Timing uncertainty is a requirement, at most {{syn.hw.budget.u_t_ms|.3f}} ms (SYNTHETIC budget, section 3), until it is measured on the rig.
++6. **OPEN SAFETY ITEM THAT BLOCKS PHASE B:** there is no sourced human tolerance limit for an arm hitting the {{in.stop|.0f}}° stop (section 2). Phase B cannot start until there is one.
++7. **Feasibility: this plan will almost certainly fail on the current design.** If the true drop probability is FC's {{in.fc_lo|pct}}–{{in.fc_hi|pct}}, the chosen design passes with chance {{syn.feas.chosen_pass.FC low|.1e}} to {{syn.feas.chosen_pass.FC high|.1e}} (SYNTHETIC). Section 6 gives the bound over the other options and says what it means.
+ 
+ ## 1. What is tested
+ 
+@@ -42,14 +43,24 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ - **Rig safety (HE scoping; ASSUMPTIONS until built and proven on the dummy).** A person may not use the rig until every item is proven:
+   1. **Rig power cut, independent of the device e-stop.** One cut removes power from the rig's latch, hold emulator and drives, and works with the device e-stop bypassed or failed.
+   2. **Interlocked guard** over the {{syn.hw.rig.r_guard|.3f}} m sweep (payload tip {{syn.hw.rig.r_tip|.2f}} m plus {{in.clr_mm|.0f}} mm clearance). The tip sweeps {{syn.hw.rig.sweep_mm|.0f}} mm of arc between {{syn.hw.rig.ang_bottom|.0f}}° and {{syn.hw.rig.ang_top|.0f}}° (SYNTHETIC geometry). Opening the guard cuts rig power.
+-  3. **Passive lower stop** at {{in.stop|.0f}}° drop with a {{in.th_stroke|.0f}}° absorber stroke, sized in the table below. A drop of {{in.drop|.0f}}° is {{in.stop|.0f}} − {{in.drop|.0f}} = 5° short of it; in the earliest cell the arm gets there {{syn.hw.rig.stop_gap_ms|.1f}} ms after its {{in.drop|.0f}}° crossing, and no cell reaches it before {{syn.hw.rig.t_stop_min|.1f}} ms (SYNTHETIC).
++  3. **Passive lower stop** at {{in.stop|.0f}}° drop with a {{in.th_stroke|.0f}}° absorber stroke, sized in the table below. In the Phase B test cell an uncaught arm reaches it {{syn.hw.rig.gap_gov_ms|.2f}} ms after its {{in.drop|.0f}}° crossing, at {{syn.hw.rig.t_stop_gov|.2f}} ms. The earliest contact of any cell is {{syn.hw.rig.t_stop_min|.2f}} ms, in (b) comm loss {{in.rate|.2f}} N·m/s, STO {{in.sto_comm|.0f}} ms, {{syn.hw.rig.gap_first15_ms|.2f}} ms after that cell's own {{in.drop|.0f}}° crossing (SYNTHETIC).
+   4. **Upper runaway stop** at +{{in.th_up|.0f}}° above the start, for a device that drives upward.
+   5. **Torque trip** at {{syn.hw.rig.trip_Nm|.1f}} N·m at the arm (SYNTHETIC k·T0 basis, ASSUMPTION).
++  6. **Stop holder (requirement).** One person, named in the IRB protocol, whose only task during a trial is to hold the rig power cut and use it. Not the operator running the trial.
++  7. **Subject stop button (requirement).** A stop the subject holds in the free hand, which cuts rig power. "Subject asks to stop" must not depend on speech alone.
+ 
+ {{table:absorber}}
+ 
+   The absorber is sized by the larger case. The no-hold free fall sets the lowest case; with the device driving at its cap the stroke must absorb {{syn.hw.rig.E_cap_total|.2f}} J, against {{syn.hw.rig.E_ff_total|.2f}} J for free fall (SYNTHETIC). The stop is hit at {{syn.hw.rig.w_cap_stop|.0f}} °/s in the larger case, not the {{syn.hw.rig.ff_stop_w|.0f}} °/s of free fall (SYNTHETIC).
+ 
++- **OPEN SAFETY ITEM THAT BLOCKS PHASE B: no human tolerance limit for hitting the {{in.stop|.0f}}° stop.**
++  - The absorber above is sized for the rig, not for a person.
++  - In Phase B an uncaught arm reaches the stop at {{syn.hw.rig.w_stop_gov|.0f}} °/s in the test cell (SYNTHETIC). In the runaway case it is {{syn.hw.rig.w_cap_stop|.0f}} °/s, with {{syn.hw.rig.T_abs_peak|.1f}} N·m and {{syn.hw.rig.F_abs_peak|.0f}} N at the contact (SYNTHETIC).
++  - With the S7 catch model (normal, SD {{syn.fc_sd|.0f}} ms), the share of Phase B trials whose catch comes after the test cell's stop contact is {{syn.feas.contact.nominal hold.p_contact_gov|pct}} (nominal-hold mean) to {{syn.feas.contact.zero hold.p_contact_gov|pct}} (zero-hold mean) (SYNTHETIC). FC's {{syn.feas.contact.nominal hold.p_contact_first15|pct}}–{{syn.feas.contact.zero hold.p_contact_first15|pct}} uses the earliest contact of any cell (SYNTHETIC).
++  - The stop rules halt at the first DROP, so at most one person hits the stop. But that person still takes it: the chance that the study ends on a stop contact is {{syn.feas.contact.nominal hold.p_study_contact|pct}} to {{syn.feas.contact.zero hold.p_study_contact|pct}} (SYNTHETIC).
++  - **No sourced limit exists in this plan.** FC notes that ISO/TS 15066 has body-region limits but holds no clause text (`PR9_verdict.md` row 12); the S7 search could not read it either. No other source was found. **No limit is invented here.**
++  - **Phase B is blocked until** a sourced human tolerance for this contact (speed, force or energy at the forearm) is in the plan, and the stop is shown on the dummy to stay within it.
++
+ ## 3. Procedure
+ 
+ **Phase A: dummy arm, no people.**
+@@ -59,6 +70,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 
+ {{table:budget}}
+ 
++   Every term is a **requirement** until it is measured on the rig. If a measured term is over its share, Phase A stops until it is fixed. In Phase B, a trial whose measured release skew is over {{syn.hw.budget.release_ms|.3f}} ms is INVALID (SYNTHETIC limit). A late release holds the arm while the torque ramps down, which makes the trial easier. A drop in such a trial still triggers the stop rules. The torque and force channels have no bandwidth requirement yet (open item).
+    The sampling period of {{syn.hw.budget.period_ms|.4f}} ms is also within the {{in.res|g}} ms timing resolution that Rev U row 14 asks for (a tenth of the {{syn.width|.2f}} ms window, rounded down; SYNTHETIC).
+ 4. **Calibrate** the dummy. The flip values show how little the model can be off before a failing unit would read as passing; the calibration limits come from splitting the {{in.tol_model|g}} ms model agreement (ASSUMPTION) equally over four inputs ({{in.share|pct}} each):
+ 
+@@ -70,11 +82,12 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 
+ {{table:matrix}}
+ 
++   {{syn.hw.matrix.dup_cells}} of the {{syn.hw.matrix.n_cells}} cells ({{syn.hw.matrix.dup_types}} types × 3 holds) repeat a setting already in the matrix, because the (b) −5 % rate equals the (iv) nominal rate: e-stop and comm loss at {{in.rate_dup|.2f}} N·m/s, all three STO values (SYNTHETIC count). They are kept as replication: {{syn.hw.matrix.dup_drops}} drops, {{syn.hw.matrix.dup_hours|.1f}} h. Dropping them leaves {{syn.hw.matrix.distinct}} distinct cells, {{syn.hw.matrix.distinct_drops}} drops and {{syn.hw.matrix.distinct_hours|.1f}} h. HE decides.
+    The {{syn.hw.matrix.n_cell}} per cell is the Rev U row 14 floor; a trial SD of {{in.s_dummy|g}} ms and a wanted precision of {{in.e_dummy|g}} ms on the mean ask for {{syn.hw.matrix.n_formula|.2f}} drops (both ASSUMPTIONS; SYNTHETIC formula).
+    **Per-trial pass:** crossing at or after {{syn.hw.budget.t10_min_pass_ms|.2f}} ms ({{in.catch|.0f}} ms plus U_t), **or** drop at {{in.catch|.0f}} ms at most {{syn.hw.budget.drop200_max_pass_deg|.3f}}° ({{in.drop|.0f}}° minus the angle uncertainty) (SYNTHETIC thresholds). Either reading may be used; a trial where only one passes is reported. **Per cell:** the mean crossing agrees with the model within ±{{in.tol_model|g}} ms (ASSUMPTION). Every model cell passes the per-trial rule with room: the worst model drop at {{in.catch|.0f}} ms is {{syn.hw.budget.worst_drop200_deg|.3f}}° (SYNTHETIC).
+ 7. Any cell that fails stops Phase A. If the governing cell's crossing is outside the model by more than the agreement, the fixed window is wrong: stop and go to Charlie (via Seren).
+ 
+-**Gate to Phase B:** Phase A passed, IRB approval in hand, ICC / trials per subject / allowed drops registered, and Charlie's explicit go after reading section 6.
++**Gate to Phase B:** Phase A passed; **the open safety item of section 2 closed** (a sourced human tolerance for stop contact, met on the dummy); stop holder named and subject stop button fitted; IRB approval in hand; allowed drops registered (default zero); and Charlie's explicit go after reading section 6.
+ 
+ **Phase B: people.**
+ 1. One test cell only: e-stop fault, ramp {{in.rate|.2f}} N·m/s, STO {{in.sto|.0f}} ms, relaxed hold. It has the earliest model crossing, so a given catch time is hardest to pass there (ASSUMPTION: a subject's catch time does not depend on which path failed). **A pass covers only the cell tested.** To claim each path separately, each needs its own full sample.
+@@ -82,16 +95,16 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 3. Tell the subject to relax and to stop the arm only if it falls. Use no countdown and mask sound.
+ 4. Random wait of 1 to 4 s before onset, as in [PRU09]. Mix in sham releases (latch opens, no fault) at random, one sham per fault trial (ASSUMPTION). A relaxed arm still sags slowly in a sham, so shams are never scored.
+ 5. Fault onset is time zero. The catch time is from onset to arrest complete (arm speed zero), as in Rev U row 14.
+-6. Reset, rest, repeat up to {{in.m}} fault trials. Rest length is open.
+-7. No practice with the real fault. The unprepared user is the hazard, and [PRU09] subjects were practised. Trial number is logged so a learning trend can be seen.
++6. **One fault trial per subject** (Charlie's design), with the shams mixed in before and after it. Then the subject's session ends.
++7. No practice with the real fault. The unprepared user is the hazard, and [PRU09] subjects were practised. With one fault trial per subject, every fault is a first exposure.
+ 
+-**Trial score (fixed before trial 1).** Let t_c be the measured catch time and U_t the proven timing uncertainty.
++**Trial score (fixed before trial 1).** Let t_c be the measured catch time and U_t the measured timing uncertainty.
+ 
+ | Score | Rule |
+ |---|---|
+-| **DROP** | t_c + U_t > {{in.win_lo|.2f}} ms (SYNTHETIC edge), with the proven U_t ({{syn.hw.budget.u_t_ms|.3f}} ms, SYNTHETIC budget), **or** measured peak drop + angle uncertainty ({{syn.hw.budget.ang_unc_deg|.4f}}°) > {{in.drop|.0f}}°, **or** the passive stop is touched |
++| **DROP** | t_c + U_t > {{in.win_lo|.2f}} ms (SYNTHETIC edge), where U_t is the measured timing uncertainty, required to be at most {{syn.hw.budget.u_t_ms|.3f}} ms (SYNTHETIC budget requirement), **or** measured peak drop + angle uncertainty ({{syn.hw.budget.ang_unc_deg|.4f}}°) > {{in.drop|.0f}}°, **or** the passive stop is touched |
+ | **NO DROP** | valid trial and none of the above |
+-| **INVALID** | rig fault (ramp slower than {{in.rate|.2f}} N·m/s, STO later than {{in.sto|.0f}} ms, lost sensor or clock), or EMG activity before onset showing the subject was not relaxed |
++| **INVALID** | rig fault (ramp slower than {{in.rate|.2f}} N·m/s, STO later than {{in.sto|.0f}} ms, release skew over {{syn.hw.budget.release_ms|.3f}} ms (SYNTHETIC limit), lost sensor or clock), or EMG activity before onset showing the subject was not relaxed |
+ 
+ - Using both time and angle makes the score stricter than either alone, so a pass holds for both readings of "drop past {{in.drop|.0f}}°" (ASSUMPTION: this is how 1a and 2b combine; for FC and Charlie to confirm).
+ - Not relaxed means the repo EMG onset detector, at its unchanged defaults, fires during the wait (ASSUMPTION).
+@@ -102,21 +115,37 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 
+ **Independent trials.** Zero drops in n shows P ≤ {{in.p0|pct}} at {{in.conf|pct}} one-sided confidence when the chance of zero drops at exactly {{in.p0|pct}} is at most {{in.p0|pct}} (the exact one-sided Clopper–Pearson bound [CP34]; zero-event case [HL83]). {{in.n0}} is the smallest such n: at n = {{in.n0}} the chance is {{stat.q59|.5f}}; one trial fewer gives {{stat.q58|.5f}}. **Verified.**
+ 
++**Chosen design (Charlie, 2026-11-26 01:25 KST): {{in.n0}} subjects × one fault trial each, {{in.n0}} fault trials in total.**
++
+ **Repeated trials in one subject are correlated.** The design effect is DE = 1 + (m − 1)·ICC, for m trials per subject. Effective sample size = trials / DE [DBB81, RS92]. We checked the formula on the published example in [KMP04] (DE {{stat.killip.deff|.3f}}, effective size {{stat.killip.ess|.1f}}; the paper gives the same DE and a rounded size). Subjects = ceil(n·DE/m). Entries are subjects (total fault trials):
+ 
+ {{table:subjects}}
+ 
+-- **The earlier estimate of {{stat.range_he.0}}–{{stat.range_he.2}} subjects is reproduced**, for m = {{in.m}} and ICC {{stat.range_icc.0|g}}, {{stat.range_icc.1|g}} and {{stat.range_icc.2|g}}: {{stat.range_he.0}}, {{stat.range_he.1}}, {{stat.range_he.2}}. **It is not an upper bound.** It stops at ICC {{stat.range_icc.2|g}} and assumes m = {{in.m}}. Over the full ICC range 0 to 1 it becomes {{stat.range_he.0}} to {{stat.plan.subjects_any}}. No source gives the ICC of arm drops (ASSUMPTION).
+-- **Is the design effect safe for a zero-drop test?** It is a variance correction, so we checked it exactly at P = {{in.p0|pct}}, m = {{in.m}}, against (a) a beta-binomial model [W75] and (b) the worst case over every possible mix of subject drop rates with that mean and ICC. The worst case (some subjects at one rate, the rest never dropping) is confirmed by a linear program (they agree within {{in.lp_tol|.0e}}):
++**Why {{in.n0}} × one is robust to the ICC.** The m = 1 row is {{in.n0}} at every ICC. With one fault trial per subject, subjects' drop probabilities may differ in any way: the chance that one subject does not drop is still one minus the mean drop probability. So zero drops in {{in.n0}} subjects at a true {{in.p0|pct}} has chance {{stat.chosen.false_pass_max|pct}} at every ICC in the table, under both the beta-binomial and the worst-case mix (computed: {{stat.chosen.false_pass_min|.5f}} to {{stat.chosen.false_pass_max|.5f}}). No ICC has to be assumed, estimated or registered. The other rows show what the ICC would cost with more trials per subject.
++
++- **The earlier estimate of {{stat.range_he.0}}–{{stat.range_he.2}} subjects is reproduced**, for m = {{in.m_alt}} and ICC {{stat.range_icc.0|g}}, {{stat.range_icc.1|g}} and {{stat.range_icc.2|g}}: {{stat.range_he.0}}, {{stat.range_he.1}}, {{stat.range_he.2}}. **It is not an upper bound.** It stops at ICC {{stat.range_icc.2|g}} and assumes m = {{in.m_alt}}. Over the full ICC range 0 to 1 it becomes {{stat.range_he.0}} to {{stat.plan.subjects_any}}. No source gives the ICC of arm drops (ASSUMPTION).
++
++## 4b. Rejected alternatives
++
++**{{stat.plan.subjects}} subjects × {{in.m_alt}} fault trials (the earlier planning default, DE {{stat.plan.deff|g}}, {{stat.plan.trials}} fault trials). Rejected by Charlie, 2026-11-26.** Reasons:
++1. **It is only valid if the drop ICC is at most {{in.icc_alt|g}}, and that ICC must be fixed before trial 1.** A passing data set cannot tell you its ICC: with zero drops there is no variation to estimate it from. A pilot could measure the ICC of catch time. If catch times are normal (ASSUMPTION), a catch-time ICC of {{stat.latent_icc.0|g}}, {{stat.latent_icc.1|g}}, {{stat.latent_icc.2|g}} or {{stat.latent_icc.3|g}} gives a drop ICC of {{stat.latent.0|.2f}}, {{stat.latent.1|.2f}}, {{stat.latent.2|.2f}} or {{stat.latent.3|.2f}} at {{in.p0|pct}}.
++2. **Above an ICC of {{stat.alt_icc_break|.4f}}, its {{stat.plan.trials}} trials are worth fewer than {{in.n0}} independent ones, and the false-pass chance at a true {{in.p0|pct}} goes over {{in.p0|pct}}:**
++
++{{table:alt_risk}}
++
++3. **A high ICC is plausible here.** By the mapping in reason 1, a catch-time ICC of {{stat.latent_icc.2|g}} to {{stat.latent_icc.3|g}} already gives a drop ICC of {{stat.latent.2|.2f}} to {{stat.latent.3|.2f}}.
++4. **Too small an ICC breaks it the other way.** Sizing for ICC 0 ({{stat.range_he.0}} subjects) when the truth is {{in.icc_alt|g}} gives a false-pass chance of {{stat.misspec.0|pct}} (beta-binomial) to {{stat.misspec.1|pct}} (worst case), not {{in.p0|pct}}.
++5. Repeated faults teach the subject what is coming; the unprepared response is the hazard (section 3).
++
++For the record, the design-effect check for m = {{in.m_alt}}:
++
++**Is the design effect safe for a zero-drop test?** It is a variance correction, so we checked it exactly at P = {{in.p0|pct}}, m = {{in.m_alt}}, against (a) a beta-binomial model [W75] and (b) the worst case over every possible mix of subject drop rates with that mean and ICC. The worst case (some subjects at one rate, the rest never dropping) is confirmed by a linear program (they agree within {{in.lp_tol|.0e}}):
+ 
+ {{table:check}}
+ 
+ - The design effect is enough in every row. On a grid of ICC 0 to 1 in steps of one hundredth it stays enough for every m up to {{stat.deff_ok_to_m}}, and first falls short at the next m. **Do not use more than {{stat.deff_ok_to_m}} trials per subject with this formula.**
+-- **Too small an ICC breaks the test.** Sizing for ICC 0 ({{stat.range_he.0}} subjects) when the truth is {{in.icc|g}} gives a false-pass chance of {{stat.misspec.0|pct}} (beta-binomial) to {{stat.misspec.1|pct}} (worst case), not {{in.p0|pct}}.
+-- **A passing data set cannot tell you its ICC:** with zero drops there is no variation to estimate it from. So the ICC must be fixed before trial 1. A pilot could measure the ICC of catch time. If catch times are normal (ASSUMPTION), a catch-time ICC of {{stat.latent_icc.0|g}}, {{stat.latent_icc.1|g}}, {{stat.latent_icc.2|g}} or {{stat.latent_icc.3|g}} gives a drop ICC of {{stat.latent.0|.2f}}, {{stat.latent.1|.2f}}, {{stat.latent.2|.2f}} or {{stat.latent.3|.2f}} at {{in.p0|pct}}.
+ 
+-**Planning default:** {{stat.plan.subjects}} subjects × {{in.m}} trials = {{stat.plan.trials}} fault trials (DE {{stat.plan.deff|g}}). The {{in.m}} trials come from Rev U row 14 and the ICC of {{in.icc|g}} is the top of the earlier range; both are ASSUMPTIONS.
+-**Recommended alternative for Charlie:** {{in.n0}} subjects × one trial. It needs no ICC assumption, has the fewest fault trials ({{in.n0}}) and tests the unprepared first response. It needs more people and does not meet Rev U's ten-trials-per-subject floor.
++**The other trial counts per subject** in the table above carry the same ICC dependence and are rejected for the same reasons.
+ 
+ ## 5. Pass, fail and stop rules
+ 
+@@ -131,13 +160,11 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 5. **Where the drop falls** (from t_c; SYNTHETIC edges; decides who is told what, not a pass): above {{in.win_lo|.2f}} and up to {{in.win_hi|.2f}} ms, (b) has failed and (iv) becomes the candidate. (iv) needs Charlie's switch decision and its own new full test in its own cell. Above {{in.win_hi|.2f}} ms both fail: escalate to Charlie (via Seren).
+ 6. **Retest** only after a documented design change, from zero. Trying again without a change until it passes gives a false-pass chance of {{stat.retest.0|pct}} over two tries and {{stat.retest.1|pct}} over three.
+ 
+-**Allowed-drop plans** (must replace the zero-drop plan before trial 1, never after a drop). m = {{in.m}}, subjects by design effect:
++**Allowed-drop plans** (must replace the zero-drop plan before trial 1, never after a drop). With one trial per subject, subjects = trials at any ICC:
+ 
+ {{table:allowed}}
+ 
+-The design effect also covers the beta-binomial and the never/sometimes-drop mix for c = 1 and 2 at every ICC in the table (rows where it falls short: {{ref.allowed_short_n}}). For c above 0 that mix is not proven to be the worst case.
+-
+-**Registered extension that keeps the first look at {{in.n0}}** (also before trial 1 only). The overall false-pass chance is {{stat.ext_size|.7f}} for independent trials, and at most {{stat.ext_clustered_max|.4f}} with the subject counts below under either clustered model (m = {{in.m}}). It is costly because the first look already spends {{stat.q59|.4f}}:
++**Registered extension that keeps the first look at {{in.n0}}** (also before trial 1 only). The overall false-pass chance is {{stat.ext_size|.7f}}; with one trial per subject it does not depend on the ICC. It is costly because the first look already spends {{stat.q59|.4f}}:
+ 
+ {{table:ext}}
+ 
+@@ -149,24 +176,28 @@ The design effect also covers the beta-binomial and the never/sometimes-drop mix
+ |---|---|
+ | Passive stop touched, pain, injury, or any adverse event | Stop the study. IRB report. Scored DROP if the stop was touched |
+ | Torque trip, ramp or STO outside the cell, lost sensor or clock | Stop the session, fix and re-prove on the dummy. Trial INVALID; drop rule still applies |
++| Subject presses the stop button | Rig power is cut. Stop that subject; the trial is INVALID and the drop rule still applies |
+ | Subject asks to stop | Stop that subject. Keep and report their valid trials. Recruit a replacement to reach the planned size |
+ | Dummy check at start or end of a day outside tolerance | Stop. That day's trials go to FC before they count |
+ | All planned trials done with no drop | Stop. PASS. No further trials |
+ 
+ ## 6. Feasibility before testing (SYNTHETIC)
+ 
+-**In plain words: if the true drop probability is {{in.fc_lo|pct}}–{{in.fc_hi|pct}}, the chance of passing is effectively zero.** At most {{syn.feas.max_pass|.1e}}, about one in {{syn.feas.one_in|,.0f}} (SYNTHETIC), over every m, ICC and allowed-drop option in the tables, and the registered extension.
++**In plain words: if the true drop probability is {{in.fc_lo|pct}}–{{in.fc_hi|pct}}, the chance of passing is effectively zero (SYNTHETIC).**
++- **Chosen design ({{in.n0}} × one):** {{syn.feas.chosen_pass.FC low|.1e}} at {{in.fc_lo|pct}} and {{syn.feas.chosen_pass.FC high|.1e}} at {{in.fc_hi|pct}} (SYNTHETIC), at any ICC.
++- **Every option in this plan's tables** (trials per subject, ICC, allowed drops and the registered extension): at most {{syn.feas.max_pass|.1e}}, about one in {{syn.feas.one_in|,.0f}} (SYNTHETIC). This bound holds **only for the tabulated options**.
++- **Any trial count per subject up to {{stat.deff_ok_to_m}}** (where the design-effect check holds), any ICC in steps of 1/{{in.sup_steps}}, zero drops, best-case mix: at most {{syn.feas.sup_any_m.lo.P|.1e}} at {{in.fc_lo|pct}} and {{syn.feas.sup_any_m.hi.P|.1e}} at {{in.fc_hi|pct}}, both at m = {{syn.feas.sup_any_m.lo.m}}, ICC {{syn.feas.sup_any_m.lo.icc|g}}, {{syn.feas.sup_any_m.lo.subjects}} subjects (SYNTHETIC). All of those options are rejected (section 4b).
+ 
+-Independent trials:
++Chosen design and the allowed-drop sizes (independent trials, one per subject):
+ 
+ {{table:feas}}
+ 
+-With subjects inflated for the ICC (m = {{in.m}}). "Best case" is the mix of subjects most favourable to passing:
++Rejected clustered designs, subjects inflated for the ICC (m = {{in.m_alt}}). "Best case" is the mix of subjects most favourable to passing:
+ 
+ {{table:feas_icc}}
+ 
+-- **More subjects do not help.** No row gives any real chance of passing. Under-sizing raises the chance only by breaking the plan: sized for ICC 0 with a true ICC of {{in.icc|g}}, a design that drops {{in.fc_lo|pct}} of the time would pass with chance {{syn.feas.undersized|pct}} (SYNTHETIC).
+-- **The first drop is expected almost at once:** on average at trial {{syn.feas.first_drop.FC high|.1f}} to {{syn.feas.first_drop.FC low|.1f}} (SYNTHETIC, independent). At ICC {{in.icc|g}}, the chance of a drop within the first two subjects is {{syn.feas.drop_in_2_subj.FC low|pct}} to {{syn.feas.drop_in_2_subj.FC high|pct}}.
++- **More subjects do not help.** No row gives any real chance of passing. Under-sizing raises the chance only by breaking the plan: sized for ICC 0 with a true ICC of {{in.icc_alt|g}}, a design that drops {{in.fc_lo|pct}} of the time would pass with chance {{syn.feas.undersized|pct}} under the beta-binomial and {{syn.feas.undersized_best|pct}} under the best-case mix (SYNTHETIC).
++- **The first drop is expected almost at once:** on average at subject {{syn.feas.first_drop.FC high|.1f}} to {{syn.feas.first_drop.FC low|.1f}} (SYNTHETIC).
+ - **FC's {{in.fc_lo|pct}}–{{in.fc_hi|pct}} is for the nominal hold, not this window.** We reproduce it: {{syn.fc_p_lo|pct}}–{{syn.fc_p_hi|pct}} at mean {{syn.fc_mean|.1f}} ms, SD {{syn.fc_sd|.0f}} ms (SYNTHETIC; a linear extrapolation of [PRU09] outside its data). With the **relaxed** window Charlie chose and the same catch times it is {{syn.p_hi_same_mean|pct}} at the (iv) edge and {{syn.p_lo_same_mean|pct}} at the (b) edge (SYNTHETIC). Extending the trend to zero hold (mean {{syn.mean_h0|.1f}} ms) gives {{syn.p_hi_h0_mean|pct}} and {{syn.p_lo_h0_mean|pct}} (SYNTHETIC). So FC's range is the optimistic case here.
+ - **No [PRU09] condition passes either.** Reading ± as SD and times as normal (ASSUMPTIONS), the best is {{syn.pru_best_p|pct}} drops and a {{syn.pru_best_pass|pct}} chance of passing (SYNTHETIC):
+ 
+@@ -209,8 +240,8 @@ All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the b
+ | A2 | The {{in.catch|.0f}} ms catch. No human data |
+ | A3 | Drop model: instant catch, zero elbow damping, HE's arm and device parameters, k = {{in.k|.4f}} |
+ | A4 | Zero hold torque represents a relaxed user, and one window fits every subject (Charlie 1a) |
+-| A5 | ICC of drops ({{in.icc|g}} for planning) and that it is the same for all subjects |
+-| A6 | {{in.m}} fault trials per subject (Rev U row 14) |
++| A5 | ICC of drops: not needed by the chosen design; used only to compare designs ({{in.icc_alt|g}} was the rejected default) |
++| A6 | Not an assumption: one fault trial per subject is Charlie's decision (2026-11-26). It is below the Rev U row 14 floor of {{in.m_alt}} trials per subject (open item) |
+ | A7 | Subjects are independent and represent the users; subject population not set |
+ | A8 | Testing only the governing cell is enough; catch time does not depend on the path |
+ | A9 | Score combines catch time and angle, with uncertainty added against a pass |
+@@ -224,15 +255,18 @@ All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the b
+ | A17 | Dummy trial SD {{in.s_dummy|g}} ms, wanted precision {{in.e_dummy|g}} ms, {{in.reset_min|g}} min per reset |
+ | A18 | Rig: stop at {{in.stop|.0f}}° with a {{in.th_stroke|.0f}}° stroke, upper stop at +{{in.th_up|.0f}}°, contact radius {{in.r_stopc|.2f}} m, clearance {{in.clr_mm|.0f}} mm, absorber peak {{in.abs_profile|g}} × the ideal force, torque trip {{in.trip_pct|pct}} over k·T0, device-at-cap runaway case (HE) |
+ | A19 | **Firmware test mode** that sets ramp {{in.rate|.2f}} N·m/s and STO {{in.sto|.0f}} ms without changing the fault path. Open risk: **must be verified** |
++| A20 | Encoder bandwidth from the first-order rise-time rule, bandwidth = {{in.rise_k|g}} / rise time, with the encoder-latency share as the rise time (HE's method) |
+ 
+ ## 9. Open items
+ 
+-1. Charlie: run Phase B at all, given section 6?
+-2. Charlie: {{stat.plan.subjects}} × {{in.m}} or {{in.n0}} × one? ICC value? Which paths need their own sample?
+-3. FC / Charlie: confirm the combined score (A9).
+-4. HE: allowed ramp and STO overshoot on the rig; latch design; absorber proof on the dummy; Rev U row 14 still says the window is recomputed per hold torque.
+-5. HE / firmware: **the test mode (A19) must be verified**: ramp {{in.rate|.2f}} N·m/s and STO {{in.sto|.0f}} ms delivered as set, fault path unchanged.
+-6. IRB: criteria, consent, adverse events, rest times, sham ratio.
++1. **OPEN SAFETY ITEM, BLOCKS PHASE B:** a sourced human tolerance limit for stop contact (section 2), and proof on the dummy that the stop stays within it.
++2. Charlie: run Phase B at all, given section 6?
++3. Charlie: which paths need their own sample? (Design decided: {{in.n0}} × one, 2026-11-26.)
++4. FC / Charlie: confirm the combined score (A9).
++5. HE: allowed ramp and STO overshoot on the rig; latch design and whether the release skew can be met; absorber proof on the dummy; bandwidth for the torque and force channels. Rev U row 14 still says the window is recomputed per hold torque and asks for {{in.m_alt}} trials per subject; both differ from Charlie's decisions.
++6. HE / firmware: **the test mode (A19) must be verified**: ramp {{in.rate|.2f}} N·m/s and STO {{in.sto|.0f}} ms delivered as set, fault path unchanged.
++7. Before Phase B: name the stop holder (IRB protocol) and fit the subject stop button.
++8. IRB: criteria, consent, adverse events, rest times, sham ratio.
+ 
+ ## References
+ 
+diff --git a/tests/test_ba15_numcheck.py b/tests/test_ba15_numcheck.py
+index ac179a0..4691cca 100644
+--- a/tests/test_ba15_numcheck.py
++++ b/tests/test_ba15_numcheck.py
+@@ -288,3 +288,79 @@ def test_plan_has_the_new_items():
+                  "must be verified", "raw encoder counts", "stop contact force and stroke",
+                  "calibration records", "measured skew", "1,170 drops"):
+         assert need in plan, need
++
++
++# ---- fix round 2 (FC PR9_verdict.md) and Charlie's design decision (59 x 1)
++def test_chosen_design_false_pass_is_the_same_at_every_icc(R):
++    c = R["stat"]["chosen"]
++    assert c["m"] == 1 and c["subjects"] == 59
++    assert all(x == pytest.approx(0.95**59, rel=1e-12) for x in c["false_pass"])
++    assert round(100 * c["false_pass_max"], 2) == 4.85
++    for icc in (0.0, 0.3, 0.7, 1.0):  # beyond the table: one trial per subject never depends on the ICC
++        for pmf in (nc.pmf_bb, nc.pmf_two):
++            assert nc.p_total_le(pmf(0.05, icc, 1, 0), 59, 0) == pytest.approx(0.95**59, rel=1e-12)
++
++
++def test_rejected_33x10_false_pass_above_registered_icc(R):
++    s = R["stat"]
++    assert s["plan"]["subjects"] == 33 and s["plan"]["trials"] == 330
++    assert 330 / (1 + 9 * s["alt_icc_break"]) == pytest.approx(59)
++    assert round(s["alt_icc_break"], 4) == 0.5104
++    risk = {r["icc"]: r for r in s["alt_risk"]}
++
++    def worst(icc):  # never/sometimes-drop mix, written out
++        q = 0.05 + (1 - 0.05) * icc
++        w = 0.05 / q
++        return (1 - w + w * (1 - q) ** 10) ** 33
++
++    for icc, want_worst, want_bb in ((0.6, 0.0624, 0.0173), (0.8, 0.1221, 0.0653), (1.0, 0.1840, 0.1840)):
++        assert risk[icc]["worst"] == pytest.approx(worst(icc), rel=1e-12)
++        assert round(risk[icc]["worst"], 4) == want_worst and round(risk[icc]["bb"], 4) == want_bb
++
++
++def test_bound_over_every_allowed_m_and_undersized_best_case(R):
++    f = R["syn"]["feas"]
++    lo, hi = f["sup_any_m"]["lo"], f["sup_any_m"]["hi"]
++    assert (lo["m"], lo["icc"], lo["subjects"]) == (46, 0.012, 2) == (hi["m"], hi["icc"], hi["subjects"])
++    q = 0.2 + 0.8 * 0.012
++    w = 0.2 / q
++    assert lo["P"] == pytest.approx((1 - w + w * (1 - q) ** 46) ** 2, rel=1e-12)
++    assert round(lo["P"], 4) == 0.0021 and round(hi["P"], 5) == 0.00057
++    assert f["max_pass"] < lo["P"]  # the tabulated bound is the smaller one
++    assert round(f["undersized"], 4) == 0.0242 and round(f["undersized_best"], 4) == 0.0878
++
++
++def test_stop_contact_probabilities(R):
++    from scipy.stats import norm
++
++    rg, c = R["syn"]["hw"]["rig"], R["syn"]["feas"]["contact"]
++    for lab, mu in (("nominal hold", R["syn"]["fc_mean"]), ("zero hold", 204.5)):
++        v = c[lab]
++        assert v["p_contact_gov"] == pytest.approx(norm.sf(rg["t_stop_gov"], mu, 16.0))
++        assert v["p_contact_first15"] == pytest.approx(norm.sf(rg["t_stop_min"], mu, 16.0))
++        pd, pc = v["p_drop"], v["p_contact_gov"]
++        brute = sum((1 - pd) ** i * pc for i in range(59))  # the study halts at its first DROP
++        assert v["p_study_contact"] == pytest.approx(brute, rel=1e-12)
++    assert [round(100 * c[k]["p_contact_first15"], 2) for k in c] == [4.53, 6.96]
++
++
++def test_stop_gaps_duplicates_and_bandwidth(R):
++    hw = R["syn"]["hw"]
++    rg, m = hw["rig"], hw["matrix"]
++    assert rg["first15_cell"] == "b|comm|21.0|142.0|0.0"
++    assert (round(rg["gap_first15_ms"], 2), round(rg["gap_gov_ms"], 2)) == (26.20, 26.58)
++    assert (m["dup_cells"], m["dup_types"], m["distinct"], m["distinct_drops"]) == (18, 6, 99, 990)
++    assert m["dup_drops"] + m["distinct_drops"] == m["drops"]
++    assert hw["budget"]["bw_enc_khz"] == pytest.approx(0.35 / hw["budget"]["enc_lat_ms"])
++    assert round(hw["budget"]["bw_enc_khz"], 1) == 18.4
++
++
++def test_plan_has_round_2_items():
++    plan = nc.PLAN.read_text(encoding="utf-8")
++    for need in ("OPEN SAFETY ITEM THAT BLOCKS PHASE B", "No limit is invented here",
++                 "## 4b. Rejected alternatives", "59 subjects × one fault trial each",
++                 "Stop holder (requirement)",
++                 "Subject stop button (requirement)", "release skew over", "18.4 kHz",
++                 "only for the tabulated options", "8.78 %", "26.20 ms", "26.58 ms", "repeat a setting"):
++        assert need in plan, need
++    assert "proven timing uncertainty" not in plan and "proven U_t" not in plan

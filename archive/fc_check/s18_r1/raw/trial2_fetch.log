@@ -1,0 +1,21 @@
+jobs 18 compressed MB 799.910339
+S1_Day1_Session1_Task1_Trial2.mat crc_ok=True size=39119941
+S1_Day1_Session1_Task2_Trial2.mat crc_ok=True size=43270868
+S1_Day1_Session1_Task3_Trial2.mat crc_ok=True size=45728722
+S2_Day1_Session1_Task1_Trial2.mat crc_ok=True size=41137113
+S2_Day1_Session1_Task2_Trial2.mat crc_ok=True size=44723715
+S2_Day1_Session1_Task3_Trial2.mat crc_ok=True size=46594417
+S3_Day1_Session1_Task1_Trial2.mat crc_ok=True size=45533799
+S3_Day1_Session1_Task2_Trial2.mat crc_ok=True size=48560061
+S3_Day1_Session1_Task3_Trial2.mat crc_ok=True size=49757155
+S4_Day1_Session1_Task1_Trial2.mat crc_ok=True size=41092089
+S4_Day1_Session1_Task2_Trial2.mat crc_ok=True size=46933868
+S4_Day1_Session1_Task3_Trial2.mat crc_ok=True size=49861014
+S5_Day1_Session1_Task1_Trial2.mat crc_ok=True size=41979657
+S5_Day1_Session1_Task2_Trial2.mat crc_ok=True size=46702021
+S5_Day1_Session1_Task3_Trial2.mat crc_ok=True size=49394708
+S6_Day1_Session1_Task1_Trial2.mat crc_ok=True size=41230994
+S6_Day1_Session1_Task2_Trial2.mat crc_ok=True size=42821390
+retry GRASP_S6.zip/content 227034418 IncompleteRead(6532996 bytes read, 1855612 more expected)
+S6_Day1_Session1_Task3_Trial2.mat crc_ok=True size=45892505
+TRIAL2_DONE

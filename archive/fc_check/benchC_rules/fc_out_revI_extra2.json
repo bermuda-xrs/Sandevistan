@@ -1,0 +1,8 @@
+{
+ "check_estop40_clamp_khi": 14.385855644568304,
+ "emg_sto150_rmax_clamp_khi": 69.55246545042391,
+ "emg_sto150_drop_at_25.63": 5.061220831872517,
+ "single_rate_all_STO150_allow": 25.63397987715525,
+ "comm_T09_rmin_tdet0": 29.945235352487725,
+ "emg_drop_sto150_rd0": 2.1497523714572537
+}

@@ -1,0 +1,5 @@
+T0/rate = 300.20 ms (ramp end vs STO 148); t10 201.904848 ms d200 9.688777
+skew -0.0571 ms: crossing err +0.06141..+0.14467 ms; drop-at-200 err -0.02355..-0.00982 deg
+skew +0.0571 ms: crossing err -0.05288..+0.03038 ms; drop-at-200 err -0.00708..+0.00666 deg
+worst |crossing err| 0.14467 ms vs U_t 0.15999: room 0.01532 ms (PR14 MC 0.1399, room 0.0201)
+worst |drop-at-200 err| 0.02355 deg vs guard 0.02627: room 0.00272 deg (PR14 MC 0.0236, room 0.0027)

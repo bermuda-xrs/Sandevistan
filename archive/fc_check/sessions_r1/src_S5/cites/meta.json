@@ -1,0 +1,451 @@
+{
+ "lenzi": {
+  "crossref": {
+   "title": [
+    "Intention-Based EMG Control for Powered Exoskeletons"
+   ],
+   "journal": [
+    "IEEE Transactions on Biomedical Engineering"
+   ],
+   "vol": "59",
+   "issue": "8",
+   "page": "2180-2190",
+   "year": {
+    "date-parts": [
+     [
+      2012,
+      8
+     ]
+    ]
+   },
+   "authors": [
+    "Lenzi",
+    "De Rossi",
+    "Vitiello",
+    "Carrozza"
+   ],
+   "doi": "10.1109/tbme.2012.2198821"
+  },
+  "epmc": {
+   "pmid": "22588573",
+   "pmcid": null,
+   "abstract": "Electromyographical (EMG) signals have been frequently used to estimate human muscular torques. In the field of human-assistive robotics, these methods provide valuable information to provide effectively support to the user. However, their usability is strongly limited by the necessity of complex user-dependent and session-dependent calibration procedures, which confine their use to the laboratory environment. Nonetheless, an accurate estimate of muscle torque could be unnecessary to provide effective movement assistance to users. The natural ability of human central nervous system of adapting to external disturbances could compensate for a lower accuracy of the torque provided by the robot and maintain the movement accuracy unaltered, while the effort is reduced. In order to explore this possibility, in this paper we study the reaction of ten healthy subjects to the assistance provided through a proportional EMG control applied by an elbow powered exoskeleton. This system gives only a rough estimate of the user muscular torque but does not require any specific calibration. Experimental results clearly show that subjects adapt almost instantaneously to the assistance provided by the robot and can reduce their effort while keeping full control of the movement under different dynamic conditions (i.e., no alterations of movement accuracy are observed).",
+   "title": "Intention-based EMG control for powered exoskeletons.",
+   "journal": "IEEE transactions on bio-medical engineering",
+   "jinfo": "59",
+   "pages": "2180-2190"
+  }
+ },
+ "farrell": {
+  "crossref": {
+   "title": [
+    "The Optimal Controller Delay for Myoelectric Prostheses"
+   ],
+   "journal": [
+    "IEEE Transactions on Neural Systems and Rehabilitation Engineering"
+   ],
+   "vol": "15",
+   "issue": "1",
+   "page": "111-118",
+   "year": {
+    "date-parts": [
+     [
+      2007,
+      3
+     ]
+    ]
+   },
+   "authors": [
+    "Farrell",
+    "Weir"
+   ],
+   "doi": "10.1109/tnsre.2007.891391"
+  },
+  "epmc": {
+   "pmid": "17436883",
+   "pmcid": "PMC8173529",
+   "abstract": "A tradeoff exists when considering the delay created by multifunctional prosthesis controllers. Large controller delays maximize the amount of time available for EMG signal collection and analysis (and thus maximize classification accuracy); however, large delays also degrade prosthesis performance by decreasing the responsiveness of the prosthesis. To elucidate an \"optimal controller delay\" twenty able-bodied subjects performed the Box and Block Test using a device called PHABS (prosthetic hand for able bodied subjects). Tests were conducted with seven different levels of controller delay ranging from nearly 0-300 ms and with two different artificial hand speeds. Based on repeted measures ANOVA analysis and a linear mixed effects model, the optimal controller delay was found to range between approximately 100 ms for fast prehensors and 125 ms for slower prehensors. Furthermore, the linear mixed effects model shows that there is a linear degradation in performance with increasing delay.",
+   "title": "The optimal controller delay for myoelectric prostheses.",
+   "journal": "IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society",
+   "jinfo": "15",
+   "pages": "111-118"
+  }
+ },
+ "smith": {
+  "crossref": {
+   "title": [
+    "Determining the Optimal Window Length for Pattern Recognition-Based Myoelectric Control: Balancing the Competing Effects of Classification Error and Controller Delay"
+   ],
+   "journal": [
+    "IEEE Transactions on Neural Systems and Rehabilitation Engineering"
+   ],
+   "vol": "19",
+   "issue": "2",
+   "page": "186-192",
+   "year": {
+    "date-parts": [
+     [
+      2011,
+      4
+     ]
+    ]
+   },
+   "authors": [
+    "Smith",
+    "Hargrove",
+    "Lock",
+    "Kuiken"
+   ],
+   "doi": "10.1109/tnsre.2010.2100828"
+  },
+  "epmc": {
+   "pmid": "21193383",
+   "pmcid": "PMC4241762",
+   "abstract": "Pattern recognition-based control of myoelectric prostheses has shown great promise in research environments, but has not been optimized for use in a clinical setting. To explore the relationship between classification error, controller delay, and real-time controllability, 13 able-bodied subjects were trained to operate a virtual upper-limb prosthesis using pattern recognition of electromyogram (EMG) signals. Classification error and controller delay were varied by training different classifiers with a variety of analysis window lengths ranging from 50 to 550 ms and either two or four EMG input channels. Offline analysis showed that classification error decreased with longer window lengths (p < 0.01 ). Real-time controllability was evaluated with the target achievement control (TAC) test, which prompted users to maneuver the virtual prosthesis into various target postures. The results indicated that user performance improved with lower classification error (p < 0.01 ) and was reduced with longer controller delay (p < 0.01 ), as determined by the window length. Therefore, both of these effects should be considered when choosing a window length; it may be beneficial to increase the window length if this results in a reduced classification error, despite the corresponding increase in controller delay. For the system employed in this study, the optimal window length was found to be between 150 and 250 ms, which is within acceptable controller delays for conventional multistate amplitude controllers.",
+   "title": "Determining the optimal window length for pattern recognition-based myoelectric control: balancing the competing effects of classification error and controller delay.",
+   "journal": "IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society",
+   "jinfo": "19",
+   "pages": "186-192"
+  }
+ },
+ "solnik": {
+  "crossref": {
+   "title": [
+    "Teager\u2013Kaiser energy operator signal conditioning improves EMG onset detection"
+   ],
+   "journal": [
+    "European Journal of Applied Physiology"
+   ],
+   "vol": "110",
+   "issue": "3",
+   "page": "489-498",
+   "year": {
+    "date-parts": [
+     [
+      2010,
+      6,
+      5
+     ]
+    ]
+   },
+   "authors": [
+    "Solnik",
+    "Rider",
+    "Steinweg",
+    "DeVita",
+    "Hortob\u00e1gyi"
+   ],
+   "doi": "10.1007/s00421-010-1521-8"
+  },
+  "epmc": {
+   "pmid": "20526612",
+   "pmcid": "PMC2945630",
+   "abstract": "Accurate identification of the onset of muscle activity is an important element in the biomechanical analysis of human movement. The purpose of this study was to determine if inclusion of the Teager-Kaiser energy operator (TKEO) in signal conditioning would increase the accuracy of popular electromyography (EMG) onset detection methods. Three methods, visual determination, threshold-based method, and approximated generalized likelihood ratio were used to estimate the onset of EMG burst with and without TKEO conditioning. Reference signals, with known onset times, were constructed from EMG signals collected during isometric contraction of the vastus lateralis (n = 17). Additionally, vastus lateralis EMG signals (n = 255) recorded during gait were used to evaluate a clinical application of the TKEO conditioning. Inclusion of TKEO in signal conditioning significantly reduced mean detection error of all three methods compared with signal conditioning without TKEO, using artificially generated reference data (13 vs. 98 ms, p < 0.001) and also compared with experimental data collected during gait (55 vs. 124 ms, p < 0.001). In conclusion, addition of TKEO as a step in conditioning surface EMG signals increases the detection accuracy of EMG burst boundaries.",
+   "title": "Teager-Kaiser energy operator signal conditioning improves EMG onset detection.",
+   "journal": "European journal of applied physiology",
+   "jinfo": "110",
+   "pages": "489-498"
+  }
+ },
+ "li": {
+  "crossref": {
+   "title": [
+    "Teager\u2013Kaiser Energy Operation of Surface EMG Improves Muscle Activity Onset Detection"
+   ],
+   "journal": [
+    "Annals of Biomedical Engineering"
+   ],
+   "vol": "35",
+   "issue": "9",
+   "page": "1532-1538",
+   "year": {
+    "date-parts": [
+     [
+      2007,
+      5,
+      1
+     ]
+    ]
+   },
+   "authors": [
+    "Li",
+    "Zhou",
+    "Aruin"
+   ],
+   "doi": "10.1007/s10439-007-9320-z"
+  },
+  "epmc": {
+   "pmid": "17473984",
+   "pmcid": null,
+   "abstract": "This study presents a novel method for detection of the onset time of muscle activity using surface electromyogram (EMG) signals. The method takes advantage of the nonlinear properties of the Teager-Kaiser energy (TKE) operator, which simultaneously considers the amplitude and instantaneous frequency of the surface EMG, and therefore increases the prospects of muscle activity detection. To detect the onset time of muscle activity, the surface EMG signal was first processed by the TKE operator to highlight motor unit activities of the muscle. Then a robust threshold-based algorithm was developed in the TKE domain to locate the onset of muscle activity. The validity of the proposed method was illustrated using various surface EMG simulations as well as experimental surface EMG recordings.",
+   "title": "Teager-Kaiser energy operation of surface EMG improves muscle activity onset detection.",
+   "journal": "Annals of biomedical engineering",
+   "jinfo": "35",
+   "pages": "1532-1538"
+  }
+ },
+ "kaiser": {
+  "crossref": {
+   "title": [
+    "On a simple algorithm to calculate the 'energy' of a signal"
+   ],
+   "journal": [
+    "International Conference on Acoustics, Speech, and Signal Processing"
+   ],
+   "vol": null,
+   "issue": null,
+   "page": "381-384",
+   "year": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "authors": [
+    "Kaiser"
+   ],
+   "doi": "10.1109/icassp.1990.115702"
+  },
+  "epmc": null
+ },
+ "staude2001": {
+  "crossref": {
+   "title": [
+    "Onset Detection in Surface Electromyographic Signals: A Systematic Comparison of Methods"
+   ],
+   "journal": [
+    "EURASIP Journal on Advances in Signal Processing"
+   ],
+   "vol": "2001",
+   "issue": "2",
+   "page": null,
+   "year": {
+    "date-parts": [
+     [
+      2001,
+      6,
+      1
+     ]
+    ]
+   },
+   "authors": [
+    "Staude",
+    "Flachenecker",
+    "Daumer",
+    "Wolf"
+   ],
+   "doi": "10.1155/s1110865701000191"
+  },
+  "epmc": null
+ },
+ "staudewolf": {
+  "crossref": {
+   "title": [
+    "Objective motor response onset detection in surface myoelectric signals"
+   ],
+   "journal": [
+    "Medical Engineering &amp; Physics"
+   ],
+   "vol": "21",
+   "issue": "6",
+   "page": "449-467",
+   "year": {
+    "date-parts": [
+     [
+      1999,
+      7,
+      1
+     ]
+    ]
+   },
+   "authors": [
+    "Staude",
+    "Wolf"
+   ],
+   "doi": "10.1016/s1350-4533(99)00067-3"
+  },
+  "epmc": {
+   "pmid": "10624741",
+   "pmcid": null,
+   "abstract": "Precise detection of discrete motor events like the onsets of voluntary muscle contractions is a prerequisite for various psychophysiological approaches in sensorimotor system analysis. In biomedical research and clinical diagnosis, motor events frequently are determined from surface electromyographic (SEMG) signals by some computerized detection algorithm. However, little is known about the reliability and accuracy of these methods, which frequently rely on intuitive and heuristic criteria. Therefore, the systematic approach to computerized detection of discrete motor events from SEMG signals presented by this paper fills a basic gap in EMG signal processing. Based upon a dynamic process model for the SEMG signal, a formal detection scheme is established which incorporates the essential processing modules common to the majority of algorithms. In addition, using concepts of statistically optimal change detection in random processes, a new model-based algorithm is presented which serves as a reference for optimum performance. The validity of this concept is demonstrated for the specific example of accurate detection of muscle activation onsets in rapid voluntary contractions; the estimation error (i.e., the deviation between estimated and \"true\" onset time) was evaluated by statistical simulations for three representative methods. Results show a substantial decrease of performance of traditional methods in the case of highly variable dynamic muscle activation profiles and/or superimposed activation patterns (e.g., due to a secondary motor task simultaneously executed by the same muscle). The model-based approach provided significantly more accurate results, even when the exact model parameters were unknown but estimated from the SEMG signal actually measured. It is concluded that the detection algorithm has to be critically taken into consideration during interpretation of motor events resolved from SEMG signals. The process model together with the corresponding statistically optimal detector represents an efficient tool for selecting appropriate detection algorithms for a particular experimental condition, and it allows a quantitative assessment of their performance.",
+   "title": "Objective motor response onset detection in surface myoelectric signals.",
+   "journal": "Medical engineering & physics",
+   "jinfo": "21",
+   "pages": "449-467"
+  }
+ },
+ "bonato": {
+  "crossref": "ERR HTTP Error 429: Too Many Requests",
+  "epmc": {
+   "pmid": "9509745",
+   "pmcid": null,
+   "abstract": "The aim of this work is to present an original double-threshold detector of muscle activation, specifically developed for gait analysis. This detector operates on the raw myoelectric signal and, hence, it does not require any envelope detection. Its performances are fixed by the values of three parameters, namely, false-alarm probability (Pfa), detection probability, and time resolution. Double-threshold detectors are preferable to single-threshold ones because, for a fixed value of the Pfa, they yield higher detection probability; furthermore, they allow the user to select the couple false alarm-detection probability with a higher degree of freedom, thus, adapting the performances of the detector to the characteristics of the myoelectric signal of interest and of the experimental situation. In this paper, first we derive the detection algorithm and describe different strategies for selecting its parameters, then we present the performances of the proposed procedure evaluated by means of computer simulations, and finally we report an example of application to myoelectric signals recorded during gait. The characterization of the proposed double-threshold detector demonstrates that, in most practical situations, the bias of the estimates of the on-off transitions is smaller than 10 ms, the standard deviation may be kept lower than 15 ms, and the percentage of erroneous patterns is below 5%. These results show that this detection approach is satisfactory in research applications as well as in the clinical practice.",
+   "title": "A statistical method for the measurement of muscle activation intervals from surface myoelectric signal during gait.",
+   "journal": "IEEE transactions on bio-medical engineering",
+   "jinfo": "45",
+   "pages": "287-299"
+  }
+ },
+ "tenan": {
+  "crossref": {
+   "title": [
+    "Analysis of statistical and standard algorithms for detecting muscle onset with surface electromyography"
+   ],
+   "journal": [
+    "PLOS ONE"
+   ],
+   "vol": "12",
+   "issue": "5",
+   "page": "e0177312",
+   "year": {
+    "date-parts": [
+     [
+      2017,
+      5,
+      10
+     ]
+    ]
+   },
+   "authors": [
+    "Tenan",
+    "Tweedell",
+    "Haynes"
+   ],
+   "doi": "10.1371/journal.pone.0177312"
+  },
+  "epmc": {
+   "pmid": "28489897",
+   "pmcid": "PMC5425195",
+   "abstract": "The timing of muscle activity is a commonly applied analytic method to understand how the nervous system controls movement. This study systematically evaluates six classes of standard and statistical algorithms to determine muscle onset in both experimental surface electromyography (EMG) and simulated EMG with a known onset time. Eighteen participants had EMG collected from the biceps brachii and vastus lateralis while performing a biceps curl or knee extension, respectively. Three established methods and three statistical methods for EMG onset were evaluated. Linear envelope, Teager-Kaiser energy operator + linear envelope and sample entropy were the established methods evaluated while general time series mean/variance, sequential and batch processing of parametric and nonparametric tools, and Bayesian changepoint analysis were the statistical techniques used. Visual EMG onset (experimental data) and objective EMG onset (simulated data) were compared with algorithmic EMG onset via root mean square error and linear regression models for stepwise elimination of inferior algorithms. The top algorithms for both data types were analyzed for their mean agreement with the gold standard onset and evaluation of 95% confidence intervals. The top algorithms were all Bayesian changepoint analysis iterations where the parameter of the prior (p0) was zero. The best performing Bayesian algorithms were p0 = 0 and a posterior probability for onset determination at 60-90%. While existing algorithms performed reasonably, the Bayesian changepoint analysis methodology provides greater reliability and accuracy when determining the singular onset of EMG activity in a time series. Further research is needed to determine if this class of algorithms perform equally well when the time series has multiple bursts of muscle activity.",
+   "title": "Analysis of statistical and standard algorithms for detecting muscle onset with surface electromyography.",
+   "journal": "PloS one",
+   "jinfo": "12",
+   "pages": "e0177312"
+  }
+ },
+ "carvalho": {
+  "crossref": "ERR HTTP Error 429: Too Many Requests",
+  "epmc": {
+   "pmid": "37872633",
+   "pmcid": "PMC10594734",
+   "abstract": "<h4>Background</h4>Electromyography (EMG) is a classical technique used to record electrical activity associated with muscle contraction and is widely applied in Biomechanics, Biomedical Engineering, Neuroscience and Rehabilitation Robotics. Determining muscle activation onset timing, which can be used to infer movement intention and trigger prostheses and robotic exoskeletons, is still a big challenge. The main goal of this paper was to perform a review of the state-of-the-art of EMG onset detection methods. Moreover, we compared the performance of the most commonly used methods on experimental EMG data.<h4>Methods</h4>A total of 156 papers published until March 2022 were included in the review. The papers were analyzed in terms of application domain, pre-processing method and EMG onset detection method. The three most commonly used methods [Single (ST), Double (DT) and Adaptive Threshold (AT)] were applied offline on experimental intramuscular and surface EMG signals obtained during contractions of ankle and knee joint muscles.<h4>Results</h4>Threshold-based methods are still the most commonly used to detect EMG onset. Compared to ST and AT, DT required more processing time and, therefore, increased onset timing detection, when applied on experimental data. The accuracy of these three methods was high (maximum error detection rate of 7.3%), demonstrating their ability to automatically detect the onset of muscle activity. Recently, other studies have tested different methods (especially Machine Learning based) to determine muscle activation onset offline, reporting promising results.<h4>Conclusions</h4>This study organized and classified the existing EMG onset detection methods to create consensus towards a possible standardized method for EMG onset detection, which would also allow more reproducibility across studies. The three most commonly used methods (ST, DT and AT) proved to be accurate, while ST and AT were faster in terms of EMG onset detection time, especially when applied on intramuscular EMG data. These are important features towards movement intention identification, especially in real-time applications. Machine Learning methods have received increased attention as an alternative to detect muscle activation onset. However, although several methods have shown their capability offline, more research is required to address their full potential towards real-time applications, namely to infer movement intention.",
+   "title": "Review of electromyography onset detection methods for real-time control of robotic exoskeletons.",
+   "journal": "Journal of neuroengineering and rehabilitation",
+   "jinfo": "20",
+   "pages": "141"
+  }
+ },
+ "hodges": {
+  "crossref": {
+   "title": [
+    "A comparison of computer-based methods for the determination of onset of muscle contraction using electromyography"
+   ],
+   "journal": [
+    "Electroencephalography and Clinical Neurophysiology"
+   ],
+   "vol": "101",
+   "issue": "6",
+   "page": "511-519",
+   "year": {
+    "date-parts": [
+     [
+      1996,
+      12
+     ]
+    ]
+   },
+   "authors": [
+    "Hodges"
+   ],
+   "doi": "10.1016/s0013-4694(96)95190-5"
+  },
+  "epmc": {
+   "pmid": "9020824",
+   "pmcid": null,
+   "abstract": "Little consensus exists in the literature regarding methods for determination of the onset of electromyographic (EMG) activity. The aim of this study was to compare the relative accuracy of a range of computer-based techniques with respect to EMG onset determined visually by an experienced examiner. Twenty-seven methods were compared which varied in terms of EMG processing (low pass filtering at 10, 50 and 500 Hz), threshold value (1, 2 and 3 SD beyond mean of baseline activity) and the number of samples for which the mean must exceed the defined threshold (20, 50 and 100 ms). Three hundred randomly selected trials of a postural task were evaluated using each technique. The visual determination of EMG onset was found to be highly repeatable between days. Linear regression equations were calculated for the values selected by each computer method which indicated that the onset values selected by the majority of the parameter combinations deviated significantly from the visually derived onset values. Several methods accurately selected the time of onset of EMG activity and are recommended for future use.",
+   "title": "A comparison of computer-based methods for the determination of onset of muscle contraction using electromyography.",
+   "journal": "Electroencephalography and clinical neurophysiology",
+   "jinfo": "101",
+   "pages": "511-519"
+  }
+ },
+ "page": {
+  "crossref": {
+   "title": [
+    "CONTINUOUS INSPECTION SCHEMES"
+   ],
+   "journal": [
+    "Biometrika"
+   ],
+   "vol": "41",
+   "issue": "1-2",
+   "page": "100-115",
+   "year": {
+    "date-parts": [
+     [
+      1954
+     ]
+    ]
+   },
+   "authors": [
+    "PAGE"
+   ],
+   "doi": "10.1093/biomet/41.1-2.100"
+  },
+  "epmc": null
+ },
+ "lorden": {
+  "crossref": {
+   "title": [
+    "Procedures for Reacting to a Change in Distribution"
+   ],
+   "journal": [
+    "The Annals of Mathematical Statistics"
+   ],
+   "vol": "42",
+   "issue": "6",
+   "page": "1897-1908",
+   "year": {
+    "date-parts": [
+     [
+      1971,
+      12
+     ]
+    ]
+   },
+   "authors": [
+    "Lorden"
+   ],
+   "doi": "10.1214/aoms/1177693055"
+  },
+  "epmc": null
+ },
+ "moustakides": {
+  "crossref": {
+   "title": [
+    "Optimal Stopping Times for Detecting Changes in Distributions"
+   ],
+   "journal": [
+    "The Annals of Statistics"
+   ],
+   "vol": "14",
+   "issue": "4",
+   "page": "1379-1387",
+   "year": {
+    "date-parts": [
+     [
+      1986,
+      12,
+      1
+     ]
+    ]
+   },
+   "authors": [
+    "Moustakides"
+   ],
+   "doi": "10.1214/aos/1176350164"
+  },
+  "epmc": null
+ }
+}

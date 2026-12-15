@@ -1,0 +1,32 @@
+E set          author 5.990782  FC 5.990781  diff 1.13e-06
+E act_min      author 5.873316  FC 5.873314  diff 1.11e-06
+E act_max      author 6.113043  FC 6.113042  diff 1.16e-06
+headroom       author 0.191219  FC 0.191219  diff 3.62e-08
+t150           author 1.274790  FC 1.274790  diff 2.41e-07
+nuis           author 1.035279  FC 1.035278  diff 1.11e-06
+I_lo           author 2.263435  FC 2.263434  diff 4.28e-07
+I_hi           author 2.409609  FC 2.409609  diff 4.56e-07
+I_set          author 2.336522  FC 2.336522  diff 4.42e-07
+T_lo           author 5.873316  FC 5.873314  diff 1.11e-06
+T_hi           author 6.113043  FC 6.113042  diff 1.16e-06
+Vblock         author 89.650337  FC 89.650337  diff 0.00e+00
+Ibreak         author 2.457802  FC 2.457801  diff 4.65e-07
+E2mH           author 6.040789  FC 6.040787  diff 2.29e-06
+ts_max         author 0.051248  FC 0.051248  diff 1.39e-17
+k_hi           author 1.586229  FC 1.586229  diff -3.00e-07
+stop%          author 0.291330  FC 0.291093  diff 2.37e-04
+ecap           author 31.847876  FC 31.875072  diff -2.72e-02
+T09 k0.4138    author 217.262431  FC 217.262409  diff 2.19e-05
+rd k0.4138     author 44.603315  FC 44.603309  diff 5.85e-06
+T09 k1.0000    author 234.972354  FC 234.972354  diff 0.00e+00
+rd k1.0000     author 49.325961  FC 49.325961  diff 0.00e+00
+T09 k1.2660    author 237.598736  FC 237.598736  diff 0.00e+00
+rd k1.2660     author 50.026330  FC 50.026330  diff 0.00e+00
+T09 k1.5862    author 199.726205  FC 199.726177  diff 2.83e-05
+rd k1.5862     author 39.926988  FC 39.926980  diff 7.56e-06
+B9 estop40     author 8.765443  FC 8.741528  diff 2.39e-02
+B9 comm40      author 8.398635  FC 8.386943  diff 1.17e-02
+B9 emg40       author 3.872226  FC 3.857060  diff 1.52e-02
+B9 estop50.03  author 10.162879  FC 10.137168  diff 2.57e-02
+B9 comm50.03   author 9.761416  FC 9.749032  diff 1.24e-02
+B9 emg50.03    author 4.704982  FC 4.687813  diff 1.72e-02

@@ -1,0 +1,71 @@
+========================================================================
+A. S-N2 corrected numbers
+cup 1.720 m⋅N / Winter 80kg 3.093 m⋅N = +55.6%
+cup 1.720 m⋅N / de Leva 73kg 2.898 m⋅N = +59.3%
+cup 1.720 m⋅N / Winter 70kg 2.632 m⋅N = +65.3%
+s=0.5              uncapped share 0.500 gain    1.97 | anchor-capped(g<=1) share 0.335 gain 1.00
+lead-off s=0.001   uncapped share 0.500 gain  175.39 | anchor-capped(g<=1) share 0.003 gain 1.00
+TL 8               uncapped share 0.625 gain    1.64 | anchor-capped(g<=1) share 0.502 gain 1.00
+TL 5               uncapped share 0.976 gain   12.53 | anchor-capped(g<=1) share 0.504 gain 1.00
+========================================================================
+B. Slope scaling P=p*beta, two-level, baseline ratio (sympy)
+power-law slope m = -P*kappa/(kappa + 1) | has TL? False has s? False
+  P=0.8: kappa_read at true 1 = 0.6667
+  P=1.5: kappa_read at true 1 = 3.0000
+offset b: q(half load) = (b*(kappa + 1)**p + tau_L**p)/(2**p*b*(kappa + 1)**p + tau_L**p) -> =1 only if b=0
+  p=1, b=0.05*tau_h(base) (tau_L=10,kappa=1 so tau_h=5): q_half = 0.955
+  p=1, b=0.1*tau_h(base) (tau_L=10,kappa=1 so tau_h=5): q_half = 0.917
+  p=1, b=0.2*tau_h(base) (tau_L=10,kappa=1 so tau_h=5): q_half = 0.857
+  quadratic EMG, c*tau_h=0.25: q_half = 0.926
+  quadratic EMG, c*tau_h=0.5: q_half = 0.900
+  quadratic EMG, c*tau_h=1.0: q_half = 0.889
+q(a=0.6)=0.7500; q(beta=0.9)=0.9; q(lighter, pure power law, b=0)=1
+========================================================================
+C. Joint-basis limits
+delta 0.2: assist_max = 4.0317 m⋅N
+delta 0.1: assist_max = 4.3982 m⋅N
+need x k_hi = 7.674 m⋅N (< 8 N.m felt: True); slip_min x k_hi = 8.166 m⋅N; 8/k_hi = 5.044 N.m joint
+  assist 4.032, delta 0.2: open-loop peak 4.838, closed-loop peak 4.399 N.m joint
+  assist 4.032, delta 0.1: open-loop peak 4.435, closed-loop peak 4.224 N.m joint
+  assist 4.398, delta 0.2: open-loop peak 5.278, closed-loop peak 4.798 N.m joint
+  assist 4.398, delta 0.1: open-loop peak 4.838, closed-loop peak 4.607 N.m joint
+depth formula from (1+delta)A = 4.838: [(4.838 - A)/A]
+Geometry-sensitivity forward-min (RevU l.207) 4.774 / 4.571 N.m < 4.838 -> bound not below slip there
+EMG ripple on assist, CV 0.15: 4.838*(1+0.15) = 5.564 N.m (> 5.148 slip min at ~0.43 sigma)
+========================================================================
+D. Monte Carlo: slope, two-level, q gate (fs 10 Hz, CV 0.15, OU tau_c)
+single level, P read (240 s, d .2, white):
+  P=0.8: median kappa_read 0.670
+  P=1.5: median kappa_read 3.032
+two-level estimator (assumed levels k1=1.0, k2=0.5; a from slope ratio), d .2, white, threshold a<0.8:
+  T/level    4 min P=0.8: median a(1.0) 0.991 a(0.6) 0.600  FA 0.358 miss 0.374
+  T/level    4 min P=1.0: median a(1.0) 1.000 a(0.6) 0.604  FA 0.317 miss 0.344
+  T/level    4 min P=1.5: median a(1.0) 0.996 a(0.6) 0.594  FA 0.251 miss 0.271
+  T/level   16 min P=0.8: median a(1.0) 0.986 a(0.6) 0.586  FA 0.240 miss 0.249
+  T/level   16 min P=1.0: median a(1.0) 0.990 a(0.6) 0.593  FA 0.182 miss 0.196
+  T/level   16 min P=1.5: median a(1.0) 0.990 a(0.6) 0.599  FA 0.090 miss 0.110
+  T/level   32 min P=0.8: median a(1.0) 0.994 a(0.6) 0.599  FA 0.151 miss 0.173
+  T/level   32 min P=1.0: median a(1.0) 0.997 a(0.6) 0.591  FA 0.110 miss 0.121
+  T/level   32 min P=1.5: median a(1.0) 0.993 a(0.6) 0.596  FA 0.025 miss 0.042
+q gate, threshold 0.85, 240 s holds, d .2, CV .15, baseline P=1 (and P=0.5):
+  P=1.0 tau_c=0.0: FA 0.005 miss 0.038 beta0.9->att 0.185 | sd(q) 0.061 | kill-test false kills: half-load 0.101 a0.6 0.038 drift 0.094 ANY 0.194
+  P=1.0 tau_c=0.1: FA 0.029 miss 0.103 beta0.9->att 0.267 | sd(q) 0.090 | kill-test false kills: half-load 0.261 a0.6 0.103 drift 0.267 ANY 0.467
+  P=1.0 tau_c=0.3: FA 0.105 miss 0.210 beta0.9->att 0.352 | sd(q) 0.133 | kill-test false kills: half-load 0.444 a0.6 0.210 drift 0.449 ANY 0.723
+  P=1.0 tau_c=1.0: FA 0.103 miss 0.203 beta0.9->att 0.335 | sd(q) 0.131 | kill-test false kills: half-load 0.436 a0.6 0.203 drift 0.425 ANY 0.701
+  P=0.5 tau_c=0.0: FA 0.093 miss 0.186 beta0.9->att 0.337 | sd(q) 0.123 | kill-test false kills: half-load 0.406 a0.6 0.186 drift 0.405 ANY 0.669
+  P=0.5 tau_c=0.1: FA 0.172 miss 0.264 beta0.9->att 0.364 | sd(q) 0.190 | kill-test false kills: half-load 0.566 a0.6 0.264 drift 0.580 ANY 0.838
+  P=0.5 tau_c=0.3: FA 0.275 miss 0.329 beta0.9->att 0.421 | sd(q) 0.294 | kill-test false kills: half-load 0.702 a0.6 0.329 drift 0.699 ANY 0.925
+  P=0.5 tau_c=1.0: FA 0.267 miss 0.336 beta0.9->att 0.415 | sd(q) 0.286 | kill-test false kills: half-load 0.690 a0.6 0.336 drift 0.698 ANY 0.927
+Kill test power against a broken idea (true q_half = 0.90, e.g. quadratic EMG): P(pass |q-1|<=0.10):
+  tau_c 0: P(pass) 0.499
+  tau_c 0.3: P(pass) 0.447
+  tau_c 1.0: P(pass) 0.431
+q gate at delta 0.1 (operating point 4.03-4.40 N.m), tau_c 0 / 0.3:
+  tau_c 0: FA 0.095 miss 0.191
+  tau_c 0.3: FA 0.254 miss 0.343
+Analytic check (white): sd(m)=sigma/(delta*sqrt(n/2)) = 0.021530312417815584
+========================================================================
+E. Anchor cap vs beta=0.9 misread (my interpretation: gain set to 1/a_est from q, a_est from q*0.5=a/(1+a))
+  noiseless: q 0.9 -> a_est 0.818 -> gain 1.222 -> share 0.550
+  MC tau_c .3: uncapped share median 0.552 p95 0.645 max 0.734; capped max 0.500
+  true attenuation a=0.6 with cap g<=1: share 0.375

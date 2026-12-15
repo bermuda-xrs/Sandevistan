@@ -1,0 +1,80 @@
+== A. 20d5645..14648ba lint-only ==
+scripts/t10_protocol.py | 104 +++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 77 insertions(+), 27 deletions(-)
+AST identical (comments/format ignored): False
+AST identical after normalising import split/order: True
+module docstring identical: True
+session-6 t10_protocol.py == 20d5645 script: True
+base..head files: ['A', 'docs/t10-assist-arrived.md', 'A', 'docs/t10/t10_criterion.json', 'A', 'docs/t10/t10_criterion.md', 'A', 'docs/t10/t10_protocol.json', 'A', 'docs/t10/t10_protocol.md', 'A', 'scripts/t10_protocol.py']
+
+== B. author reruns ==
+20d5645                          {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+14648ba                          {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+session6                         {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+s6_pre_session10                 {'t10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+committed docs/t10 @14648ba      {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+/tmp/t10chk (Engineer)           {'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}
+docs/t10 identical at both heads: True
+20d5645 == 14648ba == session6 == committed: True
+pre-session-10 protocol.md/json == committed: {'t10_protocol.md': True, 't10_protocol.json': True}
+
+== C. independent reimplementation (own chain, same RNG draw order) ==
+protocol single trial, noise carrier|0.02           mine  60.41  5.85 0.079 | author  60.41  5.85 0.079
+protocol mean of 10, noise carrier|0.02             mine  61.66  1.93 0.001 | author  61.66  1.93 0.001
+protocol mean of 20, noise carrier|0.02             mine  61.73  1.36 0.000 | author  61.73  1.36 0.000
+protocol single trial, 150 Hz sine carrier|0.02     mine  60.20  1.34 0.000 | author  60.20  1.34 0.000
+protocol single trial, noise carrier|0.05           mine  56.12  6.36 0.022 | author  56.12  6.36 0.022
+protocol mean of 10, noise carrier|0.05             mine  60.69  2.09 0.000 | author  60.69  2.09 0.000
+protocol mean of 20, noise carrier|0.05             mine  61.15  1.63 0.000 | author  61.15  1.63 0.000
+protocol single trial, 150 Hz sine carrier|0.05     mine  55.75  2.87 0.000 | author  55.75  2.87 0.000
+max |mine-author| protocol: 3.552713678800501e-15
+mean of 10, noise carrier|0.02 | t10  21.33(0.93) vs  21.33(0.93) | t50  61.66(1.93) vs  61.66(1.93) | t90 101.72(2.79) vs 101.72(2.79) | pass/t90>100/t50>68.67 mine (1000, 686, 1) author (1000, 686, 1)
+mean of 20, noise carrier|0.02 | t10  21.42(0.69) vs  21.42(0.69) | t50  61.73(1.36) vs  61.73(1.36) | t90 101.72(1.88) vs 101.72(1.88) | pass/t90>100/t50>68.67 mine (1000, 778, 0) author (1000, 778, 0)
+mean of 10, noise carrier|0.05 | t10  20.23(1.43) vs  20.23(1.43) | t50  60.69(2.09) vs  60.69(2.09) | t90 100.66(2.79) vs 100.65(2.79) | pass/t90>100/t50>68.67 mine (1000, 567, 0) author (1000, 567, 0)
+mean of 20, noise carrier|0.05 | t10  20.79(1.03) vs  20.79(1.03) | t50  61.15(1.63) vs  61.15(1.63) | t90 101.18(2.12) vs 101.18(2.12) | pass/t90>100/t50>68.67 mine (1000, 675, 0) author (1000, 675, 0)
+max |mine-author| criterion: 3.907985046680551e-14
+
+== D. t50 of ensemble mean vs mean of per-trial t50 (same draws) ==
+mean of 10, noise carrier|0.02 ens-mean t50  61.66 | mean per-trial t50  60.51 | diff mean -1.15 SD 0.76 range [-3.45,+1.85] | per-trial NaN 0 | decisions differ @100: 0
+mean of 20, noise carrier|0.02 ens-mean t50  61.73 | mean per-trial t50  60.46 | diff mean -1.27 SD 0.54 range [-3.23,+0.27] | per-trial NaN 0 | decisions differ @100: 0
+mean of 10, noise carrier|0.05 ens-mean t50  60.69 | mean per-trial t50  55.98 | diff mean -4.71 SD 1.45 range [-9.45,+0.05] | per-trial NaN 0 | decisions differ @100: 0
+mean of 20, noise carrier|0.05 ens-mean t50  61.15 | mean per-trial t50  55.96 | diff mean -5.20 SD 1.14 range [-8.92,-1.27] | per-trial NaN 0 | decisions differ @100: 0
+
+== E. decision-A probes on author assist_arrived() @14648ba ==
+ramp 20 ms delay, 100 ms rise: t90 >100 must not fail      t10   30.50 t50   70.50 t90  110.50 passed True
+ramp 49/100: t50 just <100, t90 139                        t10   59.50 t50   99.50 t90  139.00 passed True
+sample at 100 ms -> np.float64(100.49999999999993)
+step exactly at the 100 ms sample (<= boundary)            t10  100.50 t50  100.50 t90  100.50 passed False
+ramp 52/100: t50 >100                                      t10   62.00 t50  102.50 t90  142.00 passed False
+9 repeats                                                  ValueError: T10 needs at least 10 repeats
+NO ASSIST: torque stays exactly 0                          t10    0.00 t50    0.00 t90    0.00 passed True
+NO ASSIST: sensor noise only (SD 0.02)                     t10    0.00 t50    0.00 t90    0.00 passed True
+WRONG SIGN: torque steps to -1 at 20 ms                    t10    0.00 t50    0.00 t90    0.00 passed True
+SLOW: ramp 300 ms delay, 400 ms rise (true t50 500)        t10  315.00 t50  375.00 t90  435.00 passed False
+mixed steps 5x20 ms + 5x400 ms: ensemble t50 20.50 (passed True) vs mean per-trial t50 210.25 (would pass False)
+mixed steps 6x20 ms + 4x400 ms: ensemble t50 20.50 (passed True) vs mean per-trial t50 172.30 (would pass False)
+
+== F. suite / ruff / CI (run 2026-11-26 01:16 KST) ==
+ruff ruff 0.17.6
+@14648ba ruff check .:
+All checks passed!
+1 file already formatted
+@14648ba --ignore-noqa:
+scripts/t10_protocol.py:12:111: E501 Line too long (116 > 110)
+scripts/t10_protocol.py:13:111: E501 Line too long (116 > 110)
+scripts/t10_protocol.py:127:111: E501 Line too long (121 > 110)
+scripts/t10_protocol.py:137:111: E501 Line too long (154 > 110)
+Found 4 errors.
+@20d5645 ruff check . (would fail CI):
+15	E501	[ ] line-too-long
+ 8	E702	[ ] multiple-statements-on-one-line-semicolon
+ 1	E401	[*] multiple-imports-on-one-line
+ 1	I001	[*] unsorted-imports
+Found 25 errors.
+[*] 2 fixable with `--fix`.
+@14648ba pytest (PYTHONPATH=src): 110 passed, 7 xfailed in 277.93s
+test (3.11)	pass	2m49s	https://github.com/bermuda-xrs/Sandevistan/actions/runs/45650506570/job/139333399064	
+test (3.11)	pass	1m22s	https://github.com/bermuda-xrs/Sandevistan/actions/runs/45650519409/job/139333442744	
+test (3.12)	pass	1m56s	https://github.com/bermuda-xrs/Sandevistan/actions/runs/45650506570/job/139333398721	
+test (3.12)	pass	2m0s	https://github.com/bermuda-xrs/Sandevistan/actions/runs/45650519409/job/139333442325	
+14648ba1eeabe3975e85a5f6e02dffef4e2c1291	true	MERGEABLE

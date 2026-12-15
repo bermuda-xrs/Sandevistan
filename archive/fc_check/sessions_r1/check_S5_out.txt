@@ -1,0 +1,149 @@
+# check_S5.py output. ALL SYNTHETIC. QUICK=False
+author h (trigger target): {'env8_h30': 6.0, 'env8_h10': 7.084, 'env20_h10': 5.785, 'env40_h5': 5.949, 'tkeo20_h10': 8.121, 'tkeo40_h5': 9.532, 'rms25': 1.776, 'rms50': 1.54, 'cusum_r2': 28.3, 'cusum_r3': 27.21, 'glr_w50': 29.09, 'glr_w100': 29.93, 'bocpd': 19.65}
+
+== 0. Arithmetic (pint) ==
+600 h claim: 600.0 hour
+trigger rate 222 / 36000 min = 0.006166666666666667 / minute
+commit 4 in 35999 min: 0.000111/min [3e-05, 0.00028] = 0.0067 / hour
+FC PR4 4/499 h = 0.008016032064128256 / hour
+target commit 0.008/h = 0.00013333333333333334 / minute
+  saving vs trigger (report means) env8_h10   17.2 / 18.3 / 19.0
+  saving vs trigger (report means) env20_h10  27.4 / 26.8 / 25.2
+  saving vs trigger (report means) env40_h5   31.7 / 33.5 / 32.3
+  saving vs trigger (report means) tkeo20_h10 28.1 / 27.5 / 26.0
+  saving vs trigger (report means) tkeo40_h5  31.9 / 33.3 / 32.4
+  saving vs trigger (report means) rms25      39.0 / 38.4 / 37.3
+  saving vs trigger (report means) rms50      36.8 / 36.9 / 36.5
+  saving vs trigger (report means) cusum_r2   39.7 / 39.2 / 38.0
+  saving vs trigger (report means) cusum_r3   39.3 / 39.4 / 38.3
+  saving vs trigger (report means) glr_w50    39.5 / 39.1 / 38.1
+  saving vs trigger (report means) glr_w100   39.2 / 38.9 / 38.0
+  saving vs trigger (report means) bocpd      38.8 / 38.5 / 37.3
+  refine share of commit latency: 0.590 / 0.623 / 0.663
+  artefact prod hold: 120/480 = 0.250 CP95 [0.212, 0.291]
+  artefact env8_h10: 141/480 = 0.294 CP95 [0.253, 0.337]
+  artefact env20_h10: 309/480 = 0.644 CP95 [0.599, 0.687]
+  artefact rms50: 372/480 = 0.775 CP95 [0.735, 0.812]
+  artefact cusum_r3: 435/480 = 0.906 CP95 [0.877, 0.931]
+  artefact prod commit: 31/480 = 0.065 CP95 [0.044, 0.090]
+  Fisher 120 vs 141: 0.1467572106941676
+  Fisher 120 vs 372: 5.097990739696067e-62
+
+== 1. Re-tally of author raw npz (independent of run_sim report code) ==
+noise batches: 720
+trigger segments even/odd: {0: 111, 1: 111} commits even/odd: {0: 2, 1: 2} commit batches: [112, 269, 295, 624]
+author artefact x5: prod commit 31/480; {'env8_h30': 120, 'env8_h10': 141, 'env20_h10': 309, 'env40_h5': 391, 'tkeo20_h10': 415, 'tkeo40_h5': 432, 'rms25': 409, 'rms50': 372, 'cusum_r2': 427, 'cusum_r3': 435, 'glr_w50': 430, 'glr_w100': 427, 'bocpd': 430}
+author artefact x10: prod commit 303/480; {'env8_h30': 408, 'env8_h10': 431, 'env20_h10': 472, 'env40_h5': 477, 'tkeo20_h10': 477, 'tkeo40_h5': 479, 'rms25': 478, 'rms50': 477, 'cusum_r2': 478, 'cusum_r3': 478, 'glr_w50': 478, 'glr_w100': 478, 'bocpd': 478}
+author artefact x30: prod commit 479/480; {'env8_h30': 479, 'env8_h10': 479, 'env20_h10': 480, 'env40_h5': 480, 'tkeo20_h10': 480, 'tkeo40_h5': 480, 'rms25': 480, 'rms50': 480, 'cusum_r2': 480, 'cusum_r3': 480, 'glr_w50': 480, 'glr_w100': 480, 'bocpd': 480}
+repo40_snr3: commit - trigger: min 100.0000 max 100.0000 ms; n 960/960
+repo40_snr5: commit - trigger: min 100.0000 max 100.0000 ms; n 960/960
+repo40_snr15: commit - trigger: min 100.0000 max 100.0000 ms; n 960/960
+
+== 2. Seed audit (zero-padding bug) ==
+seed streams: 76105 collisions: 768 by kind: {('sess', 'subj'): 32, ('rest-sess', 'rest-subj'): 720, ('art-sess', 'art-subj'): 16}
+fix A (subject seed only): EMG arrays identical: True ; EMG onset times max diff (s): 4.440892098500626e-16
+true lead SD across 960 trials: buggy 14.05 ms, fixed 15.54 ms, design 14.14
+fix B changes session gains -> latency check below (sec. 3c)
+
+== 3. FC generator + FC detectors ==
+FC white rest: 14400 segments = 120 h
+production trigger (env8_h30>6) on FC rest: 46 alarms, 0.0064/min [0.0047, 0.0085] (author 0.00618)
+  FA white at author h env8_h30   h=6: 46 -> 0.0064/min [0.0047, 0.0085]
+  FA white at author h env8_h10   h=7.084: 50 -> 0.0069/min [0.0052, 0.0092]
+  FA white at author h env20_h10  h=5.785: 55 -> 0.0076/min [0.0058, 0.0099]
+  FA white at author h env40_h5   h=5.949: 45 -> 0.0063/min [0.0046, 0.0084]
+  FA white at author h tkeo20_h10 h=8.121: 45 -> 0.0063/min [0.0046, 0.0084]
+  FA white at author h tkeo40_h5  h=9.532: 53 -> 0.0074/min [0.0055, 0.0096]
+  FA white at author h rms25      h=1.776: 53 -> 0.0074/min [0.0055, 0.0096]
+  FA white at author h rms50      h=1.54: 46 -> 0.0064/min [0.0047, 0.0085]
+  FA white at author h cusum_r2   h=28.3: 51 -> 0.0071/min [0.0053, 0.0093]
+  FA white at author h cusum_r3   h=27.21: 53 -> 0.0074/min [0.0055, 0.0096]
+  FA white at author h glr_w50    h=29.09: 47 -> 0.0065/min [0.0048, 0.0087]
+  FA white at author h glr_w100   h=29.93: 40 -> 0.0056/min [0.0040, 0.0076]
+  FA white at author h bocpd      h=19.65: 55 -> 0.0076/min [0.0058, 0.0099]
+FC-calibrated h: {'env8_h30': 6.0, 'env8_h10': 7.119, 'env20_h10': 5.829, 'env40_h5': 5.947, 'tkeo20_h10': 8.112, 'tkeo40_h5': 9.734, 'rms25': 1.782, 'rms50': 1.54, 'cusum_r2': 28.571, 'cusum_r3': 27.463, 'glr_w50': 29.117, 'glr_w100': 29.693, 'bocpd': 19.914}
+
+latency (ms) mean (SD) [detected/n, early], at author h | at FC h; saving vs production trigger at FC h (boot 95% CI over threshold)
+  env8_h30   SNR3: 70.4 (7.6) [960/960,0] | 70.4; save 0.0 [0.0,0.0] ; SNR5: 60.9 (4.3) [960/960,0] | 60.9; save 0.0 [0.0,0.0] ; SNR15: 51.2 (2.5) [960/960,0] | 51.2; save 0.0 [0.0,0.0]
+  env8_h10   SNR3: 53.3 (8.4) [960/960,0] | 53.4; save 17.0 [16.6,17.1] ; SNR5: 42.7 (4.5) [960/960,0] | 42.8; save 18.2 [18.0,18.3] ; SNR15: 32.2 (2.6) [960/960,0] | 32.2; save 18.9 [18.8,19.0]
+  env20_h10  SNR3: 42.8 (8.2) [960/960,0] | 43.0; save 27.4 [26.7,27.6] ; SNR5: 34.0 (3.8) [960/960,0] | 34.0; save 26.9 [26.6,27.0] ; SNR15: 25.9 (2.0) [960/960,0] | 25.9; save 25.2 [25.1,25.3]
+  env40_h5   SNR3: 38.9 (12.9) [960/960,0] | 38.9; save 31.5 [30.5,32.9] ; SNR5: 27.3 (4.8) [960/960,0] | 27.3; save 33.6 [33.3,33.9] ; SNR15: 18.7 (2.1) [960/960,0] | 18.7; save 32.4 [32.2,32.5]
+  tkeo20_h10 SNR3: 42.2 (9.4) [960/960,1] | 42.2; save 28.2 [27.7,28.6] ; SNR5: 33.2 (3.8) [960/960,0] | 33.2; save 27.7 [27.4,27.8] ; SNR15: 25.0 (2.0) [960/960,0] | 25.0; save 26.2 [26.0,26.3]
+  tkeo40_h5  SNR3: 38.3 (25.8) [960/960,2] | 38.6; save 31.7 [31.0,32.5] ; SNR5: 27.4 (4.5) [960/960,0] | 27.6; save 33.3 [33.1,33.6] ; SNR15: 18.7 (2.2) [960/960,0] | 18.7; save 32.4 [32.3,32.6]
+  rms25      SNR3: 30.9 (7.9) [960/960,1] | 31.0; save 39.3 [38.9,39.7] ; SNR5: 22.5 (4.0) [960/960,0] | 22.6; save 38.4 [38.2,38.5] ; SNR15: 13.7 (2.2) [960/960,0] | 13.7; save 37.4 [37.3,37.5]
+  rms50      SNR3: 33.4 (7.2) [960/960,0] | 33.4; save 37.0 [36.5,37.3] ; SNR5: 24.1 (4.2) [960/960,0] | 24.1; save 36.8 [36.6,37.0] ; SNR15: 14.6 (2.4) [960/960,0] | 14.6; save 36.6 [36.4,36.7]
+  cusum_r2   SNR3: 29.8 (23.2) [960/960,1] | 30.6; save 39.8 [39.5,40.9] ; SNR5: 21.7 (4.3) [960/960,0] | 21.8; save 39.2 [39.0,39.5] ; SNR15: 12.9 (2.3) [960/960,0] | 13.0; save 38.2 [38.1,38.3]
+  cusum_r3   SNR3: 30.3 (23.6) [960/960,1] | 30.4; save 40.0 [39.9,40.3] ; SNR5: 21.5 (4.5) [960/960,0] | 21.6; save 39.3 [39.2,39.5] ; SNR15: 12.7 (2.4) [960/960,0] | 12.7; save 38.4 [38.4,38.5]
+  glr_w50    SNR3: 30.7 (7.5) [960/960,0] | 30.7; save 39.7 [39.4,39.9] ; SNR5: 21.7 (4.3) [960/960,0] | 21.7; save 39.2 [39.0,39.3] ; SNR15: 12.9 (2.3) [960/960,0] | 12.9; save 38.3 [38.2,38.3]
+  glr_w100   SNR3: 30.9 (7.5) [960/960,0] | 30.8; save 39.5 [39.2,39.7] ; SNR5: 21.9 (4.3) [960/960,0] | 21.9; save 39.0 [38.9,39.2] ; SNR15: 13.0 (2.3) [960/960,0] | 13.0; save 38.2 [38.1,38.3]
+  bocpd      SNR3: 31.3 (7.7) [960/960,0] | 31.4; save 38.9 [38.7,39.1] ; SNR5: 22.4 (4.4) [960/960,0] | 22.4; save 38.5 [38.3,38.6] ; SNR15: 13.6 (2.4) [960/960,0] | 13.6; save 37.5 [37.4,37.6]
+repo EmgOnsetDetector on 100 FC SNR3 trials: commit - trigger min/max 100.0000/100.0000 ms; FC env8_h30 trigger == repo trigger: 100/100
+
+-- artefact (FC: 480 rest trials, transient at 2.0 s) --
+amp 5 SD, 5 ms, author h: prod commit 31/480; env8_h30 116 [0.20,0.28], env8_h10 148 [0.27,0.35], env20_h10 320 [0.62,0.71], env40_h5 397 [0.79,0.86], tkeo20_h10 413 [0.83,0.89], tkeo40_h5 431 [0.87,0.92], rms25 413 [0.83,0.89], rms50 385 [0.76,0.84], cusum_r2 434 [0.87,0.93], cusum_r3 440 [0.89,0.94], glr_w50 437 [0.88,0.93], glr_w100 435 [0.88,0.93], bocpd 436 [0.88,0.93]
+amp 10 SD, 5 ms, author h: prod commit 313/480; env8_h30 415, env8_h10 429, env20_h10 470, env40_h5 476, tkeo20_h10 478, tkeo40_h5 480, rms25 478, rms50 477, cusum_r2 479, cusum_r3 479, glr_w50 479, glr_w100 479, bocpd 479
+amp 30 SD, 5 ms, author h: prod commit 480/480; env8_h30 480, env8_h10 480, env20_h10 480, env40_h5 480, tkeo20_h10 480, tkeo40_h5 480, rms25 480, rms50 480, cusum_r2 480, cusum_r3 480, glr_w50 480, glr_w100 480, bocpd 480
+amp 5, 5 ms, FC h: {'env8_h30': 115, 'env8_h10': 148, 'env20_h10': 317, 'env40_h5': 396, 'tkeo20_h10': 399, 'tkeo40_h5': 413, 'rms25': 410, 'rms50': 379, 'cusum_r2': 428, 'cusum_r3': 429, 'glr_w50': 430, 'glr_w100': 426, 'bocpd': 428}
+amp 5, 5 ms, author h at commit target (bocpd at trigger h): {'env8_h30': 39, 'env8_h10': 65, 'env20_h10': 235, 'env40_h5': 333, 'tkeo20_h10': 378, 'tkeo40_h5': 402, 'rms25': 371, 'rms50': 342, 'cusum_r2': 398, 'cusum_r3': 412, 'glr_w50': 403, 'glr_w100': 398, 'bocpd': 404}
+sensitivity sweep (author h): amplitude at 5 ms; duration at 5 SD; shape
+  amp 2 SD, 5 ms: {'env8_h30': 0, 'env8_h10': 0, 'env20_h10': 4, 'rms25': 27, 'cusum_r3': 57, 'glr_w50': 48, 'bocpd': 48}
+  amp 3 SD, 5 ms: {'env8_h30': 6, 'env8_h10': 12, 'env20_h10': 68, 'rms25': 173, 'cusum_r3': 230, 'glr_w50': 214, 'bocpd': 214}
+  amp 4 SD, 5 ms: {'env8_h30': 53, 'env8_h10': 72, 'env20_h10': 213, 'rms25': 335, 'cusum_r3': 379, 'glr_w50': 373, 'bocpd': 370}
+  amp 6 SD, 5 ms: {'env8_h30': 207, 'env8_h10': 245, 'env20_h10': 394, 'rms25': 447, 'cusum_r3': 454, 'glr_w50': 450, 'bocpd': 451}
+  amp 8 SD, 5 ms: {'env8_h30': 358, 'env8_h10': 384, 'env20_h10': 460, 'rms25': 476, 'cusum_r3': 478, 'glr_w50': 477, 'bocpd': 478}
+  amp 5 SD, 1 ms: {'env8_h30': 5, 'env8_h10': 5, 'env20_h10': 25, 'rms25': 93, 'cusum_r3': 122, 'glr_w50': 114, 'bocpd': 112}
+  amp 5 SD, 2 ms: {'env8_h30': 14, 'env8_h10': 18, 'env20_h10': 72, 'rms25': 194, 'cusum_r3': 253, 'glr_w50': 237, 'bocpd': 230}
+  amp 5 SD, 10 ms: {'env8_h30': 378, 'env8_h10': 416, 'env20_h10': 471, 'rms25': 479, 'cusum_r3': 479, 'glr_w50': 479, 'bocpd': 479}
+  amp 5 SD, 20 ms: {'env8_h30': 480, 'env8_h10': 480, 'env20_h10': 480, 'rms25': 480, 'cusum_r3': 480, 'glr_w50': 480, 'bocpd': 480}
+  amp 5 SD, 40 ms: {'env8_h30': 480, 'env8_h10': 480, 'env20_h10': 480, 'rms25': 480, 'cusum_r3': 480, 'glr_w50': 480, 'bocpd': 480}
+  rectangular spike amp 5, 1 ms: {'env8_h30': 0, 'env8_h10': 0, 'env20_h10': 11, 'rms25': 135, 'cusum_r3': 292, 'glr_w50': 259, 'bocpd': 249}
+  rectangular spike amp 5, 5 ms: {'env8_h30': 474, 'env8_h10': 479, 'env20_h10': 480, 'rms25': 480, 'cusum_r3': 480, 'glr_w50': 480, 'bocpd': 480}
+
+-- seed fix B (session streams re-keyed): latency on repo generator, author h, SNR 3 --
+  buggy: env8_h30 69.38 (7.08); cusum_r3 30.14 (7.87); glr_w50 29.92 (7.10); rms25 30.34 (6.68)
+  fixB: env8_h30 69.56 (6.95); cusum_r3 30.59 (7.94); glr_w50 30.16 (7.00); rms25 30.55 (6.72)
+
+-- raised floor (FC rest, first-alarm rate per min) --
+  x1.1: (author h | FC h) env8_h30 0.182 | 0.182; env8_h10 0.144 | 0.135; rms25 0.345 | 0.319; rms50 0.625 | 0.628; cusum_r2 0.36 | 0.331; cusum_r3 0.162 | 0.14; glr_w50 0.387 | 0.384; glr_w100 0.746 | 0.789; bocpd 0.182 | 0.165
+  x1.2: (author h | FC h) env8_h30 1.46 | 1.46; env8_h10 1.07 | 1.03; rms25 4.92 | 4.47; rms50 10.7 | 10.7; cusum_r2 6.42 | 6.15; cusum_r3 2.07 | 1.92; glr_w50 6.62 | 6.61; glr_w100 16.5 | 17.5; bocpd 1.5 | 1.38
+
+-- coloured noise (30-150 Hz shaped, rest and burst) --
+coloured rest 60 h: production trigger 63 alarms = 0.0175/min
+  FA at author (white-calibrated) h env8_h30  : 0.0175/min
+  FA at author (white-calibrated) h env8_h10  : 0.01833/min
+  FA at author (white-calibrated) h env20_h10 : 0.04361/min
+  FA at author (white-calibrated) h env40_h5  : 0.06806/min
+  FA at author (white-calibrated) h tkeo20_h10: 0.07389/min
+  FA at author (white-calibrated) h tkeo40_h5 : 0.08278/min
+  FA at author (white-calibrated) h rms25     : 1.858/min
+  FA at author (white-calibrated) h rms50     : 1.718/min
+  FA at author (white-calibrated) h cusum_r2  : 1.921/min
+  FA at author (white-calibrated) h cusum_r3  : 1.898/min
+  FA at author (white-calibrated) h glr_w50   : 1.916/min
+  FA at author (white-calibrated) h glr_w100  : 1.903/min
+  FA at author (white-calibrated) h bocpd     : 2/min
+  SNR 3: prod trig 88.5; env8_h10 save 12.7 (early 0); env20_h10 save 16.2 (early 0); env40_h5 save 11.8 (early 0); tkeo20_h10 save 36.9 (early 1); tkeo40_h5 save 33.2 (early 1); rms25 save 39.9 (early 0); rms50 save 40.5 (early 0); cusum_r2 save 41.5 (early 0); cusum_r3 save 42.5 (early 0); glr_w50 save 42.0 (early 0); glr_w100 save 41.9 (early 0); bocpd save 26.8 (early 0)
+  SNR 5: prod trig 69.7; env8_h10 save 17.3 (early 0); env20_h10 save 26.4 (early 0); env40_h5 save 33.0 (early 1); tkeo20_h10 save 31.3 (early 0); tkeo40_h5 save 36.1 (early 0); rms25 save 39.2 (early 0); rms50 save 37.6 (early 0); cusum_r2 save 38.4 (early 0); cusum_r3 save 39.8 (early 0); glr_w50 save 39.5 (early 0); glr_w100 save 38.9 (early 0); bocpd save 38.1 (early 0)
+  SNR 15: prod trig 55.1; env8_h10 save 18.6 (early 0); env20_h10 save 25.4 (early 0); env40_h5 save 32.5 (early 0); tkeo20_h10 save 27.9 (early 0); tkeo40_h5 save 34.1 (early 0); rms25 save 37.8 (early 0); rms50 save 37.0 (early 0); cusum_r2 save 37.6 (early 0); cusum_r3 save 38.3 (early 0); glr_w50 save 38.2 (early 0); glr_w100 save 37.9 (early 0); bocpd save 37.4 (early 0)
+
+-- linear ramps 10 / 150 ms (FC generator), author h, latency mean --
+  rise 10 ms SNR 3: env8_h30 54.7; env8_h10 37.0; cusum_r3 13.3; cusum_r2 13.4; bocpd 14.1
+  rise 10 ms SNR 5: env8_h30 48.0; env8_h10 29.3; cusum_r3 8.4; cusum_r2 8.8; bocpd 9.3
+  rise 10 ms SNR 15: env8_h30 41.0; env8_h10 21.6; cusum_r3 4.3; cusum_r2 4.5; bocpd 5.2
+  rise 150 ms SNR 3: env8_h30 103.7; env8_h10 91.5; cusum_r3 73.7; cusum_r2 67.2; bocpd 68.7
+  rise 150 ms SNR 5: env8_h30 80.5; env8_h10 64.9; cusum_r3 44.5; cusum_r2 42.2; bocpd 43.1
+  rise 150 ms SNR 15: env8_h30 59.6; env8_h10 41.6; cusum_r3 19.8; cusum_r2 19.8; bocpd 20.5
+
+== 4. refine_s sweep (repo EmgOnsetDetector, FC linear-ramp trials, onset error SD) ==
+  rise 150 ms SNR 3 refine 0.00 s: n 200/200 bias +37.10 SD 13.39 ms
+  rise 150 ms SNR 3 refine 0.05 s: n 200/200 bias +2.86 SD 16.11 ms
+  rise 150 ms SNR 3 refine 0.10 s: n 200/200 bias +1.49 SD 13.36 ms
+  rise 150 ms SNR 3 refine 0.15 s: n 200/200 bias +0.72 SD 14.69 ms
+  rise 150 ms SNR 3 refine 0.20 s: n 200/200 bias +1.36 SD 15.18 ms
+  rise 40 ms SNR 3 refine 0.00 s: n 200/200 bias +10.64 SD 6.53 ms
+  rise 40 ms SNR 3 refine 0.05 s: n 200/200 bias -2.16 SD 10.97 ms
+  rise 40 ms SNR 3 refine 0.10 s: n 200/200 bias -1.14 SD 10.19 ms
+  rise 40 ms SNR 3 refine 0.15 s: n 200/200 bias -1.21 SD 9.91 ms
+  rise 40 ms SNR 3 refine 0.20 s: n 200/200 bias -1.10 SD 9.89 ms
+
+elapsed 938 s

@@ -1,0 +1,515 @@
+Beyond boundaries: Gary Lorden’s groundbreaking contributions to
+sequential analysis
+Jay Bartroffa and Alexander G. Tartakovskyb
+University of Texas at Austin, Austin, Texas, USA; b AGT StatConsult, Los Angeles,
+California, USA
+
+arXiv:2403.18782v2 [math.ST] 29 Jun 2024
+
+a
+
+ARTICLE HISTORY
+Compiled July 2, 2024
+ABSTRACT
+Gary Lorden provided several fundamental and novel insights into sequential hypothesis testing and changepoint detection. In this article, we provide an overview
+of Lorden’s contributions in the context of existing results in those areas, and some
+extensions made possible by Lorden’s work. We also mention some of Lorden’s significant consulting work, including as an expert witness and for NASA, the entertainment industry, and Major League Baseball.
+KEYWORDS
+Sequential hypothesis testing; changepoint detection; CUSUM; multihypothesis
+sequential tests; Caltech.
+
+1.
+
+Introduction
+
+The purpose of this article is to provide an overview of Gary Lorden’s significant
+contributions to the field of sequential analysis. But first, to give a sense of Lorden’s
+remarkable life and personality, in Sections 1.1-1.2 we give a brief biography of Lorden
+and highlight some of his extra-academic work.
+1.1.
+
+Biographical Sketch
+
+Gary Allen Lorden was born in Los Angeles, California, on June 10, 1941. Lorden
+entered Caltech as a freshman in 1958, and Lorden’s undergraduate contemporaries at
+Caltech included a number of others who would also go on to be notable statisticians
+including Larry Brown, Peter Bickel, Brad Efron, and Carl Morris. Lorden received
+a BS from Caltech in 1962 and a PhD from Cornell University in 1966 under the
+supervision of Jack Kiefer. After a faculty position at Northwestern University, Lorden
+rejoined Caltech in 1968, where he stayed until his retirement in 2009.
+Beyond research and teaching, Lorden was known for his leadership roles at Caltech.
+He served as dean of students from 1984 to 1988, vice president for student affairs from
+1989 to 1998, and acting vice president for student affairs in 2002. He was executive
+officer (Caltech’s version of department chair) for the mathematics department from
+2003 to 2006.
+CONTACT: Jay Bartroff. Email: bartroff@austin.utexas.edu
+
+Figure 1. Counter-clockwise from top: Gary Lorden as an undergraduate at Caltech in 1959;
+lecturing in 1987; and lecturing circa 2010. Photos courtesy of Caltech.
+
+Gary and his wife, Louise, were both accomplished pianists and enjoyed playing
+and singing duets for guests, often students, at their home in Pasadena. They also
+enjoyed showing students how well they danced together. Lorden also liked to act and
+regularly participated in plays put on at Caltech.
+Lorden passed away on October 25, 2023 at the age of 82. He is survived by his
+children Lisa and Diana, and his wife Louise passed away in 2015.
+1.2.
+
+Consulting, Hollywood, and Major League Baseball
+
+Lorden was known for his creativity and generosity of ideas, so it is not surprising that
+throughout his career he was in demand as an academic collaborator and consultant,
+and much of his early work on changepoint detection arose from collaborations with
+researchers at the Jet Propulsion Laboratory (JPL) in Pasadena, California, which is
+managed for NASA by Lorden’s home institution of Caltech.
+But Lorden was also an uncommonly effective, engaging, and entertaining communicator and this caused many outside academics to seek him out as a consultant
+too. Lorden would routinely be interviewed by reporters and appear on the evening
+news, explaining things like the odds of winning the latest lottery jackpot. Lorden also
+“moonlighted” as an expert witness in court cases involving statistics and math.
+Eventually Hollywood came calling, and in 2005 Lorden was asked to be the math
+consultant for a (then) new CBS television show called NUMB3RS. In a bit of art
+imitating life, the show was about a Caltech professor who used math to help the FBI
+solve crimes, and Lorden worked with the show’s writers to accurately incorporate
+mathematical topics into the storylines. An aspect of the relationship that Lorden
+particulalry relished, that he related to us, was that the show’s creators initially con2
+
+sidered setting the show at MIT (Caltech’s rival), but decided to change the venue after
+learning more about Caltech and Lorden. The show would go on to be a hit, running
+for 118 episodes over 6 seasons. If a viewer of the show knew something of Lorden’s
+work they could see some of his favorite topics (and many topics discussed below in this
+article) woven into the episodes’ plot lines including changepoint detection, hypothesis
+testing, Bayesian methods, gambling math, cryptography, and sports statistics among
+others. With Keith Devlin, Lorden wrote a popular general audience book (Devlin and
+Lorden 2007) on the mathematical topics appearing in the show. For example, Devlin
+and Lorden (2007, Chapter 4) explain the basic concept of changepoint detection:
+“the determination that a definite change has occurred, as opposed to normal fluctuations,”
+
+and goes on to discuss this method’s importance for quick response to potential bioterrorist attacks and for designing efficient algorithms to pinpoint various kinds of criminal activity, such as to detect an increase in crime rates in certain geographical areas
+and to track changes in financial transactions that could be criminal.
+Another high-profile consulting project came in 2018 when Lorden, Bartroff, and
+others were chosen by the Commissioner of Major League Baseball (MLB) to be
+statisticians on a committee with physicists, engineers, and baseball experts studying MLB’s then-recent surge in home runs. The committee studied vast amounts of
+Statcast game data, as well as laboratory tests on the properties of the baseball that
+can affect home run production, including Lorden traveling to Costa Rica to inspect
+baseball manufacturer Rawlings’ production plant there. The committee made recommendations (Nathan et al. 2018) to MLB and Rawlings for future monitoring, testing,
+and storage of baseballs.
+1.3.
+
+The Remainder of this Article
+
+The remainder of this article is devoted to describing Lorden’s fundamental and farreaching results in sequential hypothesis testing and changepoint detection, which we
+aim to present within the context of those areas. Beginning with hypothesis testing in
+Section 2, after describing the testing setup and optimality of the sequential probability ratio test (SPRT) in Section 2.1.1, Lorden’s findings on multi-parameter testing
+and their application to near-optimality of the multihypothesis SPRT are covered
+in Section 2.1.2. We then cover Lorden’s fundamental inequality for excess over the
+boundary in Section 2.2. Additionally, we explore Lorden’s contributions to the KeiferWeiss problem of testing while minimizing the expected sample size at a parameter
+value between the hypotheses and other results stemming from his work (Section 2.3),
+optimal testing of composite hypotheses (Section 2.4), and optimal multistage testing (Section 2.5). In Section 3 we cover Lorden’s fundamental minimax changepoint
+detection theory and related advancements in the field.
+
+2.
+
+Sequential Hypothesis Testing
+
+In this section, we delve into Lorden’s contributions to hypothesis testing, encompassing the challenges of excess over the boundaries of random walks, the formulation
+of nearly optimal multi-decision sequential rules (including multihypothesis tests and
+multistage tests), and the modified Keifer–Weiss problem. These topics were extensively explored in the seminal Lorden’s papers (Lorden 1967, 1970, 1976, 1977a, 1972,
+3
+
+1973, 1980, 1983).
+2.1.
+
+Multihypothesis Testing
+
+2.1.1.
+
+The General Multihypothesis Testing Problem
+
+One of Lorden’s major fundamental contributions is the proposal of a multihypothesis
+sequential test that achieves third-order asymptotic optimality in the i.i.d. case, akin
+to Wald’s SPRT when error probabilities are small. Further details will be provided in
+Subsection 2.1.2. Additionally, extensions to a more general non-i.i.d. case, where observations may exhibit dependency and non-identical distributions, have been explored
+in Lai (1981); Tartakovsky (1998, 2020, 2024); Tartakovsky, Nikiforov, and Basseville
+(2015).
+We begin with formulating the following multihypothesis testing problem as addressed by Lorden (1977a). Let (Ω, F , Fn , P), n ∈ Z+ = {0, 1, 2, . . .}, be a filtered
+probability space, where the sub-σ-algebra Fn = σ(Xn ) of F is generated by the
+sequence of random variables Xn = {Xt , 1 ⩽ t ⩽ n} observed up to time n, which is
+defined on the space (Ω, F ) (F0 is trivial). The focus lies on the N -decision problem
+of testing the hypotheses Hi : P = Pi , i = 1, . . . , N , where P1 , . . . , PN are given
+probability measures assumed to be locally mutually absolutely continuous, i.e., their
+restrictions Pni = P|Fn and Pnj = Pj |Fn to Fn are equivalent for all 1 ⩽ n < ∞ and
+all i, j = 1, . . . , N , i ̸= j. Let Qn be a restriction to Fn of a non-degenerate σ-finite
+measure Q on (Ω, F ).
+Assume that the observed random variables X1 , X2 , . . . are independent and identically distributed (i.i.d.), so that under Pi the sample Xn = (X1 , . . . , Xn ) has joint
+density pi (Xn ) with respect to the dominating measure Qn for all n ∈ N, which can
+be expressed as
+pi (Xn ) =
+
+n
+Y
+
+fi (Xt ),
+
+i = 1, . . . , N,
+
+(1)
+
+t=1
+
+where fi (Xt ) represents the respective density for Xt under the hypothesis Hi . Hence,
+the interest lies in determining which of N given densities f1 , . . . , fN is true.
+A multihypothesis sequential test is a pair δ = (T, d), where T is a stopping time
+with respect to the filtration {Fn }n∈Z+ and d = d(XT ) is an FT -measurable terminal
+decision function with values in the set {1, . . . , N }. Specifically, d = i means that
+the hypothesis Hi is accepted upon stopping, {d = i} = {T < ∞, δ accepts Hi }. Let
+αij (δ) = Pi (d = j), i ̸= j, i, j = 1, . . . , N , denote the error probabilities of the test δ,
+i.e., the probabilities of accepting the hypothesis Hj when Hi is true.
+Introduce the class of tests with probabilities of errors αij (δ) that do not exceed the
+prespecified numbers 0 < αij < 1:
+
+C(α) = {δ : αij (δ) ⩽ αij for i, j = 1, . . . , N, i ̸= j} ,
+
+(2)
+
+where α = (αij ) is a matrix of given error probabilities that are positive numbers less
+than 1 (the diagonal entries αii are immaterial).
+Let Ei denote the expectation under the hypothesis Hi (i.e., under the measure Pi ).
+The objective is to discover a sequential test that would minimize the expected sample
+sizes Ei [T ] for all hypotheses Hi , i = 1, . . . , N , at least approximately.
+4
+
+For n ∈ N, define the likelihood ratio (LR) and the log-likelihood ratio (LLR)
+processes between the hypotheses Hi and Hj as
+n
+
+dPni
+pi (Xn ) Y fi (Xt )
+n
+Λij (n) =
+(X
+)
+=
+=
+,
+dPnj
+pj (Xn )
+f (Xt )
+t=1 j
+
+
+n
+X
+fi (Xt )
+.
+log
+λij (n) = log Λij (n) =
+fj (Xt )
+t=1
+
+In a particular case of two hypotheses H1 and H2 (N = 2), Wald (1945, 1947)
+introduced the Sequential Probability Ratio Test (SPRT). Let Zt = log[f1 (Xt )/f2 (Xt )]
+be the LLR for the observation Xt , so the LLR for the sample Xn is the sum
+λ12 (n) = λn =
+
+n
+X
+
+Zt ,
+
+n = 1, 2, . . .
+
+(3)
+
+t=1
+
+Letting a0 < 0 and a1 > 0 be thresholds, Wald’s SPRT δ∗ (a0 , a1 ) = (T∗ , d∗ ) is
+T∗ (a0 , a1 ) = inf {n ⩾ 1 : λn ∈
+/ (a0 , a1 )} ,
+
+(
+1 if λT∗ ⩾ a1
+d∗ (a0 , a1 ) =
+2 if λT∗ ⩽ a0 .
+
+(4)
+
+In the case of two hypotheses, the class of tests (2) is defined as
+
+C(α0 , α1 ) = {δ : α0 (δ) ⩽ α0 and α1 (δ) ⩽ α1 } ,
+where α0 represents the upper bound on the Type I error (false positive) probability
+α0 (δ) = α12 (δ), and α1 represents the upper bound on the Type II error (false negative)
+probability α1 (δ) = α21 (δ).
+Wald’s SPRT possesses an extraordinary optimality property: it minimizes both
+the expected sample sizes E1 [T ] and E2 [T ] within the class of sequential (and nonsequential) tests C(α0 , α1 ) as long as the observations are i.i.d. under both hypotheses.
+In other words: Ei [T∗ ] = inf δ∈C(α0 ,α1 ) Ei [T ] for i = 0, 1, as established by Wald and
+Wolfowitz (1948) through a Bayesian approach.
+Lai (1981) proved that the SPRT is also first-order asymptotically optimal as
+max(α0 , α1 ) → 0 for general non-i.i.d. models with dependent and non-identically
+distributed observations when the normalized log-likelihood ratio n−1 λn converges
+1-quickly to finite numbers Ii under Pi .
+The central idea of Lorden’s investigation, elaborated in detail in Section 2.1.2, is
+that, similar to how the SPRT is strictly optimal in the class C(α0 , α1 ) for any error
+probabilities α0 and α1 , combinations of SPRTs exhibit third-order asymptotic optimality for multihypothesis testing problems involving any finite number of densities
+when probabilities of errors are small.
+2.1.2.
+
+Near Optimality of the Multihypothesis SPRT
+
+The problem of sequentially testing many hypotheses is substantially more complex
+than that of testing two hypotheses. Identifying an optimal test in the class (2) that
+minimizes expected sample sizes for all hypotheses H1 , . . . , HN , is daunting. Hence, a
+significant portion of the development of sequential multihypothesis testing in the 20th
+5
+
+century has focused on the exploration of certain combinations of one-sided SPRTs.
+See Armitage (1950); Chernoff (1959); Kiefer and Sacks (1963); Lorden (1967, 1977a).
+The results of Lorden’s ingenious paper Lorden (1977a) are of fundamental importance as they establish third-order asymptotic optimality of the accepting multihypothesis test that he proposed. More specifically, Lorden established that just as the
+SPRT is optimal in the class C(α0 , α1 ) for testing two hypotheses, certain combinations of one-sided SPRTs are nearly optimal in a third-order sense in the class C(α),
+i.e., subject to error probability constraints expected sample sizes are minimized to
+within the negligible additive o(1) term:
+inf Ei [T ] = Ei [T∗ ] + o(1)
+
+δ∈C(α)
+
+as αmax → 0
+
+for all i = 1, . . . , N,
+
+(5)
+
+where αmax = max1⩽i,j ⩽N,i̸=j αij and T∗ is the stopping time of the multihypothesis
+test δ∗ , which is defined below.
+We now define a test proposed by Lorden, which we will refer to as the accepting
+Matrix SPRT. Write N = {1, . . . , N }. For a threshold matrix A = (Aij )i,j∈N , with
+Aij > 0 for i ̸= j and the Aii are immaterial (0, say), define the Matrix SPRT (MSPRT)
+δ∗ = (T∗ , d∗ ), built on one-sided SPRTs between the hypotheses Hi and Hj , as follows:
+Stop at the first n ⩾ 1 such that, for some i, Λij (n) ⩾ Aji for all j ̸= i,
+
+(6)
+
+and accept the unique Hi that satisfies these inequalities. Note that for N = 2 the
+MSPRT coincides with Wald’s SPRT.
+Let aji = log Aji . Introducing the Markov accepting times for the hypotheses Hi as
+
+
+
+
+
+Ti = inf n ⩾ 1 : min [λij (n) − aji ] ⩾ 0 ,
+1⩽j ⩽N
+
+
+
+i = 1, . . . , N,
+
+(7)
+
+j̸=i
+
+the test in (6) can also be written in the following form:
+T∗ = min Tj ,
+1⩽j ⩽N
+
+d∗ = i if T∗ = Ti .
+
+(8)
+
+Thus, in the MSPRT, each component SPRT is extended until, for some i ∈ N , all
+N − 1 SPRTs involving Hi accept Hi .
+The MSPRT is not strictly optimal for N > 2 but it is a good approximation to the
+optimal multihypothesis test. Under certain conditions and with some choice of the
+threshold matrix A, it minimizes the expected sample sizes Ei [T ] for all i = 1, . . . , N
+to within a vanishing o(1) term for small error probabilities; see (5).
+Consider first the first-order asymptotic criterion: Find a multihypothesis test
+δ∗ (α) = (d∗ (α), T∗ (α)) such that
+inf δ∈C(α) Ei [T ]
+=1
+αmax →0
+Ei [T∗ (α)]
+lim
+
+for all i = 1, . . . , N.
+
+(9)
+
+Using Wald’s likelihood ratio identity, it is easily shown that αij (δ∗ ) ⩽ exp(−aij ) for
+i, j = 1, . . . , N , i ̸= j, so selecting aji = | log αji | implies δ∗ ∈ C(α). These inequalities
+are similar to Wald’s in the binary hypothesis case and are very imprecise. Using Wald’s
+approach it is rather easy to prove that the MSPRT with boundaries aji = | log αji |
+6
+
+is first-order asymptotically optimal, minimizing expected sample sizes as long as
+the Kullback-Leibler information numbers Iij = Ei [λij (1)] are positive and finite; see
+Tartakovsky, Nikiforov, and Basseville (2015, Section 4.3.1).
+In his ingenious paper, Lorden (1977a) substantially improved this result showing that with a sophisticated design that includes accurate estimation of thresholds
+accounting for overshoots, the MSPRT is nearly optimal in the third-order sense (5).
+Specifically, assume the second-moment condition
+Ei [λij (1)]2 < ∞,
+
+i, j = 1, . . . , N
+
+and define the numbers
+( ∞
+)
+X1
+Lij = exp −
+[Pj (λij (n) > 0) + Pi (λij (n) ⩽ 0)] ,
+n
+
+(10)
+
+i, j = 1, . . . , N.
+
+(11)
+
+n=1
+
+These numbers are symmetric, Lij = Lji , and 0 < Lij ⩽ 1 (Lii ≡ 1). Furthermore,
+Lij = 1 only if the measures Pni and Pnj are singular so that the absolute continuity
+assumption is violated.
+For i, j ∈ N (i ̸= j) and a > 0, define one-sided SPRTs
+τij (a) = inf {n ⩾ 0 : λij (n) ⩾ a} .
+
+(12)
+
+Using a renewal-theoretic argument, the numbers Lij are tightly related to the overshoots in the one-sided tests. If the LLR λij (1) is non-arithmetic under Hi , then
+Lij = ζij Iij ,
+
+ζij = lim Ei {exp [−(λij (τij (a)) − a)]}
+a→∞
+
+(13)
+
+(see, e.g., Theorem 3.1.3 in Tartakovsky, Nikiforov, and Basseville (2015)).
+It turns out that the L-numbers play a significant role both in the Bayes and the
+frequentist frameworks. They facilitate the adjustment of boundaries necessary to
+achieve optimality.
+Consider the Bayes multihypothesis problem with the prior distribution of hypotheses π = (π0 (1), . . . , π0 (N )), where π0 (i) = P(Hi ), and the loss incurred when stopping
+at time T = n and making the decision d = j while the hypothesis Hi is true is
+Ln (Hi , d = j, Xn ) = Lij + cn, where c > 0 is the cost of making one observation or
+sampling cost and where 0 < Lij < ∞ for i ̸= j and 0 if i = j.
+The average (integrated) risk of the test δ = (T, d) is
+ρπc (δ) =
+
+N
+X
+
+
+
+N
+X
+π0 (i) 
+Lij Pi (d = j) + c Ei [T ] .
+
+i=1
+
+j=1
+
+It follows from Theorem 1 of Lorden (1977a) that, as c → 0, the MSPRT δ∗ defined
+in (6) with the thresholds Aji (c) = (π0 (j)/π0 (i))Lji Lij /c is asymptotically third-order
+optimal (i.e., to within o(c)) under the second moment condition (10):
+ρπc (δ ∗ ) = inf ρπc (δ) + o(c)
+δ
+
+as c → 0,
+
+where infimum is taken over all sequential or non-sequential tests.
+7
+
+Using this Bayes asymptotic optimality result, it can be proven that the MSPRT
+is also nearly optimal to within o(1) with respect to the expected sample sizes Ei [T ]
+for all hypotheses among all tests with constrained error probabilities. In other words,
+the MSPRT has an asymptotic property similar to the exact optimality of the SPRT
+for two hypotheses. This result is more practical than the above Bayes optimality.
+The following theorem provides detailed specifications, resembling Theorem 4 and
+its corollary in Lorden (1977a). Recall that αij (δ) = Pi (d = j) represents the probability to erroneously accept the hypothesis Hj when Hi is true. In addition, denote
+as α̃i (δ) = Pi (d ̸= i) the probability of erroneously rejecting Hi when it is true,
+P
+and βj (δ) = N
+i=1 wij Pi (d = j) as the weighted probability of accepting Hj , where
+(wij )i,j∈N is a given matrix of positive weights. Recall the definition of the class of
+tests (2) for which the probabilities of errors Pi (d = j) do not exceed prescribed values αij and introduce two more classes that upper-bound the weighted probabilities
+of errors βj (δ) and probabilities of errors α̃i (δ), respectively,
+
+C(β) = {δ : βj (δ) ⩽ βj for j = 1, . . . , N } ,
+
+(14)
+
+C̃(α̃) = {δ : α̃i (δ) ⩽ α̃i for i = 1, . . . , N } .
+
+(15)
+
+If Aij = Aij (c) is a function of the small parameter c, then the error probabilities
+∗ (c), α̃∗ (c) and β ∗ (c) of the MSPRT δ (c) are also functions of this parameter, and
+αij
+∗
+i
+j
+P
+∗ (c), β ∗ (c) → 0 as c → 0. Note that α̃∗ (c) =
+∗
+if Aji (c) → ∞, then αij
+j
+i
+j̸=i αij (c), so it
+∗ (c)), as α̃∗ (c)
+also goes to zero as c → 0. We denote as β ∗ (c) the vector (β1∗ (c), . . . , βN
+∗
+∗
+∗
+∗
+the vector (α̃1 (c), . . . , α̃N (c)) and as α (c) the matrix (αij (c))i,j∈N .
+Theorem 1 (MSPRT near optimality). Assume that the second moment condition (10) holds.
+(i) If the thresholds in the MSPRT are selected as Aji (c) = wji Lij /c, i, j = 1, . . . , N ,
+then
+Ei [T ∗ (c)] =
+
+inf
+δ∈C(β ∗ (c))
+
+Ei [T ] + o(1)
+
+as c → 0 for all i = 1, . . . , N,
+
+(16)
+
+i.e., the MSPRT minimizes to within o(1) the expected sample sizes among all
+tests whose weighted error probabilities are less than or equal to those of δ ∗ (c).
+(ii) For any matrix B = (Bij ) (Bij > 0, i ̸= j), let Aji = Bji /c. The
+MSPRT δ ∗ (c) asymptotically minimizes the expected sample sizes for all hypotheses to within o(1) as c → 0 among all tests whose error probabilities αij (δ) are
+less than or equal to those of δ ∗ (c) as well as whose error probabilities α̃i (δ) are
+less than or equal to those of δ ∗ (c), i.e.,
+Ei [T ∗ (c)] =
+
+inf
+
+Ei [T ] + o(1)
+
+as c → 0
+
+for all i = 1, . . . , N
+
+(17)
+
+inf
+
+Ei [T ] + o(1)
+
+as c → 0
+
+for all i = 1, . . . , N.
+
+(18)
+
+δ∈C(α∗ (c))
+
+and
+Ei [T ∗ (c)] =
+
+δ∈C̃(α̃∗ (c))
+
+The intuition behind these results is that since the MSPRT is a combination of onesided SPRTs τij (aji ) defined in (12) and since the ζij = Lij /Iij are correction factors to
+
+8
+
+

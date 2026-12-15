@@ -1,0 +1,5 @@
+DONE https://github.com/bermuda-xrs/Sandevistan/pull/17 head a32f2058ae2904e75c7cc39d591433f8e0124548 CI 4/4 success (test 3.11 x2, 3.12 x2), draft, not merged
+#14: at least 5 of 41 k fail, worst 0.16121149 ms at k 1.2257 (fine 4001x512x512 grid, SYNTHETIC); coarse 4 of 41 kept as a lower bound; A10 still unsourced.
+#15: "pinned from both sides" reworded (brackets; FC's 22 survivors disclosed), 5 nits fixed from code, 3 baseline tests kill 2 more mutants.
+#16: 4 sensitivity tests (kill all 4 FC mutants), 0.8-power sentence scoped per row (7.5-8 ms no detector, 8-9 ms with bias), stale NOT PUSHED lines removed from session-9 REPORT.
+DIAG.md acceptance: confirmed (Charlie, 2026-11-28, relayed via Seren). ruff clean, 311 passed 7 xfailed, angle --check OK. Details: REPORT.md.

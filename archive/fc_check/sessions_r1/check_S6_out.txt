@@ -1,0 +1,42 @@
+A: MA 50.000; taps 49.75 ; tau30 5.305; 2nd-order centroid 7.502; AAF DC 0.832
+   ln9*tau 11.657 vs 0.35/30 11.667; centroid sum 62.305; +AAF 63.137; 68.67-sum 6.365
+B S0 (AAF as delay)                  t10   22.82 t50   63.14 t63   76.34 t90  103.14
+B S0b no AAF                         t10   21.99 t50   62.31 t63   75.51 t90  102.31
+B S1 2nd-order                       t10   25.87 t50   65.33 t63   78.53 t90  105.33
+B S2 RMS                             t10   12.86 t50   38.53 t63   53.29 t90   94.23
+B S3 update 5 ms: t10 25.31 t50 65.63 t90 105.63  (t50 - S0 = +2.49)
+B S4 update 10 ms: t10 27.76 t50 68.13 t90 108.14  (t50 - S0 = +5.00)
+B S5 pure 27: t10/t50/t90 = 42.83 / 82.83 / 122.83
+B S6 pure 32: t10/t50/t90 = 47.83 / 87.83 / 127.83
+B S7 9.6 Hz                          t10   30.08 t50   74.11 t63   87.47 t90  116.17
+B S7' 9.8 Hz (-3 dB, Chen)           t10   29.90 t50   73.79 t63   87.15 t90  115.67
+B S8 3.7 Hz (SP DOF)                 t10   40.91 t50   95.20 t63  110.12 t90  166.16
+B S8' 3.9 Hz (FE DOF, Chen)          t10   40.16 t50   93.66 t63  108.37 t90  161.54
+derived: RMS-MAV -24.61; AAF +0.83; 68.67-S0b t50 +6.36
+B2 rise  10 linear t10   27.75 t50   68.15 t90  108.15 t50-a50  63.15
+B2 rise  10 smooth t10   27.80 t50   68.15 t90  108.15 t50-a50  63.15
+B2 rise  40 linear t10   40.90 t50   83.15 t90  125.30 t50-a50  63.15
+B2 rise  40 smooth t10   41.95 t50   83.15 t90  124.20 t50-a50  63.15
+B2 rise  80 linear t10   52.80 t50  103.10 t90  153.50 t50-a50  63.10
+B2 rise  80 smooth t10   57.30 t50  103.15 t90  148.95 t50-a50  63.15
+B2 rise 150 linear t10   67.65 t50  138.15 t90  208.60 t50-a50  63.15
+B2 rise 150 smooth t10   78.90 t50  138.10 t90  197.40 t50-a50  63.10
+budget RevC             68.67 ms  vs 68.67 -0.00  vs 100 -31.33
+budget SEA 9.6          93.46 ms  vs 68.67 +24.79  vs 100 -6.54
+budget SEA 9.8 (-3dB)   92.71 ms  vs 68.67 +24.04  vs 100 -7.29
+budget exo 3.7          151.59 ms  vs 68.67 +82.92  vs 100 +51.59
+budget exo FE 3.9       146.74 ms  vs 68.67 +78.07  vs 100 +46.74
+budget Beck 27          82.00 ms  vs 68.67 +13.33  vs 100 -18.00
+budget Beck 32          87.00 ms  vs 68.67 +18.33  vs 100 -13.00
+budget An 40            103.67 ms  vs 68.67 +35.00  vs 100 +3.67
+C single trial SNR15 1%: t10 21.26 (2.64)  t50 61.67 (6.66)  t90 108.35 (29.80) p97.5 206.5
+C2 sensor 0%: t10 mean 21.81
+C2 sensor 5%: t10 mean 10.55
+T10 noise M= 1 sensor 2%: t50 60.45 SD 6.29 frac>68.67 0.103
+T10 noise M=10 sensor 2%: t50 61.68 SD 2.19 frac>68.67 0.000
+T10 noise M=20 sensor 2%: t50 61.82 SD 1.50 frac>68.67 0.000
+T10 sine  M= 1 sensor 2%: t50 60.10 SD 1.32 frac>68.67 0.000
+T10 noise M= 1 sensor 5%: t50 55.64 SD 6.67 frac>68.67 0.029
+T10 noise M=10 sensor 5%: t50 60.86 SD 2.26 frac>68.67 0.000
+T10 noise M=20 sensor 5%: t50 61.21 SD 1.70 frac>68.67 0.000
+T10 sine  M= 1 sensor 5%: t50 55.59 SD 2.89 frac>68.67 0.000

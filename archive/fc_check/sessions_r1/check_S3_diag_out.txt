@@ -1,0 +1,20 @@
+400 trials/cell, gain fixed at SNR, white N(0,1) noise x envelope, author code
+cell | author FULL pipeline 10%-crossing error mean ± SE (ms) | author MlRamp on unfiltered signal, mean ± SE
+lin    10 SNR 3 | -0.26 ± 0.18 (n=400) | +0.29 ± 0.16
+lin    10 SNR 5 | -0.23 ± 0.09 (n=400) | +0.37 ± 0.08
+lin    40 SNR 3 | +0.41 ± 0.30 (n=400) | +0.90 ± 0.27
+lin    40 SNR 5 | +0.11 ± 0.16 (n=400) | +0.34 ± 0.14
+lin    80 SNR 3 | +0.47 ± 0.36 (n=400) | +0.80 ± 0.33
+lin    80 SNR 5 | +0.17 ± 0.19 (n=400) | +0.26 ± 0.18
+exp    10 SNR 3 | -1.51 ± 0.19 (n=400) | -0.50 ± 0.14
+exp    10 SNR 5 | -1.07 ± 0.08 (n=400) | -0.44 ± 0.07
+exp    40 SNR 3 | -1.39 ± 0.24 (n=399) | -0.67 ± 0.21
+exp    40 SNR 5 | -0.65 ± 0.13 (n=400) | -0.07 ± 0.11
+exp    80 SNR 3 | -2.07 ± 0.30 (n=399) | -1.31 ± 0.26
+exp    80 SNR 5 | -1.13 ± 0.16 (n=400) | -0.51 ± 0.15
+smooth 10 SNR 3 | -0.34 ± 0.16 (n=400) | +0.28 ± 0.14
+smooth 10 SNR 5 | -0.60 ± 0.09 (n=400) | +0.08 ± 0.09
+smooth 40 SNR 3 | +0.28 ± 0.28 (n=400) | +0.68 ± 0.25
+smooth 40 SNR 5 | -0.20 ± 0.17 (n=400) | +0.33 ± 0.16
+smooth 80 SNR 3 | +0.05 ± 0.36 (n=400) | +0.78 ± 0.32
+smooth 80 SNR 5 | -0.35 ± 0.23 (n=400) | +0.26 ± 0.20

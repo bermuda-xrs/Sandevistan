@@ -1,0 +1,2 @@
+T2 over STREAM_SEEDS: 26 colliding stream pairs; e.g. [[(0, 'subj', 1), (4294967296, 'subj', 0)], [(0, 'sess', 1, 0), (4294967296, 'subj', 1)], [(0, 'trial', 1, 0, 0), (4294967296, 'sess', 1, 0)]]
+  pairs with both seeds < 2**32: 0

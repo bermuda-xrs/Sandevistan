@@ -1,0 +1,22 @@
+FC (DOP853, rtol 1e-11) vs Innovator t09_margin.py (semi-implicit Euler dt 1e-4), package drop model (k = 1 in dynamics)
+item                                   Innovator   FC          delta
+estop max rate, assist start           48.896      48.8962     0.000
+T09 baseline margin ms                 0.274       0.274       0
+drop rd40 estop assist / clamp         8.742/9.079 8.7415/9.0786  <0.001
+drop rd40 emg assist / clamp           3.857/3.868 3.8571/3.8681  <0.001
+drop rd40 comm assist                  (n/a)       8.3869
+OPT1 EMG max rate clamp start          220.08      220.077     0.00
+OPT1 EMG max rate assist start         2000 (bisection ceiling)  inf (never binds)
+OPT1 r60 t_off / margin / drop         149.82/50.18/5.645  149.817/50.183/5.6450  0
+OPT1 r80 t_off / margin / drop         124.86/75.14/6.906  124.863/75.137/6.9059  0
+OPT1 r60 drop@250 clamp                12.25       12.254      0
+estop r40 drop@250 assist              15.78       15.782      0
+OPT1 sens t_det+20 / rate-10 / Tres-50 / +tick   40.18/39.09/47.56/49.18   40.183/39.092/47.556/49.183  0
+OPT2b 10->40 t_off / margin / drop     187.50/12.50/5.157  187.476/12.524/5.1574   0.02 ms (Euler 0.1 ms sampling)
+OPT2b 20->40 t_off / margin / drop     175.30/24.70/6.441  175.226/24.774/6.4405   0.07 ms (sampling)
+COMBO 10->60 t_off / margin / drop     141.70/58.30/6.83   141.651/58.349/6.832    0.05 ms (sampling)
+OPT3 c400/r100 t_off / margin          172.40/27.60        172.363/27.637          0.04 ms (sampling)
+OPT3 c400 drop@200 / w@200 / drop@250  2.86/72/7.80        2.8576/71.86/7.7991     0
+OPT3 c600/r150 margin / drop200 / drop250  50.00/3.93/9.70 50.091/3.9307/9.6982    0.09 ms (sampling)
+Not in Innovator script (FC only): comm max rate assist 52.26 / clamp 47.33; estop max rate clamp 44.88; k-consistent model (see report).
+Result: every Innovator number reproduces; t_off differences <=0.1 ms come from Euler's 0.1 ms sampling of the crossing.

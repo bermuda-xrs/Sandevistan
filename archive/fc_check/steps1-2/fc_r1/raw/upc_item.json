@@ -1,0 +1,306 @@
+{
+  "id" : "509082e5-ed6c-45a9-9bfa-f69ec6682754",
+  "uuid" : "509082e5-ed6c-45a9-9bfa-f69ec6682754",
+  "name" : "High-density surface electromyography signals during isometric contractions of elbow muscles of healthy humans",
+  "handle" : "2117/340258",
+  "metadata" : {
+    "dc.contributor.author" : [ {
+      "value" : "Rojas Martínez, Mónica",
+      "language" : null,
+      "authority" : "4d938167-6f60-401a-b938-0b09596dda29",
+      "confidence" : 500,
+      "place" : 0
+    }, {
+      "value" : "Serna Higuita, Leidy Yanet",
+      "language" : null,
+      "authority" : "9215ee61-78bc-4231-9c0c-10b805e926d8;orcid:0000-0002-0374-4246;drac:11003250;gauss:1145938",
+      "confidence" : 600,
+      "place" : 1
+    }, {
+      "value" : "Jordanic, Mislav",
+      "language" : null,
+      "authority" : "c70c5c8b-32d2-4864-9129-4979f2d12f38;orcid:0000-0001-6831-3327;drac:14991125",
+      "confidence" : 600,
+      "place" : 2
+    }, {
+      "value" : "Marateb, Hamid Reza",
+      "language" : null,
+      "authority" : "707f4c72-c0c2-4f61-bab2-b13b4c128ec0;orcid:0000-0003-4408-2397;drac:33057000;gauss:1208967",
+      "confidence" : 600,
+      "place" : 3
+    }, {
+      "value" : "Merletti, R.",
+      "language" : null,
+      "authority" : "drac:9572259",
+      "confidence" : 0,
+      "place" : 4
+    }, {
+      "value" : "Mañanas Villanueva, Miguel Ángel",
+      "language" : null,
+      "authority" : "deedc258-5f56-4b70-b1b8-9e2048193abd;orcid:0000-0001-9836-6083;drac:180263;gauss:1002615",
+      "confidence" : 600,
+      "place" : 5
+    } ],
+    "dc.contributor.group" : [ {
+      "value" : "Universitat Politècnica de Catalunya. BIOART - BIOsignal Analysis for Rehabilitation and Therapy",
+      "language" : null,
+      "authority" : "ef97b92e-87b5-4509-8731-0b60ad4fe925",
+      "confidence" : 500,
+      "place" : 0
+    } ],
+    "dc.contributor.other" : [ {
+      "value" : "Universitat Politècnica de Catalunya. Departament d'Enginyeria de Sistemes, Automàtica i Informàtica Industrial",
+      "language" : null,
+      "authority" : "94e5443b-0ef4-4ae6-badc-fc065c54a6b9",
+      "confidence" : 500,
+      "place" : 0
+    } ],
+    "dc.date.accessioned" : [ {
+      "value" : "2021-02-22T08:46:28Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.available" : [ {
+      "value" : "2021-02-22T08:46:28Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.issued" : [ {
+      "value" : "2020-12",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.description.abstract" : [ {
+      "value" : "This paper presents a dataset of high-density surface EMG signals (HD-sEMG) designed to study patterns of sEMG spatial distribution over upper limb muscles during voluntary isometric contractions. Twelve healthy subjects performed four diferent isometric tasks at diferent efort levels associated with movements of the forearm. Three 2-D electrode arrays were used for recording the myoelectric activity from fve upper limb muscles: biceps brachii, triceps brachii, anconeus, brachioradialis, and pronator teres. Technical validation comprised a signals quality assessment from outlier detection algorithms based on supervised and non-supervised classifcation methods. About 6% of the total number of signals were identifed as “bad” channels demonstrating the high quality of the recordings. In addition, spatial and intensity features of HD-sEMG maps for identifcation of efort type and level, have been formulated in the framework of this database, demonstrating better performance than the traditional time-domain features. The presented database can be used for pattern recognition and MUAP identifcation among other uses.",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.description.peerreviewed" : [ {
+      "value" : "Peer Reviewed",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.description.version" : [ {
+      "value" : "Postprint (published version)",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.citation" : [ {
+      "value" : "Rojas-Martínez, M. [et al.]. High-density surface electromyography signals during isometric contractions of elbow muscles of healthy humans. \"Scientific data\", Desembre 2020, vol. 7, núm. 397, p. 397/1-397/12.",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.doi" : [ {
+      "value" : "10.1038/s41597-020-00717-6",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.issn" : [ {
+      "value" : "2052-4463",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.uri" : [ {
+      "value" : "https://hdl.handle.net/2117/340258",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.language.iso" : [ {
+      "value" : "eng",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.publisher" : [ {
+      "value" : "Nature",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.relation.publisherversion" : [ {
+      "value" : "https://www.nature.com/articles/s41597-020-00717-6",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.rights.access" : [ {
+      "value" : "Open Access",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.rights.licensename" : [ {
+      "value" : "Attribution-NonCommercial-NoDerivs 3.0 Spain",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.rights.uri" : [ {
+      "value" : "http://creativecommons.org/licenses/by-nc-nd/3.0/es/",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.subject" : [ {
+      "value" : "Àrees temàtiques de la UPC::Informàtica::Automàtica i control",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.subject.lcsh" : [ {
+      "value" : "Electromyography",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.subject.lemac" : [ {
+      "value" : "Electromiografia",
+      "language" : null,
+      "authority" : "692ac1fe-b9f6-457e-844f-fa09c51abfa4",
+      "confidence" : 600,
+      "place" : 0
+    } ],
+    "dc.title" : [ {
+      "value" : "High-density surface electromyography signals during isometric contractions of elbow muscles of healthy humans",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.type" : [ {
+      "value" : "Article",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dspace.entity.type" : [ {
+      "value" : "Publication",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.citation.author" : [ {
+      "value" : "Rojas-Martínez, M.; Serna, L.Y.; Jordanic, M.; Marateb, H.R.; Merletti, R.; Mañanas, M.A.",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.citation.endingPage" : [ {
+      "value" : "397/12",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.citation.number" : [ {
+      "value" : "397",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.citation.publicationName" : [ {
+      "value" : "Scientific data",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.citation.startingPage" : [ {
+      "value" : "397/1",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.citation.volume" : [ {
+      "value" : "7",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "local.identifier.drac" : [ {
+      "value" : "30251293",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ]
+  },
+  "inArchive" : true,
+  "discoverable" : true,
+  "withdrawn" : false,
+  "lastModified" : "2026-01-19T02:13:56.145+00:00",
+  "entityType" : "Publication",
+  "type" : "item",
+  "_links" : {
+    "accessStatus" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/accessStatus"
+    },
+    "bundles" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/bundles"
+    },
+    "diposit" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/diposit"
+    },
+    "identifiers" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/identifiers"
+    },
+    "mappedCollections" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/mappedCollections"
+    },
+    "owningCollection" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/owningCollection"
+    },
+    "relationships" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/relationships"
+    },
+    "version" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/version"
+    },
+    "templateItemOf" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/templateItemOf"
+    },
+    "metrics" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/metrics"
+    },
+    "thumbnail" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754/thumbnail"
+    },
+    "self" : {
+      "href" : "https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754"
+    }
+  }
+}

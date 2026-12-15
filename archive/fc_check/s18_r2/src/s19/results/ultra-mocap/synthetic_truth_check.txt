@@ -1,0 +1,3 @@
+synthetic_minjerk (SYNTHETIC): n 130; realised true lead mean 82.75 ms, median 82.31, min 43.31, max 125.36 (nominal 80); md5(lead_ms column) 5d4346002c527bb70ad0db7c3851f4e9
+synthetic_cd (SYNTHETIC): n 130; realised true lead mean 82.75 ms, median 82.31, min 43.31, max 125.36 (nominal 80); md5(lead_ms column) 10ab71ffd802f752ba88d50177398a6d
+synthetic_npz_loader (SYNTHETIC): n 130; npz files carry no truth column (n/a); md5(lead_ms column) 5d4346002c527bb70ad0db7c3851f4e9

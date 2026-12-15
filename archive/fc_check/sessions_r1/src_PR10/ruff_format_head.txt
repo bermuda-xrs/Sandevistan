@@ -1,0 +1,1044 @@
+unformatted: File would be reformatted
+   --> scripts/bias_guard_band.py:42:13
+    |
+41  |     src = SyntheticSource(n_subjects=n_subj, n_sessions=n_sess, n_trials=N_TRIALS, seed=seed)
+    -     return [dict(subject=r.subject_id, session=r.session_id, err=r.lead_ms - r.true_lead_ms)
+    -             for r in Harness.run(src)]
+42  +     return [
+43  +         dict(subject=r.subject_id, session=r.session_id, err=r.lead_ms - r.true_lead_ms)
+44  +         for r in Harness.run(src)
+45  +     ]
+46  |
+--------------------------------------------------------------------------------
+71  |     u = float(subj_arr.std(ddof=1) / np.sqrt(a))
+    -     return dict(n_trials=len(rows), missed=missed, bias=grand, u=u,
+    -                 sd_subj=var_subj ** 0.5, sd_sess=var_sess ** 0.5, sd_trial=var_e ** 0.5,
+    -                 u_new_subject=float(np.sqrt(var_subj + var_sess / b + var_e / (b * n) + u ** 2)))
+72  +     return dict(
+73  +         n_trials=len(rows),
+74  +         missed=missed,
+75  +         bias=grand,
+76  +         u=u,
+77  +         sd_subj=var_subj**0.5,
+78  +         sd_sess=var_sess**0.5,
+79  +         sd_trial=var_e**0.5,
+80  +         u_new_subject=float(np.sqrt(var_subj + var_sess / b + var_e / (b * n) + u**2)),
+81  +     )
+82  |
+--------------------------------------------------------------------------------
+90  |     h = float(stats.t.ppf(0.975, bias.size - 1) * sd / np.sqrt(bias.size)) if bias.size > 1 else float("nan")
+    -     L = [f"## In-family lead bias and option C guard band (SYNTHETIC; SyntheticSource "
+    -          f"{PLANNED_SHAPE[0]}x{PLANNED_SHAPE[1]}x{N_TRIALS}, seeds {seeds[0]}..{seeds[-1]})", "",
+    -          "| seed | trials | missed | bias (ms) | u = cluster SE (ms) | subject SD | session SD | "
+    -          "trial SD | u_new_subject (ms) |",
+    -          "|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+91  +     L = [
+92  +         f"## In-family lead bias and option C guard band (SYNTHETIC; SyntheticSource "
+93  +         f"{PLANNED_SHAPE[0]}x{PLANNED_SHAPE[1]}x{N_TRIALS}, seeds {seeds[0]}..{seeds[-1]})",
+94  +         "",
+95  +         "| seed | trials | missed | bias (ms) | u = cluster SE (ms) | subject SD | session SD | "
+96  +         "trial SD | u_new_subject (ms) |",
+97  +         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+98  +     ]
+99  |     for s, c in per.items():
+    -         L.append(f"| {s} | {c['n_trials']} | {c['missed']} | {c['bias']:+.3f} | {c['u']:.3f} | "
+    -                  f"{c['sd_subj']:.3f} | {c['sd_sess']:.3f} | {c['sd_trial']:.3f} | "
+    -                  f"{c['u_new_subject']:.3f} |")
+    -     L += ["", f"- Bias over seeds: mean {m:+.3f} ms, seed-to-seed SD {sd:.3f} ms, "
+    -           f"95% CI over seeds [{m - h:+.3f}, {m + h:+.3f}] ms (t, {bias.size - 1} df).",
+    -           f"- u (cluster SE of one study's bias): mean {us.mean():.3f} ms "
+    -           f"(range {us.min():.3f}-{us.max():.3f}). u_new_subject: mean {un.mean():.3f} ms.",
+    -           "- Negative bias = the lead reads short (EMG onset read late). The gate is not changed here.", "",
+    -           "### Guard band w = k*u, gate = 68.67 + w (u = mean over seeds)", "",
+    -           "| k | u (ms) | w (ms) | gate (ms) | w with u_new_subject (ms) | gate (ms) |",
+    -           "|---:|---:|---:|---:|---:|---:|"]
+100 +         L.append(
+101 +             f"| {s} | {c['n_trials']} | {c['missed']} | {c['bias']:+.3f} | {c['u']:.3f} | "
+102 +             f"{c['sd_subj']:.3f} | {c['sd_sess']:.3f} | {c['sd_trial']:.3f} | "
+103 +             f"{c['u_new_subject']:.3f} |"
+104 +         )
+105 +     L += [
+106 +         "",
+107 +         f"- Bias over seeds: mean {m:+.3f} ms, seed-to-seed SD {sd:.3f} ms, "
+108 +         f"95% CI over seeds [{m - h:+.3f}, {m + h:+.3f}] ms (t, {bias.size - 1} df).",
+109 +         f"- u (cluster SE of one study's bias): mean {us.mean():.3f} ms "
+110 +         f"(range {us.min():.3f}-{us.max():.3f}). u_new_subject: mean {un.mean():.3f} ms.",
+111 +         "- Negative bias = the lead reads short (EMG onset read late). The gate is not changed here.",
+112 +         "",
+113 +         "### Guard band w = k*u, gate = 68.67 + w (u = mean over seeds)",
+114 +         "",
+115 +         "| k | u (ms) | w (ms) | gate (ms) | w with u_new_subject (ms) | gate (ms) |",
+116 +         "|---:|---:|---:|---:|---:|---:|",
+117 +     ]
+118 |     u, uns = float(us.mean()), float(un.mean())
+119 |     for k in (1, 2, 3):
+    -         L.append(f"| {k} | {u:.3f} | {k * u:.3f} | {GATE_MS + k * u:.3f} | {k * uns:.3f} | "
+    -                  f"{GATE_MS + k * uns:.3f} |")
+120 +         L.append(
+121 +             f"| {k} | {u:.3f} | {k * u:.3f} | {GATE_MS + k * u:.3f} | {k * uns:.3f} | "
+122 +             f"{GATE_MS + k * uns:.3f} |"
+123 +         )
+124 |     return "\n".join(L) + "\n"
+    |
+
+unformatted: File would be reformatted
+  --> scripts/refine_wait_sd.py:37:43
+   |
+36 |     for i in range(N):
+   -         t_on, _, emg, _, fs, _ = fc_trial(np.random.default_rng([gen, RISE_MS, SNR, i]), 75.0, RISE_MS / 1e3,
+   -                                           float(SNR))
+37 +         t_on, _, emg, _, fs, _ = fc_trial(
+38 +             np.random.default_rng([gen, RISE_MS, SNR, i]), 75.0, RISE_MS / 1e3, float(SNR)
+39 +         )
+40 |         r = EmgOnsetDetector.run(emg, fs, EmgParams(refine_s=refine_s), chunk=100)
+--------------------------------------------------------------------------------
+50 |     assert EmgParams().refine_s == 0.1, "production wait"
+   -     L = [f"## EMG onset error vs refine_s (SYNTHETIC; linear ramp {RISE_MS} ms, SNR {SNR}, {N} trials per "
+   -          f"generator seed, numpy {np.__version__})", "",
+   -          "| refine_s (ms) | estimator | " + " | ".join(f"gen {g}: n, mean (SD) ms" for g in a.gens) + " |",
+   -          "|---:|---|" + "---|" * len(a.gens)]
+51 +     L = [
+52 +         f"## EMG onset error vs refine_s (SYNTHETIC; linear ramp {RISE_MS} ms, SNR {SNR}, {N} trials per "
+53 +         f"generator seed, numpy {np.__version__})",
+54 +         "",
+55 +         "| refine_s (ms) | estimator | " + " | ".join(f"gen {g}: n, mean (SD) ms" for g in a.gens) + " |",
+56 +         "|---:|---|" + "---|" * len(a.gens),
+57 +     ]
+58 |     for w in WAITS_S:
+   |
+
+unformatted: File would be reformatted
+  --> src/emg_onset_lead/__init__.py:10:24
+   |
+9  | __all__ = [
+   -     "EmgOnsetDetector", "EmgParams", "ImuOnsetDetector", "ImuParams", "OnsetResult",
+   -     "Harness", "TrialResult", "LatencyConfig", "SyntheticSource", "MinJerkSource",
+   -     "Trial", "TrialSource", "LeadStats", "SampleSize", "PLANNED_SHAPE",
+10 +     "EmgOnsetDetector",
+11 +     "EmgParams",
+12 +     "ImuOnsetDetector",
+13 +     "ImuParams",
+14 +     "OnsetResult",
+15 +     "Harness",
+16 +     "TrialResult",
+17 +     "LatencyConfig",
+18 +     "SyntheticSource",
+19 +     "MinJerkSource",
+20 +     "Trial",
+21 +     "TrialSource",
+22 +     "LeadStats",
+23 +     "SampleSize",
+24 +     "PLANNED_SHAPE",
+25 | ]
+   |
+
+unformatted: File would be reformatted
+   --> src/emg_onset_lead/cli.py:26:20
+    |
+25  |     r.add_argument("--seed", type=int, default=0)
+    -     r.add_argument("--seeds", type=int, default=None,
+    -                    help="pool seeds 0..N-1. Default is a single seed (--seed); subject-mean SD is one draw")
+26  +     r.add_argument(
+27  +         "--seeds",
+28  +         type=int,
+29  +         default=None,
+30  +         help="pool seeds 0..N-1. Default is a single seed (--seed); subject-mean SD is one draw",
+31  +     )
+32  |     r.add_argument("--true-lead-ms", type=float, default=80.0)
+33  |     r.add_argument("--confidence", type=float, default=0.95)
+    -     r.add_argument("--imu-path-ms", type=float, default=None,
+    -                    help="IMU-path latency (default 18.67). The only way to change the budget")
+    -     r.add_argument("--total-latency-ms", type=float, default=None,
+    -                    help="check only: must equal imu path + 50 ms EMG extra (68.67 by default). "
+    -                         "It never changes --imu-path-ms; a mismatch is an error")
+    -     r.add_argument("--triggered", action="store_true",
+    -                    help="add measured EMG confirmation delay to the 68.67 ms budget")
+    -     r.add_argument("--fs-emg", type=float, default=DEFAULT_FS_EMG,
+    -                    help=f"synthetic EMG sample rate in Hz (default {DEFAULT_FS_EMG:g}; "
+    -                         "Lucchetti 2025: 1000, Rojas-Martinez 2020: 2048)")
+    -     r.add_argument("--fs-imu", type=float, default=DEFAULT_FS_IMU,
+    -                    help=f"synthetic angle/IMU sample rate in Hz (default {DEFAULT_FS_IMU:g}; "
+    -                         "Lucchetti 2025 markers: 125)")
+34  +     r.add_argument(
+35  +         "--imu-path-ms",
+36  +         type=float,
+37  +         default=None,
+38  +         help="IMU-path latency (default 18.67). The only way to change the budget",
+39  +     )
+40  +     r.add_argument(
+41  +         "--total-latency-ms",
+42  +         type=float,
+43  +         default=None,
+44  +         help="check only: must equal imu path + 50 ms EMG extra (68.67 by default). "
+45  +         "It never changes --imu-path-ms; a mismatch is an error",
+46  +     )
+47  +     r.add_argument(
+48  +         "--triggered", action="store_true", help="add measured EMG confirmation delay to the 68.67 ms budget"
+49  +     )
+50  +     r.add_argument(
+51  +         "--fs-emg",
+52  +         type=float,
+53  +         default=DEFAULT_FS_EMG,
+54  +         help=f"synthetic EMG sample rate in Hz (default {DEFAULT_FS_EMG:g}; "
+55  +         "Lucchetti 2025: 1000, Rojas-Martinez 2020: 2048)",
+56  +     )
+57  +     r.add_argument(
+58  +         "--fs-imu",
+59  +         type=float,
+60  +         default=DEFAULT_FS_IMU,
+61  +         help=f"synthetic angle/IMU sample rate in Hz (default {DEFAULT_FS_IMU:g}; "
+62  +         "Lucchetti 2025 markers: 125)",
+63  +     )
+64  |     r.add_argument("--out", type=Path, default=Path("out"))
+--------------------------------------------------------------------------------
+77  |     if a.total_latency_ms is not None and abs(a.total_latency_ms - lat.total_ms) > TOTAL_TOL_MS:
+    -         p.error(f"--total-latency-ms {a.total_latency_ms:g} does not match imu path "
+    -                 f"{lat.imu_path_ms:g} + EMG extra {lat.emg_extra_ms:g} = {lat.total_ms:g} ms. "
+    -                 "The total is not used to back out the IMU path; set --imu-path-ms explicitly")
+78  +         p.error(
+79  +             f"--total-latency-ms {a.total_latency_ms:g} does not match imu path "
+80  +             f"{lat.imu_path_ms:g} + EMG extra {lat.emg_extra_ms:g} = {lat.total_ms:g} ms. "
+81  +             "The total is not used to back out the IMU path; set --imu-path-ms explicitly"
+82  +         )
+83  |     seeds = [a.seed] if a.seeds is None else list(range(a.seeds))
+--------------------------------------------------------------------------------
+87  |     for seed in seeds:
+    -         src = SyntheticSource(a.subjects, a.sessions, a.trials, true_lead_ms=a.true_lead_ms, seed=seed,
+    -                               fs_emg=fs_emg, fs_imu=fs_imu)
+88  +         src = SyntheticSource(
+89  +             a.subjects,
+90  +             a.sessions,
+91  +             a.trials,
+92  +             true_lead_ms=a.true_lead_ms,
+93  +             seed=seed,
+94  +             fs_emg=fs_emg,
+95  +             fs_imu=fs_imu,
+96  +         )
+97  |         part = Harness.run(src, lat)
+98  |         if len(seeds) > 1:
+    -             part = [replace(row, subject_id=f"{row.subject_id}-seed{seed}",
+    -                             session_id=f"{row.session_id}-seed{seed}") for row in part]
+99  +             part = [
+100 +                 replace(
+101 +                     row, subject_id=f"{row.subject_id}-seed{seed}", session_id=f"{row.session_id}-seed{seed}"
+102 +                 )
+103 +                 for row in part
+104 +             ]
+105 |         results.extend(part)
+--------------------------------------------------------------------------------
+118 |             "not whatever this seed happened to show."
+    -             if len(seeds) == 1 else
+    -             f"Pooled across seeds {seeds[0]}..{seeds[-1]}. Subject ids are suffixed, so this cohort "
+119 +             if len(seeds) == 1
+120 +             else f"Pooled across seeds {seeds[0]}..{seeds[-1]}. Subject ids are suffixed, so this cohort "
+121 |             f"is not the planned {PLANNED_SUBJECTS}x{PLANNED_SESSIONS} and the shape gate does not pass."
+--------------------------------------------------------------------------------
+128 |     delay = summary["confirmation_delay_ms"]
+    -     delay_txt = (f", EMG confirmation delay {delay['mean']:.2f} ms "
+    -                  f"(range {delay['min']:.2f}-{delay['max']:.2f})" if delay["mean"] is not None else "")
+129 +     delay_txt = (
+130 +         f", EMG confirmation delay {delay['mean']:.2f} ms (range {delay['min']:.2f}-{delay['max']:.2f})"
+131 +         if delay["mean"] is not None
+132 +         else ""
+133 +     )
+134 |     seed_txt = f"single-seed demo (seed {seeds[0]})" if len(seeds) == 1 else f"seeds {seeds[0]}..{seeds[-1]}"
+    -     print(f"{seed_txt}: pooled lead {pl['mean_lead_ms']:.2f} ms, "
+    -           f"lower bound {pl['lower_bound_ms']:.2f} ms "
+    -           f"vs required {pl['required_ms']:.2f} ms -> {'PASS' if summary['pass'] else 'FAIL'}"
+    -           + delay_txt
+    -           + (f" (ground-truth lead {pl['true_lead_ms_mean']:.2f} ms)" if "true_lead_ms_mean" in pl else ""))
+135 +     print(
+136 +         f"{seed_txt}: pooled lead {pl['mean_lead_ms']:.2f} ms, "
+137 +         f"lower bound {pl['lower_bound_ms']:.2f} ms "
+138 +         f"vs required {pl['required_ms']:.2f} ms -> {'PASS' if summary['pass'] else 'FAIL'}"
+139 +         + delay_txt
+140 +         + (f" (ground-truth lead {pl['true_lead_ms_mean']:.2f} ms)" if "true_lead_ms_mean" in pl else "")
+141 +     )
+142 |     return 0
+    |
+
+unformatted: File would be reformatted
+   --> src/emg_onset_lead/detect.py:111:17
+    |
+110 |     @staticmethod
+    -     def at_rest(x, fs: float, settle_s: float, baseline_s: float,
+    -                 max_ratio: float = OnsetParams.rest_ratio) -> bool:
+111 +     def at_rest(
+112 +         x, fs: float, settle_s: float, baseline_s: float, max_ratio: float = OnsetParams.rest_ratio
+113 +     ) -> bool:
+114 |         return BaselineRest.excursion_ratio(x, fs, settle_s, baseline_s) <= max_ratio
+--------------------------------------------------------------------------------
+125 |     @staticmethod
+    -     def estimate(angle, fs: float, commit_idx: int, baseline_s: float, settle_s: float,
+    -                  lookback_s: float = 1.2) -> float | None:
+126 +     def estimate(
+127 +         angle, fs: float, commit_idx: int, baseline_s: float, settle_s: float, lookback_s: float = 1.2
+128 +     ) -> float | None:
+129 |         angle = np.asarray(angle, dtype=float)
+--------------------------------------------------------------------------------
+136 |         rest = float(np.median(angle[rest_lo:base_n]))
+    -         y = angle[w0:commit_idx + 1] - rest
+137 +         y = angle[w0 : commit_idx + 1] - rest
+138 |         if y.size < 8:
+--------------------------------------------------------------------------------
+169 |         n = y.size
+    -         gy = np.correlate(y, g, mode="full")[n - 1:n - 1 + n]
+170 +         gy = np.correlate(y, g, mode="full")[n - 1 : n - 1 + n]
+171 |         zz = np.cumsum(g * g)[np.clip(np.arange(n, 0, -1) - 1, 0, None)]
+--------------------------------------------------------------------------------
+343 |                 return self.result
+    -             f, start = f[max(base_n - start, 0):], max(start, base_n)
+344 +             f, start = f[max(base_n - start, 0) :], max(start, base_n)
+345 |             if f.size == 0 and self._pending is None:
+--------------------------------------------------------------------------------
+388 |         return BaselineRest.at_rest(
+    -             obs, self.fs, self.params.settle_s, self.params.baseline_s, self.params.rest_ratio)
+389 +             obs, self.fs, self.params.settle_s, self.params.baseline_s, self.params.rest_ratio
+390 +         )
+391 |
+--------------------------------------------------------------------------------
+416 |         keep = max(3, round(self.params.fit_s * self.fs))
+    -         self._tail = sig[max(0, rel + 1 - keep):rel + 1]
+    -         rest = sig[rel + 1:]
+417 +         self._tail = sig[max(0, rel + 1 - keep) : rel + 1]
+418 +         rest = sig[rel + 1 :]
+419 |         if rest.size == 0:
+--------------------------------------------------------------------------------
+489 |         for i in range(0, x.size, step):
+    -             det.process(x[i:i + step])
+490 +             det.process(x[i : i + step])
+491 |         return det.result
+--------------------------------------------------------------------------------
+506 |         if not 0 < lo < hi:
+    -             raise ValueError(f"EMG band {params.band_hz} Hz does not fit fs = {fs:g} Hz "
+    -                              f"(upper edge capped at 0.45 * fs = {0.45 * fs:g} Hz)")
+507 +             raise ValueError(
+508 +                 f"EMG band {params.band_hz} Hz does not fit fs = {fs:g} Hz "
+509 +                 f"(upper edge capped at 0.45 * fs = {0.45 * fs:g} Hz)"
+510 +             )
+511 |         bp_sos = signal.butter(params.order, [lo, hi], btype="bandpass", fs=fs, output="sos")
+512 |         self._bp = self._sos_stream(bp_sos)
+513 |         self._lp = self._sos_stream(
+    -             signal.butter(params.order, params.envelope_hz, btype="lowpass", fs=fs, output="sos"))
+514 +             signal.butter(params.order, params.envelope_hz, btype="lowpass", fs=fs, output="sos")
+515 +         )
+516 |         self._env: list[np.ndarray] = []
+--------------------------------------------------------------------------------
+552 |             return True
+    -         seg = sig[self._pending - base_n:rel + 1]
+553 +         seg = sig[self._pending - base_n : rel + 1]
+554 |         if seg.size == 0 or float(seg.max()) < self.params.short_burst_peak * self._thr:
+--------------------------------------------------------------------------------
+568 |         if np.isfinite(sd) and sd > 0 and commit_idx < bp.size:
+    -             est = RampOnset.estimate(bp[w0:commit_idx + 1] / sd, self.fs, self._rise_grid, self._gain_grid,
+    -                                      self._block)
+569 +             est = RampOnset.estimate(
+570 +                 bp[w0 : commit_idx + 1] / sd, self.fs, self._rise_grid, self._gain_grid, self._block
+571 +             )
+572 |         if est is None:
+--------------------------------------------------------------------------------
+591 |         self._lp = self._sos_stream(
+    -             signal.butter(params.order, params.smooth_hz, btype="lowpass", fs=fs, output="sos"))
+592 +             signal.butter(params.order, params.smooth_hz, btype="lowpass", fs=fs, output="sos")
+593 +         )
+594 |         self._prev: float | None = None
+--------------------------------------------------------------------------------
+612 |         ang = np.concatenate(self._ang)
+    -         est = KinematicOnset.estimate(
+    -             ang, self.fs, commit_idx, self.params.baseline_s, self.params.settle_s)
+613 +         est = KinematicOnset.estimate(ang, self.fs, commit_idx, self.params.baseline_s, self.params.settle_s)
+614 |         if est is None:
+    |
+
+unformatted: File would be reformatted
+  --> src/emg_onset_lead/harness.py:35:13
+   |
+34 |     @staticmethod
+   -     def run(source: TrialSource, latency: LatencyConfig = LatencyConfig(),
+   -             emg: EmgParams = EmgParams(), imu: ImuParams = ImuParams(),
+   -             path: str = "total", chunk_s: float = 0.05) -> list[TrialResult]:
+35 +     def run(
+36 +         source: TrialSource,
+37 +         latency: LatencyConfig = LatencyConfig(),
+38 +         emg: EmgParams = EmgParams(),
+39 +         imu: ImuParams = ImuParams(),
+40 +         path: str = "total",
+41 +         chunk_s: float = 0.05,
+42 +     ) -> list[TrialResult]:
+43 |         """Detect onsets chunk by chunk (live-style) for every trial."""
+44 |         found = []
+45 |         for t in source:
+46 |             e = EmgOnsetDetector.run(t.emg, t.fs_emg, emg, max(1, round(chunk_s * t.fs_emg)))
+   -             i = ImuOnsetDetector.run(t.angle_or_imu, t.fs_imu, imu,
+   -                                      max(1, round(chunk_s * t.fs_imu)))
+47 +             i = ImuOnsetDetector.run(t.angle_or_imu, t.fs_imu, imu, max(1, round(chunk_s * t.fs_imu)))
+48 |             found.append((t, e, i))
+--------------------------------------------------------------------------------
+66 |                     dl = (i.detected_s - e.detected_s) * 1e3
+   -             out.append(TrialResult(t.subject_id, t.session_id, t.trial_id, es, is_, lead,
+   -                                    lead - req, float(t.meta.get("true_lead_ms", NAN)), dl, delay, ok))
+67 +             out.append(
+68 +                 TrialResult(
+69 +                     t.subject_id,
+70 +                     t.session_id,
+71 +                     t.trial_id,
+72 +                     es,
+73 +                     is_,
+74 +                     lead,
+75 +                     lead - req,
+76 +                     float(t.meta.get("true_lead_ms", NAN)),
+77 +                     dl,
+78 +                     delay,
+79 +                     ok,
+80 +                 )
+81 +             )
+82 |         return out
+   |
+
+unformatted: File would be reformatted
+   --> src/emg_onset_lead/sources.py:97:22
+    |
+96  |
+    -         return Trial(f"S{s + 1:02d}", f"S{s + 1:02d}-D{ss + 1}", f"T{t + 1:02d}",
+    -                      self.fs_emg, emg, self.fs_imu, angle,
+    -                      {"true_lead_ms": float(lead_ms), "emg_gain": float(gain),
+    -                       "motion": self._motion_name(), "t_move_s": float(t_move)})
+97  +         return Trial(
+98  +             f"S{s + 1:02d}",
+99  +             f"S{s + 1:02d}-D{ss + 1}",
+100 +             f"T{t + 1:02d}",
+101 +             self.fs_emg,
+102 +             emg,
+103 +             self.fs_imu,
+104 +             angle,
+105 +             {
+106 +                 "true_lead_ms": float(lead_ms),
+107 +                 "emg_gain": float(gain),
+108 +                 "motion": self._motion_name(),
+109 +                 "t_move_s": float(t_move),
+110 +             },
+111 +         )
+112 |
+    |
+
+unformatted: File would be reformatted
+   --> src/emg_onset_lead/stats.py:34:27
+    |
+33  |     @staticmethod
+    -     def design_subject_sd(subject_sd: float, session_sd: float, trial_sd: float,
+    -                           n_sessions: int, n_trials: int) -> float:
+34  +     def design_subject_sd(
+35  +         subject_sd: float, session_sd: float, trial_sd: float, n_sessions: int, n_trials: int
+36  +     ) -> float:
+37  |         """SD of a subject mean under the synthetic variance components.
+--------------------------------------------------------------------------------
+47  |     @staticmethod
+    -     def power(between_var: float, within_var: float, effect_margin: float, alpha: float,
+    -               n_subjects: int, n_per_subject: int) -> float:
+48  +     def power(
+49  +         between_var: float,
+50  +         within_var: float,
+51  +         effect_margin: float,
+52  +         alpha: float,
+53  +         n_subjects: int,
+54  +         n_per_subject: int,
+55  +     ) -> float:
+56  |         """Power of a one-sided one-sample t-test on ``n_subjects`` subject means."""
+--------------------------------------------------------------------------------
+69  |     @staticmethod
+    -     def required_subjects(between_var: float, within_var: float, effect_margin: float, alpha: float,
+    -                           power: float, n_per_subject: int, max_n: int = 500) -> int | None:
+70  +     def required_subjects(
+71  +         between_var: float,
+72  +         within_var: float,
+73  +         effect_margin: float,
+74  +         alpha: float,
+75  +         power: float,
+76  +         n_per_subject: int,
+77  +         max_n: int = 500,
+78  +     ) -> int | None:
+79  |         """Smallest subject count with power at least ``power``, or None if none up to ``max_n``."""
+--------------------------------------------------------------------------------
+103 |     @staticmethod
+    -     def boot_lower_bound(nested: dict[str, dict[str, np.ndarray]], conf: float = 0.95,
+    -                          n_boot: int = 2000, seed: int = 0) -> float | None:
+104 +     def boot_lower_bound(
+105 +         nested: dict[str, dict[str, np.ndarray]], conf: float = 0.95, n_boot: int = 2000, seed: int = 0
+106 +     ) -> float | None:
+107 |         """Cluster bootstrap: resample subjects, then sessions within subject.
+--------------------------------------------------------------------------------
+125 |     @staticmethod
+    -     def summarize(results, latency: LatencyConfig = LatencyConfig(), conf: float = 0.95,
+    -                   path: str = "total", n_boot: int = 2000, seed: int = 0,
+    -                   planned: tuple[int, int] = PLANNED_SHAPE, max_missed_fraction: float = 0.10) -> dict:
+    -         delays = [float(r.emg_confirmation_delay_ms) for r in results
+    -                   if np.isfinite(getattr(r, "emg_confirmation_delay_ms", np.nan))]
+126 +     def summarize(
+127 +         results,
+128 +         latency: LatencyConfig = LatencyConfig(),
+129 +         conf: float = 0.95,
+130 +         path: str = "total",
+131 +         n_boot: int = 2000,
+132 +         seed: int = 0,
+133 +         planned: tuple[int, int] = PLANNED_SHAPE,
+134 +         max_missed_fraction: float = 0.10,
+135 +     ) -> dict:
+136 +         delays = [
+137 +             float(r.emg_confirmation_delay_ms)
+138 +             for r in results
+139 +             if np.isfinite(getattr(r, "emg_confirmation_delay_ms", np.nan))
+140 +         ]
+141 |         delay_mean = float(np.mean(delays)) if delays else 0.0
+--------------------------------------------------------------------------------
+162 |         def row(mean, lb):
+    -             return {"mean_lead_ms": mean, "lower_bound_ms": lb, "required_ms": req,
+    -                     "margin_ms": None if lb is None else lb - req,
+    -                     "pass": bool(lb is not None and lb > req)}
+163 +             return {
+164 +                 "mean_lead_ms": mean,
+165 +                 "lower_bound_ms": lb,
+166 +                 "required_ms": req,
+167 +                 "margin_ms": None if lb is None else lb - req,
+168 +                 "pass": bool(lb is not None and lb > req),
+169 +             }
+170 |
+--------------------------------------------------------------------------------
+174 |                 m, lb = LeadStats.t_lower_bound(v, conf)
+    -                 sessions.append({"subject_id": s, "session_id": k, "n_trials": int(v.size),
+    -                                  "n_missed": missed.get((s, k), 0),
+    -                                  "sd_lead_ms": float(v.std(ddof=1)) if v.size > 1 else None,
+    -                                  **row(m, lb)})
+175 +                 sessions.append(
+176 +                     {
+177 +                         "subject_id": s,
+178 +                         "session_id": k,
+179 +                         "n_trials": int(v.size),
+180 +                         "n_missed": missed.get((s, k), 0),
+181 +                         "sd_lead_ms": float(v.std(ddof=1)) if v.size > 1 else None,
+182 +                         **row(m, lb),
+183 +                     }
+184 +                 )
+185 |         subjects, sub_means = [], []
+--------------------------------------------------------------------------------
+191 |             sub_means.append(m)
+    -             subjects.append({"subject_id": s, "n_sessions": len(ss), **row(m, lb),
+    -                              "bound_basis": "session_means" if smeans.size > 1 else "trials"})
+192 +             subjects.append(
+193 +                 {
+194 +                     "subject_id": s,
+195 +                     "n_sessions": len(ss),
+196 +                     **row(m, lb),
+197 +                     "bound_basis": "session_means" if smeans.size > 1 else "trials",
+198 +                 }
+199 +             )
+200 |         m, lb = LeadStats.t_lower_bound(sub_means, conf)
+201 |         n_missed = int(sum(missed.values()))
+202 |         n_total = len(results)
+203 |         miss_fraction = (n_missed / n_total) if n_total else 1.0
+    -         pooled = {"n_subjects": len(nested), "n_sessions": len(sessions),
+    -                   "n_trials": int(sum(s["n_trials"] for s in sessions)),
+    -                   "n_missed": n_missed,
+    -                   "n_total": n_total,
+    -                   "miss_fraction": miss_fraction,
+    -                   "method": "t_on_subject_means",
+    -                   "bootstrap_lower_bound_ms": LeadStats.boot_lower_bound(nested, conf, n_boot, seed),
+    -                   **row(m, lb)}
+204 +         pooled = {
+205 +             "n_subjects": len(nested),
+206 +             "n_sessions": len(sessions),
+207 +             "n_trials": int(sum(s["n_trials"] for s in sessions)),
+208 +             "n_missed": n_missed,
+209 +             "n_total": n_total,
+210 +             "miss_fraction": miss_fraction,
+211 +             "method": "t_on_subject_means",
+212 +             "bootstrap_lower_bound_ms": LeadStats.boot_lower_bound(nested, conf, n_boot, seed),
+213 +             **row(m, lb),
+214 +         }
+215 |         all_true = [x for v in trues.values() for x in v]
+216 |         if all_true:
+217 |             pooled["true_lead_ms_mean"] = float(np.mean(all_true))
+218 |         sess_counts = [len(v) for v in input_sessions.values()]
+    -         shape_ok = (len(input_sessions) == planned[0] and bool(sess_counts)
+    -                     and all(c == planned[1] for c in sess_counts))
+219 +         shape_ok = (
+220 +             len(input_sessions) == planned[0]
+221 +             and bool(sess_counts)
+222 +             and all(c == planned[1] for c in sess_counts)
+223 +         )
+224 |         # 134/240 missed is 0.56 and must fail. A lower-bound pass on the trials that
+--------------------------------------------------------------------------------
+229 |         if delays:
+    -             delay_report = {"mean": delay_mean, "min": float(np.min(delays)),
+    -                             "max": float(np.max(delays)), "n": len(delays)}
+230 +             delay_report = {
+231 +                 "mean": delay_mean,
+232 +                 "min": float(np.min(delays)),
+233 +                 "max": float(np.max(delays)),
+234 +                 "n": len(delays),
+235 +             }
+236 |         else:
+237 |             delay_report = {"mean": None, "min": None, "max": None, "n": 0}
+    -         return {"confidence": conf, "criterion_path": path,
+    -                 "latency": {"imu_path_ms": latency.imu_path_ms, "emg_extra_ms": latency.emg_extra_ms,
+    -                             "total_ms": latency.total_ms, "triggered": bool(latency.triggered),
+    -                             "emg_extra_is": "t_win/2",
+    -                             "confirmation_delay_ms": delay_mean if latency.triggered else 0.0},
+    -                 "confirmation_delay_ms": delay_report,
+    -                 "study": {"planned": {"subjects": planned[0], "sessions_per_subject": planned[1],
+    -                                       "min_days": 3, "electrodes_redonned_between_sessions": True},
+    -                           "actual": {"subjects": len(input_sessions),
+    -                                      "sessions_per_subject_max": max(sess_counts, default=0)},
+    -                           "matches_planned_shape": shape_ok,
+    -                           "plan_status": "unverified",
+    -                           "plan_note": (
+    -                               f"{planned[0]} subjects x {planned[1]} sessions is unverified until real data "
+    -                               "supply between-subject and within-subject variance. Use SampleSize with "
+    -                               "those pilot variances; synthetic power is not a substitute."
+    -                           )},
+    -                 "gates": {"lower_bound": bound_ok, "planned_shape": shape_ok,
+    -                           "missed_trials": miss_ok, "max_missed_fraction": max_missed_fraction,
+    -                           "miss_fraction": miss_fraction},
+    -                 "sessions": sessions, "subjects": subjects, "pooled": pooled,
+    -                 "pass": passed}
+238 +         return {
+239 +             "confidence": conf,
+240 +             "criterion_path": path,
+241 +             "latency": {
+242 +                 "imu_path_ms": latency.imu_path_ms,
+243 +                 "emg_extra_ms": latency.emg_extra_ms,
+244 +                 "total_ms": latency.total_ms,
+245 +                 "triggered": bool(latency.triggered),
+246 +                 "emg_extra_is": "t_win/2",
+247 +                 "confirmation_delay_ms": delay_mean if latency.triggered else 0.0,
+248 +             },
+249 +             "confirmation_delay_ms": delay_report,
+250 +             "study": {
+251 +                 "planned": {
+252 +                     "subjects": planned[0],
+253 +                     "sessions_per_subject": planned[1],
+254 +                     "min_days": 3,
+255 +                     "electrodes_redonned_between_sessions": True,
+256 +                 },
+257 +                 "actual": {
+258 +                     "subjects": len(input_sessions),
+259 +                     "sessions_per_subject_max": max(sess_counts, default=0),
+260 +                 },
+261 +                 "matches_planned_shape": shape_ok,
+262 +                 "plan_status": "unverified",
+263 +                 "plan_note": (
+264 +                     f"{planned[0]} subjects x {planned[1]} sessions is unverified until real data "
+265 +                     "supply between-subject and within-subject variance. Use SampleSize with "
+266 +                     "those pilot variances; synthetic power is not a substitute."
+267 +                 ),
+268 +             },
+269 +             "gates": {
+270 +                 "lower_bound": bound_ok,
+271 +                 "planned_shape": shape_ok,
+272 +                 "missed_trials": miss_ok,
+273 +                 "max_missed_fraction": max_missed_fraction,
+274 +                 "miss_fraction": miss_fraction,
+275 +             },
+276 +             "sessions": sessions,
+277 +             "subjects": subjects,
+278 +             "pooled": pooled,
+279 +             "pass": passed,
+280 +         }
+    |
+
+unformatted: File would be reformatted
+  --> tests/fc_synthetic.py:32:66
+   |
+31 | MOTION_SHAPES = {
+   -     "skewed_bell_late_peak(0.5s)": lambda d: 60 * mj(np.clip(d / .5, 0, 1) ** 1.8),
+   -     "slow_creep_then_fast": lambda d: 3 * mj(d / .3) + 57 * mj((d - .3) / .4),
+   -     "cosine_ramp_0.5s": lambda d: 60 * (1 - np.cos(np.pi * np.clip(d / .5, 0, 1))) / 2,
+   -     "linear_ramp_0.5s": lambda d: 60 * np.clip(d / .5, 0, 1),
+32 +     "skewed_bell_late_peak(0.5s)": lambda d: 60 * mj(np.clip(d / 0.5, 0, 1) ** 1.8),
+33 +     "slow_creep_then_fast": lambda d: 3 * mj(d / 0.3) + 57 * mj((d - 0.3) / 0.4),
+34 +     "cosine_ramp_0.5s": lambda d: 60 * (1 - np.cos(np.pi * np.clip(d / 0.5, 0, 1))) / 2,
+35 +     "linear_ramp_0.5s": lambda d: 60 * np.clip(d / 0.5, 0, 1),
+36 | }
+--------------------------------------------------------------------------------
+45 |     te = np.arange(int(5 * fs_e)) / fs_e
+   -     r = np.clip((te - t_on) / .04, 0, 1)
+46 +     r = np.clip((te - t_on) / 0.04, 0, 1)
+47 |     emg = (1 + 14 * r) * rng.normal(0, 1, te.size)
+   |
+
+unformatted: File would be reformatted
+  --> tests/test_cleanup.py:34:12
+   |
+33 | def _summary(tmp_path, *extra):
+   -     assert main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "2",
+   -                  "--seed", "0", "--out", str(tmp_path), *extra]) == 0
+34 +     assert (
+35 +         main(
+36 +             [
+37 +                 "run",
+38 +                 "--synthetic",
+39 +                 "--subjects",
+40 +                 "2",
+41 +                 "--sessions",
+42 +                 "1",
+43 +                 "--trials",
+44 +                 "2",
+45 +                 "--seed",
+46 +                 "0",
+47 +                 "--out",
+48 +                 str(tmp_path),
+49 +                 *extra,
+50 +             ]
+51 +         )
+52 +         == 0
+53 +     )
+54 |     return json.loads((tmp_path / "summary.json").read_text())
+--------------------------------------------------------------------------------
+72 | def test_cli_conflicting_total_is_an_error(tmp_path, capsys):
+   -     for extra in (["--total-latency-ms", "80"],  # used to set imu_path_ms to 30 silently
+   -                   ["--imu-path-ms", "18.67", "--total-latency-ms", "80"]):
+73 +     for extra in (
+74 +         ["--total-latency-ms", "80"],  # used to set imu_path_ms to 30 silently
+75 +         ["--imu-path-ms", "18.67", "--total-latency-ms", "80"],
+76 +     ):
+77 |         with pytest.raises(SystemExit) as e:
+   -             main(["run", "--synthetic", "--subjects", "1", "--sessions", "1", "--trials", "1",
+   -                   "--out", str(tmp_path), *extra])
+78 +             main(
+79 +                 [
+80 +                     "run",
+81 +                     "--synthetic",
+82 +                     "--subjects",
+83 +                     "1",
+84 +                     "--sessions",
+85 +                     "1",
+86 +                     "--trials",
+87 +                     "1",
+88 +                     "--out",
+89 +                     str(tmp_path),
+90 +                     *extra,
+91 +                 ]
+92 +             )
+93 |         assert e.value.code == 2
+   |
+
+unformatted: File would be reformatted
+   --> tests/test_dataset_rates.py:95:12
+    |
+94  | def test_cli_rates_default_and_override(tmp_path):
+    -     assert main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "2",
+    -                  "--out", str(tmp_path / "d")]) == 0
+95  +     assert (
+96  +         main(
+97  +             [
+98  +                 "run",
+99  +                 "--synthetic",
+100 +                 "--subjects",
+101 +                 "2",
+102 +                 "--sessions",
+103 +                 "1",
+104 +                 "--trials",
+105 +                 "2",
+106 +                 "--out",
+107 +                 str(tmp_path / "d"),
+108 +             ]
+109 +         )
+110 +         == 0
+111 +     )
+112 |     demo = json.loads((tmp_path / "d" / "summary.json").read_text())["demo"]
+113 |     assert (demo["fs_emg_hz"], demo["fs_imu_hz"]) == (2000.0, 150.0)
+114 |
+    -     assert main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "2",
+    -                  "--fs-emg", "1000", "--fs-imu", "125", "--out", str(tmp_path / "l")]) == 0
+115 +     assert (
+116 +         main(
+117 +             [
+118 +                 "run",
+119 +                 "--synthetic",
+120 +                 "--subjects",
+121 +                 "2",
+122 +                 "--sessions",
+123 +                 "1",
+124 +                 "--trials",
+125 +                 "2",
+126 +                 "--fs-emg",
+127 +                 "1000",
+128 +                 "--fs-imu",
+129 +                 "125",
+130 +                 "--out",
+131 +                 str(tmp_path / "l"),
+132 +             ]
+133 +         )
+134 +         == 0
+135 +     )
+136 |     demo = json.loads((tmp_path / "l" / "summary.json").read_text())["demo"]
+--------------------------------------------------------------------------------
+146 |     with pytest.raises(SystemExit) as exc:
+    -         main(["run", "--synthetic", "--subjects", "1", "--sessions", "1", "--trials", "1",
+    -               flag, value, "--out", str(tmp_path)])
+147 +         main(
+148 +             [
+149 +                 "run",
+150 +                 "--synthetic",
+151 +                 "--subjects",
+152 +                 "1",
+153 +                 "--sessions",
+154 +                 "1",
+155 +                 "--trials",
+156 +                 "1",
+157 +                 flag,
+158 +                 value,
+159 +                 "--out",
+160 +                 str(tmp_path),
+161 +             ]
+162 +         )
+163 |     assert exc.value.code == 2
+    |
+
+unformatted: File would be reformatted
+  --> tests/test_emg_grid.py:80:26
+   |
+79 |
+   - @pytest.mark.parametrize("rise_s", [
+   -     pytest.param(r, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
+   -         f"Known gap: the EMG onset model is a linear amplitude ramp. A smoothstep (S-curve) "
+   -         f"burst of {r * 1e3:.0f} ms reads late by ~10% of its rise (synthetic).")))
+   -     for r in (0.08, 0.15)
+   - ])
+80 + @pytest.mark.parametrize(
+81 +     "rise_s",
+82 +     [
+83 +         pytest.param(
+84 +             r,
+85 +             marks=pytest.mark.xfail(
+86 +                 strict=True,
+87 +                 raises=AssertionError,
+88 +                 reason=(
+89 +                     f"Known gap: the EMG onset model is a linear amplitude ramp. A smoothstep (S-curve) "
+90 +                     f"burst of {r * 1e3:.0f} ms reads late by ~10% of its rise (synthetic)."
+91 +                 ),
+92 +             ),
+93 +         )
+94 +         for r in (0.08, 0.15)
+95 +     ],
+96 + )
+97 | def test_emg_onset_smoothstep_burst(rise_s):
+   |
+
+unformatted: File would be reformatted
+  --> tests/test_emg_onset.py:39:22
+   |
+38 |     x, true_on = _noise_trigger_then_burst()
+   -     x[round(2.3 * FS):round(2.7 * FS)] = np.random.default_rng(1).normal(0, 1, round(0.4 * FS))
+39 +     x[round(2.3 * FS) : round(2.7 * FS)] = np.random.default_rng(1).normal(0, 1, round(0.4 * FS))
+40 |     r = EmgOnsetDetector.run(x, FS)
+--------------------------------------------------------------------------------
+50 |     det = EmgOnsetDetector(FS)
+   -     det.process(x[:round(2.5 * FS)])
+51 +     det.process(x[: round(2.5 * FS)])
+52 |     assert det._pending is not None and abs(det._pending / FS - 2.46) < 0.01
+--------------------------------------------------------------------------------
+74 |     commit = round(full.detected_s * FS)
+   -     assert EmgOnsetDetector.run(x[:commit + 1], FS) == full
+75 +     assert EmgOnsetDetector.run(x[: commit + 1], FS) == full
+76 |     assert EmgOnsetDetector.run(x[:commit], FS).onset_s is None
+77 |     y = x.copy()
+   -     y[commit + 1:] = 1e3
+78 +     y[commit + 1 :] = 1e3
+79 |     assert EmgOnsetDetector.run(y, FS) == full
+   |
+
+unformatted: File would be reformatted
+   --> tests/test_harness.py:46:30
+    |
+45  |             confirm = round(full.detected_s * fs)  # sample at which the hold is satisfied
+    -             cut = cls.run(x[:confirm + 1], fs, p)
+46  +             cut = cls.run(x[: confirm + 1], fs, p)
+47  |             assert cut.onset_s == full.onset_s  # nothing after confirmation is needed
+--------------------------------------------------------------------------------
+51  |             y = x.copy()
+    -             y[confirm + 1:] = 1e3
+52  +             y[confirm + 1 :] = 1e3
+53  |             assert cls.run(y, fs, p).onset_s == full.onset_s
+--------------------------------------------------------------------------------
+87  |
+    - @pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
+    -     "Known gap: the linear-ramp EMG onset model reads a 40 ms smoothstep burst ~3.88 ms late "
+    -     "(synthetic), so every seed's lead error is negative. See README 'EMG onset'."))
+88  + @pytest.mark.xfail(
+89  +     strict=True,
+90  +     raises=AssertionError,
+91  +     reason=(
+92  +         "Known gap: the linear-ramp EMG onset model reads a 40 ms smoothstep burst ~3.88 ms late "
+93  +         "(synthetic), so every seed's lead error is negative. See README 'EMG onset'."
+94  +     ),
+95  + )
+96  | def test_no_sign_bias_on_smoothstep_burst():
+--------------------------------------------------------------------------------
+106 |     n_subj, n_sess = PLANNED_SHAPE
+    -     res = Harness.run(SyntheticSource(n_subjects=n_subj, n_sessions=n_sess, n_trials=4, seed=0,
+    -                                       true_lead_ms=true_lead_ms))
+107 +     res = Harness.run(
+108 +         SyntheticSource(n_subjects=n_subj, n_sessions=n_sess, n_trials=4, seed=0, true_lead_ms=true_lead_ms)
+109 +     )
+110 |     return LeadStats.summarize(res, n_boot=200)
+--------------------------------------------------------------------------------
+175 | def test_custom_source_protocol(trials):
+    -     src = ListSource([Trial("X", "X-1", "t1", t.fs_emg, t.emg, t.fs_imu, t.angle_or_imu)
+    -                       for t in trials[:3]])
+176 +     src = ListSource([Trial("X", "X-1", "t1", t.fs_emg, t.emg, t.fs_imu, t.angle_or_imu) for t in trials[:3]])
+177 |     assert isinstance(src, TrialSource)
+--------------------------------------------------------------------------------
+184 | def test_cli_outputs(tmp_path):
+    -     assert main(["run", "--synthetic", "--subjects", "2", "--sessions", "2", "--trials", "3",
+    -                  "--seed", "0", "--out", str(tmp_path)]) == 0
+185 +     assert (
+186 +         main(
+187 +             [
+188 +                 "run",
+189 +                 "--synthetic",
+190 +                 "--subjects",
+191 +                 "2",
+192 +                 "--sessions",
+193 +                 "2",
+194 +                 "--trials",
+195 +                 "3",
+196 +                 "--seed",
+197 +                 "0",
+198 +                 "--out",
+199 +                 str(tmp_path),
+200 +             ]
+201 +         )
+202 +         == 0
+203 +     )
+204 |     header = (tmp_path / "trials.csv").read_text().splitlines()[0]
+--------------------------------------------------------------------------------
+228 |
+    - @pytest.mark.parametrize(("kind", "move_s", "amp", "noise"), [
+    -     ("mj", 0.3, 60.0, 0.3),
+    -     ("mj", 0.5, 60.0, 0.3),
+    -     ("mj", 1.0, 60.0, 0.3),
+    -     ("mj", 0.5, 10.0, 0.3),
+    -     ("mj", 0.5, 120.0, 0.3),
+    -     ("mj", 0.5, 60.0, 1.0),
+    -     ("cd", 0.5, 60.0, 0.3),
+    -     ("cd", 0.5, 60.0, 1.0),
+    - ])
+229 + @pytest.mark.parametrize(
+230 +     ("kind", "move_s", "amp", "noise"),
+231 +     [
+232 +         ("mj", 0.3, 60.0, 0.3),
+233 +         ("mj", 0.5, 60.0, 0.3),
+234 +         ("mj", 1.0, 60.0, 0.3),
+235 +         ("mj", 0.5, 10.0, 0.3),
+236 +         ("mj", 0.5, 120.0, 0.3),
+237 +         ("mj", 0.5, 60.0, 1.0),
+238 +         ("cd", 0.5, 60.0, 0.3),
+239 +         ("cd", 0.5, 60.0, 1.0),
+240 +     ],
+241 + )
+242 | def test_imu_onset_unbiased_across_motion(kind, move_s, amp, noise):
+--------------------------------------------------------------------------------
+253 |     for seed in range(4):
+    -         common = dict(n_subjects=3, n_sessions=2, n_trials=4, seed=seed,
+    -                       angle_noise_deg=noise, true_lead_ms=80.0)
+    -         src = (MinJerkSource(move_s=move_s, amplitude_deg=amp, **common) if kind == "mj"
+    -                else SyntheticSource(**common))
+254 +         common = dict(
+255 +             n_subjects=3, n_sessions=2, n_trials=4, seed=seed, angle_noise_deg=noise, true_lead_ms=80.0
+256 +         )
+257 +         src = (
+258 +             MinJerkSource(move_s=move_s, amplitude_deg=amp, **common)
+259 +             if kind == "mj"
+260 +             else SyntheticSource(**common)
+261 +         )
+262 |         means.append(float(_imu_onset_errors(src).mean()))
+--------------------------------------------------------------------------------
+297 |                 missed = t < n_this
+    -                 rows.append(TrialResult(
+    -                     f"S{s:02d}", f"S{s:02d}-D{ss + 1}", f"T{t:02d}",
+    -                     float("nan") if missed else 1.0,
+    -                     float("nan") if missed else 1.0 + lead / 1000.0,
+    -                     float("nan") if missed else lead,
+    -                     float("nan") if missed else lead - 68.67,
+    -                     baseline_rest_ok=not missed,
+    -                 ))
+298 +                 rows.append(
+299 +                     TrialResult(
+300 +                         f"S{s:02d}",
+301 +                         f"S{s:02d}-D{ss + 1}",
+302 +                         f"T{t:02d}",
+303 +                         float("nan") if missed else 1.0,
+304 +                         float("nan") if missed else 1.0 + lead / 1000.0,
+305 +                         float("nan") if missed else lead,
+306 +                         float("nan") if missed else lead - 68.67,
+307 +                         baseline_rest_ok=not missed,
+308 +                     )
+309 +                 )
+310 |     return rows
+--------------------------------------------------------------------------------
+357 |     nan = float("nan")
+    -     return [replace(r, emg_onset_s=nan, imu_onset_s=nan, lead_ms=nan, margin_ms=nan)
+    -             if pred(r) else r for r in rows]
+358 +     return [
+359 +         replace(r, emg_onset_s=nan, imu_onset_s=nan, lead_ms=nan, margin_ms=nan) if pred(r) else r
+360 +         for r in rows
+361 +     ]
+362 |
+--------------------------------------------------------------------------------
+399 |     # Zero the lead jitter so the flexion itself starts at t_move, inside the 1.0 s baseline.
+    -     src = SyntheticSource(n_subjects=1, n_sessions=1, n_trials=4, seed=0,
+    -                           emg_onset_range_s=(t_move, t_move), true_lead_ms=0.0,
+    -                           subject_sd_ms=0.0, session_sd_ms=0.0, trial_sd_ms=0.0)
+400 +     src = SyntheticSource(
+401 +         n_subjects=1,
+402 +         n_sessions=1,
+403 +         n_trials=4,
+404 +         seed=0,
+405 +         emg_onset_range_s=(t_move, t_move),
+406 +         true_lead_ms=0.0,
+407 +         subject_sd_ms=0.0,
+408 +         session_sd_ms=0.0,
+409 +         trial_sd_ms=0.0,
+410 +     )
+411 |     res = Harness.run(src)
+--------------------------------------------------------------------------------
+441 |     # between: subject sd 8 ms. within: a session mean, sd 6 ms plus 10 trials of sd 10 ms.
+    -     power = SampleSize.power(between_var=64.0, within_var=46.0, effect_margin=6.0,
+    -                              alpha=0.05, n_subjects=8, n_per_subject=3)
+442 +     power = SampleSize.power(
+443 +         between_var=64.0, within_var=46.0, effect_margin=6.0, alpha=0.05, n_subjects=8, n_per_subject=3
+444 +     )
+445 |     assert power == pytest.approx(0.50, abs=0.03)
+    |
+
+unformatted: File would be reformatted
+  --> tests/test_imu_out_of_family.py:39:26
+   |
+38 |
+   - @pytest.mark.parametrize("shape", [
+   -     pytest.param(name, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
+   -         f"Known gap: {name} is outside the minimum-jerk / critically damped families; "
+   -         f"FC round 2 measured a mean IMU onset error of {ms:+.1f} ms (synthetic).")))
+   -     for name, ms in FC_ROUND2_MS.items()
+   - ])
+39 + @pytest.mark.parametrize(
+40 +     "shape",
+41 +     [
+42 +         pytest.param(
+43 +             name,
+44 +             marks=pytest.mark.xfail(
+45 +                 strict=True,
+46 +                 raises=AssertionError,
+47 +                 reason=(
+48 +                     f"Known gap: {name} is outside the minimum-jerk / critically damped families; "
+49 +                     f"FC round 2 measured a mean IMU onset error of {ms:+.1f} ms (synthetic)."
+50 +                 ),
+51 +             ),
+52 +         )
+53 +         for name, ms in FC_ROUND2_MS.items()
+54 +     ],
+55 + )
+56 | def test_imu_onset_out_of_family(shape):
+   |
+
+15 files would be reformatted, 5 files already formatted

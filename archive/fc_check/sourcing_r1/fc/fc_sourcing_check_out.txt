@@ -1,0 +1,87 @@
+== A. unit conversions (pint) ==
+1 mmHg = 0.13332238741500002 kilopascal
+1 N/cm2 = 10.0 kilopascal
+20 kPa = 150.01 mmHg = 2.0 newton / centimeter ** 2
+10 mmHg = 1.333 kPa
+20 mmHg = 2.666 kPa
+30 mmHg = 4.000 kPa
+50 mmHg = 6.666 kPa
+60 mmHg = 7.999 kPa
+20 kPa / (60 mmHg in kPa) = 2.5 x the top Schiele pressure;  20 kPa / (30 mmHg) = 5.0 x
+282.0 kPa = 28.20 N/cm2 = 2115 mmHg
+278.2 kPa = 27.82 N/cm2 = 2087 mmHg
+237.7 kPa = 23.77 N/cm2 = 1783 mmHg
+ISO/TS15066 forearm pressure 180 N/cm2 = 1800.0 kilopascal ; x2 = 3600.0 kilopascal
+Behrens forearm 50 / 140 N/cm2 = 500.0 kilopascal / 1400.0 kilopascal
+
+== B. lever arithmetic (DGUV forearm/lower-arm force 160 N, transient x2) ==
+lever m | 160 N -> N.m | 320 N -> N.m
+0.1 16.0 32.0
+0.15 24.0 48.0
+0.2 32.0 64.0
+0.25 40.0 80.0
+
+== C. Kotte conversion check: N.m / 0.264 m ==
+Askew M 71.1 N.m -> 269.3 N
+Askew F 33.0 N.m -> 125.0 N
+Andrews M 69.2 N.m -> 262.1 N
+Andrews F 40.6 N.m -> 153.8 N
+
+== D. Woods ==
+231-213 = 18 ms hardware delay;  0.55 ms/yr * (65-18) = 25.9 ms across the age range
+
+== E. Kermavnar 2018 (priority a): where does a 20 kPa fault peak sit? ==
+20 kPa vs discomfort 16-34 (abstract): inside; margin to low end +4.0 kPa, to high end -14.0 kPa
+20 kPa vs painful 20-27 (abstract): inside; margin to low end +0.0 kPa, to high end -7.0 kPa
+20 kPa vs healthy painful 20-42 (2018b abstract): inside; margin to low end +0.0 kPa, to high end -22.0 kPa
+20 kPa vs chronic-pain painful 10-18 (2018b): above; margin to low end +10.0 kPa, to high end +2.0 kPa
+20 kPa vs unbearable <40 (abstract): inside; margin to low end +20.0 kPa, to high end -20.0 kPa
+20 kPa vs healthy unbearable 34-84 (2018b): below; margin to low end -14.0 kPa, to high end -64.0 kPa
+20 kPa vs lower-limb PDT range 16.3-34.1 (thesis ch.3): inside; margin to low end +3.7 kPa, to high end -14.1 kPa
+20 kPa vs upper-limb PDT range 19.6-34.5 (thesis ch.3): inside; margin to low end +0.4 kPa, to high end -14.5 kPa
+20 kPa vs PTT range 42.7-98.8 (thesis ch.3): below; margin to low end -22.7 kPa, to high end -78.8 kPa
+rough normal-approx share of subjects with PDT < 20 kPa (illustration only; PDT is skewed):
+  upper-limb Lemming min-mean 19.6+-13.6: 51%
+  upper-limb Lemming max-mean 34.5+-20.6: 24%
+  lower-limb min-mean 16.3+-11.2: 63%
+  lower-limb max-mean 34.1+-21.0: 25%
+Schiele preferred 20.1+-7.7 mmHg forearm cuff = 2.68 +- 1.03 kPa;  20 kPa is 7.5 x preferred
+Kermavnar pain-onset 20-27 kPa vs Schiele optimum 1.3-4.0 kPa: ratio 5.0 - 20.3
+Linnenberg exo pressures 3.2/4.4/6.5 kPa as fraction of 20 kPa: [0.16, 0.22, 0.33]
+
+== F. Bessler '20x lower than ISO/TS 15066 point pressure' ==
+ISO/TS15066 forearm 1800 kPa / 20 = 90.0 kPa  (vs Kermavnar 16-34 kPa): implied ratio 1800/34..1800/16 = 53 - 112 x
+PPT point-probe 238-282 kPa / 20 = 11.9 - 14.1 kPa (consistent with 16-34 kPa);  Kermavnar thesis: single-point ~20x CPA
+Behrens forearm pinching 500 kPa /20 = 25.0 kPa
+
+== G. Nassour: 7.2 N.m is two arms (3.6 N.m each) vs per-elbow MVIC 80+-24 N.m ==
+7.2/80 = 9.0 %  (as Researchy juxtaposes);  per elbow 3.6/80 = 4.5 %
+Nassour: 5 kg hold, forearm 0.34 m: 16.7 N.m for both arms; 7.2/16.7 = 43 %
+
+== H. Behrens Table 7/8 forearm (mapping read from XML cells, not by position) ==
+T7 forearm m: pinching pressure(semi-sharp) L/B/U 34/52/80 ; pinching force(blunt) 85/99/116 ; impact pressure 121/135/151 ; impact force 147/168/190
+T8 forearm m: pinching 50 N/cm2, 100 N ; impact 140 N/cm2, 170 N.   ISO/TS15066 (DGUV) forearm: 180 N/cm2, 160 N
+DGUV/Behrens pressure ratio pinching: 3.6 x ; impact: 1.3 x ; force ratio pinching 160/100 = 1.6
+
+== I. Pires Table 21 ranges incl. the omitted outlier ==
+torque min/max incl. Construction exo: 3.5 270 ; excl.: 3.5 24
+Table 21 mass max incl. fixed Construction exo: 72.4
+
+== J. SAE 2004 (Duma) ratio to Researchy context ==
+56 N.m / 0.264 m = 212 N at forearm length; 93 N.m -> 352 N
+
+== K. diff vs Researchy calc.py ==
+ISO/TS15066 (DGUV reproduction) lower arms/wrist: Fs=160 N quasi-static; FT multiplier 2 -> 320 N transient
+lever 100 mm: 160 N -> 16.0 N·m ; 320 N -> 32.0 N·m
+lever 150 mm: 160 N -> 24.0 N·m ; 320 N -> 48.0 N·m
+lever 200 mm: 160 N -> 32.0 N·m ; 320 N -> 64.0 N·m
+pressure: 1 N/cm2 = 10 kPa  (1 N/1e-4 m2 = 10,000 Pa)
+ISO/TS15066 forearm muscle quasi-static: 180 N/cm2 = 1800 kPa
+ISO/TS15066 forearm transient (x2): 360 N/cm2 = 3600 kPa
+Behrens2022 pinching semi-sharp: 50 N/cm2 = 500 kPa
+Behrens2022 impact semi-sharp: 140 N/cm2 = 1400 kPa
+mmHg->kPa x0.133322: [(10, 1.33), (20, 2.67), (30, 4.0), (60, 8.0)]
+Rolke: 520 kPa muscle; PMC8679953 forearm 395-425 kPa -> N/cm2: 39.5 42.5
+20 kPa assumption = 2 N/cm2 = 150.01275108384215 mmHg
+-- items in my script NOT produced by calc.py: lever 0.25 m row (40/80 N.m), pint-based conversions, every Kermavnar/Bessler/Nassour/Behrens/Pires comparison.
+-- calc.py prints hard-coded constants for Behrens/Rolke/Reezigt; it computes nothing from sources; contains a dummy 'Rojas?? n/a' row.

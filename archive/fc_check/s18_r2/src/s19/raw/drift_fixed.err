@@ -1,0 +1,4 @@
+QC FAIL, excluded: S4_Day1_Session1_Task1_Trial1.mat (fs_force=8.5Hz emg_nonzero=0.039)
+skip S4 within_day1_ses2_vs_ses1 d1: tasks ref=[2, 3] cur=[]
+skip S5 within_day1_ses2_vs_ses1 d1: tasks ref=[1, 2, 3] cur=[]
+skip S6 within_day1_ses2_vs_ses1 d1: tasks ref=[1, 2, 3] cur=[]

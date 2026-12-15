@@ -1,0 +1,11 @@
+{1: (11, 0.0998), 2: (12, 0.296), 3: (12, 0.489)}
+ses2 n 3 median 0.679 min 0.587 max 0.737
+dict_keys(['subject', 'kind', 'day', 'task', 'n_ch', 'n_win_ref', 'n_win_cur', 'rms_dlog', 'mav_dlog', 'gain_log', 'map_r', 'mmd2', 'mmd2_shape', 'force_ref', 'force_cur'])
+{'rms_dlog': '1.02335', 'gain_log': '1.02293', 'force_ref': '0.261538', 'force_cur': '0.289578'}
+Traceback (most recent call last):
+  File "/workspace/fc_check/s18_r2/fc_r2_force_levels.py", line 16, in <module>
+    fr=np.array([float(r["force_ratio"]) for r in pt]); bad=np.abs(fr-1)>0.10; print("rows",len(fr),"mismatch",bad.sum(),"ratio range of mismatch %.3f-%.3f"%(fr[bad].min(),fr[bad].max()),"all S6:",set(int(r["subject"]) for r,b in zip(pt,bad) if b),"tasks",sorted(set(int(r["task"]) for r,b in zip(pt,bad) if b)), "max|ratio-1| outside S6 %.3f"%max(abs(float(r["force_ratio"])-1) for r in pt if int(r["subject"])!=6))
+                       ~^^^^^^^^^^^^^^^
+KeyError: 'force_ratio'
+rows 170 mismatch 17 range 1.107-1.386 subjects {6} tasks [1, 2] max|r-1| outside S6 0.064
+S6 matched n 13 median 0.3774 all S6 rows median 0.3024 [(2, 3), (3, 3), (4, 2), (4, 3), (5, 3), (6, 3), (7, 3), (8, 3), (9, 3), (10, 1), (10, 2), (10, 3), (11, 3)]

@@ -1,0 +1,22 @@
+AST without docstrings identical: True
+functions with any AST change (incl docstring): ['test_every_draw_comes_from_a_recorded_stream']
+diff --git a/tests/test_synthetic_source_seeds.py b/tests/test_synthetic_source_seeds.py
+index ea453d8..3a52887 100644
+--- a/tests/test_synthetic_source_seeds.py
++++ b/tests/test_synthetic_source_seeds.py
+@@ -184,8 +184,8 @@ def test_every_draw_comes_from_a_recorded_stream(cls, monkeypatch):
+ 
+     This test is deliberately brittle. It counts only values drawn with ``normal`` or ``uniform`` from
+     generators made by ``np.random.default_rng``, so it also fails for a correct change that
+-    - builds generators another way (``np.random.Generator(np.random.PCG64(seed))``, a spawned
+-      ``SeedSequence`` passed to ``Generator``), or
++    - builds generators another way (``np.random.Generator(np.random.PCG64(seed))``, or
++      ``np.random.Generator(np.random.PCG64(ss))`` with a spawned ``SeedSequence`` ``ss``), or
+     - draws with another method (``standard_normal``, ``random``, ``integers``), or
+     - draws a different number of values (a new noise channel, a new per-trial parameter).
+     That is accepted, because it is the only guard against draws that bypass the recorded
+
+Generator(PCG64(spawned ss)) runs: Generator [-0.02326275 -0.89806482]
+Generator(PCG64(seed)) runs: [0.00123015]
+old example Generator(SeedSequence) still fails: AttributeError 'numpy.random.bit_generator.SeedSequence' object has no attribute 'capsule'
+default_rng(ss) == Generator(PCG64(ss)) streams: True

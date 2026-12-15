@@ -1,0 +1,4 @@
+AG1 50 ms: n=40 miss=0 median err -1.0 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 70 ms: n=40 miss=0 median err -0.0 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 90 ms: n=40 miss=0 median err -0.9 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 110 ms: n=40 miss=0 median err -0.6 ms, frac onset on AG2 (err>100 ms) 0.00

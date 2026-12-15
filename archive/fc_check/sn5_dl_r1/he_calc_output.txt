@@ -1,0 +1,245 @@
+{
+ "m_fa": 1.28,
+ "m_h": 0.48,
+ "J": 0.33313727020800005,
+ "Mr": 1.050008,
+ "th_gmax": 90.0,
+ "T_g": 10.297060953199999,
+ "T_in": 5.814342226235616,
+ "T_v": 0.0,
+ "T_req": 16.111403179435616,
+ "need": 8.055701589717808,
+ "T_hold": 5.1485304765999995,
+ "w_rad": 3.141592653589793,
+ "a_rad": 17.453292519943297,
+ "prof_D": 53.208575999999994,
+ "prof_Tm": 0.554256,
+ "prof_need": 7.9730929155902635,
+ "prof_th": 79.88154758892463,
+ "prof_P": 19.14667527849776,
+ "prof_n": 72,
+ "prof_felt_margin": 0.026907084409736548,
+ "prof_j_klo": 7.9730929155902635,
+ "prof_j_khi": 5.02644608494835,
+ "hold_j_khi": 3.2457681267881564,
+ "start_arm": 2.907171113117808,
+ "start_j_klo": 2.907171113117808,
+ "start_j_khi": 1.832756624625907,
+ "nj_klo": 8.055701589717808,
+ "nj_khi": 5.078524751414064,
+ "hold_j_klo": 5.1485304765999995,
+ "need_ratio_old": 1.6650767850048394,
+ "need_delta_old": 3.2176654929654323,
+ "felt_margin": -0.05570158971780792,
+ "felt_over_pct": 0.696269871472599,
+ "peak_margin": 1.944298410282192,
+ "peak_SF": 1.241356806558459,
+ "felt_SF": 0.9930854452467672,
+ "r_band": 1.1052631578947372,
+ "lim_k_min": 1.5649038175445769,
+ "clamp_k_min": 1.2778184862545536,
+ "lim_margin_klo": -2.907972061932732,
+ "clamp_margin_klo": -1.7514403222743535,
+ "lim_hi_felt_khi": 9.024999999999999,
+ "clamp_felt_khi": 10.0,
+ "hold_margin_lim": -0.0008009488149234301,
+ "lim_felt_k_over8": 1.4060752801846577,
+ "lo_req": 8.4584866692037,
+ "hi_req": 9.348853687014618,
+ "cl_req": 10.358840650431707,
+ "felt_hi_khi": 14.829419801006798,
+ "felt_cl_khi": 16.431490084218055,
+ "span": 1.5862286754583168,
+ "span_allow_felt": 0.8557198847931324,
+ "span_allow_peak": 1.0696498559914156,
+ "khi_max_felt": 0.8557198847931324,
+ "khi_max_peak": 1.0696498559914156,
+ "klo_min_felt": 1.8536774751258498,
+ "klo_min_peak": 1.4829419801006798,
+ "need_max_fixed_felt": 4.3457946151991145,
+ "need_max_fixed_peak": 5.432243268998893,
+ "perk_felt_hi": 9.348853687014618,
+ "perk_felt_cl": 10.358840650431707,
+ "perk_cl_over": 0.35884065043170743,
+ "lim_hi_felt_margin": -1.0249999999999986,
+ "clamp_felt_margin": 0.0,
+ "pl_rating_req": 1.9681797235820249,
+ "T3_lim_j": 6.304261267443454,
+ "user_bd_j": 10.0,
+ "k_guard": 0.9529,
+ "nj_guard": 8.453879304982483,
+ "lo_req_guard": 8.876573270231608,
+ "felt_hi_khi_guard": 15.562409278000628,
+ "dk_wc": 0.035175879396984966,
+ "dk_rss": 0.0304138126514911,
+ "N": 30,
+ "eta": 0.855,
+ "kspd": 1.5862286754583168,
+ "wj_degs": 285.521161582497,
+ "wj_rad": 4.983284353733316,
+ "w_cap": 237.93430131874754,
+ "w_m": 1427.6058079124853,
+ "T_j_pk": 8.055701589717808,
+ "T_j_cont": 5.1485304765999995,
+ "T_j_pk_spec": 12.083552384576713,
+ "Tm_need": 0.3182151771063882,
+ "Tm_cont_need": 0.2007224357348928,
+ "Tm_pk_spec": 0.4773227656595823,
+ "Tm_cont_spec_40": 0.3010836536023392,
+ "Tm_cont_spec_25": 0.3265710740883456,
+ "w_m_spec": 1713.1269694949822,
+ "I_pk": 3.182151771063882,
+ "I_cont": 2.0072243573489277,
+ "R_hot": 0.84759,
+ "V_min": 18.0,
+ "w_avail": 1461.3135757315247,
+ "derate": 0.9219544457292888,
+ "Tm_cont_40": 0.322684056005251,
+ "Tm_SF": 3.142527672920114,
+ "spd_SF": 1.0236113972303942,
+ "therm_SF": 1.6076132935704353,
+ "P_out": 25.30773293376908,
+ "P_in": 38.18246017516269,
+ "P_m_spec": 44.399531462752776,
+ "stall_j": 25.65,
+ "firm_cap_j_klo": 8.0,
+ "firm_cap_j_khi": 5.043409013954763,
+ "T_sh": 10.358840650431707,
+ "shaft": {
+  "steel": {
+   "Sy": 250,
+   "d_req": 12.994878710314369,
+   "d_sel": 13,
+   "tau": 48.02652909873378,
+   "SF": 3.003548303552154
+  },
+  "al": {
+   "Sy": 276,
+   "d_req": 12.573297911396233,
+   "d_sel": 13,
+   "tau": 48.02652909873378,
+   "SF": 3.315917327121577
+  }
+ },
+ "clr": 31.785887642816824,
+ "clr_th": 117.0,
+ "clr_margin": 21.785887642816824,
+ "clr_static": 155.82501801153325,
+ "fc_prox": 99.99999999999999,
+ "stack_wc": 0.1825,
+ "stack_rss": 0.1142639488202644,
+ "ang_wc": 0.5228239880568761,
+ "ang_rss": 0.32734210089499965,
+ "n_stack": 4,
+ "T_proof": 15.53826097564756,
+ "stop_SF": 1.9126895912266628,
+ "m_arm": 1.2577933831046935,
+ "m_arm_margin": 0.24220661689530654,
+ "cost_total": 1520,
+ "L_link": 0.18314202139323463,
+ "chk": {
+  "need <= felt cap (any k)": false,
+  "need <= peak cap (any k)": true,
+  "existing limiter low slip >= joint need at k_lo": false,
+  "existing clamp >= joint need at k_lo": false,
+  "existing limiter low slip >= static hold at k_lo": false,
+  "existing limiter high slip x k_hi <= felt cap": false,
+  "existing clamp x k_hi <= peak cap": true,
+  "fixed limiter, full range, slip-hi x k_hi <= felt cap": false,
+  "fixed limiter, full range, slip-hi x k_hi <= peak cap": false,
+  "fixed limiter, full range, back-driven clamp x k_hi <= peak cap": false,
+  "per-k set limiter, slip-hi felt <= felt cap": false,
+  "per-k set limiter, slip-hi felt <= peak cap": true,
+  "per-k set limiter, back-driven felt <= peak cap": false,
+  "lever stack WC <= guard band": true,
+  "motor peak torque SF >= 1.5 (Rev C spec 1.0 N*m)": true,
+  "motor speed SF >= 1.2 at k_hi, empty pack, hot winding": false,
+  "motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)": true,
+  "motor stall at joint > required limiter slip-hi (limiter, not motor, is the ceiling)": true,
+  "shaft (steel) SF >= 3 on torsional yield": true,
+  "shaft (al) SF >= 3 on torsional yield": true,
+  "cuff clearance >= 10 mm through full ROM": true,
+  "hard-stop angle WC <= 1 deg": true,
+  "arm-borne mass <= 1.5 kg": true
+ }
+}
+XC {'old_need': 4.838036096752376, 'old_apk_degs': 591.2064000000001, 'old_Tm': 0.9374999999999999, 'revC_T_as': np.float64(7.971418264879471), 'revC_J': 0.32741227020800007, 'Jref': 0.0045000000000000005}
+SOLVE {'assist_felt': 0.49654272262338367, 'pay_felt': 1.980000706819881, 'a_felt': 980.8399342348758, 'assist_fixed_felt': 0.269734086274126, 'assist_fixed_peak': 0.30429376607799846, 'assist_perk_felt': 0.4278599423965663, 'pay_fixed_peak': 0.8678992389052275, 'w_speed': 153.54170958455913, 'Kt_speed': 0.08200089780322492, 'pay_perk_peak': 1.8998061857735606, 'assist_perk_peak': 0.48267949751612643, 'pay_therm': 2.2152282269624863}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'existing limiter low slip >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'existing clamp >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'fixed limiter, full range, slip-hi x k_hi <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'fixed limiter, full range, slip-hi x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'fixed limiter, full range, back-driven clamp x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.0, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'existing limiter low slip >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'existing clamp >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'fixed limiter, full range, slip-hi x k_hi <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'fixed limiter, full range, slip-hi x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'fixed limiter, full range, back-driven clamp x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 0.5, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.0, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.0, 'check': 'existing clamp >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.0, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.0, 'check': 'fixed limiter, full range, slip-hi x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.0, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.0, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.5, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.5, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.5, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 1.5, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_pay', 'v': 2.5, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'm_pay', 'v': 2.5, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'm_pay', 'v': 3.0, 'check': 'need <= peak cap (any k)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'm_pay', 'v': 3.0, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'm_pay', 'v': 3.0, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'existing limiter low slip >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'existing clamp >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'fixed limiter, full range, slip-hi x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'fixed limiter, full range, back-driven clamp x k_hi <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.3, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.4, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.4, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.4, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.4, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'assist', 'v': 0.6, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'assist', 'v': 0.6, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'assist', 'v': 0.7, 'check': 'need <= peak cap (any k)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'assist', 'v': 0.7, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'assist', 'v': 0.7, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'k_lo', 'v': 0.4138, 'check': 'motor peak torque SF >= 1.5 (Rev C spec 1.0 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'k_lo', 'v': 0.4138, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'k_lo', 'v': 0.6, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'k_lo', 'v': 0.8, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'k_lo', 'v': 1.1, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'k_lo', 'v': 1.2, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'k_lo', 'v': 1.3, 'check': 'existing clamp >= joint need at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'k_lo', 'v': 1.3, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'w_pk', 'v': 120, 'check': 'motor speed SF >= 1.2 at k_hi, empty pack, hot winding', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'w_pk', 'v': 150, 'check': 'motor speed SF >= 1.2 at k_hi, empty pack, hot winding', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'a_pk', 'v': 500, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'a_pk', 'v': 500, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'a_pk', 'v': 500, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'a_pk', 'v': 750, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'a_pk', 'v': 750, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'a_pk', 'v': 1250, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'a_pk', 'v': 1500, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'T_felt', 'v': 10.0, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'T_felt', 'v': 10.0, 'check': 'existing limiter high slip x k_hi <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'T_felt', 'v': 10.0, 'check': 'per-k set limiter, slip-hi felt <= felt cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'b_h', 'v': 0.5, 'check': 'per-k set limiter, slip-hi felt <= peak cap', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'm_body', 'v': 60, 'check': 'need <= felt cap (any k)', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_body', 'v': 60, 'check': 'existing limiter low slip >= static hold at k_lo', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_body', 'v': 60, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'm_body', 'v': 100, 'check': 'motor continuous SF >= 1.5 at 40 C (Rev C spec 0.35 N*m)', 'dir': 'PASS->FAIL'}
+FLIP {'param': 'lim_margin', 'v': 1.0, 'check': 'per-k set limiter, back-driven felt <= peak cap', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'ideal_link', 'v': False, 'check': 'motor speed SF >= 1.2 at k_hi, empty pack, hot winding', 'dir': 'FAIL->PASS'}
+FLIP {'param': 'V_cell_min', 'v': 3.6, 'check': 'motor speed SF >= 1.2 at k_hi, empty pack, hot winding', 'dir': 'FAIL->PASS'}

@@ -1,0 +1,10 @@
+done raw/pw48_r10.npz (172800, 11) FRAC_SMOOTH=0.60840
+done raw/pw48_r20.npz (172800, 11) FRAC_SMOOTH=0.60840
+done raw/pw16_r30.npz (57600, 11) FRAC_SMOOTH=0.60840
+done raw/pw16_r40.npz (57600, 11) FRAC_SMOOTH=0.60840
+done raw/pw16_r80.npz (57600, 11) FRAC_SMOOTH=0.60840
+done raw/fp_snr5_r10.npz (48000, 11) FRAC_SMOOTH=0.60840
+done raw/fp_snr5_r20.npz (48000, 11) FRAC_SMOOTH=0.60840
+done raw/fp_seedB_r10.npz (48000, 11) FRAC_SMOOTH=0.60840
+done raw/fp_seedB_r20.npz (48000, 11) FRAC_SMOOTH=0.60840
+ALLDONE

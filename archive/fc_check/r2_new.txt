@@ -1,0 +1,107 @@
+{
+ "outside_family_sweep": {
+  "ref_minjerk_0.5s": {
+   "imu_onset_err_mean_ms": 0.02,
+   "p5_p95": [
+    -3.4,
+    3.3
+   ],
+   "missed": 0
+  },
+  "skewed_bell_late_peak(0.5s)": {
+   "imu_onset_err_mean_ms": 142.8,
+   "p5_p95": [
+    139.1,
+    145.5
+   ],
+   "missed": 0
+  },
+  "skewed_bell_early_peak(0.5s)": {
+   "imu_onset_err_mean_ms": 7.02,
+   "p5_p95": [
+    5.0,
+    10.0
+   ],
+   "missed": 0
+  },
+  "cosine_ramp_0.5s": {
+   "imu_onset_err_mean_ms": -42.25,
+   "p5_p95": [
+    -45.5,
+    -39.0
+   ],
+   "missed": 0
+  },
+  "linear_ramp_0.5s": {
+   "imu_onset_err_mean_ms": -49.34,
+   "p5_p95": [
+    -53.0,
+    -46.1
+   ],
+   "missed": 0
+  },
+  "slow_creep_then_fast": {
+   "imu_onset_err_mean_ms": 271.3,
+   "p5_p95": [
+    268.1,
+    274.0
+   ],
+   "missed": 0
+  },
+  "flex_and_return_0.4s": {
+   "imu_onset_err_mean_ms": -0.98,
+   "p5_p95": [
+    -8.9,
+    5.3
+   ],
+   "missed": 0
+  },
+  "small_5deg_minjerk_0.3s": {
+   "imu_onset_err_mean_ms": -2.56,
+   "p5_p95": [
+    -18.3,
+    9.8
+   ],
+   "missed": 0
+  },
+  "minjerk_plus_2Hz_tremor_0.5deg": {
+   "imu_onset_err_mean_ms": 0.16,
+   "p5_p95": [
+    -8.5,
+    9.7
+   ],
+   "missed": 0
+  }
+ },
+ "imu_causality_violations": 0,
+ "imu_chunking_violations": 0,
+ "imu_commit_minus_onset_s(mean,min,max)": [
+  0.637,
+  0.633,
+  0.64
+ ],
+ "power_8x3": 0.529,
+ "n_for_80pct": 16,
+ "gate_source": "MinJerkSource",
+ "false_pass_at_68.67(rate,[lb min,max])": [
+  0.15,
+  [
+   51.8,
+   69.24
+  ]
+ ],
+ "pass_at_75": [
+  0.5,
+  [
+   58.1,
+   75.5
+  ]
+ ],
+ "pass_at_80": [
+  0.9,
+  [
+   62.89,
+   80.63
+  ]
+ ]
+}

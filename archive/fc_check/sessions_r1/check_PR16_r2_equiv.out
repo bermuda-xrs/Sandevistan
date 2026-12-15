@@ -1,0 +1,7 @@
+dropped guard; mutant source differs only there: True
+(a) real data: 0 differences in 1187340 block decisions (all cells, both tags, no-detector, every grid n)
+(b) fuzz: 0 differences in 59819 blocks; blocks by usable-subject count (first 4): {0: 12056, 1: 23887, 2: 14406, 3: 2342}; exceptions: 0
+   block [nan, nan]: head [False], mutant [False]
+   block [90.0, nan]: head [False], mutant [False]
+   block [1000000.0, nan]: head [False], mutant [False]
+   t.ppf(0.95, df=0) = nan ; t.ppf(0.95, df=-1) = nan ; nan > 68.67 = False

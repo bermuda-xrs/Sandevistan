@@ -1,0 +1,10 @@
+flip t_det %     author 0.547590  FC 0.547646  diff -5.67e-05
+flip rate_dn %   author -0.182530  FC -0.182549  diff 1.89e-05
+flip T_resid %   author -3.474411  FC -3.474771  diff 3.60e-04
+tick/margin      author 3.652369  FC 3.651991  diff 3.78e-04
+dbl fault arm    author 12.529452  FC 12.529455  diff -2.37e-06
+dbl fault sep    author 13.155925  FC 13.155928  diff -2.49e-06
+single prim ok   author 10.000000  FC 10.000000  diff 0.00e+00
+single E ok      author 9.696684  FC 9.696684  diff 0.00e+00
+flip_5pct author: {"t_det_up": true, "rate_dn_dn": true, "T_resid_dn": true}
+FC T09_sens: {"t_detx0.95": true, "t_detx1.05": false, "T_residx0.95": false, "T_residx1.05": true, "rate_dnx0.95": false, "rate_dnx1.05": true, "clampx0.95": true, "clampx1.05": false}

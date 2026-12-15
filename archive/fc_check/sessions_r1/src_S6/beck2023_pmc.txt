@@ -1,0 +1,369 @@
+Page image: https://cdn.ncbi.nlm.nih.gov/pmc/cms/images/pmc-card-share.jpg?_=0
+
+Exoskeletons need to react faster than physiological responses to improve standing balance - PMC 
+
+. Author manuscript; available in PMC: 2023 May 9.
+
+ Published in final edited form as: Sci Robot. 2023 Feb 15;8(75):eadf1080. doi: 10.1126/scirobotics.adf1080 
+
+# Exoskeletons need to react faster than physiological responses to improve standing balance
+
+Owen N Beck
+
+ 1, 2, *, †, Max K Shepherd
+
+ 3, 4, †, Rish Rastogi
+
+ 2, Giovanni Martino
+
+ 2, Lena H Ting
+
+ 2, 5, ‡, Gregory S Sawicki
+
+ 6, 7, ‡ 
+
+ 1 Department of Kinesiology and Health Education, University of Texas at Austin; Austin, USA.
+
+ 2 Wallace H. Coulter Department of Biomedical Engineering, Emory University & Georgia Institute of Technology; Atlanta, USA.
+
+ 3 Department of Physical Therapy & Rehabilitation Science, Northeastern University; Boston, USA.
+
+ 4 Department of Mechanical & Industrial Engineering, Northeastern University; Boston, USA.
+
+ 5 Department of Rehabilitation Medicine, Emory University; Atlanta, USA.
+
+ 6 George W. Woodruff School of Mechanical Engineering, Georgia Institute of Technology; Atlanta, USA.
+
+ 7 School of Biological Sciences, Georgia Institute of Technology; Atlanta, USA.
+
+Author contributions:
+
+Conceptualization: ONB, MKS, RR, LHT, GSS
+
+Data Curation: ONB, MKS, RR
+
+Formal Analysis: ONB, MKS, GM, RR
+
+Funding Acquisition: ONB, LHT, GSS
+
+Investigation: ONB, MKS, RR
+
+Methodology: ONB, MKS, RR, GM, LHT, GSS
+
+Project administration: LHT, GSS
+
+Resources: LHT, GSS
+
+Software: ONB, MKS, RR, GM, LHT
+
+Supervision: LHT, GSS
+
+Validation: ONB, MKS, RR, GM, LHT, GSS
+
+Visualization: ONB, MKS, RR, GM, LHT, GSS
+
+Writing – original draft: ONB
+
+Writing – review & editing: ONB, MKS, RR, GM, LHT, GSS
+
+Corresponding author. owen.beck@austin.utexas.edu
+
+## Abstract
+
+Maintaining balance throughout daily activities is challenging due to the unstable nature of the human body. For instance, a person’s delayed reaction times limit their ability to restore balance after disturbances. Wearable exoskeletons have the potential to enhance user balance after a disturbance by reacting faster than physiologically possible. However, ‘artificially fast’ balance-correcting exoskeleton torque may interfere with the user’s ensuing physiological responses, consequently hindering the overall reactive balance response. Here, we show that exoskeletons need to react faster than physiological responses to improve standing balance after postural perturbations. Delivering ankle exoskeleton torque before the onset of physiological reactive joint moments improved standing balance by 9%, whereas delaying torque onset to coincide with that of physiological reactive ankle moments did not. Additionally, artificially fast exoskeleton torque disrupted the ankle mechanics that generate initial local sensory feedback, but the initial reactive soleus muscle activity was only reduced by 18% versus baseline. More variance of the initial reactive soleus muscle activity was accounted for using delayed and scaled whole-body mechanics (specifically center of mass velocity) versus local ankle- or soleus fascicle- mechanics, supporting the notion that reactive muscle activity is commanded to achieve task-level goals, such as maintaining balance. Altogether, to elicit symbiotic human-exoskeleton balance control, device torque may need to be informed by mechanical estimates of global sensory feedback, such as CoM kinematics, that precede physiological responses.
+
+## One-Sentence Summary:
+
+Ankle exoskeletons can improve standing balance by reacting to disturbances faster than the user.
+
+## INTRODUCTION
+
+The erect bipedal posture of the human body makes it inherently difficult to maintain balance during everyday tasks. To simply maintain standing balance, the human’s relatively high center of mass (CoM) with respect to a small base of support and intrinsically compliant legs necessitate constant active muscle force production (1– 3). After a disturbance, physiological processes take approximately 130 ms before ankles begin producing reactive balance-correcting joint moments (4, 5). This long latency limits a person’s ability to regain postural equilibrium (6, 7) and is primarily due to the time required for neural conduction and processing (8). To compensate for these morphological limitations, researchers have begun developing wearable exoskeletons to improve human balance during everyday life (9– 14).
+
+Exoskeletons may be able to improve human balance by reacting to postural disturbances faster than physiologically possible. That is, electromechanical machines, such as exoskeletons, can detect mechanical changes and provide torque to limb joints faster than humans can evoke reactive joint moments (11, 15, 16). By preceding human physiological responses, ‘artificially fast’ torque production can theoretically provide balance-correcting assistance by rapidly moving the user’s limbs and shifting their center of pressure to help decelerate the perturbed CoM.
+
+Conversely, the effectiveness of artificially fast exoskeleton torque in restoring user balance may be diminished due to the disruption of underlying physiology. Although simple inverted pendulum dynamics suggest that artificially fast exoskeleton torque production can improve balance (3, 5), artificially fast exoskeleton torque may inhibit the user’s initial balance-correcting responses by disrupting sensory input (5, 12, 17), yielding suboptimal human-exoskeleton balance control. After a postural disturbance, the initial reactive muscle activity that produces measurable joint moments is well-explained by delayed and scaled CoM kinematics (17– 19) and is thought to be driven by proprioceptive sensory information from throughout the body (17). For example, regardless of how perturbations alter ankle-joint or plantar flexor muscle mechanics (18, 20, 21), there remains notable initial reactive plantar flexor muscle activity to help decelerate the perturbed CoM (18, 20, 21). Thus, if artificially fast exoskeleton torque quickly decelerates the perturbed CoM and/or reduces proprioceptor firing rates throughout the body, the ensuing initial reactive agonist muscle activity may also decrease. But, experimental data from balance-improving exoskeletons yield conflicting evidence regarding whether device torque decreases or increases initial reactive agonist muscle activity (11, 12). Furthermore, exoskeleton studies suggest that device torque increases antagonist (dorsiflexor) muscle activity versus baseline, indicating that users resist artificially fast device movements (22– 24).
+
+Delaying exoskeleton torque to complement the user’s unaltered physiological response may elicit ideal human-exoskeleton balance control. Such ‘physiologically delayed’ torque could be implemented using myoelectric or electroencephalographic control (25– 27). Functionally, delaying exoskeleton torque onset would effectively scale the user’s initial reactive joint moments after a perturbation. In turn, such supplemented joint moments may better keep the user within their limits of stability (6) and improve overall balance compared with that with artificially fast exoskeleton torque.
+
+To inform the development of balance-improving exoskeletons, we sought to determine whether ‘artificially fast’ or ‘physiologically delayed’ ankle ExoBoot (Dephy Inc., Maynard, MA, USA) torque better improves user standing balance compared with a ‘baseline’ condition of no added ExoBoot torque. Because artificially fast torque production may yield suboptimal physiological responses after a disturbance, we hypothesized that delivering delayed balance-correcting ankle ExoBoot torque along with the body’s initial reactive ankle moments would better improve user balance compared with baseline. To test this hypothesis, we quantified the standing balance threshold of ten participants during backward, position-controlled support surface translations with three ExoBoot conditions (Supplementary Movie 1): baseline, artificially fast, and physiologically delayed torque. We defined standing balance threshold as the support surface translation magnitude that causes participants to lose standing balance 50% of the time (28). Throughout each support surface translation, we assessed participant neuromechanics via CoM kinematics, ankle and soleus fascicle mechanics, as well as the initial soleus and tibialis anterior muscle activity (Fig. 1).
+
+### Figure 1. Balance perturbations and neuromechanical measures.
+
+Open in a new tab
+
+(A) Depiction of a backward support surface translation with an artificially fast ExoBoot torque (red), a surface electromyography (EMG) electrode (orange), and a B-mode ultrasound probe (green). (B) (Top to bottom) Theoretical support surface displacement, corresponding processed soleus muscle activity, change in soleus fascicle length, change in biological ankle moment (grey), as well as the artificially fast (red) and physiologically delayed (blue) exoskeleton torque splines. Vertical dashed lines represent the onset of the indicated parameter(s).
+
+## RESULTS
+
+### Experimental protocol
+
+The evoked support surface translations challenged user balance by rapidly moving their feet (base of support) posteriorly. The magnitude of each support surface translation was set by an iterative algorithm (29) that estimated participant standing balance threshold at the respective trial’s ExoBoot condition. Across trials, ExoBoots randomly produced one of the following torque conditions (Fig. 1): baseline, artificially fast, and physiologically delayed. The baseline ExoBoot condition maintained 1 Nm of plantarflexion torque throughout the trial. The artificially fast ExoBoot condition provided plantar flexor torque beginning 68 ± 11 ms (Avg ± SD) after perturbation onset, rising to 30 Nm over 50 ms, then declining to 0 Nm over the subsequent 150 ms. The physiologically delayed ExoBoot condition provided plantar flexor torque beginning 171 ± 15 ms after perturbation onset and producing the identical torque profile as the artificially fast condition.
+
+Consistent with our study design, the artificially fast and physiologically delayed ExoBoot conditions provided plantar flexor torque prior to and along with (or slightly after) the participant’s initial reactive joint moments, respectively. During baseline, the participant’s largest plantar flexor muscle, the soleus, began producing reactive muscle activity 101 ± 14 ms (Avg ± SD) after perturbation onset. In turn, B-mode ultrasonography revealed that participant soleus fascicles began shortening 108 ± 22 ms after perturbation onset (8). Due to the delay between initial muscle fascicle shortening and measurable ankle moment production, balance-correcting plantar flexion moments likely initiated approximately 130 ms after perturbation onset (4, 5).
+
+### Standing balance threshold
+
+Artificially fast ExoBoot torque improved participant standing balance threshold compared with baseline, whereas physiologically delayed ExoBoot torque did not. Numerically, participants withstood 9% greater perturbations when the ExoBoots provided an artificially fast torque compared with baseline (p<0.001) (Fig. 2B). However, providing ankle torque along with the body’s initial reactive moments did not improve standing balance threshold versus baseline (p=0.128) (Fig. 2B). Altogether, these data suggest that exoskeletons need to react faster than physiologically capable to improve user standing balance.
+
+#### Figure 2. Standing balance performance.
+
+Open in a new tab
+
+(A) (Left) Representative participant’s experimental trial order per ExoBoot condition: baseline (grey), artificially fast (red), and physiologically delayed (blue). ExoBoot conditions are randomly interleaved. Filled symbols indicate that the participant was unable to maintain standing balance during the respective trial. (Right) The percentage that the representative participant was unable to maintain standing balance at each surface translation magnitude and ExoBoot condition. Symbol size is proportional to the number of experimental trials at the indicated support surface translation magnitude and ExoBoot condition. Solid lines are the psychometric curve fit that we used to determine standing balance threshold, which is the surface translation magnitude where participants were unable to maintain standing balance half of the time. (B) Average ± standard error standing balance thresholds across ExoBoot conditions (colored symbols) with individual participant data (grey, n=9). Asterisk (*) denotes significance between the artificially fast and the alternative conditions (p<0.05).
+
+Below we report p-values and effect sizes (β) from linear mixed models that describe how ExoBoot torque onset timing influenced salient whole-body, ankle, and underlying agonist and antagonist muscle neuromechanics at a single perturbation magnitude: the participant-averaged baseline standing balance threshold (23.3 cm).
+
+### Center of mass mechanics
+
+Artificially fast ExoBoot torque better kept the user’s CoM within the base of support compared with baseline. To reveal how artificially fast ExoBoot torque altered user inverted pendulum mechanics before physiologically delayed torque onset, we assessed CoM kinematics 150 ms after perturbation onset. At 150 ms after perturbation onset, artificially fast ExoBoot torque translated user center of pressure 88% farther forward (β=3.5 cm, p<0.001) than baseline. Throughout the support surface translation, this early translation of the center of pressure slightly decreased peak CoM acceleration (ExoBoot and surface displacement interaction, β=−49 cm/s 2, p<0.001), reduced peak CoM velocity by 17% (β=−10.5 cm/s, p<0.001), and reduced peak CoM horizontal distance from the base of support by 21% (β=−1.1 cm, p=0.010) versus baseline (Fig. 3).
+
+#### Figure 3. Center of mass kinematics.
+
+Open in a new tab
+
+(Left) Time series data of average horizontal (A) center of pressure (CoP) displacement, (B) center of mass (CoM) acceleration, (C) CoM velocity, and (D) CoM minus base of support displacement at the same perturbation magnitude. Vertical dashed and solid lines indicate perturbation onset and 150 ms thereafter, respectively. (Right) Average ± standard error (A) CoP displacement 150 ms after perturbation onset, (B) peak CoM acceleration, (C) peak CoM velocity, (D) peak CoM minus base of support horizontal displacement, with individual participant data (grey). (A) and (B) contain n=4, and (B) and (C) contain n=3. We only displayed participants who performed successful, balance-maintained trials in each ExoBoot condition at the same perturbation magnitude. Positive y-axis values indicate body movement with respect to the base of support in the direction that the participant is facing. Statistics pertain to all analyzed participants across multiple perturbation magnitudes (n=9). Single asterisk (*) denotes significance between baseline and artificially fast ExoBoot conditions (p<0.05). Double asterisks (**) denote significant interaction between ExoBoot condition and support surface displacement that yields greater peak CoM acceleration in baseline versus other two conditions (p<0.05).
+
+Unlike artificially fast torque, physiologically delayed torque onset occurred too late to alter user biomechanics within 150 ms after perturbation onset. Yet, physiologically delayed torque increased the forward translation of the center of pressure by 7% at 300 ms after perturbation onset (β=0.9 cm; p<0.001) (Fig. 3A), which slightly reduced peak CoM acceleration (β=−2 cm/s 2; p=0.013) versus baseline (Fig. 3B). This minor change in CoM acceleration did not measurably reduce peak CoM velocity (p=0.143) or the horizontal displacement from the base of support (p=0.471) with respect to baseline (Fig. 3 C, D).
+
+### Ankle mechanics
+
+At the ankle, both artificially fast and physiologically delayed torque increased total joint moments and reduced the dorsiflexion caused by the support surface translation. Artificially fast torque increased total ankle moments during the initial 150 ms after perturbation onset (peak total ankle moment 0–150 ms after perturbation onset: β=10 Nm, p<0.001) (Fig. 4 A, B). Such moments reduced peak dorsiflexion by 85% (β=−3.9°, p=0.039) and transitioned the ankle to plantarflexion rotations 57% sooner (β=−110 ms, p<0.001) than during baseline (Fig. 4 C, D). Within 300 ms of perturbation onset, physiologically delayed torque increased peak total ankle moments 17% (β=8 Nm; p<0.001) despite incurring 30% lower biological ankle moments (β=−14 Nm; p<0.001) versus baseline. These increased total ankle moments reduced peak ankle dorsiflexion by 14% (β=−0.7°; p=0.008) and initiated plantarflexion 22% earlier compared with baseline (β=−43 ms; p=0.003) (Fig. 4 C, D).
+
+#### Figure 4. Ankle mechanics.
+
+Open in a new tab
+
+(Left) Time series data of average (A) net ankle moment, (B) ExoBoot torque, (C) net biological (Biol) ankle moments, and (D) ankle angle. (Right) Average ± standard error (A) peak ankle moment within 150 ms after perturbation magnitude, (B) delay between perturbation onset and ExoBoot torque onset, (C), peak biological ankle moment production throughout the support surface translation (0 to 500 ms), (D) peak change in ankle dorsiflexion throughout the support surface translation, with individual participant data (grey). Panels contain n=4, except for (B), which includes n=8. We only displayed participants who performed successful, balance-maintained trials in each ExoBoot condition at the same perturbation magnitude. Statistics pertain to all analyzed participants across multiple perturbation magnitudes (n=9). Asterisks (*) denote significance between the indicated artificially fast or physiologically delayed ExoBoot condition and baseline (p<0.05).
+
+### Muscle fascicle mechanics
+
+By altering ankle mechanics, artificially fast torque virtually eliminated the underlying soleus fascicle tensile force and stretch due to the support surface translation. Specifically, artificially fast torque reduced soleus fascicle force from 70 to 150 ms after perturbation onset (73% less fascicle force at 150 ms after perturbation onset: β=−283 N, p<0.001) (Fig. 5A). Furthermore, the decreased forces along the muscle-tendon contributed to 76% less peak soleus fascicle stretch (β=−0.3 mm, p<0.001) and 46% slower peak lengthening velocities (β=1.8 mm/s, p<0.001) imposed by the support surface translation (Fig. 5B). Alternatively, physiologically delayed torque did not alter ankle mechanics enough to elicit measurable differences in peak soleus fascicle stretch, velocity, or the time thereof versus baseline (both p≥0.597) (Fig. 5 A, B).
+
+#### Figure 5. Soleus neuromechanics.
+
+Open in a new tab
+
+(Left) Time series data of average (A) soleus fascicle force, (B) change in soleus fascicle length, (C) normalized soleus activation, and (D) normalized tibialis anterior (TA) activation. Vertical dashed and solid lines indicate perturbation onset and 150 ms thereafter, respectively. Shaded regions show the window of the initial burst of reaction muscle activity. (Right) average ± standard error (A) soleus fascicle force 150 ms after perturbation onset, (B) peak soleus fascicle stretch, (C) normalized soleus initial reactive muscle activity, (D) normalized TA initial reactive muscle activity, with individual participant data (grey). Panels contain n=4. We only displayed participants who performed successful, balance-maintained trials in each ExoBoot condition at the same perturbation magnitude. Statistics pertain to all analyzed participants across multiple perturbation magnitudes. Asterisks (*) denote significance between the indicated artificially fast or physiologically delayed ExoBoot condition and baseline (p<0.05).
+
+### Reactive muscle activity
+
+Because artificially fast ExoBoot torque reduced CoM excursion (Fig. 3D), ankle dorsiflexion (Fig. 4C), as well as soleus muscle fascicle force and stretch (Fig. 5 A, B) during the initial 150 ms after perturbation onset versus baseline, the sensory signals driving initial motor responses were likely diminished. Indeed, our results demonstrate that artificially fast torque reduced the soleus’ initial reactive muscle activity by 18% (β=−0.08, p=0.004) compared with baseline (Fig. 5C). Neither artificially fast nor physiologically delayed torque altered the latency of the soleus’ initial reactive muscle activity (p≥0.284) versus baseline. Physiologically delayed torque did not affect the amplitude of the soleus’ initial reactive muscle activity (p=0.079) versus baseline (Fig. 5). Moreover, in contrast to previous exoskeleton experiments (22– 24), the initial reactive muscle activity in the primary antagonist muscle (the tibialis anterior) was unaltered by either experimental ExoBoot condition (p≥0.054) versus baseline (Fig. 5D).
+
+Further analyses suggest that the initial reactive plantar flexor muscle activity relates better to whole-body mechanics than local ankle or muscle fascicle mechanical changes. Muscle proprioceptors primarily drive the initial burst of reactive muscle activity (17, 18). Accordingly, we compared CoM-, ankle-, and muscle-level parameters that may be encoded by leg muscle spindles and Golgi tendons: CoM acceleration and velocity; biological ankle angle and moment; as well as soleus fascicle force, length, and velocity. User CoM velocity accounted for 0.27 to 0.45 more variance (0 to 1 scale) in the soleus’ initial reactive muscle activity compared with each of the aforementioned CoM-, ankle-, and muscle-level parameters across trials (p≤0.001) (Fig. 6). Notably, within the artificially fast ExoBoot trials, CoM velocity explained 0.57 to 0.78 more variance in the soleus’ initial reactive muscle activity than the alternative variables (p<0.001) (Fig. 6).
+
+#### Figure 6. Global and local mechanics relating to reactive soleus muscle activity.
+
+Open in a new tab
+
+(Left) Depiction of support surface translations with each ExoBoot condition approximately 100 ms after perturbation onset. (Middle left) Representative time series of mechanical measures with gains () and delays () added to the time of perturbation onset () (n=1). (Middle right) Representative normalized soleus muscle activity (black line) with the best fit of the corresponding mechanical measures (colored shaded) with tuned gains and a constant delay (n=1). (Right) The variance of the soleus’ initial reactive muscle activity accounted for (VAF) by each mechanical measure across participants (n=8). (A), (B), and (C) portray baseline, artificially fast, and physiologically delayed ExoBoot conditions, respectively. The three indicated biomechanical measures are center of mass velocity (gold, ), net ankle moment (purple, ), and soleus muscle fascicle lengthening velocity (green, ). Asterisk (*) denotes significance between and other measures (p<0.05).
+
+## DISCUSSION
+
+To help overcome unstable characteristics of the human body, triggering balance-correcting exoskeleton torque using mechanical signals may be more effective than using physiological signals, such as using CoM velocity versus muscle activity. Providing ExoBoot torque prior to the onset of reactive ankle moments improved user balance, whereas delaying torque production to coincide with the initial physiological reactive ankle moments did not. This finding contrasted with our hypothesis that physiologically delayed torque would improve user balance more than artificially fast torque. Notably, artificially fast torque improved user balance even though it disrupted the initial sensory feedback about the ankles. Despite the disrupted local sensory feedback, the initial reactive ankle muscle activity was fairly consistent across ExoBoot conditions, supporting the notion that initial reactive leg muscle activity is broadly driven by sensory information from throughout the body and not just the ankle (5, 17– 19, 21). Based on these findings, commanding artificially fast balance-correcting exoskeleton torque using global mechanical estimates of sensory feedback, such as CoM kinematics, may predict and precede the user’s natural reactive responses to better maintain balance than using local joint- or muscle-level mechanics. Moving forward, these principles of human-exoskeleton balance control may generalize across user neuromechanical states and balance contexts, including walking.
+
+Providing balance-correcting exoskeleton torque faster than physiological reactive joint moments limits the body’s initial destabilization after a postural disturbance. The musculoskeletal system’s intrinsic mechanical properties set the initial dynamics of a perturbed body (17). In particular, leg joints provide a baseline resistance to perturbations (1, 2), which helps to determine body segment accelerations until reactive physiological responses occur later (4, 5). In our study, artificially fast ExoBoot torque augmented the intrinsic mechanical resistance of the user’s body by reducing ankle dorsiflexion and translating the center of pressure forward earlier than baseline. These early mechanical changes improved user balance by decelerating the perturbed CoM and better keeping it within its base of support (3). On the contrary, despite producing an identical torque profile, delaying ExoBoot torque to coincide with physiological reaction times did not change the user’s mechanics enough to improve user balance. Thus, using an assistive device to ‘strengthen’ participant reactive response may not improve balance as much as implied by previous studies (30, 31).
+
+Artificially fast ExoBoot torque disrupted local ankle mechanics driving sensory encoding, but the ankle’s ensuing physiological responses were largely maintained. Unlike that typically observed during backward support surface translations, artificially fast torque essentially prevented the user’s ankle joint from dorsiflexing (19, 20, 32), and in turn the underlying soleus fascicles from stretching. Such altered muscle-tendon mechanics practically eliminate initial sensory feedback from agonist ankle muscle spindles and Golgi tendons (33– 38), the predominant sensory receptors affecting initial reactive muscle activity (17, 18). Alternatively, antagonist leg muscles probably stretched more rapidly due to external tensile forces imposed by artificially fast ExoBoot torque. Yet, both the ensuing initial reactive agonist (soleus) and antagonist (tibialis anterior) muscle activity hardly changed during the artificially fast condition compared to baseline, indicating that balance-correcting exoskeletons may be able to reposition individual leg-joints without concomitant changes in the initial underlying physiological responses.
+
+On the contrary, initial reactive leg muscle activity is thought to be driven by sensorimotor feedback signals throughout the body to accomplish task-level goals (17– 20), such as maintaining standing balance. Consistent with this theory, across ExoBoot conditions, our participant cohort’s reactive soleus activation somewhat resembled perturbed CoM kinematics, which approximate ‘global’ sensorimotor signals (17, 19, 32). Accordingly, commanding balance-correcting exoskeleton torque using CoM kinematics, or other estimates of global sensory feedback, may act in congruence with subsequent physiological muscle activity. In other words, because CoM kinematics relate to reactive leg muscle activity, tuning exoskeleton torque to the perturbed CoM kinematics should yield symbiotic human-exoskeleton balance responses.
+
+We tested our hypothesis while controlling for the user’s neuromechanical state. We regulated participant initial position and randomized ExoBoot conditions, yielding consistent postural configurations, baseline muscle activity, and feedforward control of the body’s intrinsic mechanical properties (39– 41). Further, the randomization of the ExoBoot conditions controlled for variations in participant central reactive feedback gains (Eq. 3) (18, 19, 32), enabling perturbed mechanics to drive user sensorimotor feedback responses. Therefore, we conclude that the observed 18% reduction in reactive soleus muscle activity during the artificially fast versus baseline condition was related to altered sensory feedback, not altered feedforward or feedback control. Despite the scientific merits of our study, people constantly adapt their feedforward and feedback control during daily life (5, 17). Thus, to ultimately improve human balance outside of the laboratory, ideal exoskeleton controllers may need to account for the user’s constantly changing feedforward and feedback neuromechanical elements.
+
+Our study has potential limitations. We could not identify the exact onset of reactive ankle moments during support surface translations or the precise transfer of device torque to the user. Rather, we estimated the onset of reactive ankle moments using measured soleus muscle activity and literature-estimated delays (10 to 50 ms) (4, 5, 8). Also, we conservatively estimated ExoBoot torque transfer to the user’s skeleton using a combination of laboratory signal syncing, computing commanded versus actual device current, approximating human-device interface delays, and comparing participant inverse dynamics across ExoBoot conditions (see methods). Perhaps more precisely aligning device torque to user reactive moments would have enabled physiologically delayed torque to improve user balance compared with baseline. Moreover, we did not directly measure ExoBoot torque. Instead, we relied on motor current, the manufacturer-specified motor constant (42), and our characterization of the nonlinear transmission. Importantly, the evoked motor current was identical between the artificially fast and the physiologically delayed conditions, enabling us to evaluate how ExoBoot torque onset latency influenced standing balance threshold while controlling for device torque amplitude. Additionally, there is likely an ideal balance-correcting torque amplitude that depends on both device torque onset latency and the body’s perturbed dynamics, which affect the user’s reactive feedback control (5). Accordingly, the ability of artificially fast and physiologically delayed ExoBoot torque to improve user balance can likely be enhanced further than that observed in the present study by tuning device torque amplitude and latency in concert. Human-in-the-loop optimization offers a promising solution for determining ideal exoskeleton torque parameters that enable users to maintain balance during ever challenging disturbances (43– 46).
+
+Exoskeletons may need to react faster than physiologically possible to improve user balance across postures and movements. To date, providing exoskeleton torque to user leg joints faster than physiologically possible has improved user balance during maintained standing (present study) and reactive stepping (11). Consistent with the standing balance results, a previous study showed that providing exoskeleton torque at physiological latencies did not improve user balance during perturbed walking (47). Previous exoskeleton stepping (11, 12) and walking (47) studies used CoM-initiated perturbations, which likely elicited greater initial visual and vestibular sensory feedback than support surface translations (5, 48). Yet, CoM-initiated perturbations do not yield faster user reactive responses than support surface translations (49, 50). Moreover, across a variety of postural perturbations (18, 19, 32) as well as during walking (51– 53), CoM kinematics relate to delayed user reactive balance responses. Hence, placing wearable sensors near the user’s CoM may inform balance-correcting exoskeleton torque better than distally located sensors. We envision that exoskeletons for daily use will soon improve user balance by predicting and preceding the underlying physiological responses to postural perturbations.
+
+## MATERIALS AND METHODS
+
+### Participants
+
+Ten healthy adults participated in this study after providing informed written consent in accordance with the Emory University Institutional Review Board (Avg ± SD; 4 female and 6 male; age 26.3 ± 2.0 years; height 1.78 ± 0.12 m; mass 79.1 ± 13.9 kg).
+
+### ExoBoots
+
+After informed consent, participants donned bilateral ExoBoots (EB504; Dephy Inc., USA). Each Exoboot comprised a commercial boot with a carbon fiber plate embedded in the midsole and a quasi-direct drive actuator mounted laterally that could apply up to 30 Nm of plantarflexion torque. A nonlinear, unidirectional cable-based transmission connected the motor to the ankle joint. Open loop torque control was implemented via closed loop current control, with motor torque calculated from current using the manufacturer specified motor constant (characterized in (42)), and ankle torque calculated from motor torque using our internal characterization of the nonlinear transmission ratio (generally between 10:1 and 14:1 in the tested range of motion).
+
+A Raspberry Pi 4B read in sensor data and commanded actuator torque at 200 Hz via USB (Raspberry Pi Foundation, UK). Using a custom Python script, we commanded ExoBoots to provide plantarflexion torque after onboard accelerometers detected the onset of a backward support surface translation. The three axes of acceleration signals were high-pass filtered with a 2 nd -order, 1-Hz Butterworth filter. A perturbation was detected if ExoBoot acceleration was greater than 147 cm/s 2 in the posterior direction and less than 98 cm/s 2 in both medial and lateral directions in either ExoBoot. During the baseline condition, 1 Nm of plantarflexion was applied to maintain cable engagement. In the artificially fast condition, a PCHIP spline with torque is defined as a function of time initiated immediately after perturbation detection (time vector: time = [0 ms, 50 ms, 200 ms] and torque vector: torque = [0 Nm, 30 Nm, 0 Nm]). In the physiologically delayed condition, this same spline was commanded after an additional 100-ms delay (Fig. 1).
+
+We could not identify the precise transfer of ExoBoot torque to the user. As such, we estimated ExoBoot torque transfer to the user’s skeleton using a combination of laboratory sync tests to quantify the delay between perturbation onset and ExoBoot perturbation detection (Avg ± SD; 14 ± 6 ms), desired versus measured ExoBoot current (Avg ± SD; 27 ± 5 ms), as well as by comparing participant inverse dynamics across ExoBoot conditions (Avg ± SD; artificially fast: 68 ± 11 ms; physiologically delayed: 171 ± 15 ms). Using inverse dynamics, we assumed that the artificially fast and physiologically delayed trial’s initial peak total ankle moment occurred 50 ms after ExoBoot torque onset. From these estimates, artificially fast and physiologically delayed ExoBoot torque initiated between 41 – 68 ms and 141 – 171 ms after perturbation onset, respectively. The range of these estimates indicated that artificially fast and physiologically delayed ExoBoot torque onset occurred earlier and later, respectively, than measured initial reactive soleus muscle activity—enabling us to test our hypothesis. We conservatively interpreted the longest estimate of ExoBoot torque onset throughout the manuscript.
+
+### Standing balance threshold
+
+Participants performed standing balance trials on a custom platform with embedded force plates (Factory Automation Systems, USA) (54, 55). Each trial began with participants standing still on a platform, wearing bilateral ExoBoots and a safety harness, with their arms crossed about their torso and each ExoBoot on a separate force plate. In this position, we perturbed participants by commanding the platform to rapidly translate backwards (move their feet behind their body) (Fig. 1). We instructed participants to maintain standing balance throughout each trial, which was accomplished if they did not fall (caught by safety harness), take a step, or move their arms from their torso. If participants fell, took a balance regaining step, or moved their arms from their torso, they were considered unable to maintain standing balance for the respective trial. All backward support surface translations lasted approximately 500 ms, which we accomplished by scaling platform acceleration and velocity with displacement. After each perturbation, participants stood for at least 4 s before experiencing a subsequent perturbation.
+
+We performed backwards support surface translations to determine how each ExoBoot condition affected user standing balance threshold, which is the perturbation magnitude where participants could maintain standing balance in half of the trials. To quantify standing balance threshold for each participant and ExoBoot condition, we conducted 25 perturbations per ExoBoot condition using QUEST, an iterative parameter estimation algorithm (29). QUEST is a Bayesian adaptive psychophysics algorithm that sets each trial to the current best estimated standing balance threshold using a psychometric curve fit from the respective ExoBoot condition’s previous trials, including a prior that was set before the experiment (Fig. 2A).
+
+In the QUEST algorithm, some parameters describing the psychometric curve were fixed for the running fit: We used a cumulative normal function as the shape of the psychometric curve, assumed a lapse rate of 3%, fixed the slope at 1, and only allowed threshold to vary (Fig. 2A). During testing, perturbation displacement was rounded to the nearest integer (cm). After all participants completed the experiment, across-participant data were pooled (normalized using previously calculated thresholds) to calculate across-participant slope and lapse rate values more accurately, which we deemed to be similar for each participant. From these new fixed values (lapse rate: 13%; slope: 1.6), we fit psychometric curves and calculated final standing balance thresholds. We removed standing balance threshold and neuromechanical data from one participant because they preemptively crouched before the support surface translations.
+
+### Protocol
+
+Overall, each participant experienced 106 support surface translations. The first six trials were ‘practice’ and involved 12-cm backward support surface translations: two baseline trials, two artificially fast trials, and two physiologically delayed trials. Next, participants experienced 75 backward and 25 forward perturbations. The 75 backward perturbations consisted of 25 trials at each of the three ExoBoot conditions. The 25 forward perturbations were implemented to mitigate the participant’s adapting feedforward strategies to consistent backward perturbations (32, 56). We randomized the order of all 100 perturbation trials. To reduce the potential effects of fatigue, participants performed a seated rest for at least 5 min after every 25 trials.
+
+### Neuromechanical analyses
+
+To evaluate how artificially fast and physiologically delayed ExoBoot torque influenced user standing balance threshold versus baseline, we analyzed participant neuromechanics (CoM, ankle, and fascicle mechanics as well as muscle activity) during successful balance-maintained trials at two different participant-specific perturbation magnitudes: standing balance threshold for each ExoBoot condition and the highest perturbation magnitude in which there was a successful trial for all three ExoBoot conditions. If there was no perturbation magnitude where the participant successfully maintained standing balance across all three ExoBoot conditions, we analyzed the highest successful perturbation magnitude with two different ExoBoot conditions. Altogether, our results were derived from successful experimental trials spanning perturbation magnitudes between 81% and 100% of each participant’s standing balance threshold.
+
+### Center of mass and ankle mechanics
+
+We quantified sagittal plane CoM and ankle biomechanics using 2D ground reaction forces (1000 Hz) and a motion capture system that tracked reflective markers over each participant’s body (100 Hz). We placed motion capture markers superficial to the body after a custom bilateral Helen Hayes 33-marker set that included the following segments: head–arms–trunk, thigh, shank, and foot. Marker placement was consistent with (19, 57), plus four additional markers per foot-ankle (medial malleolus, medial and lateral calcaneus, and head of the fifth metatarsal). We filtered ground reaction forces and marker data using fourth-order low pass filters with cutoffs of 50 Hz and 10 Hz, respectively. We performed inverse dynamics with the filtered kinematics and force data using Opensim Gait 2392 model (58). We generated joint angle trajectories by minimizing the tracking error between virtual and experimental marker trajectories: Avg kinematic marker RMS error was 1.0 cm and Avg maximum marker error was 3.5 cm (59). Following inverse dynamics, we calculated anterior-posterior center of pressure along the foot as well as horizontal CoM acceleration, velocity, and position throughout each trial using horizontal ground reaction forces and the weighted sum of segment masses (60). Due to motion capture marker disappearance that caused model errors, we omitted inaccurate CoM velocity and position results from four participants (omitted 7 of 27 possible participant-ExoBoot conditions). We computed right ankle angle, in addition to total and biological right ankle moment throughout each trial. Total ankle moment was the net ankle moment provided by the exoskeleton torque and biological ankle moment. To calculate biological ankle moment (
+
+), we subtracted the commanded exoskeleton torque (
+
+) from the total ankle moment (
+
+) (Eq. 1).
+
+(1)
+
+### Soleus fascicle mechanics
+
+During each trial, we tracked participant right soleus muscle fascicle lengths and angles using a linear-array B-mode ultrasound probe that was superficial to the medial gastrocnemius (115 Hz; Telemed, Vilnius, Lituania). We filtered muscle fascicle length and pennation angle using a fourth-order low pass Butterworth filter (10 Hz). Next, we calculated soleus fascicle force (
+
+). To do this, we divided biological ankle moment (
+
+) by the Achilles tendon moment arm (
+
+) to compute plantar flexor muscle-tendon force. Next, we attributed 46% of the plantar flexor muscle-tendon force to the soleus based on its cross-sectional area relative to all plantar flexor muscles (
+
+) (61). Lastly, we divided soleus force acting along the muscle-tendon by the cosine of soleus muscle fascicle pennation angle (
+
+), thereby yielding soleus muscle fascicle force (
+
+) (Eq. 2).
+
+(2)
+
+### Electromyography
+
+During each trial, we recorded surface electromyography (EMG) signals from the participant’s right soleus and tibialis anterior muscles (1000 Hz) (Motion Lab Systems, Inc., Baton Rouge, LA, USA). We filtered EMG signals using a high-pass third-order zero-lag Butterworth filter (35 Hz). Next, we subtracted the mean value, rectified the signals, and then low-pass filtered the signals. Using the filtered signals, we quantified the duration between perturbation onset and reactive soleus activation, defined as when the EMG signal increased two SD above the maximum quiet standing value during 500 ms before perturbation onset for the respective trial. We removed soleus muscle activity data from one outlying participant because they exhibited initial reactive muscle activity that was >5 inter-quartile ranges beyond the 3 rd quartile of the cohort’s amplitude. Due to technical issues, we are missing tibialis anterior muscle activity data from one participant’s baseline ExoBoot trials.
+
+To find the neuromechanical variable that best relates to the user’s initial balance-correcting response, we reconstructed soleus muscle activity during the initial 250 ms after perturbation onset using a sensorimotor response model (17). We ran the model with multiple neuromechanical feedback channels that theoretically relate to sensory feedback: CoM horizontal acceleration and velocity; biological ankle moment and angle; as well as soleus fascicle force, length, and velocity. For each signal (s), we determined a feedback gain (k) and time delay (λ) to reconstruct soleus muscle activity (Act rec) during the baseline condition (Eq. 3): 
+
+(3)
+
+Consistent with our study design, we assumed that participant’s initial neuromechanical state was not different across ExoBoot conditions. Based on this assumption, we used the same set of gains and delays of each feedback channel to reconstruct the initial soleus activation during the artificially fast and physiologically delayed conditions. To determine the goodness of fit, we calculated the variance of soleus activation that each neuromechanical parameter accounted for.
+
+### Statistical analyses
+
+We performed repeated measures ANOVAs to determine whether ExoBoot condition related to standing balance threshold. We performed independent linear mixed models to quantify how ExoBoot condition related to each neuromechanical variable at/over distinct timepoints: random factor – participants; independent variables – ExoBoot condition and support surface displacement magnitude; dependent variables – center of pressure, CoM acceleration, CoM velocity, CoM excursion, total and biological ankle moment, ankle angle, soleus fascicle force, soleus fascicle velocity, soleus fascicle length, soleus and tibialis anterior initial reactive muscle activity, ExoBoot torque onset latency, as well as the variance accounted for between soleus initial reactive muscle activity and the aforementioned biomechanical parameters. For every linear mixed model that we performed, we initially ran the model checking for interactions between ExoBoot condition and support surface displacement. If there were no significant interactions, we re-ran the model with ExoBoot condition and support surface displacement as independent variables. If support surface displacement did not interact with the dependent variable, we dropped support surface displacement from the model and re-ran it. Otherwise, if there was a significant interaction or effect of support surface displacement, we interpreted the influence of ExoBoot condition on the dependent variable at the baseline standing balance threshold (23.3 cm). We interpreted the effect size of ExoBoot condition on the dependent variable (β). We set significance for all statistical tests as α=0.05 and performed analyses using Rstudio (Rstudio, Boston, MA, USA).
+
+## Supplementary Material
+
+movie S1
+
+ Download video file (4.2MB, mp4) 
+
+data file S1
+
+ NIHMS1887597-supplement-data_file_S1.xlsx (43.7KB, xlsx) 
+
+## Acknowledgments
+
+We thank members of the Emory Neuromechanics lab for their assistance with data collection and analysis.
+
+### Funding:
+
+McCamish Parkinson’s Disease Innovation Program (LHT, ONB)
+
+National Institutes of Health F32 AG063460 (ONB)
+
+National Institutes of Health R01 HD46922 (LHT)
+
+National Institutes of Health R01 AG058615 (GSS)
+
+National Institutes of Health R01 HD90642 (LHT, GSS)
+
+## Footnotes
+
+Supplementary Materials
+
+Data file S1
+
+Movie S1
+
+Competing interests: Authors declare that they have no competing interests.
+
+## Data and materials availability:
+
+Data are located in the main text, auxiliary supplementary material, and a public repository: doi.org/10.6084/m9.figshare.21231104.v1.
+
+## References
+
+- 1. Morasso PG, Sanguineti V, Ankle muscle stiffness alone cannot stabilize balance during quiet standing. J. Neurophys 88, 2157–2162 (2002). [DOI] [PubMed] [Google Scholar]
+- 2. Loram ID, Lakie M, Direct measurement of human ankle stiffness during quiet standing: the intrinsic mechanical stiffness is insufficient for stability. J. Physiol 545, 1041–1053 (2002). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 3. Winter DA, Human balance and posture control during standing and walking. Gait. Posture 3, 193–214 (1995). [Google Scholar]
+- 4. Chang YJ, Kulig K, The neuromechanical adaptations to Achilles tendinosis. J. Neurophysiol 593, 3373–3387 (2015). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 5. Kandel ER, Schwartz JH, Jessell TM, Principles of Neural Science (McGraw-hill New York, 2000), vol. 4. [Google Scholar]
+- 6. Horak FB, Postural orientation and equilibrium: what do we need to know about neural control of balance to prevent falls? Age. Ageing 35, ii7–ii11 (2006). [DOI] [PubMed] [Google Scholar]
+- 7. Milton J, Cabrera JL, Ohira T, Tajima S, Tonosaki Y, Eurick CW, Campbell SA, The time-delayed inverted pendulum: implications for human balance control. Chaos 19, 026110 (2009). [DOI] [PubMed] [Google Scholar]
+- 8. More HL, Donelan JM, Scaling of sensorimotor delays in terrestrial mammals. Proc. Royal Soc. B 285, 20180613 (2018). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 9. Wu AR, Human biomechanics perspective on robotics for gait assistance: challenges and potential solutions. Proc. Royal Soc. B 288, 20211197 (2021). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 10. Hamza MF, Ghazilla RAR, Muhammad BB, Yap HJ, Balance and stability issues in lower extremity exoskeletons: A systematic review. Biocybern. Biomed. Eng 40, 1666–1679 (2020). [Google Scholar]
+- 11. Farkhatdinov I, Ebert J, van Oort G, Vlutters M, van Asseldonk E, Burdet E, Assisting human balance in standing with a robotic exoskeleton. IEEE Robot. Autom. Lett 4, 414–421 (2019). [Google Scholar]
+- 12. Emmens AR, Van Asseldonk EH, Van Der Kooij H, Effects of a powered ankle-foot orthosis on perturbed standing balance. J. Neuroeng. Rehabil 15, 1–13 (2018). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 13. Zhang T, Tran M, Huang H, Design and experimental verification of hip exoskeleton with balance capacities for walking assistance. IEEE ASME Trans. Mechatron 23, 274–285 (2018). [Google Scholar]
+- 14. Monaco V, Tropea P, Aprigliano F, Martelli D, Parri A, Cortese M, Molino-Lova R, Vitiello N, Micera S, An ecologically-controlled exoskeleton can improve balance recovery after slippage. Sci. Rep 7, 1–10 (2017). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 15. Pfeifer R, Lungarella M, Iida F, The challenges ahead for bio-inspired ‘soft’ robotics. Commun. ACM 55, 76–87 (2012). [Google Scholar]
+- 16. Doxon AJ, Johnson DE, Tan HZ, Provancher WR, Human detection and discrimination of tactile repeatability, mechanical backlash, and temporal delay in a combined tactile-kinesthetic haptic display system. IEEE Trans. Haptics 6, 453–463 (2013). [DOI] [PubMed] [Google Scholar]
+- 17. Ting LH, van Antwerp KW, Scrivens JE, Lucas McKay J, Welch TDJ, Bingham JT, DeWeerth SP, Neuromechanical tuning of nonlinear postural control dynamics. Chaos 19, 026111 (2009). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 18. Lockhart DB, Ting LH, Optimal sensorimotor transformations for balance. Nat. Neurosci 10, 1329–1336 (2007). [DOI] [PubMed] [Google Scholar]
+- 19. Welch TD, Ting LH, A feedback model reproduces muscle activity during human postural responses to support-surface translations. J. Neurophysiol 99, 1032–1038 (2008). [DOI] [PubMed] [Google Scholar]
+- 20. Carpenter MG, Allum JH, Honegger F, Directional sensitivity of stretch reflexes and balance corrections for normal subjects in the roll and pitch planes. Exp. Brain Res 129, 93–113 (1999). [DOI] [PubMed] [Google Scholar]
+- 21. Vlutters M, van Asseldonk EH, van der Kooij H, Ankle muscle responses during perturbed walking with blocked ankle joints. J. Neurophysiol 121, 1711–1717 (2019). [DOI] [PubMed] [Google Scholar]
+- 22. Hasan Z, Optimized movement trajectories and joint stiffness in unperturbed, inertially loaded movements. Biol. Cybern 53, 373–382 (1986). [DOI] [PubMed] [Google Scholar]
+- 23. Frysinger RC, Bourbonnais D, Kalaska JF, Smith AM, Cerebellar cortical activity during antagonist cocontraction and reciprocal inhibition of forearm muscles. J. Neurophysiol 51, 32–49 (1984). [DOI] [PubMed] [Google Scholar]
+- 24. Latash ML, Muscle coactivation: definitions, mechanisms, and functions. J. Neurophysiol 120, 88–104 (2018). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 25. Nasr A, Laschowski B, McPhee J, in IDETC-CIE (ASME; 2021), vol. 85444, pp. V08AT08A043. [Google Scholar]
+- 26. Young AJ, Gannon H, Ferris DP, A biomechanical comparison of proportional electromyography control to biological torque control using a powered hip exoskeleton. Front. Bioeng. Biotechnol 5, 37 (2017). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 27. Studnicki A, Downey RJ, Ferris DP, Characterizing and removing artifacts using dual-layer EEG during table tennis. Sensors 22, 5867 (2022). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 28. Palmer JA, Payne AM, Ting LH, Borich MR, Cortical engagement metrics during reactive balance are associated with distinct aspects of balance behavior in older adults. Front. Aging Neurosci 410 (2021). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 29. Watson AB, Pelli DG, QUEST: A Bayesian adaptive psychometric method. Percept. Psychophys 33, 113–120 (1983). [DOI] [PubMed] [Google Scholar]
+- 30. Jeon M, Gu MO, Yim J, Comparison of walking, muscle strength, balance, and fear of falling between repeated fall group, one-time fall group, and nonfall group of the elderly receiving home care service. Asian Nurs. Res 11, 290–296 (2017). [DOI] [PubMed] [Google Scholar]
+- 31. Alonso AC, Ribeiro SM, Silva Luna NM, Peterson MD, Bocalini DS, Serra MM, Brech GC, D’Andrea Greve JM, Garcez-Leme LE, Association between handgrip strength, balance, and knee flexion/extension strength in older adults. PLoS One 13, e0198185 (2018). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 32. Welch TD, Ting LH, Mechanisms of motor adaptation in reactive balance control. PloS one 9, e96440 (2014). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 33. Schäfer SS, Kijewski S, The dependency of the acceleration response of primary muscle spindle endings on the mechanical properties of the muscle. Pflugers. Arch 350, 101–122 (1974). [DOI] [PubMed] [Google Scholar]
+- 34. Boyd IA, The response of fast and slow nuclear bag fibres and nuclear chain fibres in isolated cat muscle spindles to fusimotor stimulation, and the effect of intrafusal contraction on the sensory endings. Q. J. Exp. Physiol. Cogn. Med. Sci 61, 203–254 (1976). [DOI] [PubMed] [Google Scholar]
+- 35. Haftel VK, Bichler EK, Nichols TR, Pinter MJ, Cope TC, Movement reduces the dynamic response of muscle spindle afferents and motoneuron synaptic potentials in rat. J. Neurophysiol 91, 2164–2171 (2004). [DOI] [PubMed] [Google Scholar]
+- 36. Jami L, Petit J, Proske U, Zytnicki D, Responses of tendon organs to unfused contractions of single motor units. J. Neurophysiol 53, 32–42 (1985). [DOI] [PubMed] [Google Scholar]
+- 37. Houk J, Simon W, Responses of Golgi tendon organs to forces applied to muscle tendon. J. Neurophysiol 30, 1466–1481 (1967). [DOI] [PubMed] [Google Scholar]
+- 38. Matthews BH, Nerve endings in mammalian muscle. J. Physiol 78, 1–53 (1933). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 39. Osu R, Franklin DW, Kato H, Gomi H, Domen K, Yoshioka T, Kawato M, Short-and long-term changes in joint co-contraction associated with motor learning as revealed from surface EMG. J. Neurophysiol 88, 991–1004 (2002). [DOI] [PubMed] [Google Scholar]
+- 40. Amiridis IG, Hatzitaki V, Arabatzi F, Age-induced modifications of static postural control in humans. Neurosci. Lett 350, 137–140 (2003). [DOI] [PubMed] [Google Scholar]
+- 41. Jang J, Hsiao KT, Hsiao-Wecksler ET, Balance (perceived and actual) and preferred stance width during pregnancy. Clin. Biomech 23, 468–476 (2008). [DOI] [PubMed] [Google Scholar]
+- 42. Lee UH, Pan C-W, Rouse EJ, IROS (IEEE, 2019), pp. 8018–8025. [Google Scholar]
+- 43. Slade P, Kochenderfer MJ, Delp SL, Collins SH, Personalizing exoskeleton assistance while walking in the real world. Nature 610, 277–282 (2022). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 44. Witte KA, Fiers P, Sheets-Singer AL, Collins SH, Improving the energy economy of human running with powered and unpowered ankle exoskeleton assistance. Sci. Robot 5, eaay9108 (2020). [DOI] [PubMed] [Google Scholar]
+- 45. Zhang J, Fiers P, Witte KA, Jackson RW, Poggensee KL, Atkeson CG, Collins SH, Human-in-the-loop optimization of exoskeleton assistance during walking. Science 356, 1280–1284 (2017). [DOI] [PubMed] [Google Scholar]
+- 46. Ding Y, Kim M, Kuindersma S, Walsh CJ, Human-in-the-loop optimization of hip assistance with a soft exosuit during walking. Sci. Robot 3, eaar5438 (2018). [DOI] [PubMed] [Google Scholar]
+- 47. Bayón C, Keemink AQL, van Mierlo M, Rampelshammer W, van der Kooij H, van Asseldonk EHF, Cooperative ankle-exoskeleton control can reduce effort to recover balance after unexpected disturbances during walking. J. Neuroeng, Rehabil 19, 1–16 (2022). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 48. Payne AM, Hajcak G, Ting LH, Dissociation of muscle and cortical response scaling to balance perturbation acceleration. J. Neurophysiol 121, 867–880 (2019). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 49. Mansfield A, Maki BE, Are age-related impairments in change-in-support balance reactions dependent on the method of balance perturbation? J. Biomech 42, 1023–1031 (2009). [DOI] [PubMed] [Google Scholar]
+- 50. Verniba D, Gage WH, A comparison of balance-correcting responses induced with platform-translation and shoulder-pull perturbation methods. J. Biomech 112, 110017 (2020). [DOI] [PubMed] [Google Scholar]
+- 51. Afschrift M, De Groote F, Jonkers I, Similar sensorimotor transformations control balance during standing and walking. PLoS Comput. Biol 17, e1008369 (2021). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 52. Wang Y, Srinivasan M, Stepping in the direction of the fall: the next foot placement can be predicted from current upper body state in steady-state walking. Biol. Lett 10, 20140405 (2014). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 53. Joshi V, Srinivasan M, A controller for walking derived from how humans recover from perturbations. J. R. Soc. Interface 16, 20190027 (2019). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 54. Chvatal SA, Ting LH, Voluntary and reactive recruitment of locomotor muscle synergies during perturbed walking. J. Neurosci 32, 12237–12250 (2012). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 55. Chvatal SA, Ting LH, Common muscle synergies for balance and walking. Front. Comput. Neurosci 7, 48 (2013). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 56. Horak FB, Nashner LM, Central programming of postural movements: adaptation to altered support-surface configurations. J. Neurophysiol 55, 1369–1381 (1986). [DOI] [PubMed] [Google Scholar]
+- 57. Martino G, McKay JL, Factor SA, Ting LH, Neuromechanical assessment of activated vs. resting leg rigidity using the pendulum test is associated with a fall history in people with parkinson’s disease. Front. Hum. Neurosci 14, (2020). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 58. Delp SL, Anderson FC, Arnold AS, Loan P, Habib A, John CT, Guendelman E, Thelen DG, OpenSim: open-source software to create and analyze dynamic simulations of movement. IEEE Trans. Biomed. Eng 54, 1940–1950 (2007). [DOI] [PubMed] [Google Scholar]
+- 59. Hicks JL, Uchida TK, Seth A, Rajagopal A, Delp SL, Is my model good enough? best practices for verification and validation of musculoskeletal models and simulations of movement. J. Biomech. Eng 137, (2015). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 60. McKay JL, Lang KC, Bong SM, Hackney ME, Factor SA, Ting LH, Abnormal center of mass feedback responses during balance: A potential biomarker of falls in Parkinson’s disease. Plos One 16, e0252119 (2021). [DOI] [PMC free article] [PubMed] [Google Scholar]
+- 61. Biewener AA, Farley CT, Roberts TJ, Temaner M, Muscle mechanical advantage of human walking and running: implications for energy cost. J. Appl. Physiol 97, 2266–2274 (2004). [DOI] [PubMed] [Google Scholar]
+
+## Associated Data
+
+This section collects any data citations, data availability statements, or supplementary materials included in this article.
+
+### Supplementary Materials
+
+movie S1
+
+ Download video file (4.2MB, mp4) 
+
+ NIHMS1887597-supplement-data_file_S1.xlsx (43.7KB, xlsx) 
+
+### Data Availability Statement
+
+ National Library of Medicine 8600 Rockville Pike Bethesda, MD 20894

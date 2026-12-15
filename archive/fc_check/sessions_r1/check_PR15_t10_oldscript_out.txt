@@ -1,0 +1,21 @@
+>       assert r["passed"] is False
+>       assert r["passed"] is False
+>       assert r["passed"] is False
+>       assert r["passed"] is False
+>       assert r["passed"] is False
+>       assert r["passed"] is False
+______________ test_random_walk_noise_not_passed[independent-218] ______________
+    def test_random_walk_noise_not_passed(kind, seed):
+>       assert r["passed"] is False and r["status"] == "INVALID"
+________________ test_random_walk_noise_not_passed[common-760] _________________
+    def test_random_walk_noise_not_passed(kind, seed):
+>       assert r["passed"] is False and r["status"] == "INVALID"
+FAILED tests/test_t10_guard.py::test_late_change_after_plateau_window_invalid
+FAILED tests/test_t10_guard.py::test_late_change_just_over_tolerance_invalid
+FAILED tests/test_t10_guard.py::test_late_pulse_inside_tail_window_invalid - ...
+FAILED tests/test_t10_guard.py::test_dip_before_T0_invalid - assert True is F...
+FAILED tests/test_t10_guard.py::test_rise_before_T0_invalid - assert True is ...
+FAILED tests/test_t10_guard.py::test_single_sample_spike_invalid - assert Tru...
+FAILED tests/test_t10_guard.py::test_random_walk_noise_not_passed[independent-218]
+FAILED tests/test_t10_guard.py::test_random_walk_noise_not_passed[common-760]
+8 failed, 16 passed, 1 deselected in 0.93s

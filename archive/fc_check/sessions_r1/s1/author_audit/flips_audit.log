@@ -1,0 +1,10 @@
+buggy 40.0 {'passed': False, 'lb': np.float64(27.824534029861802)}
+buggy 62.0 {'passed': False, 'lb': np.float64(49.88478280133158)}
+buggy 120.0 {'passed': True, 'lb': np.float64(107.54187873174648)}
+offfix 40.0 {'passed': False, 'lb': np.float64(34.387232618839086)}
+offfix 62.0 {'passed': False, 'lb': np.float64(56.25051736659688)}
+offfix 120.0 {'passed': True, 'lb': np.float64(114.12234829844141)}
+fullfix 40.0 {'passed': False, 'lb': np.float64(34.93001637140555)}
+fullfix 62.0 {'passed': False, 'lb': np.float64(56.64513414908535)}
+fullfix 120.0 {'passed': True, 'lb': np.float64(114.92440997897812)}
+FLIPSDONE

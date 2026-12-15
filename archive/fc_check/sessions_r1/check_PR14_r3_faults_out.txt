@@ -1,0 +1,75 @@
+== A. inputs (PR #9 58cce8d, Rev C) vs PR #14 constants ==
+  ENC_LAT_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  TRIG_SKEW_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  REL_SKEW_S: PR9 3.809696802309475e-05  PR14 3.809696802309475e-05  equal=True
+  U_T_S: PR9 0.0001599868492362151  PR14 0.0001599868492362151  equal=True
+  GUARD_DEG: PR9 0.026270778655533122  PR14 0.026270778655533122  equal=True
+  FS_REQ: PR9 15000.0  PR14 15000.0  equal=True
+  k_hi 1.5862286754583168 T0 6.304261267443454; J 0.333137270208 G 10.2970609532 (PR14 PR9_REF J 0.33313727020800005, G 10.297060953199999)
+  PR9 U_t = period+trig+rel+lat+ang_time = 0.1599868492 ms (json 0.1599868492); q = 0.00274658 deg; guard 0.026271 = U_t*w200_max 0.026344
+  h_B 54.000 mm (r_fa+shell+rail_h), s_mid 175.0 mm, L 0.183142 m, e_src 100 mm, e_cap/1.5 = 46.3333 mm (PR14 uses 46.3 mm exactly)
+
+== B. drop model, governing cell (b) e-stop 21 N*m/s, STO 148 ms, hold 0 ==
+  t10 201.904848 ms (PR14 201.904848, PR9 verdict 201.9048), drop200 9.688777 deg (9.688777), w10 165.046 deg/s (165.046), drop100 1.2102 (1.210), w200 161.723
+== R2-A two-channel clean max decel (1 count/channel, 4 T_h x 3 k x 1000) ==
+  clean max decel 54932 -> tight limit 55000 (PR: 57678 -> 58000); clean longest run 1.20 ms (PR 1.13)
+  clean flagged: base 0.00%, +run 0.00%, +xchk 0.00%
+
+== R2-B fault rows, k_lo, true peak 10.01, T_h 30, 2000 trials; cumulative: missed | base(motion+decel) | +frozen 10 ms | +xchk 0.05 ==
+  joint stuck during            : miss 97.5% (96.7-98.1) | base 40.2% (38.1-42.4) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 97.5% (96.7-98.1) | base 42.6% (40.4-44.8) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  pivot stuck onset             : miss 100.0% (99.8-100.0) | base 100.0% (99.8-100.0) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 100.0% (99.8-100.0) | base 100.0% (99.8-100.0) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  pivot stuck during            : miss 95.4% (94.4-96.3) | base 95.2% (94.2-96.1) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 95.4% (94.4-96.3) | base 95.4% (94.4-96.3) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  joint partial stick 5ms@20/s  : miss 0.0% (0.0-0.2) | base 0.0% (0.0-0.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 97.0%
+    (at PR limit 58000)         : miss 0.0% (0.0-0.2) | base 0.0% (0.0-0.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 97.0%
+  pivot partial stick           : miss 0.0% (0.0-0.2) | base 0.0% (0.0-0.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 92.5%
+    (at PR limit 58000)         : miss 0.0% (0.0-0.2) | base 0.0% (0.0-0.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 92.0%
+  joint slip 0.05               : miss 46.8% (44.5-49.0) | base 0.2% (0.1-0.5) | run 0.2% (0.1-0.5) | xchk 0.2% (0.1-0.5) | flagged(all) 99.8%
+    (at PR limit 58000)         : miss 46.8% (44.5-49.0) | base 0.9% (0.6-1.5) | run 0.9% (0.6-1.5) | xchk 0.9% (0.5-1.4) | flagged(all) 98.1%
+  joint slip 0.2                : miss 98.4% (97.7-98.9) | base 0.0% (0.0-0.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 98.4% (97.7-98.9) | base 0.0% (0.0-0.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  pivot slip 0.05               : miss 46.1% (43.9-48.3) | base 0.1% (0.0-0.4) | run 0.1% (0.0-0.4) | xchk 0.1% (0.0-0.4) | flagged(all) 99.9%
+    (at PR limit 58000)         : miss 46.1% (43.9-48.3) | base 0.9% (0.6-1.5) | run 0.9% (0.6-1.5) | xchk 0.9% (0.6-1.5) | flagged(all) 98.3%
+  joint backlash 0.05           : miss 0.8% (0.4-1.2) | base 0.8% (0.4-1.2) | run 0.8% (0.4-1.2) | xchk 0.8% (0.4-1.2) | flagged(all) 0.0%
+    (at PR limit 58000)         : miss 0.8% (0.4-1.2) | base 0.8% (0.4-1.2) | run 0.8% (0.4-1.2) | xchk 0.8% (0.4-1.2) | flagged(all) 0.0%
+  joint backlash 0.2            : miss 75.9% (74.0-77.8) | base 75.9% (74.0-77.8) | run 75.9% (74.0-77.8) | xchk 2.3% (1.7-3.1) | flagged(all) 73.7%
+    (at PR limit 58000)         : miss 75.9% (74.0-77.8) | base 75.9% (74.0-77.8) | run 75.9% (74.0-77.8) | xchk 2.3% (1.7-3.1) | flagged(all) 73.7%
+  joint drift 0.2/s             : miss 96.8% (95.9-97.5) | base 96.8% (95.9-97.5) | run 96.8% (95.9-97.5) | xchk 58.2% (56.0-60.4) | flagged(all) 38.6%
+    (at PR limit 58000)         : miss 96.8% (95.9-97.5) | base 96.8% (95.9-97.5) | run 96.8% (95.9-97.5) | xchk 58.2% (56.0-60.4) | flagged(all) 38.6%
+  pivot drift 0.2/s             : miss 96.2% (95.2-96.9) | base 96.2% (95.2-96.9) | run 96.2% (95.2-96.9) | xchk 59.6% (57.4-61.7) | flagged(all) 36.6%
+    (at PR limit 58000)         : miss 96.2% (95.2-96.9) | base 96.2% (95.2-96.9) | run 96.2% (95.2-96.9) | xchk 59.6% (57.4-61.7) | flagged(all) 36.6%
+  common DAQ freeze             : miss 98.0% (97.3-98.6) | base 25.8% (23.9-27.8) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 98.0% (97.3-98.6) | base 28.2% (26.3-30.3) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  common freeze incl ref        : miss 97.5% (96.7-98.1) | base 26.0% (24.1-28.0) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 97.5% (96.7-98.1) | base 28.3% (26.3-30.3) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  common gain -0.5%             : miss 50.9% (48.7-53.2) | base 50.9% (48.7-53.2) | run 50.9% (48.7-53.2) | xchk 49.9% (47.7-52.1) | flagged(all) 1.1%
+    (at PR limit 58000)         : miss 50.9% (48.7-53.2) | base 50.9% (48.7-53.2) | run 50.9% (48.7-53.2) | xchk 49.9% (47.7-52.1) | flagged(all) 1.1%
+  pivot stuck onset, no noise   : miss 100.0% (99.8-100.0) | base 100.0% (99.8-100.0) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 100.0% (99.8-100.0) | base 100.0% (99.8-100.0) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  joint stuck during, no noise  : miss 97.9% (97.1-98.4) | base 44.5% (42.4-46.8) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+    (at PR limit 58000)         : miss 97.9% (97.1-98.4) | base 46.0% (43.7-48.2) | run 0.0% (0.0-0.2) | xchk 0.0% (0.0-0.2) | flagged(all) 100.0%
+  pivot stuck onset at k_hi on true 9.95: false DROP 100.0%; frozen-count flags 100.0%
+
+== R2-C frozen-count check vs noise (one channel, k 1, 1000 clean (peak 10.00) / 1000 stuck U[0,t_c] (10.01)) ==
+  sigma  0.0 counts: clean longest 177.60 ms, stuck shortest 177.5 ms, clean flagged at 10 ms 100.0%, separated False
+  sigma 0.25 counts: clean longest 16.40 ms, stuck shortest 177.1 ms, clean flagged at 10 ms 1.3%, separated True
+  sigma  0.5 counts: clean longest 2.07 ms, stuck shortest 176.4 ms, clean flagged at 10 ms 0.0%, separated True
+  sigma  1.0 counts: clean longest 0.87 ms, stuck shortest 176.4 ms, clean flagged at 10 ms 0.0%, separated True
+
+== R2-D one-channel stuck sensitivity, n 4000, CP 95%: missed | after 50k | after tight | after tight+frozen ==
+  one-channel clean max (1 count) 41199 -> tight 41500 (PR 38452 -> 38500)
+  base              : missed 98.0% (97.5-98.4) | 50k 25.0% (23.7-26.4) | tight 18.9% (17.7-20.2) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 81%
+  base 1 count      : missed 97.8% (97.2-98.2) | 50k 23.1% (21.8-24.4) | tight 16.4% (15.2-17.5) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 83%
+  base 0.5 count    : missed 97.9% (97.4-98.3) | 50k 25.4% (24.1-26.8) | tight 19.0% (17.8-20.3) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 85%
+  delta 0.1         : missed 96.0% (95.3-96.6) | 50k 23.8% (22.5-25.1) | tight 17.7% (16.5-18.9) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 90%
+  delta 1.0         : missed 89.9% (89.0-90.8) | 50k 20.3% (19.0-21.6) | tight 15.8% (14.7-16.9) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 100%
+  delta 3.0         : missed 82.6% (81.4-83.8) | 50k 20.3% (19.1-21.6) | tight 15.6% (14.5-16.8) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 100%
+  T_h 15            : missed 96.0% (95.3-96.6) | 50k 35.4% (33.9-36.9) | tight 27.8% (26.4-29.2) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 49%
+  T_h 20            : missed 97.5% (97.0-98.0) | 50k 29.4% (28.0-30.9) | tight 23.3% (22.0-24.6) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 66%
+  T_h 50            : missed 98.5% (98.1-98.9) | 50k 24.0% (22.7-25.4) | tight 18.5% (17.3-19.7) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 93%
+  window U[0,t10]   : missed 98.8% (98.4-99.1) | 50k 26.4% (25.0-27.8) | tight 20.2% (18.9-21.5) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 84%
+  window U[0,T_END] : missed 55.0% (53.4-56.6) | 50k 14.4% (13.3-15.5) | tight 11.4% (10.4-12.4) | tight+frozen 0.0% (0.0-0.1) | <5deg share of 50k misses 83%
+  CP check: 105/400 -> (np.float64(0.22002747363309427), np.float64(0.30852654963696446)); 0/4000 upper 0.092%
+[elapsed 89 s, exit 0]

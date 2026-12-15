@@ -1,0 +1,114 @@
+k 1.586229 T0 6.304261 cap 7.898894  J 0.333137 (human 0.323092, device 0.010045)  G 10.2971 (human 9.8754)  kT0 10.0000  nominal hold 0.2971 N*m
+
+== 1. window (hold 0) over all cells ==
+distinct cell types: 39  (b): 21  (iv): 18
+physically distinct (path, rate, STO): 33 -> duplicated between (b) and (iv): 6
+(b) earliest hold-0 crossing 201.9048 ms at ('b', 'estop', 21.0, 0.148);  (iv) earliest 203.7165 ms at ('iv', 'comm', 19.95, 0.142)
+  ('b', 'comm', 21.0, 0.142): 201.9614 ms
+  ('b', 'emg', 52.5, None): 205.8732 ms
+  ('iv', 'comm', 19.95, 0.142): 203.7165 ms
+  ('b', 'estop', 21.0, 0.148): 201.9048 ms
+governing: margin 1.9048 ms; drop@200 9.6888 deg; speed at 10 deg 165.05 deg/s
+all 117 cells: min crossing 201.9048  slowest speed at 10 deg 160.37  fastest 175.11 deg/s
+max drop at 200 ms over 117 cells: 9.6888 deg
+table spot checks (hold 0/0.149/0.297): [203.72, 206.89, 210.17] [210.5, 213.82, 217.24]
+G +1%: -2.154 ms; J +1%: +0.602 ms; ramp +1%: -0.390 ms; STO -1 ms: -0.287 ms
++-5% of G = 0.515 N*m (1.73 x hold); of human G = 0.494 N*m (1.66 x hold)
+S7 hold-0 nominal corners: estop 204.39, comm 206.28, emg 208.09; +5% corners 201.90 / 201.96
+
+== 2. flip values at the governing cell (crossing -> 200.000 ms) ==
+human-side mass x1.01290 (+1.290 %)
+clamp T0 x0.99025 (-0.975 %)
+k x0.98783 (-1.217 %)
+J x0.96877 (-3.123 %)
+downward offset 0.0909 N*m
+lag flip = margin 1.9048 ms
+local slopes: G -2.1751 ms/%, J 0.6037 ms/%, k 1.5714 ms/%, offset -21.134 ms/(N*m)
+implied calibration at 0.125 ms each: G +-0.0575 % (= 0.00592 N*m), J +-0.207 %, k +-0.0795 %, net torque +-0.00591 N*m
+
+== 3. timing budget ==
+margin 1.9048 millisecond; budget 0.1905 millisecond; sampling >= 13.12 kilohertz -> 15 kHz (period 0.0667 millisecond); trigger 0.0190 millisecond, release 0.0381 millisecond, enc 0.0190 millisecond
+angle res req 0.00305 degree (slowest 160.37 degree / second); 17-bit LSB 0.00275 degree -> 0.0171 millisecond; 16-bit LSB 0.00549 deg
+U_t 0.1600 millisecond vs budget 0.1905 millisecond; headroom 0.0305 millisecond;  RSS alternative 0.0832 ms
+angle uncertainty 0.0263 degree (gov speed 165.05 degree / second); 10 - au = 9.9737; 200 + U_t = 200.1600
+window width 1.8117 ms; 1/10 = 0.1812
+counts per sample at gov speed: 4.01 dimensionless
+dummy n per cell (1.96*0.15/0.1)^2 = 8.643; matrix 117 cells x 10 = 1170 drops = 19.50 h at 1 min
+
+== 4. rig: absorber, stops, guard (pint) ==
+free fall (device lost): 10deg 106.3 ms, 15deg 130.3 ms, 229.2 deg/s; KE 2.665 joule; +gravity 1.687 joule +device 0.000 joule = 4.352 joule; ideal 24.93 meter * newton; x1.5 37.40 meter * newton; at 0.2 m 187.0 newton; static end load 9.33 N*m
+device driving down at cap: 10deg 71.4 ms, 15deg 87.5 ms, 342.3 deg/s; KE 5.945 joule; +gravity 1.687 joule +device 2.187 joule = 9.819 joule; ideal 56.26 meter * newton; x1.5 84.39 meter * newton; at 0.2 m 421.9 newton; static end load 21.86 N*m
+upper stop (+15 deg), up at cap, hold 0.297: t 261.4 ms, 116.9 deg/s, KE 0.693 J; KE+net work over 10 deg stroke 1.245 J -> ideal 7.13 N*m; KE/stroke 3.97 N*m
+upper stop (+15 deg), up at cap, hold 0.000: t 278.1 ms, 110.1 deg/s, KE 0.615 J; KE+net work over 10 deg stroke 1.115 J -> ideal 6.39 N*m; KE/stroke 3.52 N*m
+torque trip 1.1*kT0 = 11.000 N*m; device cap at arm k*cap = 12.529 N*m
+tip radius 0.400 m; guard 0.425 m; arc 65..115 deg at tip 349.1 mm; 65..125 (upper stop + 10 deg stroke) 418.9 mm; 55..115 (lower stop + stroke) 418.9 mm
+earliest 15 deg crossing over cells 228.16 ms; gov cell 15deg - 10deg = 26.58 ms; speed at 15 deg gov 211.0 deg/s
+
+== 5. zero-failure sample size and drop rules ==
+smallest n with 0.95^n<=0.05: 59; 0.95^59 0.04849; 0.95^58 0.05105
+c=1: smallest n 93; size 0.04998
+c=2: smallest n 124; size 0.04953
+CP upper (one-sided 95%) 1/59 = 0.07790
+CP upper (one-sided 95%) 2/59 = 0.10289
+post-hoc extension false pass 59->93: 0.0748; 59->93->124: 0.0926; retest x2 0.0946 x3 0.1385
+registered 59/149/273: size 0.0499997; at 0.20 1.92e-06
+
+P(pass) sweep, independent:
+  p 0.0010: c0/59 9.427e-01  c1/93 9.960e-01  c2/124 9.997e-01
+  p 0.0038: c0/59 7.988e-01  c1/93 9.508e-01  c2/124 9.879e-01
+  p 0.0100: c0/59 5.527e-01  c1/93 7.616e-01  c2/124 8.716e-01
+  p 0.0117: c0/59 4.994e-01  c1/93 7.032e-01  c2/124 8.219e-01
+  p 0.0200: c0/59 3.036e-01  c1/93 4.427e-01  c2/124 5.477e-01
+  p 0.0500: c0/59 4.849e-02  c1/93 4.998e-02  c2/124 4.953e-02
+  p 0.1000: c0/59 1.997e-03  c1/93 6.294e-04  c2/124 2.308e-04
+  p 0.2000: c0/59 1.916e-06  c1/93 2.355e-08  c2/124 4.893e-10
+  p 0.3300: c0/59 5.475e-11  c1/93 3.128e-15  c2/124 5.185e-19
+  p 0.4347: c0/59 2.424e-15  c1/93 6.643e-22  c2/124 8.829e-28
+  p 0.4795: c0/59 1.857e-17  c1/93 3.673e-25  c2/124 4.517e-32
+p for 80% pass 0.00377; for 50% 0.01168
+
+== 6. clustering: design effect, beta-binomial, worst-case two-point ==
+  ICC 0: subjects m=10 6  m=2 30 m=5 12 m=20 3
+  ICC 0.05: subjects m=10 9  m=2 31 m=5 15 m=20 6
+  ICC 0.1: subjects m=10 12  m=2 33 m=5 17 m=20 9
+  ICC 0.2: subjects m=10 17  m=2 36 m=5 22 m=20 15
+  ICC 0.3: subjects m=10 22  m=2 39 m=5 26 m=20 20
+  ICC 0.5: subjects m=10 33  m=2 45 m=5 36 m=20 31
+  ICC 0.8: subjects m=10 49  m=2 54 m=5 50 m=20 48
+  ICC 1: subjects m=10 59  m=2 59 m=5 59 m=20 59
+ICC at which 330 trials (33x10) has n_eff < 59: 0.5104
+ ICC  DE   subj(DE) subj(bb) subj(worst) FP(plan size,worst) FP(bb)
+    0 1.00    6      6        6   0.0461  0.0461   (scan check 0.598737 vs 0.598737)
+ 0.05 1.45    9      8        8   0.0276  0.0230   (scan check 0.671018 vs 0.671018)
+  0.1 1.90   12      9       10   0.0219  0.0139   (scan check 0.727161 vs 0.727161)
+  0.2 2.80   17     11       14   0.0251  0.0095   (scan check 0.805060 vs 0.805060)
+  0.3 3.70   22     14       19   0.0305  0.0080   (scan check 0.853271 vs 0.853271)
+  0.5 5.50   33     21       30   0.0369  0.0075   (scan check 0.904818 vs 0.904818)
+  0.8 8.20   49     37       48   0.0441  0.0174   (scan check 0.938272 vs 0.938272)
+    1 10.00   59     59       59   0.0485  0.0485   (scan check 0.950000 vs 0.950000)
+first m where DE sizing fails (worst case, ICC grid 0.01): 47
+undersized: 6 subjects x10, true ICC 0.5: FP bb 0.4104, worst 0.5487; at p=0.20: best case 0.0878
+drop within one subject's 10 trials at p .20/.33: ICC0 0.893/0.982; ICC0.5 bb 0.462/0.657; two subjects ICC .5 bb 0.7109/0.8823
+  catch ICC 0.25: drop ICC 0.077
+  catch ICC 0.5: drop ICC 0.204
+  catch ICC 0.75: drop ICC 0.411
+  catch ICC 0.9: drop ICC 0.618
+
+== 7. feasibility: max P(pass) over every option in the plan, true p 0.20-0.33 ==
+  2.423e-05 c0 m20 ICC0.05 S6 best p0.2  (1/x = 41,267)
+  1.309e-05 c0 m20 ICC0.1 S9 best p0.2  (1/x = 76,373)
+  5.435e-06 c0 m20 ICC0.3 S20 best p0.2  (1/x = 183,976)
+  5.228e-06 c0 m20 ICC0.2 S15 best p0.2  (1/x = 191,274)
+  3.477e-06 c0 m20 ICC0.5 S31 best p0.2  (1/x = 287,627)
+  sweep (1-p)^59: p=0.05: 4.85e-02, p=0.1: 2.00e-03, p=0.15: 6.85e-05, p=0.2: 1.92e-06, p=0.25: 4.25e-08, p=0.33: 5.48e-11, p=0.4: 8.15e-14, p=0.48: 1.75e-17
+
+== 8. catch-time model probabilities (S7 inputs) ==
+PRU09 extrapolation: nominal hold 201.08 ms, zero hold 204.50 ms
+  nominal-hold mean: P(> b edge 201.9048) 0.4795; P(> iv edge 203.7165) 0.4347
+  zero-hold mean: P(> b edge 201.9048) 0.5644; P(> iv edge 203.7165) 0.5195
+  FC range at nominal-hold crossings: [np.float64(0.3258), np.float64(0.1986)]
+  rev1: P(drop) 0.2889, P(0/59) 1.83e-09
+  rev3: P(drop) 0.0735, P(0/59) 1.11e-02
+  exc1.25: P(drop) 0.1386, P(0/59) 1.50e-04
+  exc2.5: P(drop) 0.1163, P(0/59) 6.79e-04
+mean for 5% at b edge: 175.59; for p=0.38%: 159.20; crossing needed at FC mean for 5%: 227.40, for 0.38%: 243.79

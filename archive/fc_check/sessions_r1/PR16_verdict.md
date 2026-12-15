@@ -1,0 +1,71 @@
+# FC verdict, ROUND 1/3: PR #16 "SD stress runs for the row-12 gate: 12/4/10 and subject SD 8-16 ms (synthetic)", 2026-11-26 18:30 KST
+
+**Under check:** https://github.com/bermuda-xrs/Sandevistan/pull/16, branch `sim/sd-stress`, author `bermuda-xrs` (session 9, Claude Code). Draft, OPEN, MERGEABLE. Head **358acf5** (358acf5ef9ae…), commits c818622 → a9b502d (merge of main 0700330) → c102ee1 → 358acf5. 6 files, +7373, no `src/` change. Raw data: `/workspace/claude_sessions/9_sd-stress/raw-data` (40 chunks). ALL SYNTHETIC. Read-only: scratch `src_PR16/` (clone, worktrees `wt/head`, 6 merge trees, `mut/`, `rerun/`). No comments, pushes or edits.
+
+## Method
+- **Independent first.** `check_PR16.py` is my own code (pint, numpy, scipy) and imports nothing from `sd_stress.py` or `row12_power_sim.py`. It loads the 40 chunks and checks integrity, then recomputes leads, detector error, a gate written from the stated method, Clopper-Pearson intervals, realised spread, a probit-in-√n ML fit (Nelder-Mead), a subject bootstrap with my own seed, and the noncentral-t count. It covers all 60 cells and the 12 no-detector cells.
+- **Provenance.** `check_PR16_resim.py` probes the seed tree and regenerates the offsets of all 16,000 subjects × 6 configs from my own SeedSequence code. It also re-simulates 48 subjects in full (one per chunk plus 8 fixed) with my own signal generators and the package detectors at 358acf5.
+- **Only then the author's code.** `check_PR16_author.sh` reruns the author's `score` and `report` at head in scratch and diffs them against the committed files.
+- **Cross-checks.** `check_PR16_cmp.py` compares my numbers with scored.json, tables.md, docs/sd_stress.md, REPORT.md, DONE.txt, the PR body and code constants. It also tests every prose claim, replicates the author's bootstrap exactly (their seed), runs LeadStats.summarize on borderline studies, and runs the sensitivity sweep.
+- **Mutation and merge.** `check_PR16_mut.py` runs 28 mutants against `tests/test_sd_stress.py`. `check_PR16_merge.sh` merges with main, #14 (38b65ed) and #15 (2d78cbd) in all 6 orders, then runs ruff and the full suite.
+- Env: Python 3.12.16, numpy 2.5.5, scipy 1.18.1, pint 0.26.2, ruff (fc venv).
+
+## Verdict table
+| # | Section | Claim | Status | Severity | Evidence | Correct value |
+|---|---|---|---|---|---|---|
+| 1 | scope | `src/` and `row12_power_sim.py` unchanged; sd_stress.py c818622→head changed in `report` only | VERIFIED | — | `git diff 0700330 358acf5 -- src scripts/row12_power_sim.py` is empty. c818622→358acf5 adds only `_summary()` plus one call (+51 lines) | — |
+| 2 | pre-registration | 1000 studies/cell, ids 1000-1999, configs and grid fixed in c818622, pushed before any result | VERIFIED | — | GitHub activity API: branch created at c818622 2026-11-23 02:17 KST. Run start 2026-11-26 01:04 KST. Constants are identical at head | — |
+| 3 | pre-registration | "fixed before any result" | MISLEADING | minor | `scratch/smoke.md`/`smoke.json` hold a scored 8-study run (ids 900000-900007) simulated at afafe8b, the commit before c818622, with full power/false-pass tables. Disjoint ids, so no reuse, but nothing in the PR or REPORT mentions it | "plan fixed after an 8-study smoke run on ids 900000-900007" |
+| 4 | raw data | 40 chunks, sha256 manifest, all from c818622, numpy 2.5.5, 79 MB | VERIFIED | — | sha256 40/40 match (`sha256sum -c` and Python). ids exactly 1000..1999, 25 per chunk. 16000/16000 distinct subject records and offsets. Lag-1 corr of consecutive study means −0.018. One head c81862254a32, numpy 2.5.5. 82.06 MB = 78.3 MiB | — |
+| 5 | seeding | Spawn-key tree, no reuse of row-12 ids | VERIFIED | — | The zero-pad bug reproduces for entropy lists ([5,7]==[5,7,0]) but **not** for spawn keys: (s,i)≠(s,i,0), (s,i,1)≠(s,i,1,0), (s,i,1,1)≠(…,0). 3008/3008 distinct keys and generated states over 2 studies. ids 1000-1999 ∩ 0-249 = ∅ | — |
+| 6 | raw provenance / open item 1 | Raw data = the stated generator; "no bit-for-bit re-simulation on the merged head" | VERIFIED (FC did it on a sample) | — | My SeedSequence code gives the offsets of all 16000×6 subjects: max diff 1.4e-14 ms. Full re-sim of 48 subjects (7200 EMG + 17280 IMU onsets) with the 358acf5 detectors: NaN pattern identical, EMG Δ 0, IMU Δ ≤ 4.9e-15 s. The detect.py change on main is two ValueError guards; sources.py adds constants and validation | — |
+| 7 | scoring | scored.json / tables.md reproduce | VERIFIED | — | Author rerun at head: scored.json identical except `score_head` (committed c818622, as REPORT says). tables.md 0 diff lines | — |
+| 8 | results | Power at 16, with bias (6×5 table) | VERIFIED | — | Own gate: all 60×2 k/m identical to scored.json. 12/4/10 = 569/418/223/127/10 of 1000 | — |
+| 9 | results | Bias removed and no-detector power; 12/4/10 no detector 0.610 (0.579–0.640) | VERIFIED | — | Identical. CP(610,1000) = 0.579–0.640 | — |
+| 10 | results | Subjects for 0.8 (both tables) with 95% CI | VERIFIED | — | n80 max \|Δ\| 5e-6. nct identical. With the author's seed 20261123 the CI is replicated exactly (27.40/32.08, 279.02/475.25, 14.43/16.19). With my own seed the CI ends are within 2.0% | — |
+| 11 | results | False-pass tables | VERIFIED | — | Identical in all 60 cells | — |
+| 12 | results | Realised spread table; REPORT 12.40 (12.27–12.54), design 12.36; 8.93 (8.84–9.03), 8.91 | VERIFIED | — | Exact to 1e-15. Design SD = √(s²+se²/3+t²/30) | — |
+| 13 | results | Detector-error table; 87 missed, 13 < −100 ms, 1 > +100 ms in every cell; bias range per rise | VERIFIED | — | All 60 cells 87/13/1. Range string matches exactly | — |
+| 14 | results | "other configs differ by at most 0.01 ms" | WRONG | minor | Max deviation from 8/6/10: bias 0.006, SD 0.004, **median 0.013 ms** | median up to 0.013 ms (negligible) |
+| 15 | reading 1 | 8/6/10 reproduces the row-12 doc; Fisher p 0.11–1.00, smallest at false pass 20 ms; 16.4 vs 14.7 (12.4–16.8) and 17 | VERIFIED | info | p = 0.32/0.60/0.27/0.26/0.47 (power), 0.17/0.11/1/1/1 (FP). ROW12_DOC constants = row-12 doc table. Note: power here is lower at all 5 rises (−0.004 to −0.039); the cells are correlated, so this is no test | — |
+| 16 | reading 2 | 12/4/10: 16 subjects do not reach 0.8 at any rise; no-detector 0.610 | VERIFIED | — | Largest CP upper is 0.640 (no detector) and 0.600 (10 ms) | — |
+| 17 | reading 2 | 80 ms not reachable, 1.87 ms below gate (REPORT: 1.85–1.92) | VERIFIED | — | −1.872 at 12/4/10; −1.849 … −1.917 over configs | — |
+| 18 | reading 2 | Bias removed 26.6 (25.3–29.6), close to session-4 28 and nct 28 | VERIFIED | — | nct 28 here. Session-4 REPORT row "12/4/10 \| 12.37 \| 0.582 \| 28". My nct gives 28 at SD 12.37 and at 12.356 | — |
+| 19 | reading 3 | Sweep 0.832…0.406; 15.1…46.5; with bias 16.4…50.3; count grows with variance of a subject mean | VERIFIED | — | n80/SD_mean² 0.189→0.170, against n80/subjectSD² 0.235→0.182 | — |
+| 20 | reading 4 | Bias removed: same at every rise to within 0.01 in power and 0.5 subjects | VERIFIED | — | Max spread 0.009 in power, 0.46 subjects | — |
+| 21 | reading 4 | "… and within 0.01 of the no-detector values" | WRONG | minor | 12/4/10, 40 ms: 0.597 against 0.610 = **0.013** | within 0.013 |
+| 22 | reading 5, PR body | False pass at or below nominal: with bias 0.000–0.036; bias removed 0.038–0.048; "intervals include 0.05 at the larger SDs" | Numbers VERIFIED; framing MISLEADING | minor | With bias, CP upper ≤ 0.0495 in 30/30 cells, so ≤ 0.05 is shown. Bias removed, CP upper > 0.05 in **30/30** cells (0.0518–0.0631), at every SD including 8/6/10 and 12/4/10. No detector: 39–45/1000 | bias removed: consistent with 0.05 at every SD; not shown ≤ 0.05 |
+| 23 | reading 6 | nct counts are 1%–10% above the fit; largest 368 vs 335 | WRONG (low end) | minor | Range **+0.6% to +9.8%**. 8/6/10 no detector: nct 15 vs fit 14.9 (+0.6%). 368 vs 335.1 is correct | 0.6%–9.8% |
+| 24 | reading 6 | Measured power at ceil(n) 0.75–0.85; none extrapolated (max 335.1); 31 studies at 512; 47 at the 16/6/10 40 ms n | VERIFIED | — | 0.750–0.846 over 54 cells. ceil n check identical. 16000//336 = 47 | — |
+| 25 | checks | 0 mismatches vs LeadStats.summarize in 120,000 studies; 0 subjects without trials; max miss 0.00018; 0 non-rising bootstraps; χ² p<0.01 in 0/54 | VERIFIED | — | Author scorer rerun: 0. My independent gate gives the same k in every cell. LeadStats.summarize vs my gate on 122 borderline studies (\|LB−gate\|<0.3 ms): 0 mismatches. 87/480000 = 0.00018. My bootstrap: 0 non-rising. χ² min p 0.026 | — |
+| 26 | PR body | "Rise time matters only through detector bias (−0.26 to −7.95 ms)" | VERIFIED | nit | The design-config numbers. All-cell range is −0.25 to −7.95 | — |
+| 27 | methods | CP for proportions; t on subject means (mean of session means); subject-level bootstrap | VERIFIED | — | scipy exact CI = author's in every quoted case. Clustering is handled by the subject-mean t-gate, so no design effect is needed. The bootstrap resamples the cluster unit (subject) | — |
+| 28 | methods | n80 from probit-in-√n over 8–512 | VERIFIED | info | Fit choice moves small counts little (12/4/10 10 ms: 28.1–28.8) and big counts by up to 10% (16/6/10 40 ms: 310 (n≤64) / 322 (logit) / 331.7 / 345). Every value stays inside the bootstrap CI, but that CI covers Monte Carlo noise only, not model choice. Already caveated ("rest on the fit's tail") | — |
+| 29 | sensitivity | Key conclusions vs true margin (protected 6 ms) | VERIFIED at 6 ms | info | Power@16, 12/4/10, 10 ms / no detector: 5.0 ms 0.424/0.451; 6.0 0.569/0.610; 7.0 0.686/0.725; **8.0 0.796/0.811**; 9.0 0.871/0.891. "Do not reach 0.8" flips at a margin of about 8 ms. The 8/6/10 10 ms value of 0.807 (CP 0.781–0.831) falls below 0.8 at a 5.5 ms margin (0.738); PR #16 does not claim the design reaches 0.8. 80 ms becomes reachable only above about a 7.9 ms margin | — |
+| 30 | inputs | Session 4 recommends 12/4/10 nominal and 8–16 ms subject SD | VERIFIED as quoted; MISLEADING by omission | minor | Matches the S4 REPORT row. Not carried over from FC S4 verdict #19/#20: 12 ms is the upper half of the evidence (pure subject ≈ 11.3 ms), and session SD 4 is the one anti-conservative change. Impact is small here (12/4/10 0.569 vs 12/6/10 0.555 at 10 ms) | cite S4 FC caveats next to the inputs |
+| 31 | tests | Tests cover scaled components, summarize equality, fit; 214 passed 7 xfailed; CI green | VERIFIED as stated; coverage gap | minor | Head: 11/11 new tests, full 214 passed, 7 xfailed, ruff clean. Check-runs: 4× success at 358acf5 (2026-11-26 17:20–17:22 KST). Mutants: **11/28 killed**; 4 survivors are equivalent here (`>`→`>=`, `c>=2` dropped, trial SD not rescaled since every config has trial 10, CHUNK 24). 13 real survivors, including **every config uses design offsets** (all 6 SD configs become identical), bias-removal sign, detector-error sign, effect −1 ms, subject mean over all trials, baseline_rest_ok ignored, `load()` duplicate/missing assert removed, bootstrap percentile/size, realised session-variance formula, Fisher alternative, ROW12_DOC constant, N_GRID | — |
+| 32 | merge | Mergeable with main; no conflict with open #14/#15 | VERIFIED | — | merge-tree with 0700330 clean. No files shared with #14 or #15. All 6 orders clean, one identical tree. Triple merge: ruff clean, **257 passed, 7 xfailed** | — |
+| 33 | REPORT only | DIAG.md "accepted by Charlie" | UNVERIFIABLE | minor | Agent-relayed decision with no record in the repo or PR. Not a number | — |
+| 34 | REPORT/docs | Wall 936m51s (~16 h), Python 3.12.16, numpy 2.5.5, scipy 1.18.1 | VERIFIED | — | run.log; the chunk `numpy` fields; the box env | — |
+
+## Overall: **PASS WITH UNVERIFIED ITEMS**
+No critical or major findings. Every number in the PR, docs, tables.md and REPORT was reproduced from the raw chunks by independent code. The raw data were verified bit-for-bit against my own regeneration (all offsets; full signals for 48 subjects at the merged head). The one UNVERIFIABLE item (#33) is in REPORT.md only and is not a number. Counts: VERIFIED 26 (incl. 1 nit, 3 info); WRONG 3 (all minor); MISLEADING 3 (all minor: #3, #22, #30); UNVERIFIABLE 1 (minor); coverage gap 1 (minor, #31).
+
+## Top 3 problems
+1. **The tests miss study-invalidating bugs (#31).** 13 non-equivalent mutants survive. The worst is "every config uses the design offsets": all six SD configs collapse to 8/6/10 and every test still passes. Also uncaught: the sign of the bias removal, the sign of the detector error, a 1 ms effect offset, and removal of the `load()` duplicate/missing-chunk assert.
+2. **The false-pass framing (#22).** With bias removed, the CP upper bound exceeds 0.05 in **all 30 cells** (0.0518–0.0631), not "at the larger SDs". The data are consistent with nominal 0.05 but do not show ≤ 0.05. With bias, the upper bound is ≤ 0.0495 in all 30 cells, so that half of the claim holds.
+3. **Small wrong numbers (#21, #23, #14), plus an undisclosed smoke run (#3).**
+   - The gap to the no-detector power is **0.013**, not ≤ 0.01 (12/4/10 40 ms: 0.597 vs 0.610).
+   - nct over fit is **+0.6% to +9.8%**, not 1–10% (8/6/10 no detector: 15 vs 14.9).
+   - The median detector error across configs differs by up to **0.013 ms**.
+   - An 8-study scored smoke run (ids 900000-900007, head afafe8b) predates the "fixed before any result" commit c818622.
+
+## Appendix: check scripts
+All in `/workspace/fc_check/sessions_r1/`:
+- `check_PR16.py` → `check_PR16_main.out` (integrity) + `check_PR16_out.json` (all recomputed cells): independent recomputation from the raw chunks.
+- `check_PR16_resim.py` → `check_PR16_resim.out`: seed-tree probes, all-subject offset regeneration, 48-subject full re-simulation.
+- `check_PR16_cmp.py` → `check_PR16_cmp.out`: mine vs scored.json/tables/docs/REPORT/PR body/DONE/constants; prose claims; exact bootstrap replication; summarize on borderline studies; sensitivity sweep.
+- `check_PR16_author.sh` → `check_PR16_author.out`: author score+report rerun at head, diff, sha256 manifest.
+- `check_PR16_mut.py` → `check_PR16_mut.out`: 28 mutants against tests/test_sd_stress.py.
+- `check_PR16_merge.sh` → `check_PR16_merge.out`: merges with main/#14/#15 (6 orders), ruff, full suite on head and triple merge.
+- Scratch: `src_PR16/` (clone at 358acf5; `PR16_full.diff`, `pr16_body.md`, `rerun/`, `mut/`, `wt/`).

@@ -1,0 +1,14 @@
+n_files 207 bytes 9124564418 GB 9.124564418 GiB 8.497912826016545
+n_trial2 18 bytes 810334037 GB 0.810334037
+datasets total bytes 9954442823 GB 9.954442823 GiB 9.270797318778932
+analysed (QC ok) 206 excluded ['S4_Day1_Session1_Task1_Trial1']
+rate in-range files 196 median 201.00 min 200.34 max 201.40
+rate of the 10 outside: [('S2_Day3_Session1_Task1_Trial1', 6052, 201.54), ('S2_Day4_Session1_Task1_Trial1', 6052, 201.54), ('S2_Day6_Session1_Task1_Trial1', 6052, 201.54), ('S3_Day3_Session1_Task2_Trial1', 6056, 201.67), ('S4_Day10_Session1_Task3_Trial1', 6068, 202.07), ('S4_Day1_Session1_Task3_Trial1', 6304, 209.93), ('S4_Day2_Session1_Task1_Trial1', 6056, 201.67), ('S5_Day1_Session1_Task3_Trial1', 6660, 221.78), ('S5_Day3_Session1_Task3_Trial1', 6484, 215.92), ('S6_Day6_Session1_Task1_Trial1', 6052, 201.54)]
+outside count 10 max rate 221.78341463414634
+in-range 2.5-97.5 pct [200.47089431 201.40331707] rate all-ok median 201.00370731707318
+MVC S1-3 Day1 Session 1 n 9 min 28.17 max 31.60 median 30.94
+MVC S1-3 Day1 Session 2 n 9 min 7.25 max 8.97 median 8.52
+ratio medians 3.6321243523316067
+S5/S5_Day1_Session1_Task3_Trial1 {'len/dur(221.78)': 0.8693, '201': 0.926, '200': 0.9207}
+S5/S5_Day3_Session1_Task3_Trial1 {'len/dur(215.92)': 0.9336, '201': 0.958, '200': 0.955}
+S4/S4_Day1_Session1_Task3_Trial1 {'len/dur(209.93)': 0.9112, '201': 0.925, '200': 0.926}

@@ -1,0 +1,246 @@
+diff --git a/README.md b/README.md
+index 9ad63db..f20420c 100644
+--- a/README.md
++++ b/README.md
+@@ -223,13 +223,17 @@ The public datasets checked so far use other rates: Lucchetti et al. 2025
+ (doi:10.1038/s41597-025-06174-3) has EMG at 1000 Hz and markers at 125 Hz (`EmgFreq`/`KinFreq` in
+ HS02.mat), and Rojas-Martinez et al. 2020 (doi:10.1038/s41597-020-00717-6) has HD-EMG at 2048 Hz. On
+ synthetic data the rates do not move the mean lead error: paired against 2000/150 Hz, the shift at
+-1000/125, 2048/125, 2000/125 and 1000/150 Hz is at most 0.14 ms and every 95% interval contains 0
+-(16 seeds x 72 trials, `SyntheticSource` and `MinJerkSource`). The per-trial SD is 3-17% larger, and
+-the known smoothstep bias (about -4 ms) is unchanged. This check is at SNR 15 only.
+-`tests/test_dataset_rates.py` guards 1000/125
+-and 2048/125. The detectors take `fs` from each `Trial`. The EMG band's upper edge is capped at 0.45
+-* fs, so it stays 20-450 Hz down to 1000 Hz. A rate too low for the EMG band or the IMU smoothing
+-raises a `ValueError`.
++1000/125, 2048/125, 2000/125 and 1000/150 Hz is at most 0.17 ms and every 95% interval contains 0
++(16 seeds x 72 trials, `SyntheticSource` and `MinJerkSource`, no misses). The per-trial SD changes by
++-1.0% to +6.6%, and the known smoothstep bias (about -4 ms) is unchanged. This check is at SNR 15
++only (synthetic; `scripts/dataset_rates_check.py`, part 1, with the current `SeedSequence` seeding).
++`tests/test_dataset_rates.py` guards 1000/125 and 2048/125. The detectors take `fs` from each `Trial`.
++The EMG band's upper edge is capped at 0.45 * fs, so it stays 20-450 Hz down to 1000 Hz. Below that
++the band narrows and the leads can be badly wrong, with no error: on a 2x1x3 run (seed 0, mean true
++lead 91.6 ms) the mean measured lead is 88.3 ms at 2000 Hz, 111.7 ms at 100 Hz, 213.1 ms at 50 Hz
++(1 of 6 trials missed) and 328.2 ms at 45 Hz (synthetic; same script, part 2). Nothing below 1000 Hz
++is tested for accuracy. A rate too low for the default EMG band (below about 44.4 Hz) or the IMU smoothing
++(20 Hz or less) raises a `ValueError`; in the CLI it is an argparse error (exit 2).
+ 
+ ## Output
+ `trials.csv`: `subject_id, session_id, trial_id, emg_onset_s, imu_onset_s, lead_ms, margin_ms,
+diff --git a/scripts/dataset_rates_check.py b/scripts/dataset_rates_check.py
+new file mode 100644
+index 0000000..364ae01
+--- /dev/null
++++ b/scripts/dataset_rates_check.py
+@@ -0,0 +1,139 @@
++"""Lead error at dataset sample rates, paired against 2000/150 Hz. SYNTHETIC DATA ONLY.
++
++README "Sample rates are parameters". No recorded EMG or motion is read. Three parts, at this checkout:
++
++1. Paired rate check. ``SyntheticSource`` and ``MinJerkSource``, 4 subjects x 3 sessions x 6 trials,
++   seeds 100-115, SNR 15 (the source default). Each rate runs on the same seeds as 2000/150 Hz, so the
++   true lead and the onset draws are shared trial by trial. Per seed, the shift is the mean of
++   (error at the rate - error at 2000/150) over trials where both detected; the 95% CI is a t interval
++   over the 16 seed means. Also: mean error, per-trial SD and misses at each rate.
++2. CLI at rates too low for the 20-450 Hz band (the band is capped at 0.45 * fs, so below 1000 Hz it
++   narrows): ``run --synthetic --subjects 2 --sessions 1 --trials 3`` (seed 0, design true lead 80 ms) at
++   ``--fs-emg`` 2000 / 100 / 50 / 45. These run with exit 0; the pooled mean lead and misses are printed.
++3. The draws of ``tests/test_dataset_rates.py::test_lead_accuracy_at_dataset_rates`` (seeds 0 and 1,
++   4x3x6 trials, both sources) at 2000/150, 1000/125 and 2048/125 Hz: mean error, per-trial SD, misses.
++
++Usage (repo root):  python scripts/dataset_rates_check.py [--procs 2] [--parts 1 2 3] [--out results.md]
++"""
++
++from __future__ import annotations
++
++import argparse
++import contextlib
++import csv
++import io
++import json
++import sys
++import tempfile
++from multiprocessing import Pool
++from pathlib import Path
++
++import numpy as np
++from scipy import stats
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++
++from emg_onset_lead import Harness, MinJerkSource, SyntheticSource  # noqa: E402
++from emg_onset_lead.cli import main as cli_main  # noqa: E402
++
++SEEDS = range(100, 116)
++SHAPE = dict(n_subjects=4, n_sessions=3, n_trials=6)
++BASE = (2000.0, 150.0)
++RATES = [(1000.0, 125.0), (2048.0, 125.0), (2000.0, 125.0), (1000.0, 150.0)]
++SOURCES = {"SyntheticSource": SyntheticSource, "MinJerkSource": MinJerkSource}
++LOW_EMG = [2000.0, 100.0, 50.0, 45.0]
++
++
++def _errors(job):
++    """Lead error (measured - true, ms) per seed x trial; NaN where a trial was missed."""
++    name, fs_emg, fs_imu = job
++    cls = SOURCES[name]
++    rows = [[r.lead_ms - r.true_lead_ms
++             for r in Harness.run(cls(**SHAPE, seed=s, fs_emg=fs_emg, fs_imu=fs_imu))] for s in SEEDS]
++    return job, np.asarray(rows, float)
++
++
++def paired_table(procs: int) -> list[str]:
++    jobs = [(n, *fs) for n in SOURCES for fs in [BASE, *RATES]]
++    if procs > 1:
++        with Pool(procs) as pool:
++            res = dict(pool.map(_errors, jobs))
++    else:
++        res = dict(map(_errors, jobs))
++    out = ["| Source | Rates (Hz) | Mean error, 2000/150 -> rate (ms) | Shift (95% CI) ms | "
++           "Per-trial SD, 2000/150 -> rate (ms) | SD ratio | Misses, 2000/150 / rate |",
++           "|---|---|---|---|---|---|---|"]
++    shifts, ratios, ci0, misses = [], [], [], []
++    for name in SOURCES:
++        b = res[(name, *BASE)]
++        for fe, fi in RATES:
++            x = res[(name, fe, fi)]
++            d = np.nanmean(x - b, axis=1)  # per-seed paired shift
++            m, se = d.mean(), d.std(ddof=1) / np.sqrt(d.size)
++            half = stats.t.ppf(0.975, d.size - 1) * se
++            sd_b, sd_x = np.nanstd(b, ddof=1), np.nanstd(x, ddof=1)
++            nb, nx = int(np.isnan(b).sum()), int(np.isnan(x).sum())
++            shifts.append(abs(m))
++            ratios.append(sd_x / sd_b)
++            ci0.append(m - half <= 0 <= m + half)
++            misses += [nb, nx]
++            out.append(f"| {name} | {fe:g}/{fi:g} | {np.nanmean(b):+.2f} -> {np.nanmean(x):+.2f} | "
++                       f"{m:+.2f} ({m - half:+.2f}..{m + half:+.2f}) | {sd_b:.2f} -> {sd_x:.2f} | "
++                       f"{sd_x / sd_b:.3f} | {nb} / {nx} of {b.size} |")
++    out += ["", f"Max |shift| {max(shifts):.3f} ms; every 95% CI contains 0: {all(ci0)}; "
++            f"per-trial SD change {100 * (min(ratios) - 1):+.1f}% to {100 * (max(ratios) - 1):+.1f}%; "
++            f"misses per cell {min(misses)}-{max(misses)} of {len(SEEDS) * 72}."]
++    return out
++
++
++def low_rate_cli() -> list[str]:
++    out = ["| --fs-emg (Hz) | exit | pooled mean lead (ms) | mean true lead, all trials (ms) | "
++           "missed / trials |",
++           "|---|---|---|---|---|"]
++    for fe in LOW_EMG:
++        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
++            rc = cli_main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "3",
++                           "--fs-emg", f"{fe:g}", "--out", d])
++            p = json.loads((Path(d) / "summary.json").read_text())["pooled"]
++            with open(Path(d) / "trials.csv", newline="") as f:
++                true = np.mean([float(r["true_lead_ms"]) for r in csv.DictReader(f)])
++        out.append(f"| {fe:g} | {rc} | {p['mean_lead_ms']:.1f} | {true:.1f} | "
++                   f"{p['n_missed']} / {p['n_total']} |")
++    return out
++
++
++def suite_seed_draws() -> list[str]:
++    out = ["| Source | Rates (Hz) | mean error (ms) | per-trial SD (ms) | missed / trials |",
++           "|---|---|---|---|---|"]
++    for name, cls in SOURCES.items():
++        for fe, fi in [BASE, (1000.0, 125.0), (2048.0, 125.0)]:
++            e = np.asarray([r.lead_ms - r.true_lead_ms for seed in range(2)
++                            for r in Harness.run(cls(**SHAPE, seed=seed, fs_emg=fe, fs_imu=fi))], float)
++            ok = e[np.isfinite(e)]
++            out.append(f"| {name} | {fe:g}/{fi:g} | {ok.mean():+.2f} | {ok.std(ddof=1):.2f} | "
++                       f"{e.size - ok.size} / {e.size} |")
++    return out
++
++
++def main() -> None:
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--procs", type=int, default=1)
++    ap.add_argument("--parts", type=int, nargs="+", default=[1, 2, 3], choices=[1, 2, 3])
++    ap.add_argument("--out", type=Path, default=None)
++    a = ap.parse_args()
++    lines = ["# Dataset sample rates (SYNTHETIC)", ""]
++    if 1 in a.parts:
++        lines += ["## 1. Paired rate check, seeds 100-115, 4x3x6 trials, SNR 15", "",
++                  *paired_table(a.procs), ""]
++    if 2 in a.parts:
++        lines += ["## 2. CLI at low EMG rates, 2x1x3 trials, seed 0", "", *low_rate_cli(), ""]
++    if 3 in a.parts:
++        lines += ["## 3. Test-suite draws, seeds 0-1, 4x3x6 trials", "", *suite_seed_draws(), ""]
++    text = "\n".join(lines)
++    print(text)
++    if a.out:
++        a.out.write_text(text)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/emg_onset_lead/cli.py b/src/emg_onset_lead/cli.py
+index d11e059..94b7440 100644
+--- a/src/emg_onset_lead/cli.py
++++ b/src/emg_onset_lead/cli.py
+@@ -5,6 +5,7 @@ import sys
+ from dataclasses import replace
+ from pathlib import Path
+ 
++from .detect import EmgOnsetDetector, ImuOnsetDetector
+ from .harness import Harness
+ from .latency import LatencyConfig
+ from .sources import DEFAULT_FS_EMG, DEFAULT_FS_IMU, SyntheticSource, check_rate
+@@ -47,6 +48,10 @@ def main(argv=None) -> int:
+ 
+     try:
+         fs_emg, fs_imu = check_rate("--fs-emg", a.fs_emg), check_rate("--fs-imu", a.fs_imu)
++        # Build the default detectors once so a rate too low for the EMG band (below ~44.4 Hz) or
++        # the IMU smoothing (at or below 20 Hz) is an argparse error here, not a traceback mid-run.
++        EmgOnsetDetector(fs_emg)
++        ImuOnsetDetector(fs_imu)
+     except ValueError as exc:
+         p.error(str(exc))
+ 
+diff --git a/tests/test_dataset_rates.py b/tests/test_dataset_rates.py
+index 52a45e3..2414b1e 100644
+--- a/tests/test_dataset_rates.py
++++ b/tests/test_dataset_rates.py
+@@ -6,9 +6,10 @@ and Rojas-Martinez et al. 2020 records HD-EMG at 2048 Hz. The harness must run a
+ the same lead accuracy, and the defaults must not move.
+ 
+ Measured (SYNTHETIC, 16 seeds x 72 trials, paired against 2000/150 Hz, both sources): mean lead-error
+-shift at most 0.14 ms at 1000/125, 2048/125, 2000/125 and 1000/150 Hz, every 95% interval containing 0;
+-per-trial SD 3-17% larger; one missed trial of 1152 at every rate. The common offset of about -4 ms is the
+-known smoothstep-burst bias (``SMOOTHSTEP_LEAD_BIAS_MS``), not a rate effect.
++shift at most 0.17 ms at 1000/125, 2048/125, 2000/125 and 1000/150 Hz, every 95% interval containing 0;
++per-trial SD changed by -1.0% to +6.6%; no missed trials (``scripts/dataset_rates_check.py``). The
++common offset of about -4 ms is the known smoothstep-burst bias (``SMOOTHSTEP_LEAD_BIAS_MS``), not a
++rate effect.
+ """
+ 
+ import json
+@@ -68,7 +69,7 @@ def test_lead_accuracy_at_dataset_rates(cls, fs_emg, fs_imu):
+     assert missed == 0
+     lo, hi = SMOOTHSTEP_LEAD_BIAS_MS
+     assert lo < err.mean() < hi  # same known shape bias as at 2000/150 Hz
+-    assert err.std(ddof=1) < 6.0  # 3.4-3.7 ms measured; 2000/150 Hz gives 3.1-3.2
++    assert err.std(ddof=1) < 6.0  # 3.08-3.79 ms measured; 2000/150 Hz gives 3.27-3.38
+ 
+ 
+ @pytest.mark.parametrize("fs", [0.0, -1000.0, float("nan"), float("inf")])
+@@ -113,3 +114,21 @@ def test_cli_rejects_bad_rates(tmp_path, flag, value):
+         main(["run", "--synthetic", "--subjects", "1", "--sessions", "1", "--trials", "1",
+               flag, value, "--out", str(tmp_path)])
+     assert exc.value.code == 2
++
++
++@pytest.mark.parametrize(("flag", "value", "msg"), [
++    ("--fs-imu", "20", "Nyquist"),  # 10 Hz smoothing at exactly Nyquist
++    ("--fs-imu", "10", "Nyquist"),
++    ("--fs-imu", "5", "Nyquist"),
++    ("--fs-emg", "44", "EMG band"),  # 0.45 * 44 = 19.8 Hz, below the 20 Hz lower edge
++])
++def test_cli_rates_too_low_for_filters_are_argparse_errors(tmp_path, capsys, flag, value, msg):
++    # Finite and > 0, but the default detectors cannot be built: exit 2 with the reason, no traceback,
++    # and nothing written.
++    with pytest.raises(SystemExit) as exc:
++        main(["run", "--synthetic", "--subjects", "1", "--sessions", "1", "--trials", "1",
++              flag, value, "--out", str(tmp_path / "o")])
++    assert exc.value.code == 2
++    err = capsys.readouterr().err
++    assert msg in err and "Traceback" not in err
++    assert not (tmp_path / "o").exists()

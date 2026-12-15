@@ -1,0 +1,6 @@
+DONE
+1. PR #8 fix round pushed (normal push): head e8c52e22c06dba02f96ca28f119d0272dfb82b19; CI 4/4 success (test (3.11) x2, test (3.12) x2); PR body updated by PATCH; open, not merged.
+2. (1) STREAM_SEEDS adds 8, 64, 10**6: FC's cross-seed mutants N1/N2/N8 (M19-M21) now fail the overlap test; 23/23 mutants caught, 11/11 tests can fail; claim scoped to the 12 listed seeds. SYNTHETIC.
+3. (2) Count test documents its brittleness (Generator(PCG64) refactors, other draw methods, changed draw counts), why it is kept (only guard against copied generators) and how to update it.
+4. (3) Missed trial: seed 1, S11-D3 T02, EMG baseline-rest rejection, not in 8x3x5; bias over seeds -3.927 as excluded vs -3.918 (session out) / -3.923 (subject out) ms. SYNTHETIC, synthetic_source_spread.py part 5.
+5. Local pytest 112 passed / 7 xfailed on 3.11 and 3.12, ruff clean. Open: FC re-check; S6 rev 3 cites two out/ files that were wiped with the box.

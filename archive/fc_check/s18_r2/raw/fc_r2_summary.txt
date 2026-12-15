@@ -1,0 +1,84 @@
+===== fc_out PRIMARY = c_lr|window-median|all_both_days|ref-z|bw1|unbiased|task-mean
+  vs_day1_rms_dlog: 0.1525 [0.0555-0.6823] n=60
+  vs_day1_mmd2: 1.1732 [0.1736-1.3985] n=60
+  vs_day1_auc: 1.0000 [0.9196-1.0000] n=60
+  vs_prev_rms_dlog: 0.1522 [0.0604-0.4048] n=60
+  vs_prev_mmd2: 1.0220 [0.1596-1.3407] n=60
+  vs_prev_auc: 1.0000 [0.7165-1.0000] n=60
+  floor_rms_dlog: 0.0624 [0.0405-0.0871] n=6
+  floor_mmd2: 0.0776 [0.0173-0.2596] n=6
+  floor_auc: 0.5568 [0.4204-0.7271] n=6
+  trial12_rms_dlog: 0.1016 [0.0394-0.2193] n=6
+  trial12_mmd2: 0.2916 [0.2001-0.5328] n=6
+  ratios rms vs A 2.443 vs B 1.501 ; mmd vs A 15.12 vs B 4.02
+   n_subjectdays_le_pooled_floor_median 1
+   n_subjectdays_le_floor_max 10
+   n_subjectdays_le_own_trial12 12
+   subject_level_median_of_medians_rms_dlog 0.12707169399719984
+   trial12_per_subject_rms_dlog {'1': 0.07352057506313277, '2': 0.07623022729933926, '3': 0.0394303967923765, '4': 0.1269049849333096, '5': 0.21934496417369495, '6': 0.1376855558668492}
+   floor_per_subject_rms_dlog {'1': 0.05308055947485616, '2': 0.07174812101841677, '3': 0.048546640894810346, '4': 0.0870772249636381, '5': 0.07322849602948318, '6': 0.04053457656510451}
+   le_own_floor 6
+   per-subject medians {'1': 0.1117, '2': 0.1123, '3': 0.1293, '4': 0.1249, '5': 0.2535, '6': 0.392}
+   S6 series [0.2449, 0.2009, 0.3598, 0.1734, 0.334, 0.4571, 0.4851, 0.5666, 0.4242, 0.6823]
+   trend rms {'1': (0.176, 0.6272, 0.6007), '2': (0.697, 0.0251, 0.0466), '3': (0.176, 0.6272, 0.7275), '4': (0.394, 0.26, 0.2912), '5': (0.418, 0.2291, 0.1557), '6': (0.818, 0.0038, 0.0091)}
+   trend mmd2 {'1': (0.188, 0.6032), '2': (0.055, 0.881), '3': (0.018, 0.9602), '4': (-0.358, 0.3104), '5': (0.624, 0.0537), '6': (0.879, 0.0008)}
+   holm12 {'S1_rms': 1.0, 'S2_rms': 0.251, 'S3_rms': 1.0, 'S4_rms': 1.0, 'S5_rms': 1.0, 'S6_rms': 0.042, 'S1_mmd2': 1.0, 'S2_mmd2': 1.0, 'S3_mmd2': 1.0, 'S4_mmd2': 1.0, 'S5_mmd2': 0.4835, 'S6_mmd2': 0.0098}
+   power {'resid_sd': 0.046117825429670314, 'power_at_alpha05_by_total_rise': {'0.05': 0.168, '0.1': 0.46475, '0.2': 0.9465, '0.4': 1.0}}
+   auc_mean_of_folds {'n': 60, 'median': 1.0, 'min': 0.9976470588235294, 'max': 1.0}
+   force n_gt10 17 n_rows 170 s6 matched [[2, 3], [3, 3], [4, 2], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 1], [10, 2], [10, 3], [11, 3]] 0.356 s6_d11_t2 {'rms_dlog': 1.021626119776929, 'gain_log': 1.0198084551229556, 'mmd2': 1.580373780233496, 'n_ch': 315, 'force_ratio': 1.1001610628580851}
+   kernel|z=ref|bw=0.5: vsD1 1.195 A 0.036 B 0.174 ratioA 33.50 ratioB 6.87 S6 rho 0.68 p 0.029
+   kernel|z=ref|bw=1.0: vsD1 1.173 A 0.078 B 0.292 ratioA 15.12 ratioB 4.02 S6 rho 0.88 p 0.001
+   kernel|z=ref|bw=2.0: vsD1 0.464 A 0.048 B 0.166 ratioA 9.76 ratioB 2.79 S6 rho 0.67 p 0.033
+   kernel|z=window|bw=0.5: vsD1 1.471 A 0.031 B 0.147 ratioA 47.77 ratioB 9.99 S6 rho 0.39 p 0.260
+   kernel|z=window|bw=1.0: vsD1 1.213 A 0.086 B 0.314 ratioA 14.12 ratioB 3.86 S6 rho 0.18 p 0.627
+   kernel|z=window|bw=2.0: vsD1 0.458 A 0.050 B 0.162 ratioA 9.25 ratioB 2.83 S6 rho -0.37 p 0.293
+   kernel|z=feature|bw=0.5: vsD1 0.209 A 0.031 B 0.107 ratioA 6.83 ratioB 1.96 S6 rho 0.82 p 0.004
+   kernel|z=feature|bw=1.0: vsD1 0.346 A 0.057 B 0.174 ratioA 6.08 ratioB 1.99 S6 rho 0.84 p 0.002
+   kernel|z=feature|bw=2.0: vsD1 0.226 A 0.033 B 0.120 ratioA 6.90 ratioB 1.87 S6 rho 0.88 p 0.001
+   kernel|z=none|bw=0.5: vsD1 1.105 A 0.036 B 0.175 ratioA 30.94 ratioB 6.30 S6 rho 0.65 p 0.043
+   kernel|z=none|bw=1.0: vsD1 1.098 A 0.078 B 0.226 ratioA 14.16 ratioB 4.86 S6 rho 0.79 p 0.006
+   kernel|z=none|bw=2.0: vsD1 0.453 A 0.049 B 0.145 ratioA 9.21 ratioB 3.14 S6 rho 0.73 p 0.016
+   kernel grid ratio vs A 6.1-47.8, vs B 1.9-10.0
+   sweep(48) vsD1 0.1367-0.1610 floorA 0.0494-0.0723 B 0.1016-0.1157 ratio vsD1/B 1.21-1.50 le_own_B 11-22 le_own_floor 4-11 subjlevel 0.1172-0.1306
+===== fc_out_len PRIMARY = c_lr|window-median|all_both_days|ref-z|bw1|unbiased|task-mean
+  vs_day1_rms_dlog: 0.1552 [0.0597-0.6823] n=60
+  vs_day1_mmd2: 1.1712 [0.1714-1.3994] n=60
+  vs_day1_auc: 1.0000 [0.9350-1.0000] n=60
+  vs_prev_rms_dlog: 0.1547 [0.0597-0.4067] n=60
+  vs_prev_mmd2: 1.0332 [0.1635-1.3419] n=60
+  vs_prev_auc: 1.0000 [0.7111-1.0000] n=60
+  floor_rms_dlog: 0.0558 [0.0405-0.1277] n=6
+  floor_mmd2: 0.0813 [0.0173-0.2596] n=6
+  floor_auc: 0.6298 [0.4622-0.7260] n=6
+  trial12_rms_dlog: 0.1045 [0.0367-0.1907] n=6
+  trial12_mmd2: 0.2911 [0.2027-0.5327] n=6
+  ratios rms vs A 2.779 vs B 1.486 ; mmd vs A 14.40 vs B 4.02
+   n_subjectdays_le_pooled_floor_median 0
+   n_subjectdays_le_floor_max 23
+   n_subjectdays_le_own_trial12 9
+   subject_level_median_of_medians_rms_dlog 0.12776579313720132
+   trial12_per_subject_rms_dlog {'1': 0.07303666458537755, '2': 0.07598622241652402, '3': 0.0367001951920905, '4': 0.13297358070265303, '5': 0.19065333666758785, '6': 0.1384444455962387}
+   floor_per_subject_rms_dlog {'1': 0.04579408731031246, '2': 0.07251155299999616, '3': 0.048546640894810346, '4': 0.12769035718896965, '5': 0.06313521803317867, '6': 0.04053457656510451}
+   le_own_floor 7
+   per-subject medians {'1': 0.1101, '2': 0.1126, '3': 0.1289, '4': 0.1266, '5': 0.2764, '6': 0.3939}
+   S6 series [0.2434, 0.2016, 0.3612, 0.1734, 0.3314, 0.4576, 0.4844, 0.5702, 0.4267, 0.6823]
+   trend rms {'1': (0.176, 0.6272, 0.6007), '2': (0.697, 0.0251, 0.0466), '3': (0.176, 0.6272, 0.7275), '4': (0.382, 0.2763, 0.3807), '5': (0.321, 0.3655, 0.2912), '6': (0.818, 0.0038, 0.0091)}
+   trend mmd2 {'1': (0.188, 0.6032), '2': (0.055, 0.881), '3': (0.055, 0.881), '4': (-0.333, 0.3466), '5': (0.624, 0.0537), '6': (0.855, 0.0016)}
+   holm12 {'S1_rms': 1.0, 'S2_rms': 0.251, 'S3_rms': 1.0, 'S4_rms': 1.0, 'S5_rms': 1.0, 'S6_rms': 0.042, 'S1_mmd2': 1.0, 'S2_mmd2': 1.0, 'S3_mmd2': 1.0, 'S4_mmd2': 1.0, 'S5_mmd2': 0.4835, 'S6_mmd2': 0.0196}
+   power {'resid_sd': 0.04606009694763458, 'power_at_alpha05_by_total_rise': {'0.05': 0.16825, '0.1': 0.4655, '0.2': 0.9465, '0.4': 1.0}}
+   auc_mean_of_folds {'n': 60, 'median': 1.0, 'min': 0.9957333333333334, 'max': 1.0}
+   force n_gt10 17 n_rows 170 s6 matched [[2, 3], [3, 3], [4, 2], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 1], [10, 2], [10, 3], [11, 3]] 0.356 s6_d11_t2 {'rms_dlog': 1.021626119776929, 'gain_log': 1.0198084551229556, 'mmd2': 1.580373780233496, 'n_ch': 315, 'force_ratio': 1.1001610628580851}
+   kernel|z=ref|bw=0.5: vsD1 1.198 A 0.040 B 0.175 ratioA 29.83 ratioB 6.85 S6 rho 0.68 p 0.029
+   kernel|z=ref|bw=1.0: vsD1 1.171 A 0.081 B 0.291 ratioA 14.40 ratioB 4.02 S6 rho 0.85 p 0.002
+   kernel|z=ref|bw=2.0: vsD1 0.466 A 0.050 B 0.167 ratioA 9.35 ratioB 2.79 S6 rho 0.67 p 0.033
+   kernel|z=window|bw=0.5: vsD1 1.470 A 0.031 B 0.147 ratioA 47.89 ratioB 10.02 S6 rho 0.35 p 0.328
+   kernel|z=window|bw=1.0: vsD1 1.213 A 0.088 B 0.311 ratioA 13.72 ratioB 3.90 S6 rho 0.18 p 0.627
+   kernel|z=window|bw=2.0: vsD1 0.459 A 0.051 B 0.162 ratioA 8.99 ratioB 2.83 S6 rho -0.37 p 0.293
+   kernel|z=feature|bw=0.5: vsD1 0.210 A 0.035 B 0.109 ratioA 5.95 ratioB 1.92 S6 rho 0.83 p 0.003
+   kernel|z=feature|bw=1.0: vsD1 0.346 A 0.065 B 0.172 ratioA 5.34 ratioB 2.01 S6 rho 0.84 p 0.002
+   kernel|z=feature|bw=2.0: vsD1 0.219 A 0.037 B 0.120 ratioA 5.96 ratioB 1.83 S6 rho 0.88 p 0.001
+   kernel|z=none|bw=0.5: vsD1 1.105 A 0.046 B 0.176 ratioA 24.20 ratioB 6.28 S6 rho 0.65 p 0.043
+   kernel|z=none|bw=1.0: vsD1 1.099 A 0.085 B 0.222 ratioA 12.96 ratioB 4.96 S6 rho 0.79 p 0.006
+   kernel|z=none|bw=2.0: vsD1 0.453 A 0.054 B 0.143 ratioA 8.33 ratioB 3.17 S6 rho 0.73 p 0.016
+   kernel grid ratio vs A 5.3-47.9, vs B 1.8-10.0
+   sweep(48) vsD1 0.1405-0.1654 floorA 0.0410-0.0729 B 0.0864-0.1207 ratio vsD1/B 1.23-1.65 le_own_B 9-18 le_own_floor 5-15 subjlevel 0.1175-0.1327

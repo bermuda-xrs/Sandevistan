@@ -1,0 +1,31 @@
+guard mean of 10, noise carrier 0.02: invalid 0/1000, min step 10.4462, min step/baseline SD 134.9 (need > 10), |drift|/step mean 0.0193 SD 0.0143 max 0.0733 (need <= 0.15), min t50 56.50 ms
+guard mean of 20, noise carrier 0.02: invalid 0/1000, min step 10.6624, min step/baseline SD 198.4 (need > 10), |drift|/step mean 0.0138 SD 0.0106 max 0.0673 (need <= 0.15), min t50 58.00 ms
+guard mean of 10, noise carrier 0.05: invalid 0/1000, min step 10.5363, min step/baseline SD 55.7 (need > 10), |drift|/step mean 0.0193 SD 0.0146 max 0.0810 (need <= 0.15), min t50 53.50 ms
+guard mean of 20, noise carrier 0.05: invalid 0/1000, min step 10.7240, min step/baseline SD 78.5 (need > 10), |drift|/step mean 0.0132 SD 0.0103 max 0.0619 (need <= 0.15), min t50 56.00 ms
+# t10_protocol.py output (ALL SYNTHETIC)
+Step EMG amplitude x15; reference line 68.67 ms
+| estimator | sensor noise | n estimates | t50 mean ms | t50 SD ms | frac > 68.67 |
+|---|---|---|---|---|---|
+| single trial, noise carrier | 2 % | 1000 | 60.41 | 5.85 | 0.079 |
+| mean of 10, noise carrier | 2 % | 1000 | 61.66 | 1.93 | 0.001 |
+| mean of 20, noise carrier | 2 % | 1000 | 61.73 | 1.36 | 0.000 |
+| single trial, 150 Hz sine carrier | 2 % | 1000 | 60.20 | 1.34 | 0.000 |
+| single trial, noise carrier | 5 % | 1000 | 56.12 | 6.36 | 0.022 |
+| mean of 10, noise carrier | 5 % | 1000 | 60.69 | 2.09 | 0.000 |
+| mean of 20, noise carrier | 5 % | 1000 | 61.15 | 1.63 | 0.000 |
+| single trial, 150 Hz sine carrier | 5 % | 1000 | 55.75 | 2.87 | 0.000 |
+# T10 criterion: assist arrived = t50 of the ensemble mean, pass if <= 100 ms (ALL SYNTHETIC)
+1000 simulated bench runs per row, noise carrier, S0 chain (RevC assumptions, no AAF). Mean (SD) in ms.
+| run | sensor noise | t10 (reported) | t50 (criterion) | t90 (reported) | runs that pass (t50 <= 100) | t90 > 100 | t50 > 68.67 (reference only) |
+|---|---|---|---|---|---|---|---|
+| mean of 10, noise carrier | 2 % | 21.33 (0.93) | 61.66 (1.93) | 101.72 (2.79) | 1000/1000 | 686/1000 | 1/1000 |
+| mean of 20, noise carrier | 2 % | 21.42 (0.69) | 61.73 (1.36) | 101.72 (1.88) | 1000/1000 | 778/1000 | 0/1000 |
+| mean of 10, noise carrier | 5 % | 20.23 (1.43) | 60.69 (2.09) | 100.65 (2.79) | 1000/1000 | 567/1000 | 0/1000 |
+| mean of 20, noise carrier | 5 % | 20.79 (1.03) | 61.15 (1.63) | 101.18 (2.12) | 1000/1000 | 675/1000 | 0/1000 |
+guard calls with >=1000 rows: 4 rows [1000, 1000, 1000, 1000]
+  max |T0 off|/step 0.0205  max |tail|/step 0.0908
+  max |T0 off|/step 0.0149  max |tail|/step 0.0537
+  max |T0 off|/step 0.0485  max |tail|/step 0.0867
+  max |T0 off|/step 0.0383  max |tail|/step 0.0539
+ALL: max T0 off/step 0.0485, max tail/step 0.0908
+{'t10_criterion.json': 'c1b1df8e707856dd', 't10_criterion.md': 'b95f1ad8806b534e', 't10_protocol.json': 'efb6ead5ab4e73a9', 't10_protocol.md': 'f7db7f6e5708afbf'}

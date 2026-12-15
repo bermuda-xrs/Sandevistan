@@ -1,0 +1,33 @@
+== A. numcheck in scratch archive at 8210348
+  scripts/ba15_numcheck.py rc 0 | tail: ['ba15 numcheck OK: every number in docs/ba15-testplan.md reproduces'] 
+  scripts/ba15_numcheck.py --write rc 0 | tail: ['ba15 numcheck OK: every number in docs/ba15-testplan.md reproduces'] 
+  git status after --write: ''
+  numcheck tests: 44 passed in 16.78s
+
+== B. JSON 2d78cbd -> head
+  removed keys: []
+  added keys: ['/syn/feas/contact/nominal hold/p_study_contact_ut', '/syn/feas/contact/zero hold/p_study_contact_ut', '/syn/hw/budget/data_bytes', '/syn/hw/budget/data_channels', '/syn/hw/budget/data_mb_s', '/syn/hw/budget/data_mb_trial', '/syn/hw/budget/data_trial_s']
+  changed values: []
+
+== C. independent recompute
+  nominal hold edge     : mu 201.0838 edge 201.90485 pd 0.479537 pc 0.043388 -> P(study ends on contact) 0.090479 (9.05 %) | JSON 0.090479
+  nominal hold edge-U_t : mu 201.0838 edge 201.74486 pd 0.483522 pc 0.043388 -> P(study ends on contact) 0.089733 (8.97 %) | JSON 0.089733
+  zero hold    edge     : mu 204.5000 edge 201.90485 pd 0.564425 pc 0.066918 -> P(study ends on contact) 0.118560 (11.86 %) | JSON 0.118560
+  zero hold    edge-U_t : mu 204.5000 edge 201.74486 pd 0.568358 pc 0.066918 -> P(study ends on contact) 0.117740 (11.77 %) | JSON 0.117740
+  MC nominal hold edge-U_t: 0.08896 +- 0.00088
+  MC zero hold edge-U_t: 0.11736 +- 0.00100
+  data rate 14 ch x 15 kHz x 4 B = 0.8400 megabyte / second; per 10 s 8.400 megabyte
+  window-edge p 0.479537 -> 47.95 %
+
+== D. plan text at head
+  '48 %': 1 occurrence(s) ['4. **No extending after the fact.** "Add trials and allow one drop" chosen after seeing the drop has a false-pass chance of 7.48 % (59 then ']
+  '47.95 %': 3 occurrence(s) 
+  'Rejected by Charlie': 0 occurrence(s) 
+  '8.97 % to 11.77 %': 1 occurrence(s) 
+  '9.05 % to 11.86 %': 1 occurrence(s) 
+  '0.84 MB/s': 1 occurrence(s) 
+  '8.4 MB': 1 occurrence(s) 
+  'sham ratio': 0 occurrence(s) []
+  'A21': 2 occurrence(s) 
+  'exactly 59 released': 1 occurrence(s) 
+  template mentions p_study_contact_ut: True | data_mb_s: True

@@ -1,0 +1,4 @@
+FC generator: SD of subject-mean TRUE lead = 8.84 ms (design sqrt(64+36/3+100/30) = 8.91); n=4000
+EB/fc4_study seed scheme: corr(subject offset, session-0 offset) = 1.0000, ratio se0/so = 0.7500
+EB/fc4_study seed scheme: SD of subject-mean true lead = 10.57 ms (implied sqrt(1.25^2*64+2*36/9+100/30) = 10.55)
+SeedSequence([s,i]) == SeedSequence([s,i,0]): True

@@ -1,0 +1,6 @@
+Session 24 full read-only audit DONE.
+Model/effort: claude-opus-5-5, effort medium (Claude Code 2.1.334, --restricted --strict-mcp-config --tools Read,Grep,Glob --permission-mode plan)
+Launch 2026-12-13 01:02:05 KST, end 01:09:18 KST (433 s wall; api 429.9 s; 54 turns; est. cost USD 4.63)
+Output: AUDIT.md (40 findings: F1-F32, J1-J8); raw JSON claude1.json
+Hash check: 308/308 files in inputs_before.sha256 match after run (inputs_after_check.txt); git HEAD/dirty state of 4 repos unchanged; no files outside 24_full-audit modified.
+Notion: read-only fetches only.

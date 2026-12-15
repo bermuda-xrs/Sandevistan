@@ -1,0 +1,6 @@
+DONE
+Fix round 2 pushed to draft PR #9: head 335d4e586dd51cf818e0153672a31d0e37d90ea0; CI 4/4 green (test 3.11 and 3.12, push and pull request); full suite 154 passed, 7 xfailed; not merged.
+59 subjects x 1 trial is the chosen design (Charlie): false pass 4.85 % at any ICC (code and tests); 33 x 10 moved to Rejected alternatives (6.24 / 12.21 / 18.40 % false pass at ICC 0.6 / 0.8 / 1.0).
+Stop contact: no sourced human tolerance limit exists, so it is flagged as an OPEN SAFETY ITEM THAT BLOCKS PHASE B; no limit invented (SYNTHETIC exposure: 4.3-7.0 % of trials, 211-342 deg/s).
+All FC minors fixed; FC values match the new head (14/14); FC scripts rerun identical; HE script runs clean (924 of 1,035 tokens; unmatched ones are own statistics or new values).
+Open: human stop-contact limit (blocks Phase B), test-mode verification, release-skew feasibility, Rev U row 14 vs Charlie's decisions; 10 deg and 200 ms remain ASSUMPTIONS.

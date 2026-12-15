@@ -1,0 +1,16 @@
+primary rows parsed: 20
+CP LB recomputed and kill flags consistent: True | kills 12 of 20
+exp all: {'n': 10, 'bias': (0.7, 1.39), 'fp': (0.083, 0.145), 'kills': 10, 'power_killed': [0.939, 0.921, 0.923, 0.902, 0.92, 0.901, 0.918, 0.902, 0.944, 0.92]}
+smooth 10: {'n': 2, 'bias': (0.42, 0.65), 'fp': (0.069, 0.079), 'kills': 2, 'power_killed': [0.892, 0.875]}
+smooth 20-80: {'n': 8, 'bias': (-0.74, 0.11), 'fp': (0.026, 0.051), 'kills': 0, 'power_killed': []}
+power in killed cells range 0.875 0.944
+worst cell {'shape': 'exp', 'rise': 80, 'snr': 3, 'bias': 1.39, 'pw': 944, 'fp': 145, 'lb': 0.127, 'kill': True}
+worst two-sided CP 0.124-0.168
+PR body: | Exponential, rise 10–80 ms, SNR 3/5 | +0.70 to +1.39 | 0.083–0.145 | 10 of 10 |
+PR body: | Smoothstep, 10 ms rise, SNR 3/5 | +0.42 to +0.65 | 0.069–0.079 | 2 of 2 |
+PR body: | Smoothstep, 20–80 ms, SNR 3/5 | −0.74 to +0.11 | 0.026–0.051 | 0 of 8 |
+docs diagnostic cells matching FC check_S3_diag_out.txt exactly: 10/10
+pipeline minus unfiltered over 18 FC cells: all negative True, range -1.01..-0.09, median -0.605
+docs L158 old phrase present: False
+checks docstring still says "should be read against it": True
+"sign-in" in docs: False

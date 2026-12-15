@@ -1,0 +1,4 @@
+S5/S5_Day1_Session1_Task3_Trial1 author 8.67-18.32 s, 200Hz 9.62-20.33 s; ln RMS(author/200Hz): median -0.0630, median|.| 0.0630
+S5/S5_Day3_Session1_Task3_Trial1 author 8.22-18.98 s, 200Hz 8.88-20.50 s; ln RMS(author/200Hz): median 0.0110, median|.| 0.0130
+S4/S4_Day1_Session1_Task3_Trial1 author 9.13-19.87 s, 200Hz 9.60-20.88 s; ln RMS(author/200Hz): median -0.0002, median|.| 0.0084
+S1/S1_Day1_Session1_Task3_Trial1 author 8.96-20.68 s, 200Hz 9.02-20.80 s; ln RMS(author/200Hz): median -0.0194, median|.| 0.0200

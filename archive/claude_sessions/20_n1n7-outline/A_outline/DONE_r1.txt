@@ -1,0 +1,6 @@
+DONE
+OUTLINE.md written: offline N1/N7 outline for long-term benchmark + onset evaluation, force assist only; every item tagged [can write now] or [needs device / ethics / dataset].
+Design: >=5 sessions over >=2 weeks (unequal gaps for drift-vs-days), fixed block order (transparent, assist, re-don x2, sweat, fatigue last), 1-D elbow reach/tracking with transparent baseline.
+Electrodes: SENIAM placement (tagged [NEW, UNVERIFIED]) plus marker-outline + photo re-donning SOP; only the 1.0 s/12-SD baseline re-estimated per don.
+Metrics: EMG-over-IMU onset lead from the live causal chain (protected defaults unchanged); across-day stability via a mixed model (between-day/between-don variance, ICC, slope against days); "holding" = H1 gate+miss cap each session, H2 equivalence bound E (Charlie to decide), H3 per block.
+Citations only from /workspace/n1n7_precedents (abstracts only; room post full text was not available); no testing, downloads, sizing, git or B_opinion access.

@@ -1,0 +1,6 @@
+DONE
+1. All 9 FC round-2 flags fixed in OUTLINE_r3.md and OPINION_r3.md; CHANGES.md maps each flag to its section refs; nothing else reworked; no BLOCKED.md.
+2. Major flag: option (i) overall P(GO) 0.678 (don SD 0; FC 0.672) / 0.649 (don SD 3), screening out 17-20% of gate-passing studies (FC 15%); option (ii) 0.819 / 0.808 (FC 0.828).
+3. Sizing rerun with don SD 3 (scripts/r3_check.py -> results/r3_out.txt, fixed seeds, byte-identical rerun, ALL SYNTHETIC): Stage-1 0.8 needs >=21 (don 0) / >=22 (don 3); H2 P(both) at n=32 0.628 (FC 0.645), 0.823 at n=40; n=24 drops below 0.8 at subject SD >8.75, session SD >6.97 or don SD >4.64 ms.
+4. H1-S now "pass rule: none", single-session powers, any-of-5 FP 0.159/0.165 shown as invalid; 16x3 FP relabelled 10/20 ms rise n=16; all powers labelled Def A, Def B Stage-1 = 0.000 at 74.67; Williams 6-sequence design + first-order carryover limit; matched-FAR point/range/fixed reference defined.
+5. EMD, PWM/cuff and user-agnostic claims stay explicitly [UNVERIFIED] (no offline source); Charlie's open calls (Def A/B, offline vs real-time, E, Stage-1 n, Idea 1, planned-shape deviation) listed as open in OUTLINE_r3 §8.

@@ -1,0 +1,375 @@
+diff --git a/README.md b/README.md
+index 0730b9b..83e6cc1 100644
+--- a/README.md
++++ b/README.md
+@@ -53,8 +53,12 @@ on the slow, low-SNR cells (synthetic):
+ - A uniform prior on R. A log-spaced grid weights short rises and read about +2.5 ms late at
+   80-150 ms rise, SNR 3.
+ 
+-The `refine_s` wait gives the fit more of the rise. At 150 ms / SNR 3 the per-trial SD is 24 ms
+-without the wait and 14 ms with it (synthetic, 200 trials). A wait beyond 0.1 s did not help further.
++The `refine_s` wait gives the fit more of the rise. It cuts the spread, not the bias: at 150 ms / SNR 3
++`RampOnset`'s per-trial SD is about 19-20 ms without it (19.2 and 20.0 ms; `refine_s` = 0.5 ms, one sample
++after the hold) and about 14-15 ms with the 0.1 s wait (13.8 and 15.0 ms), with a mean error within 1.6 ms
++either way (synthetic, 200 trials on each of 2 seeds; `scripts/refine_wait_sd.py`). `refine_s` = 0 is not
++"`RampOnset` without the wait": the detector then falls back to the line fit at the hold, which reads
++about 36 ms late there. Waiting 0.15 or 0.2 s did not help further (SD 14.9-16.1 ms, same script).
+ 
+ At the commit sample the trigger is checked:
+ - The envelope is still above threshold: a burst is on, and the fit runs to the commit.
+@@ -197,6 +201,20 @@ The latency budget is 18.67 ms IMU path + 50 ms EMG extra = 68.67 ms. `--imu-pat
+ way to change it. `--total-latency-ms` is a check only. It must equal the IMU path + 50 ms, and a
+ mismatch is an error. It used to set the IMU path to total - 50 without saying so.
+ 
++Sample rates are parameters. The synthetic defaults are EMG 2000 Hz and angle/IMU 150 Hz; `--fs-emg`
++and `--fs-imu` override them (written to `summary.json` as `demo.fs_emg_hz` and `demo.fs_imu_hz`).
++The public datasets checked so far use other rates: Lucchetti et al. 2025
++(doi:10.1038/s41597-025-06174-3) has EMG at 1000 Hz and markers at 125 Hz (`EmgFreq`/`KinFreq` in
++HS02.mat), and Rojas-Martinez et al. 2020 (doi:10.1038/s41597-020-00717-6) has HD-EMG at 2048 Hz. On
++synthetic data the rates do not move the mean lead error: paired against 2000/150 Hz, the shift at
++1000/125, 2048/125, 2000/125 and 1000/150 Hz is at most 0.14 ms and every 95% interval contains 0
++(16 seeds x 72 trials, `SyntheticSource` and `MinJerkSource`). The per-trial SD is 3-17% larger, and
++the known smoothstep bias (about -4 ms) is unchanged. This check is at SNR 15 only.
++`tests/test_dataset_rates.py` guards 1000/125
++and 2048/125. The detectors take `fs` from each `Trial`. The EMG band's upper edge is capped at 0.45
++* fs, so it stays 20-450 Hz down to 1000 Hz. A rate too low for the EMG band or the IMU smoothing
++raises a `ValueError`.
++
+ ## Output
+ `trials.csv`: `subject_id, session_id, trial_id, emg_onset_s, imu_onset_s, lead_ms, margin_ms,
+ true_lead_ms, detect_lead_ms, emg_confirmation_delay_ms, baseline_rest_ok`
+@@ -209,7 +227,8 @@ re-donned; `plan_status` is `unverified` until real pilot variance exists; actua
+ `gates` (lower bound, planned shape, missed-trial fraction), `sessions[]`, `subjects[]`, `pooled`,
+ `pass`. `pass` requires the lower bound, the 16x3 shape, and a miss fraction at or below 10%.
+ Pooled is the mean of subject means with a t-bound on subject means; `bootstrap_lower_bound_ms`
+-is a seeded cluster bootstrap (reported only). See `PLAN.md`. The CLI adds `demo.single_seed`.
++is a seeded cluster bootstrap (reported only). See `PLAN.md`. The CLI adds `demo.single_seed`
++and the sample rates `demo.fs_emg_hz` / `demo.fs_imu_hz`.
+ 
+ ## Data
+ Only synthetic data is used. `SyntheticSource` is a critically damped 60 deg step (nonzero
+diff --git a/scripts/refine_wait_sd.py b/scripts/refine_wait_sd.py
+new file mode 100644
+index 0000000..60a56c8
+--- /dev/null
++++ b/scripts/refine_wait_sd.py
+@@ -0,0 +1,70 @@
++"""EMG onset error against the wait after the hold (``refine_s``). SYNTHETIC DATA ONLY.
++
++README "EMG onset": what the 0.1 s wait buys at 150 ms rise, SNR 3. No recorded EMG is read. Trials are
++Fact Checker's linear-ramp generator (``tests/fc_synthetic.py``), 200 per generator seed, seeded
++``default_rng([gen, 150, 3, i])`` as in FC's reconcile_24.py. The same trials are used for every wait.
++
++``refine_s`` = 0 is not "RampOnset without the wait": the detector then uses the line-fit fallback at the
++hold (``EmgOnsetDetector``, ``if self._refine_n <= 0``). RampOnset without a wait is ``refine_s`` = 0.5 ms,
++one sample at 2000 Hz. Columns: onset error (detected minus true) mean and SD per generator seed. Production
++is ``refine_s`` = 100 ms; nothing is changed here.
++
++Usage (repo root):  python scripts/refine_wait_sd.py [--gens 1 2] [--out out.md]     (1 process)
++"""
++
++from __future__ import annotations
++
++import argparse
++import sys
++from pathlib import Path
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
++
++from fc_synthetic import fc_trial  # noqa: E402
++
++from emg_onset_lead import EmgOnsetDetector, EmgParams  # noqa: E402
++
++RISE_MS, SNR, N = 150, 3, 200
++WAITS_S = (0.0, 0.0005, 0.01, 0.025, 0.05, 0.1, 0.15, 0.2)
++
++
++def errors(gen: int, refine_s: float) -> np.ndarray:
++    out = []
++    for i in range(N):
++        t_on, _, emg, _, fs, _ = fc_trial(np.random.default_rng([gen, RISE_MS, SNR, i]), 75.0, RISE_MS / 1e3,
++                                          float(SNR))
++        r = EmgOnsetDetector.run(emg, fs, EmgParams(refine_s=refine_s), chunk=100)
++        out.append(np.nan if r.onset_s is None else (r.onset_s - t_on) * 1e3)
++    return np.array(out)
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--gens", type=int, nargs="+", default=[1, 2])
++    ap.add_argument("--out", type=Path)
++    a = ap.parse_args(argv)
++    assert EmgParams().refine_s == 0.1, "production wait"
++    L = [f"## EMG onset error vs refine_s (SYNTHETIC; linear ramp {RISE_MS} ms, SNR {SNR}, {N} trials per "
++         f"generator seed, numpy {np.__version__})", "",
++         "| refine_s (ms) | estimator | " + " | ".join(f"gen {g}: n, mean (SD) ms" for g in a.gens) + " |",
++         "|---:|---|" + "---|" * len(a.gens)]
++    for w in WAITS_S:
++        cells = []
++        for g in a.gens:
++            e = errors(g, w)
++            ok = e[np.isfinite(e)]
++            cells.append(f"{ok.size}, {ok.mean():+.2f} ({ok.std(ddof=1):.2f})")
++        est = "line fit at the hold" if w == 0 else "RampOnset"
++        L.append(f"| {w * 1e3:g} | {est} | " + " | ".join(cells) + " |")
++    text = "\n".join(L) + "\n"
++    print(text)
++    if a.out:
++        a.out.write_text(text)
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/src/emg_onset_lead/cli.py b/src/emg_onset_lead/cli.py
+index e67e9d0..d11e059 100644
+--- a/src/emg_onset_lead/cli.py
++++ b/src/emg_onset_lead/cli.py
+@@ -7,7 +7,7 @@ from pathlib import Path
+ 
+ from .harness import Harness
+ from .latency import LatencyConfig
+-from .sources import SyntheticSource
++from .sources import DEFAULT_FS_EMG, DEFAULT_FS_IMU, SyntheticSource, check_rate
+ from .stats import PLANNED_SESSIONS, PLANNED_SUBJECTS, LeadStats, SampleSize
+ 
+ # --total-latency-ms is compared to imu_path_ms + emg_extra_ms, which LatencyConfig rounds to 1e-6 ms.
+@@ -34,11 +34,22 @@ def main(argv=None) -> int:
+                         "It never changes --imu-path-ms; a mismatch is an error")
+     r.add_argument("--triggered", action="store_true",
+                    help="add measured EMG confirmation delay to the 68.67 ms budget")
++    r.add_argument("--fs-emg", type=float, default=DEFAULT_FS_EMG,
++                   help=f"synthetic EMG sample rate in Hz (default {DEFAULT_FS_EMG:g}; "
++                        "Lucchetti 2025: 1000, Rojas-Martinez 2020: 2048)")
++    r.add_argument("--fs-imu", type=float, default=DEFAULT_FS_IMU,
++                   help=f"synthetic angle/IMU sample rate in Hz (default {DEFAULT_FS_IMU:g}; "
++                        "Lucchetti 2025 markers: 125)")
+     r.add_argument("--out", type=Path, default=Path("out"))
+     a = p.parse_args(argv)
+     if not a.synthetic:
+         p.error("only --synthetic is supported (no real dataset loaders are shipped)")
+ 
++    try:
++        fs_emg, fs_imu = check_rate("--fs-emg", a.fs_emg), check_rate("--fs-imu", a.fs_imu)
++    except ValueError as exc:
++        p.error(str(exc))
++
+     lat = LatencyConfig(triggered=a.triggered)
+     if a.imu_path_ms is not None:
+         lat = LatencyConfig(imu_path_ms=a.imu_path_ms, triggered=a.triggered)
+@@ -51,7 +62,8 @@ def main(argv=None) -> int:
+         p.error("--seeds must be >= 1")
+     results = []
+     for seed in seeds:
+-        src = SyntheticSource(a.subjects, a.sessions, a.trials, true_lead_ms=a.true_lead_ms, seed=seed)
++        src = SyntheticSource(a.subjects, a.sessions, a.trials, true_lead_ms=a.true_lead_ms, seed=seed,
++                              fs_emg=fs_emg, fs_imu=fs_imu)
+         part = Harness.run(src, lat)
+         if len(seeds) > 1:
+             part = [replace(row, subject_id=f"{row.subject_id}-seed{seed}",
+@@ -63,6 +75,8 @@ def main(argv=None) -> int:
+         "single_seed": len(seeds) == 1,
+         "seeds": seeds,
+         "design_subject_sd_ms": design_sd,
++        "fs_emg_hz": fs_emg,
++        "fs_imu_hz": fs_imu,
+         "note": (
+             "Single-seed demo. The subject-mean SD is one draw; under the synthetic variances "
+             f"it is expected to be {design_sd:.2f} ms (subject/session/trial SDs 8/6/10 ms, "
+diff --git a/src/emg_onset_lead/detect.py b/src/emg_onset_lead/detect.py
+index 0ff7e3b..57b2231 100644
+--- a/src/emg_onset_lead/detect.py
++++ b/src/emg_onset_lead/detect.py
+@@ -499,7 +499,10 @@ class EmgOnsetDetector(_StreamDetector):
+     def __init__(self, fs: float, params: EmgParams = EmgParams()):
+         super().__init__(fs, params, two_sided=False)
+         lo, hi = params.band_hz
+-        hi = min(hi, 0.45 * fs)
++        hi = min(hi, 0.45 * fs)  # 450 Hz at 1000 Hz; the 20-450 Hz band is unchanged from 1000 Hz up
++        if not 0 < lo < hi:
++            raise ValueError(f"EMG band {params.band_hz} Hz does not fit fs = {fs:g} Hz "
++                             f"(upper edge capped at 0.45 * fs = {0.45 * fs:g} Hz)")
+         bp_sos = signal.butter(params.order, [lo, hi], btype="bandpass", fs=fs, output="sos")
+         self._bp = self._sos_stream(bp_sos)
+         self._lp = self._sos_stream(
+@@ -575,6 +578,8 @@ class ImuOnsetDetector(_StreamDetector):
+     def __init__(self, fs: float, params: ImuParams = ImuParams()):
+         if params.mode not in ("velocity", "angle"):
+             raise ValueError(f"unknown mode {params.mode!r}")
++        if not 0 < params.smooth_hz < 0.5 * fs:
++            raise ValueError(f"IMU smooth_hz {params.smooth_hz:g} Hz must be below Nyquist ({0.5 * fs:g} Hz)")
+         super().__init__(fs, params, two_sided=params.mode == "angle")
+         self._lp = self._sos_stream(
+             signal.butter(params.order, params.smooth_hz, btype="lowpass", fs=fs, output="sos"))
+diff --git a/src/emg_onset_lead/sources.py b/src/emg_onset_lead/sources.py
+index b9046c9..8d43933 100644
+--- a/src/emg_onset_lead/sources.py
++++ b/src/emg_onset_lead/sources.py
+@@ -8,6 +8,21 @@ import numpy as np
+ 
+ from .stats import PLANNED_SESSIONS, PLANNED_SUBJECTS
+ 
++# Default synthetic sample rates (Hz). Real datasets differ, so these are parameters of the
++# source and of the CLI (--fs-emg / --fs-imu), never constants inside the detectors:
++#   Lucchetti et al. 2025 upper-limb set: EMG 1000 Hz, markers 125 Hz (HS02.mat EmgFreq/KinFreq).
++#   Rojas-Martinez et al. 2020 HD-EMG set: EMG 2048 Hz (no kinematics).
++DEFAULT_FS_EMG = 2000.0
++DEFAULT_FS_IMU = 150.0
++
++
++def check_rate(name: str, fs: float) -> float:
++    """Return ``fs`` as a float if it is a finite, positive sample rate; raise ValueError otherwise."""
++    fs = float(fs)
++    if not np.isfinite(fs) or fs <= 0:
++        raise ValueError(f"{name} must be a finite sample rate > 0 Hz, got {fs!r}")
++    return fs
++
+ 
+ @dataclass(frozen=True)
+ class Trial:
+@@ -42,8 +57,8 @@ class SyntheticSource:
+     subject_sd_ms: float = 8.0
+     session_sd_ms: float = 6.0
+     trial_sd_ms: float = 10.0
+-    fs_emg: float = 2000.0
+-    fs_imu: float = 150.0
++    fs_emg: float = DEFAULT_FS_EMG
++    fs_imu: float = DEFAULT_FS_IMU
+     duration_s: float = 4.0
+     emg_snr: float = 15.0  # burst amplitude / baseline noise amplitude (per session jitter applied)
+     angle_noise_deg: float = 0.3
+@@ -51,6 +66,10 @@ class SyntheticSource:
+     # EMG burst is drawn inside this window. A point range pins the onset (baseline tests).
+     emg_onset_range_s: tuple[float, float] = (1.5, 2.5)
+ 
++    def __post_init__(self):
++        check_rate("fs_emg", self.fs_emg)
++        check_rate("fs_imu", self.fs_imu)
++
+     def __iter__(self) -> Iterator[Trial]:
+         for s in range(self.n_subjects):
+             subj_off = np.random.default_rng([self.seed, s]).normal(0, self.subject_sd_ms)
+diff --git a/tests/test_dataset_rates.py b/tests/test_dataset_rates.py
+new file mode 100644
+index 0000000..52a45e3
+--- /dev/null
++++ b/tests/test_dataset_rates.py
+@@ -0,0 +1,115 @@
++"""Sample rates are parameters, not assumptions (synthetic data only).
++
++The synthetic defaults stay EMG 2000 Hz / angle 150 Hz. The public datasets differ:
++Lucchetti et al. 2025 records EMG at 1000 Hz and markers at 125 Hz (HS02.mat ``EmgFreq``/``KinFreq``),
++and Rojas-Martinez et al. 2020 records HD-EMG at 2048 Hz. The harness must run at those rates with
++the same lead accuracy, and the defaults must not move.
++
++Measured (SYNTHETIC, 16 seeds x 72 trials, paired against 2000/150 Hz, both sources): mean lead-error
++shift at most 0.14 ms at 1000/125, 2048/125, 2000/125 and 1000/150 Hz, every 95% interval containing 0;
++per-trial SD 3-17% larger; one missed trial of 1152 at every rate. The common offset of about -4 ms is the
++known smoothstep-burst bias (``SMOOTHSTEP_LEAD_BIAS_MS``), not a rate effect.
++"""
++
++import json
++import math
++
++import numpy as np
++import pytest
++from test_harness import SMOOTHSTEP_LEAD_BIAS_MS
++
++from emg_onset_lead import (
++    EmgOnsetDetector,
++    EmgParams,
++    Harness,
++    ImuOnsetDetector,
++    ImuParams,
++    MinJerkSource,
++    SyntheticSource,
++)
++from emg_onset_lead.cli import main
++from emg_onset_lead.sources import DEFAULT_FS_EMG, DEFAULT_FS_IMU, check_rate
++
++DATASET_RATES = [
++    pytest.param(1000.0, 125.0, id="lucchetti-1000-125"),
++    pytest.param(2048.0, 125.0, id="emg2048-imu125"),
++]
++
++
++def test_default_rates_unchanged():
++    assert (DEFAULT_FS_EMG, DEFAULT_FS_IMU) == (2000.0, 150.0)
++    src = SyntheticSource(n_subjects=1, n_sessions=1, n_trials=1)
++    assert (src.fs_emg, src.fs_imu) == (2000.0, 150.0)
++    t = next(iter(src))
++    assert (t.fs_emg, t.fs_imu) == (2000.0, 150.0)
++    assert (t.emg.size, t.angle_or_imu.size) == (8000, 600)  # 4 s at each rate
++
++
++@pytest.mark.parametrize(("fs_emg", "fs_imu"), DATASET_RATES)
++def test_trial_carries_rates(fs_emg, fs_imu):
++    t = next(iter(MinJerkSource(n_subjects=1, n_sessions=1, n_trials=1, fs_emg=fs_emg, fs_imu=fs_imu)))
++    assert (t.fs_emg, t.fs_imu) == (fs_emg, fs_imu)
++    assert t.emg.size == round(4.0 * fs_emg)
++    assert t.angle_or_imu.size == round(4.0 * fs_imu)
++
++
++@pytest.mark.parametrize("cls", [SyntheticSource, MinJerkSource])
++@pytest.mark.parametrize(("fs_emg", "fs_imu"), DATASET_RATES)
++def test_lead_accuracy_at_dataset_rates(cls, fs_emg, fs_imu):
++    err, missed = [], 0
++    for seed in range(2):
++        src = cls(n_subjects=4, n_sessions=3, n_trials=6, seed=seed, fs_emg=fs_emg, fs_imu=fs_imu)
++        for r in Harness.run(src):
++            if math.isfinite(r.lead_ms):
++                err.append(r.lead_ms - r.true_lead_ms)
++            else:
++                missed += 1
++    err = np.asarray(err)
++    assert missed == 0
++    lo, hi = SMOOTHSTEP_LEAD_BIAS_MS
++    assert lo < err.mean() < hi  # same known shape bias as at 2000/150 Hz
++    assert err.std(ddof=1) < 6.0  # 3.4-3.7 ms measured; 2000/150 Hz gives 3.1-3.2
++
++
++@pytest.mark.parametrize("fs", [0.0, -1000.0, float("nan"), float("inf")])
++def test_bad_rates_rejected(fs):
++    with pytest.raises(ValueError):
++        check_rate("fs", fs)
++    with pytest.raises(ValueError, match="fs_emg"):
++        SyntheticSource(fs_emg=fs)
++    with pytest.raises(ValueError, match="fs_imu"):
++        MinJerkSource(fs_imu=fs)
++
++
++def test_detectors_reject_rates_their_filters_cannot_use():
++    # 20 Hz band edge vs 0.45 * 40 Hz = 18 Hz cap; scipy would otherwise fail with an opaque message.
++    with pytest.raises(ValueError, match="EMG band"):
++        EmgOnsetDetector(40.0, EmgParams())
++    with pytest.raises(ValueError, match="Nyquist"):
++        ImuOnsetDetector(15.0, ImuParams())  # 10 Hz smoothing above the 7.5 Hz Nyquist
++    EmgOnsetDetector(1000.0, EmgParams())  # 20-450 Hz still fits at 1000 Hz
++    ImuOnsetDetector(125.0, ImuParams())
++
++
++def test_cli_rates_default_and_override(tmp_path):
++    assert main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "2",
++                 "--out", str(tmp_path / "d")]) == 0
++    demo = json.loads((tmp_path / "d" / "summary.json").read_text())["demo"]
++    assert (demo["fs_emg_hz"], demo["fs_imu_hz"]) == (2000.0, 150.0)
++
++    assert main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "2",
++                 "--fs-emg", "1000", "--fs-imu", "125", "--out", str(tmp_path / "l")]) == 0
++    demo = json.loads((tmp_path / "l" / "summary.json").read_text())["demo"]
++    assert (demo["fs_emg_hz"], demo["fs_imu_hz"]) == (1000.0, 125.0)
++    # The rates must not touch the gate: still 68.67 ms in the default proportional mode.
++    s = json.loads((tmp_path / "l" / "summary.json").read_text())
++    assert s["pooled"]["required_ms"] == pytest.approx(68.67)
++
++
++@pytest.mark.parametrize("flag", ["--fs-emg", "--fs-imu"])
++@pytest.mark.parametrize("value", ["0", "-125", "nan"])
++def test_cli_rejects_bad_rates(tmp_path, flag, value):
++    with pytest.raises(SystemExit) as exc:
++        main(["run", "--synthetic", "--subjects", "1", "--sessions", "1", "--trials", "1",
++              flag, value, "--out", str(tmp_path)])
++    assert exc.value.code == 2

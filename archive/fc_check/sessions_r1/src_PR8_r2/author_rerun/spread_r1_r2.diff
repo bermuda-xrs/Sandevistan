@@ -1,0 +1,8 @@
+39c39,43
+< t test of the difference over 6 seeds: p = 0.556. 8x3x5 pooled over trials -3.996 ms. Missed trials: 1.
+---
+> t test of the difference over 6 seeds: p = 0.556. 8x3x5 pooled over trials -3.996 ms. Missed trials: 1 (the other trials: 2159 of 2160 detected).
+> 
+> - Missed: seed 1, S11 S11-D3 T02 (true lead 69.45 ms; in 8x3x5: False). EMG rest OK False, IMU rest OK True, EMG onset found False, IMU onset found True. Its subject mean uses 29 of 30 trials. Seed 1 bias -3.9909 ms with the trial left out; -3.9388 without its session; -3.9682 without its subject.
+> - 16x3x10 bias over seeds with the missed trial's whole session left out instead: -3.9184 ms [-3.9845, -3.8524] (as excluded: -3.9271 [-4.0001, -3.8542]).
+> - 16x3x10 bias over seeds with the missed trial's whole subject left out instead: -3.9233 ms [-3.9925, -3.8542] (as excluded: -3.9271 [-4.0001, -3.8542]).

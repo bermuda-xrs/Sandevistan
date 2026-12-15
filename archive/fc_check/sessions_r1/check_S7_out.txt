@@ -1,0 +1,49 @@
+k_hi 1.5862  T0 6.3043 N*m  J 0.3331  G 10.2971  human hold G-kT0 = 0.2971 N*m (arm)  max deficit kT0 = 10.000 = 4.00 x 2.5
+
+1. validation: drop@200, drop@210, catch at 10 deg (ms)
+  estop|nom            8.277   9.831   211.02   speed@45ms   5.52  @200ms  146.91 deg/s
+  comm|nom             7.976   9.507   213.01   speed@45ms   4.81  @200ms  144.52 deg/s
+  emg|nom              7.635   9.213   214.63   speed@45ms  -0.00  @200ms  149.22 deg/s
+  estop|+5%,STO148     8.671  10.273   208.37   speed@45ms   5.80  @200ms  151.66 deg/s
+  comm|+5%,STO142      8.656  10.287   208.31   speed@45ms   5.05  @200ms  154.60 deg/s
+
+2. deficit reaches 1.25 / 2.5 N*m (analytic, ms):
+  estop|nom           39.40  78.80
+  comm|nom            42.40  81.80
+  emg|nom             65.76  81.52
+  estop|+5%,STO148    37.53  75.05
+  comm|+5%,STO142     40.53  78.05
+
+3. drops at literature catch times
+  rev_BG1   mean    193.0 ms:   7.291   7.007   6.633   7.651   7.616
+  rev_BG1   1       209.0 ms:   9.668   9.346   9.047  10.105  10.116
+  rev_BG1   1.645   219.3 ms:  11.432  11.086  10.835  11.918  11.959
+  rev_BG3   2       214.0 ms:  10.500  10.166   9.891  10.961  10.987
+  exc_1.25  1.645   214.2 ms:  10.533  10.198   9.924  10.994  11.021
+  exc_2.5   1.645   208.7 ms:   9.616   9.294   8.994  10.051  10.061
+P(catch after 10deg crossing) if +-=SD: 0.021-0.169
+P(catch after 10deg crossing) if +-=SE->SD*sqrt8: 0.235-0.368
+
+4. D-4 windows from revU JSON: b 208.31, iv 210.16; FC worst-corner (b) crossing min = 208.31
+P(max of 10 > window): (iv) 0.292-0.783; (b) 0.341-0.843
+
+5. voluntary force onset 120+49.5 / 180+55.5 ms: 169.5 235.5
+  estop|nom            4.59  14.56
+  comm|nom             4.36  14.17
+  emg|nom              3.88  14.00
+  estop|+5%,STO148     4.84  15.12
+  comm|+5%,STO142      4.73  15.21
+
+6. PRU09 reversal-vs-background trend -11.5 ms/N*m; linear extrapolation to user hold 0.297 N*m: 201.1 ms (extrapolation, indicative only)
+  drop at 201.1 ms estop|nom           8.438 deg; P(catch>x10 | N(201,16)) = 0.267
+  drop at 201.1 ms comm|nom            8.134 deg; P(catch>x10 | N(201,16)) = 0.228
+  drop at 201.1 ms emg|nom             7.798 deg; P(catch>x10 | N(201,16)) = 0.199
+  drop at 201.1 ms estop|+5%,STO148    8.837 deg; P(catch>x10 | N(201,16)) = 0.324
+  drop at 201.1 ms comm|+5%,STO142     8.825 deg; P(catch>x10 | N(201,16)) = 0.326
+
+7. hold = 0 (fully relaxed; model hold is only 0.297 N*m):
+  estop|nom          drop@200  9.295 deg; 10-deg crossing  204.39 ms (vs 211.02 with modelled hold)
+  comm|nom           drop@200  8.994 deg; 10-deg crossing  206.28 ms (vs 213.01 with modelled hold)
+  emg|nom            drop@200  8.654 deg; 10-deg crossing  208.09 ms (vs 214.63 with modelled hold)
+  estop|+5%,STO148   drop@200  9.689 deg; 10-deg crossing  201.90 ms (vs 208.37 with modelled hold)
+  comm|+5%,STO142    drop@200  9.674 deg; 10-deg crossing  201.96 ms (vs 208.31 with modelled hold)

@@ -1,0 +1,70 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Note: switching to '90493dc6979f54d3d6eef16974fdc5643e304899'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+main: afafe8b98b
+PR #8 head e8c52e22c0 (matches brief) merge-base-with-main afafe8b files: README.md docs/row12_power_sim.md scripts/mutate_synthetic_source.py scripts/row12_power_sim.py scripts/synthetic_source_spread.py src/emg_onset_lead/sources.py tests/test_row12_power_sim_seeds.py tests/test_synthetic_source_seeds.py 
+PR #9 head 335d4e586d (matches brief) merge-base-with-main afafe8b files: docs/ba15-testplan.md docs/ba15_numbers.json scripts/ba15_numcheck.py scripts/ba15_testplan.template.md tests/test_ba15_numcheck.py 
+PR #10 head 90493dc697 (matches brief) merge-base-with-main afafe8b files: README.md scripts/dataset_rates_check.py scripts/refine_wait_sd.py src/emg_onset_lead/cli.py src/emg_onset_lead/detect.py src/emg_onset_lead/sources.py tests/test_dataset_rates.py 
+PR #11 head 126e56dc33  merge-base-with-main 504c035 files: README.md docs/ml-ramp-onset-results.md scripts/ml_ramp_onset.py scripts/ml_ramp_row12_checks.py scripts/ml_ramp_row12_sim.py scripts/refine_wait_sd.py tests/test_ml_ramp_onset.py 
+PR #12 head 38cc50a80c  merge-base-with-main 504c035 files: README.md research/causal_detectors/README.md research/causal_detectors/detectors.py research/causal_detectors/results/digest.md research/causal_detectors/results/equiv.txt research/causal_detectors/results/report.json research/causal_detectors/results/tables.md research/causal_detectors/run_sim.py research/causal_detectors/test_detectors.py scripts/refine_wait_sd.py 
+PR #13 head 88e46e3682 (matches brief) merge-base-with-main afafe8b files: docs/t10-assist-arrived.md docs/t10/t10_criterion.json docs/t10/t10_criterion.md docs/t10/t10_protocol.json docs/t10/t10_protocol.md scripts/t10_protocol.py tests/test_t10_guard.py 
+PR #14 head 1df8a947c7 (matches brief) merge-base-with-main afafe8b files: docs/angle_detector_risk.md results/angle_detector_risk.json scripts/angle_detector_risk.py scripts/angle_detector_risk.template.md tests/test_angle_detector_risk.py 
+== Pairwise (onto main)
+pair 8+9 -> #8:clean #9:clean tree=52799a1
+pair 8+10 -> #8:clean #10:clean tree=7072c47
+pair 8+11 -> #8:clean #11:clean tree=d86b315
+pair 8+12 -> #8:clean #12:clean tree=0dfffdb
+pair 8+13 -> #8:clean #13:clean tree=745293d
+pair 8+14 -> #8:clean #14:clean tree=31b09fd
+pair 9+10 -> #9:clean #10:clean tree=d470720
+pair 9+11 -> #9:clean #11:clean tree=e829b04
+pair 9+12 -> #9:clean #12:clean tree=db65a9d
+pair 9+13 -> #9:clean #13:clean tree=6c70509
+pair 9+14 -> #9:clean #14:clean tree=b4a1541
+pair 10+11 -> #10:clean #11:clean tree=b127bca
+pair 10+12 -> #10:clean #12:clean tree=3694475
+pair 10+13 -> #10:clean #13:clean tree=631281e
+pair 10+14 -> #10:clean #14:clean tree=b1f1dc9
+pair 11+12 -> #11:clean #12:clean tree=4bb62f3
+pair 11+13 -> #11:clean #13:clean tree=946207c
+pair 11+14 -> #11:clean #14:clean tree=ae3c1f6
+pair 12+13 -> #12:clean #13:clean tree=fa64f1a
+pair 12+14 -> #12:clean #14:clean tree=1d59025
+pair 13+14 -> #13:clean #14:clean tree=34d5ffb
+== All 720 orders of #8-#13 (onto main)
+orders run: 720; with any CONFLICT: 0; distinct final trees: tree=7cbfbf3 
+order=8 9 10 11 12 13 -> #8:clean #9:clean #10:clean #11:clean #12:clean #13:clean tree=7cbfbf3
+order=13 12 11 10 9 8 -> #13:clean #12:clean #11:clean #10:clean #9:clean #8:clean tree=7cbfbf3
+== #14 on top of all six (numeric order)
+#14 onto all six: clean tree=4ce28ce
+numeric vs reverse all-six trees: 7cbfbf3 7cbfbf3
+== Rebase chains onto main
+rebase-chain order=8 9 10 11 12 13 -> #8:ok #9:ok #10:ok #11:ok #12:ok #13:ok tree=7cbfbf3
+rebase-chain order=13 12 11 10 9 8 -> #13:ok #12:ok #11:ok #10:ok #9:ok #8:ok tree=7cbfbf3
+rebase-chain order=10 8 13 9 12 11 -> #10:ok #8:ok #13:ok #9:ok #12:ok #11:ok tree=7cbfbf3
+== Trees for tests
+done

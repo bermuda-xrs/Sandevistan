@@ -1,0 +1,20 @@
+== head 46f8b52
+ SyntheticSource 1000/125: mean -4.03 -> -4.03; shift +0.00 (-0.29..+0.29); SD 3.05 -> 3.57 (x1.171); misses 1 / 1 of 1152
+ SyntheticSource 2048/125: mean -4.03 -> -3.93; shift +0.10 (-0.16..+0.35); SD 3.05 -> 3.36 (x1.104); misses 1 / 1 of 1152
+ SyntheticSource 2000/125: mean -4.03 -> -4.03; shift -0.01 (-0.15..+0.14); SD 3.05 -> 3.15 (x1.034); misses 1 / 1 of 1152
+ SyntheticSource 1000/150: mean -4.03 -> -3.90; shift +0.14 (-0.11..+0.39); SD 3.05 -> 3.40 (x1.116); misses 1 / 1 of 1152
+ MinJerkSource 1000/125: mean -3.91 -> -4.00; shift -0.09 (-0.36..+0.18); SD 3.21 -> 3.69 (x1.150); misses 1 / 1 of 1152
+ MinJerkSource 2048/125: mean -3.91 -> -4.01; shift -0.10 (-0.31..+0.11); SD 3.21 -> 3.49 (x1.087); misses 1 / 1 of 1152
+ MinJerkSource 2000/125: mean -3.91 -> -3.96; shift -0.05 (-0.26..+0.15); SD 3.21 -> 3.39 (x1.055); misses 1 / 1 of 1152
+ MinJerkSource 1000/150: mean -3.91 -> -3.85; shift +0.07 (-0.11..+0.25); SD 3.21 -> 3.55 (x1.107); misses 1 / 1 of 1152
+ README claims: max |shift| 0.138 ms (claim <= 0.14); all CIs contain 0: True; SD larger by 3.4-17.1% (claim 3-17%)
+== main+#10
+ SyntheticSource 1000/125: mean -3.93 -> -4.06; shift -0.13 (-0.38..+0.13); SD 3.10 -> 3.31 (x1.066); misses 0 / 0 of 1152
+ SyntheticSource 2048/125: mean -3.93 -> -3.93; shift +0.01 (-0.18..+0.20); SD 3.10 -> 3.24 (x1.045); misses 0 / 0 of 1152
+ SyntheticSource 2000/125: mean -3.93 -> -4.10; shift -0.17 (-0.38..+0.05); SD 3.10 -> 3.19 (x1.027); misses 0 / 0 of 1152
+ SyntheticSource 1000/150: mean -3.93 -> -3.86; shift +0.07 (-0.18..+0.32); SD 3.10 -> 3.16 (x1.019); misses 0 / 0 of 1152
+ MinJerkSource 1000/125: mean -3.85 -> -3.95; shift -0.10 (-0.37..+0.18); SD 3.31 -> 3.48 (x1.053); misses 0 / 0 of 1152
+ MinJerkSource 2048/125: mean -3.85 -> -3.93; shift -0.08 (-0.34..+0.19); SD 3.31 -> 3.40 (x1.027); misses 0 / 0 of 1152
+ MinJerkSource 2000/125: mean -3.85 -> -4.02; shift -0.17 (-0.43..+0.09); SD 3.31 -> 3.42 (x1.035); misses 0 / 0 of 1152
+ MinJerkSource 1000/150: mean -3.85 -> -3.89; shift -0.04 (-0.37..+0.29); SD 3.31 -> 3.27 (x0.990); misses 0 / 0 of 1152
+ README claims: max |shift| 0.170 ms (claim <= 0.14); all CIs contain 0: True; SD larger by -1.0-6.6% (claim 3-17%)

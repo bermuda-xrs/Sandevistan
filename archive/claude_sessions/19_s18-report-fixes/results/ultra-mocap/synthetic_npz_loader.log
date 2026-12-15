@@ -1,0 +1,34 @@
+{
+ "n_trials": 130,
+ "n_valid": 130,
+ "n_missed": 0,
+ "miss_fraction": 0.0,
+ "n_subjects_valid": 13,
+ "gate_ms": 68.67,
+ "p5": 57.888178372317654,
+ "p10": 60.674173620965654,
+ "p25": 69.51026108677038,
+ "p50": 77.40346610725423,
+ "p75": 87.6575318609697,
+ "p90": 96.87766018722594,
+ "p95": 101.97608601993049,
+ "median": 77.40346610725423,
+ "iqr": 18.147270774199313,
+ "mean": 78.56498620835876,
+ "sd": 14.374223942597574,
+ "frac_lead_ge_gate": 0.7538461538461538,
+ "median_minus_gate": 8.73346610725423,
+ "median_ci95_cluster_boot": [
+  71.94484706851833,
+  82.83514769794876
+ ],
+ "estimate_note": "ESTIMATE: pooled-trial median vs 68.67 ms; not the PLAN.md 16x3 gate test.",
+ "median_ci_lower_above_gate": true,
+ "data_label": "REAL (ULTRA-MoCap npz)",
+ "latency_config": {
+  "imu_path_ms": 18.67,
+  "emg_extra_ms": 50.0,
+  "triggered": false,
+  "total_ms": 68.67
+ }
+}

@@ -1,0 +1,21 @@
+## Method (fixed in commit c818622, pushed before any result existed)
+- **Script:** `scripts/sd_stress.py`, which imports `scripts/row12_power_sim.py` from main unchanged. It uses the same smoothstep EMG bursts (SNR 15 × U(0.7, 1.3), 2 kHz), the same minimum-jerk 60° angle move (150 Hz, 0.3° noise), the same detectors at default settings, and the same SeedSequence spawn-key tree (study → subject → session → trial).
+  - It does not use `SyntheticSource`: that class hard-codes a 40 ms rise, and the row-12 study is built on `row12_power_sim.py`. Both use spawn-tree seeding (PR #6 and PR #7, both on main).
+  - `tests/test_sd_stress.py` also checks that the merged `SyntheticSource` gives the 12/4/10 spread.
+- **Configs (subject/session/trial SD, ms):** 12/4/10, then 8/6/10 (design), 10/6/10, 12/6/10, 14/6/10 and 16/6/10. The sweep keeps session and trial at the design 6/10. The design values in the repo stay 8/6/10; nothing in `src/` changed.
+- **Draws:** each config rescales the same standard-normal draws of the row-12 tree (subject × SD/8, session × SD/6, trial × SD/10). So the configs differ only in spread, never in chance. Gains, EMG onsets, EMG noise and angle noise are also shared.
+- **Studies:** 1000 independent 16 × 3 × 10 studies per cell, ids 1000–1999. The row-12 doc used ids 0–249, so no draw is reused. That is 16,000 subjects and 480,000 trials per cell.
+- **Subject counts other than 16:** the same 16,000 subjects, in id order, are cut into floor(16000/n) disjoint n-subject studies, for n = 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 128, 160, 192, 256, 320, 400 and 512.
+- **Gate:** the same as `LeadStats.summarize`: a one-sided 95% t lower bound on subject means (each the mean of session means) must exceed 68.67 ms, at most 10% of trials may be missed, and `planned = (n, 3)`. The vectorised gate is checked against `LeadStats.summarize` on every 16-subject study.
+- **True leads:** 74.67 ms (gate + 6 ms margin) for power; exactly 68.67 ms for false pass.
+- **With bias:** the detected lead, as the gate sees it.
+- **Bias removed:** the same leads minus the pooled mean detector error (detected − true) of that config, rise and true lead. Detector noise stays. This needs the true lead, so it is an oracle reference, not a correction you could apply to recorded data. It is not the PR #6 rise-time correction.
+- **No detector:** the gate run on the true leads.
+- **Subjects for 0.8 power:**
+  - Fit: a probit-in-√n binomial ML fit over all grid sizes (the row-12 method). The 95% CI comes from 1000 resamples of subjects with replacement, each cut into studies again.
+  - "Not reachable" means the pooled mean lead is at or below the gate.
+  - Values above 512 are marked as extrapolated.
+  - Cross-check: noncentral-t (`SampleSize.required_subjects`) with the measured mean and SD of subject means.
+  - Also reported: the measured power at ceil(n).
+- **Intervals:** every proportion carries a 95% Clopper-Pearson interval.
+- **Cells are paired, not independent.** All configs, rises and both true leads share draws. Only the 1000 studies within one cell are independent.

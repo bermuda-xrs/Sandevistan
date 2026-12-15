@@ -1,0 +1,17 @@
+LP ICC 0.05: max P(subject 0 drops) 0.67101842  two-point 0.67101842  support [0.     0.0975]
+LP ICC 0.2: max P(subject 0 drops) 0.80506019  two-point 0.80506019  support [0.   0.24]
+LP ICC 0.5: max P(subject 0 drops) 0.90481759  two-point 0.90481759  support [0.    0.525]
+LP ICC 0.8: max P(subject 0 drops) 0.93827161  two-point 0.93827161  support [0.   0.81]
+p 0.2: sup P(pass) over m 1..46, ICC 0..1 (step 0.0005), DE-sized, best-case mix: 2.100e-03 at (m, ICC, subjects) (46, np.float64(0.012), 2)
+   tabulated options only: 2.423e-05
+p 0.33: sup P(pass) over m 1..46, ICC 0..1 (step 0.0005), DE-sized, best-case mix: 5.657e-04 at (m, ICC, subjects) (46, np.float64(0.012), 2)
+   tabulated options only: 6.170e-07
+33x10, true ICC 0.5: false-pass worst 0.0369, beta-binomial 0.0075
+33x10, true ICC 0.6: false-pass worst 0.0624, beta-binomial 0.0173
+33x10, true ICC 0.8: false-pass worst 0.1221, beta-binomial 0.0653
+33x10, true ICC 1.0: false-pass worst 0.1840, beta-binomial 0.1840
+59x1: false pass 0.04849 for any ICC
+14 rig channels x 15 kHz x 4 B = 0.84 megabyte / second; per 10 s trial record 8.4 megabyte; 1,170 dummy drops 9.83 gigabyte
+encoder rise-time bandwidth for 0.019 ms latency share (0.35/t_r): 18.4 kHz (HE JSON bw_enc_min_Hz, not in plan)
+P(catch > 228.16 ms | nominal-hold mean 201.08) = 0.0453; expected stop contacts before first stop-rule halt is 1 by rule
+P(catch > 228.16 ms | zero-hold mean 204.50) = 0.0696; expected stop contacts before first stop-rule halt is 1 by rule

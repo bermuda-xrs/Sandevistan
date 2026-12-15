@@ -1,0 +1,10 @@
+== fc_pr4_base
+AG1 50 ms: n=40 miss=0 median err -7.5 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 70 ms: n=40 miss=0 median err -7.5 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 90 ms: n=40 miss=0 median err -7.6 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 110 ms: n=40 miss=0 median err -6.7 ms, frac onset on AG2 (err>100 ms) 0.00
+== fc_pr4
+AG1 50 ms: n=40 miss=0 median err -2.1 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 70 ms: n=40 miss=0 median err -1.4 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 90 ms: n=40 miss=0 median err -0.9 ms, frac onset on AG2 (err>100 ms) 0.00
+AG1 110 ms: n=40 miss=0 median err -0.6 ms, frac onset on AG2 (err>100 ms) 0.00

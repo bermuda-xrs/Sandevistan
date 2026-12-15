@@ -1,0 +1,160 @@
+A. data scale and hardware barriers
+  Meta generic model used 6527 participants; the public release trains on 80 per task -> 82x less
+  verified-count commercial elbow sets: 27 people -> 242x below the scale that made wrist generic models work
+  cross-spectral features per band, 16 ch: 136
+  cross-spectral features per band, 4 ch: 10
+  cross-spectral features per band, 2 ch: 3
+  16 ch -> 2 ch keeps 2.2% of the per-band covariance entries (136 -> 3)
+  1st-order 3.6 Hz envelope: low-frequency group delay 44.2 ms; magnitude at 10 Hz 0.339
+  [guess spectrum] share of 20-450 Hz EMG power above 100 Hz (lost at 200 Hz sampling): 47.2%; median freq 96 Hz
+B. classical calibration time vs the sketch's few-shot points
+  sketch point  1 min = 1.2x Clancy's 52 s calibration (already 4.65% MVC error)
+  sketch point  5 min = 5.8x Clancy's 52 s calibration (already 4.65% MVC error)
+  sketch point 20 min = 23.1x Clancy's 52 s calibration (already 4.65% MVC error)
+  Wang/Clancy 2024 cross-joint TL: 20 s fine-tune 6.03% MVT vs linear regression with 40 s (src); headroom for pretraining is the 0-52 s region
+C. value of a population prior on the EMG-torque exponent P (in calibration holds)
+  s1 0.064, prior sd 0.11: prior = 0.34 holds per level
+  s1 0.064, prior sd 0.14: prior = 0.21 holds per level
+  s1 0.111, prior sd 0.11: prior = 1.02 holds per level
+  s1 0.111, prior sd 0.14: prior = 0.63 holds per level
+D. Idea 1 (same-day re-donning only): placement tolerance for carrying P
+  gradient 0.00179 per mm (mean b 1.09)
+  re-donning error  5 mm: dP 0.009; probe tau_h error 0.8%; decoder error at 2x from ref level 0.6%
+  re-donning error 10 mm: dP 0.018; probe tau_h error 1.6%; decoder error at 2x from ref level 1.1%
+  re-donning error 20 mm: dP 0.036; probe tau_h error 3.3%; decoder error at 2x from ref level 2.3%
+  re-donning error 30 mm: dP 0.054; probe tau_h error 4.9%; decoder error at 2x from ref level 3.4%
+  5% probe budget -> equivalence margin dP 0.0545 = 31 mm (group-mean gradient; local IZ gradient may be steeper [guess])
+E. operating point in %MVC (population MVC, no MVC measured)
+  L 2.632 N*m, human share 1.0: 4.4% MVC (range 3.6-5.5)
+  L 2.632 N*m, human share 0.5: 2.2% MVC (range 1.8-2.8)
+  L 3.093 N*m, human share 1.0: 5.1% MVC (range 4.2-6.5)
+  L 3.093 N*m, human share 0.5: 2.6% MVC (range 2.1-3.2)
+  L 4.352 N*m, human share 1.0: 7.2% MVC (range 6.0-9.1)
+  L 4.352 N*m, human share 0.5: 3.6% MVC (range 3.0-4.6)
+  L 4.813 N*m, human share 1.0: 8.0% MVC (range 6.6-10.1)
+  L 4.813 N*m, human share 0.5: 4.0% MVC (range 3.3-5.0)
+  female MVC 32.4 N*m: low load 2.632 = 8.1% MVC, 2x load 5.264 = 16.2% MVC (male 4.4% / 8.7%)
+  female MVC 32.4 N*m: low load 3.093 = 9.5% MVC, 2x load 6.186 = 19.1% MVC (male 5.1% / 10.3%)
+F. Kill K1 (cumulant gain anchor): gain from 2nd/4th cumulants; synthetic shot-noise sEMG [all pool parameters guess, Fuglevand-style]
+  ref session (gain 1): %MVC | c2 | excess kurtosis | lam_hat=c2^2/c4 | r=c4/c2 | MDF Hz
+      2 | 0.1059 | 2.398 | 0.4170 | 0.2540 | 144
+      3 | 0.1435 | 1.890 | 0.5291 | 0.2713 | 144
+      4 | 0.2258 | 2.021 | 0.4948 | 0.4562 | 144
+      5 | 0.2503 | 1.638 | 0.6104 | 0.4101 | 144
+      6 | 0.3761 | 1.748 | 0.5719 | 0.6575 | 144
+      8 | 0.4950 | 1.511 | 0.6620 | 0.7478 | 144
+     10 | 0.5705 | 1.170 | 0.8547 | 0.6674 | 145
+     13 | 0.8472 | 1.293 | 0.7732 | 1.0957 | 145
+     16 | 1.0937 | 1.080 | 0.9260 | 1.1811 | 145
+  lam_hat monotonic in level: False
+  log-log slopes vs %MVC: lam_hat 0.37, r 0.78, c2 1.14 -> lam_hat noise amplified x1.06 into gain (half the r/lam slope ratio)
+  pure gain x0.6 (pot/impedance): true eff. gain 0.598; anchor err median/sd %: 30s -1.0/14.9 | 120s +8.6/8.5 | 240s +1.7/14.6
+  noise floor sd=0.5*rms@4%, rest-corrected: true eff. gain 0.995; anchor err median/sd %: 30s +11.1/17.9 | 120s -2.4/19.4 | 240s +5.4/18.6
+  width +15% (fatigue-like CV drop): true eff. gain 1.073; anchor err median/sd %: 30s -5.1/14.2 | 120s +3.8/11.3 | 240s -6.4/16.2
+  electrode 2 mm farther: gain exp(-2/4) + width +15%: true eff. gain 0.651; anchor err median/sd %: 30s -1.8/22.1 | 120s +2.6/17.3 | 240s +4.9/20.5
+  re-don shift: 30% of MU depths redrawn: true eff. gain 1.004; anchor err median/sd %: 30s -6.3/21.2 | 120s -11.1/17.9 | 240s -17.4/15.7
+  re-don shift: 60% of MU depths redrawn: true eff. gain 1.146; anchor err median/sd %: 30s -26.4/15.2 | 120s -14.2/14.7 | 240s -34.4/15.1
+  worst at 240 s: |median| 34.4%, sd 20.5% vs 5% budget -> FAIL in this model
+  baselines on same model (pure gain x0.6):
+   1 known-load 10 s hold (RVC): err median -3.6% sd 0.9% (model noise only; real hold-to-hold spread larger)
+   uncorrected decoder: -40% gain error; N3 probe: needs a fixed-load hold, sd 2.1-8.9% per 240 s block (N3 out C)
+  noise floor sd 0.5 x signal rms @4%: RMS-amplitude bias uncorrected +11.5%; c4^(1/4) bias -1.8%
+  kill check, 100 ms windows @7%: CV of lam_hat 1524% vs CV of RMS 11%
+G. torque limits for the kill tests (joint = arm / k_lever); 5.148 joint slip limit is the comparison (4.838 is the arm-side need, not a joint limit)
+  k_lever 0.4138: assist OFF, device NOT WORN -> commanded joint 0.000 N*m, nothing approaches 4.838 / 5.148
+  k_lever 1.0: assist OFF, device NOT WORN -> commanded joint 0.000 N*m, nothing approaches 4.838 / 5.148
+  k_lever 1.266: assist OFF, device NOT WORN -> commanded joint 0.000 N*m, nothing approaches 4.838 / 5.148
+  k_lever 1.5862: assist OFF, device NOT WORN -> commanded joint 0.000 N*m, nothing approaches 4.838 / 5.148
+  (N3 assist, NOT this test) L 4.352: k_lever 0.4138: joint 5.259, +1.2x probe 6.310 vs 5.148 -> FAIL
+  (N3 assist, NOT this test) L 4.352: k_lever 1.0: joint 2.176, +1.2x probe 2.611 vs 5.148 -> ok
+  (N3 assist, NOT this test) L 4.352: k_lever 1.266: joint 1.719, +1.2x probe 2.063 vs 5.148 -> ok
+  (N3 assist, NOT this test) L 4.352: k_lever 1.5862: joint 1.372, +1.2x probe 1.646 vs 5.148 -> ok
+  L 4.352: L/2 assist needs k_lever >= 0.4227 (5.148); with 1.2x probe >= 0.5072
+  (N3 assist, NOT this test) L 4.813: k_lever 0.4138: joint 5.816, +1.2x probe 6.979 vs 5.148 -> FAIL
+  (N3 assist, NOT this test) L 4.813: k_lever 1.0: joint 2.406, +1.2x probe 2.888 vs 5.148 -> ok
+  (N3 assist, NOT this test) L 4.813: k_lever 1.266: joint 1.901, +1.2x probe 2.281 vs 5.148 -> ok
+  (N3 assist, NOT this test) L 4.813: k_lever 1.5862: joint 1.517, +1.2x probe 1.821 vs 5.148 -> ok
+  L 4.813: L/2 assist needs k_lever >= 0.4675 (5.148); with 1.2x probe >= 0.5610
+  worn but unpowered: drag up to 0.5 N*m arm (RevU P5, fast back-drive bound) = 19.0%, 10.4% of the 2.632 / 4.813 loads, unquantified at static hold, plus device forearm mass -> test specifies NOT WORN
+F2. K1 kill-log correction (FC #51): 240 s sd range from the F table above
+  K1 anchor error sd at 240 s: 14.6-20.5% (8.5% was the 120 s cell); worst |median| bias at 240 s 34.4%
+J. Idea 1 kill test (FC #39): equivalence |dP| < margin between two same-day donnings; alpha 0.05 (TOST), power target 0.80
+  margin 0.0545 (5% probe budget); true dP assumed 0.0179 (10 mm, Huang gradient) [guess: Charlie's own gradient unknown]
+  exact normal-theory solution (FC's closed form (z.95+z.80)^2 approx gives 39.1 / 117.6, i.e. 40 / 118; exact 38 / 114, MC t-test confirms)
+  round-1 formula (no power term) re-audited: n = (1.645*sqrt2*s1/(margin-d))^2
+   s1_lo 0.064: n 17 -> exact power 0.460 (at true dP 0: 0.598)
+   s1_hi 0.111: n 50 -> exact power 0.449 (at true dP 0: 0.582)
+   s1_lo 0.064, true dP 0.018: m 38 holds/level/donning -> analytic power 0.802 (m-1: 0.793); MC t-test power 0.798; MC type-I at dP = margin 0.051
+   s1_lo 0.064, true dP 0: m 24 holds/level/donning -> analytic power 0.808 (m-1: 0.786); MC t-test power 0.800; MC type-I at dP = margin 0.050
+   s1_hi 0.111, true dP 0.018: m 114 holds/level/donning -> analytic power 0.801 (m-1: 0.798); MC t-test power 0.798; MC type-I at dP = margin 0.050
+   s1_hi 0.111, true dP 0: m 72 holds/level/donning -> analytic power 0.807 (m-1: 0.800); MC t-test power 0.804; MC type-I at dP = margin 0.051
+   s1_lo: total holds 152; 30 s holds only 76 min; with 15 s rest 114 min
+   s1_hi: total holds 456; 30 s holds only 228 min; with 15 s rest 342 min
+  [consistency check, FC #39] FC's 3-level / 15 s version: s1 0.064: m 38 -> 57 min | s1 0.111: m 114 -> 171 min
+K. hold-length basis (FC #39): s1 above was measured with 30 s holds; rescaling by hold length
+  white, jitter .03: 5s: s1 0.075 m 52 t 69min | 15s: s1 0.066 m 40 t 80min | 30s: s1 0.063 m 37 t 111min | 60s: s1 0.062 m 36 t 180min
+  tau_c .3, jitter .03: 5s: s1 0.122 m 138 t 184min | 15s: s1 0.086 m 69 t 138min | 30s: s1 0.075 m 52 t 156min | 60s: s1 0.069 m 44 t 220min
+  white, jitter .05: 5s: s1 0.111 m 113 t 151min | 15s: s1 0.105 m 101 t 202min | 30s: s1 0.103 m 98 t 294min | 60s: s1 0.102 m 97 t 485min
+  tau_c .3, jitter .05: 5s: s1 0.146 m 197 t 263min | 15s: s1 0.118 m 129 t 258min | 30s: s1 0.110 m 112 t 336min | 60s: s1 0.106 m 104 t 520min
+  FC's 5 s rescaling reproduced: m at 5 s = 52, 138, 113, 197 (FC: 52, 138, 113, 198 per 3-level count of the same m)
+  white, jitter .03: cheapest hold length 5 s -> 69 min vs 30 s -> 111 min (uses FC's noise/jitter split, unverified)
+  tau_c .3, jitter .03: cheapest hold length 15 s -> 138 min vs 30 s -> 156 min (uses FC's noise/jitter split, unverified)
+  white, jitter .05: cheapest hold length 5 s -> 151 min vs 30 s -> 294 min (uses FC's noise/jitter split, unverified)
+  tau_c .3, jitter .05: cheapest hold length 10 s -> 243 min vs 30 s -> 336 min (uses FC's noise/jitter split, unverified)
+L. level design (FC #39 cheaper-design check)
+  OLS slope variance per total hold: 3 levels / 2 extreme levels = 1.50x -> 1.22x sd; fewer levels is already the cheapest (2 levels, as N3 calibration)
+  level ratio 2.0: sd inflation 1.00x -> s1 0.064: m 38, s1 0.111: m 114 (ratio 2 needs the high load = 2x the low load)
+  level ratio 1.83: sd inflation 1.15x -> s1 0.064: m 50, s1 0.111: m 150 (ratio 2 needs the high load = 2x the low load)
+  level ratio 1.65: sd inflation 1.38x -> s1 0.064: m 73, s1 0.111: m 218 (ratio 2 needs the high load = 2x the low load)
+  level ratio 1.56: sd inflation 1.56x -> s1 0.064: m 92, s1 0.111: m 277 (ratio 2 needs the high load = 2x the low load)
+  loads for ratio 2 from forearm alone 2.632-3.093 N*m: add 2.632-3.093 N*m = 1.53-1.80x the 1.720 N*m cup torque
+  forearm torque 2.632 +8% off: true ratio 1.926 -> P_hat bias -5.4% (systematic: same loads both donnings, cancels in dP, enters absolute P)
+  forearm torque 3.093 +8% off: true ratio 1.926 -> P_hat bias -5.4% (systematic: same loads both donnings, cancels in dP, enters absolute P)
+M. two-look sequential design (cheaper-design check): look at m1 = m/2, stop if equivalence shown; critical z set so type-I at dP = margin <= 0.05 (known-sigma approximation)
+  s1_lo: critical z 1.873 (type-I<=.05 at margin); m_total 44 holds/level/donning for 80% power (fixed design 38); P(stop at look 1) 0.48; expected m 33 = 88% of fixed; worst case 116% of fixed
+  s1_hi: critical z 1.873 (type-I<=.05 at margin); m_total 128 holds/level/donning for 80% power (fixed design 114); P(stop at look 1) 0.46; expected m 98 = 86% of fixed; worst case 112% of fixed
+N. scope (FC #38): what the test can and cannot support
+  test = same-day re-donning on skin marks. Between-day evidence cited = Lo Martire 2017 (neck, 18 people): ICC > 0.79 within day, 0.27-0.61 between days -> points AGAINST carrying P across days; Huang 2023 = spatial gradient, one session.
+  => Idea 1 is narrowed to same-day re-donning. Across days P stays recalibrated per session (N3 condition stands).
+O. accuracy budget incl. the 1-hold gain refit (FC #37); probe estimate tau_h = P/slope needs no gain, only dP
+  s1_lo 0.064: per-hold lnEMG sd 0.0314 -> 1-hold gain error 3.1% of torque (P=1) / 2.9% (P=1.09)
+  s1_hi 0.111: per-hold lnEMG sd 0.0544 -> 1-hold gain error 5.4% of torque (P=1) / 5.0% (P=1.09)
+  s1_lo, dP 0.018 (10 mm): dP term 1.14%; 1 hold RSS 3.3%; gain-refit holds needed for RSS <= 5%: 1 (RSS 3.34%)
+  s1_lo, dP 0.036 (20 mm): dP term 2.30%; 1 hold RSS 3.9%; gain-refit holds needed for RSS <= 5%: 1 (RSS 3.89%)
+  s1_lo, dP 0.0545 (= margin): dP term 3.53%; 1 hold RSS 4.7%; gain-refit holds needed for RSS <= 5%: 1 (RSS 4.72%)
+  s1_hi, dP 0.018 (10 mm): dP term 1.14%; 1 hold RSS 5.6%; gain-refit holds needed for RSS <= 5%: 2 (RSS 4.01%)
+  s1_hi, dP 0.036 (20 mm): dP term 2.30%; 1 hold RSS 5.9%; gain-refit holds needed for RSS <= 5%: 2 (RSS 4.48%)
+  s1_hi, dP 0.0545 (= margin): dP term 3.53%; 1 hold RSS 6.5%; gain-refit holds needed for RSS <= 5%: 3 (RSS 4.72%)
+  worst case (s1 0.111, dP at margin): n_g = 3 gain-refit holds; best case n_g = 1
+P. win recomputed (FC #35/#36): baseline = N3 calibration 2 levels x 4-8 holds = 8-16 holds; new = n_g gain holds + 60 s rest; same hold length T
+  T 30 s, rest between holds 0 s: saving min per recalibration  h8/n_g1: 2.50 | h8/n_g3: 1.50 | h16/n_g1: 6.50 | h16/n_g3: 5.50
+  T 30 s, rest between holds 15 s: saving min per recalibration  h8/n_g1: 4.25 | h8/n_g3: 2.75 | h16/n_g1: 10.25 | h16/n_g3: 8.75
+  T 15 s, rest between holds 0 s: saving min per recalibration  h8/n_g1: 0.75 | h8/n_g3: 0.25 | h16/n_g1: 2.75 | h16/n_g3: 2.25
+  T 15 s, rest between holds 15 s: saving min per recalibration  h8/n_g1: 2.50 | h8/n_g3: 1.50 | h16/n_g1: 6.50 | h16/n_g3: 5.50
+  headline (30 s, no rest, n_g 1-3): 1.50-6.50 min per recalibration
+  accuracy parity: baseline P error sd s1/sqrt(m) with m = 4-8 holds/level: s1 0.064: m4 0.032 m8 0.023, s1 0.111: m4 0.056 m8 0.039 -> probe tau_h error 2.9%, 2.1%, 5.1%, 3.6%
+Q. payback of the kill test (FC #39 time vs #36 saving)
+  test cost 30 s holds only: 76-228 min; with 15 s rest: 114-342 min (not one session; fatigue/sweat/mark drift confound a split-day run)
+  break-even = test minutes / saving per recalibration = 12-152 same-day re-donnings (every re-donning counts only after the first calibration of that day)
+   1 same-day re-donnings in the project: saved 2-6 min vs test 76-228 min -> ratio 0.01-0.09
+   5 same-day re-donnings in the project: saved 8-32 min vs test 76-228 min -> ratio 0.03-0.43
+  20 same-day re-donnings in the project: saved 30-130 min vs test 76-228 min -> ratio 0.13-1.71
+  60 same-day re-donnings in the project: saved 90-390 min vs test 76-228 min -> ratio 0.39-5.13
+  across days the saving is 0 (P recalibrated each session, N3 condition stands)
+R. pilot to measure Charlie's own s1 before committing to the long test (cheapest decisive step)
+  6 holds/level, 30 s, one donning: 6 min hold-only (9 with rest); df 10; 80% CI on the s1 estimate = x0.79 to x1.43 -> test m range at s1 0.064: 24-78, at 0.111: 72-234
+  10 holds/level, 30 s, one donning: 10 min hold-only (15 with rest); df 18; 80% CI on the s1 estimate = x0.83 to x1.29 -> test m range at s1 0.064: 27-63, at 0.111: 79-189
+  15 holds/level, 30 s, one donning: 15 min hold-only (22 with rest); df 28; 80% CI on the s1 estimate = x0.86 to x1.22 -> test m range at s1 0.064: 28-56, at 0.111: 84-169
+  pilot gives hold-to-hold noise only; a donning-level random effect (the thing dP measures) is not visible in it
+H2. wildcard (FC #48/#50): leave-one-arm-out; 2 levels, 30 s holds, same machinery; two arms x 2 levels x m holds, one hold set per arm
+  s1_lo: detect |dP| = 0.11 (two-sided .05, 80%): m 6/level/arm -> 12 min (30 s holds only), 18 min with rest
+  s1_lo: detect |dP| = 0.06 (two-sided .05, 80%): m 18/level/arm -> 36 min (30 s holds only), 54 min with rest
+  s1_lo: show |dP| < 0.06 (TOST, true 0, 80%): m 20 -> 40 min, 60 min with rest
+  s1_hi: detect |dP| = 0.11 (two-sided .05, 80%): m 16/level/arm -> 32 min (30 s holds only), 48 min with rest
+  s1_hi: detect |dP| = 0.06 (two-sided .05, 80%): m 54/level/arm -> 108 min (30 s holds only), 162 min with rest
+  s1_hi: show |dP| < 0.06 (TOST, true 0, 80%): m 59 -> 118 min, 177 min with rest
+  S-N4 LOSO with N = 1: 0 training subjects remain after leaving the one subject out; NinaPro-LOSO is defined but blocked by license (ND/NC) and the datasets hold
+I. rank score = win x P(insight true) [win and P are guesses; win is scripted from the payback ratio where possible]
+  Idea 1 (same-day, 20 re-donnings [guess]): ratio 0.13-1.71; win taken at the conservative end 0.13; P(kill assumption passes) 0.55 [guess] -> 0.072
+  Wildcard: result informs no pending decision (S-N4 cross-user premise already blocked; prior on P worth <= 1.02 holds, out C); win 0.1 [guess] x P 0.5 -> 0.050
+  round 1 scores were 0.275 (Idea 1) and 0.150 (wildcard); both fall after the fixes

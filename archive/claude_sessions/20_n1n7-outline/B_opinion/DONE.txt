@@ -1,0 +1,4 @@
+DONE
+Agree with the outline: causal-only lead, encoder reference for IMU bias, gate-boundary false passes; cross-user is low priority.
+Disagree: the outline over-weights cross-day drift (per-don baseline already absorbs most of it); run a single-session go/no-go before the multi-day study.
+Missing: assist-induced shift (worse in proportional mode), false-trigger rate, lead time point vs 30 ms hold; slot in catch trials (§4/§5b), matched-FAR (§5a/§7), impulse idea as a §8 open item.

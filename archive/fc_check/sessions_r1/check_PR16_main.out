@@ -1,0 +1,21 @@
+{
+ "n_files": 40,
+ "bytes_MB": 82.061327,
+ "MiB": 78.25977993011475,
+ "sha_match": 40,
+ "manifest_entries": 40,
+ "ids_ok": true,
+ "chunk_sizes": [
+  25
+ ],
+ "heads": [
+  "c81862254a328e82764e79beea79277778ebbcec"
+ ],
+ "numpy": [
+  "2.5.5"
+ ],
+ "distinct_subject_records": 16000,
+ "distinct_subject_offsets": 16000,
+ "corr_consecutive_study_means": -0.018147360669773543
+}
+done /workspace/fc_check/sessions_r1/check_PR16_out.json

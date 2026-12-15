@@ -1,0 +1,11 @@
+KILLED  sample=0.40, -> sample=0.50,
+KILLED  T_CAP_DEV = 7.898894154818326 -> T_CAP_DEV = 7.8
+KILLED  RIG = dict(th_stroke=10.0 -> RIG = dict(th_stroke=12.0
+KILLED  ti = TOL_MODEL_MS * INPUT_SHARE -> ti = TOL_MODEL_MS
+KILLED  rig["T_abs_peak"] = rig["T_abs_ideal"] * RIG["abs_ -> rig["T_abs_peak"] = rig["T_abs_ideal"]
+KILLED  fs = math.ceil(fs_min / FS_STEP_KHZ) * FS_STEP_KHZ -> fs = math.floor(fs_min / FS_STEP_KHZ) * FS_STEP_KH
+KILLED  N_MIN_CELL, T_RESET_MIN = 0.15, 0.1, 10, 1.0 -> N_MIN_CELL, T_RESET_MIN = 0.15, 0.1, 9, 1.0
+KILLED  HOLD_FRACS = (0.0, 0.5, 1.0) -> HOLD_FRACS = (0.0, 0.25, 1.0)
+KILLED  (kcap + A["hold_nom"]) * th_u -> kcap * th_u
+KILLED  bud["ang_unc_deg"] = enc_res + w200_max -> bud["ang_unc_deg"] = w200_max
+10/10 killed

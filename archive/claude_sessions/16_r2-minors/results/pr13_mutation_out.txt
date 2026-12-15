@@ -1,0 +1,15 @@
+M1 start check removed                        KILLED by test_dip_before_T0_invalid
+M2 QUIET_TOL 0.10->0.5                        KILLED by test_dip_before_T0_invalid
+M3 QUIET_TOL 0.10->0.01                       KILLED by test_small_rise_before_T0_still_valid
+M4 start one-sided                            KILLED by test_dip_before_T0_invalid
+M5 tail check removed                         KILLED by test_late_change_after_plateau_window_invalid
+M6 tail tolerance 0.15->1.0                   KILLED by test_late_change_just_over_tolerance_invalid
+M7 tail tolerance 0.15->0.05                  KILLED by test_small_late_change_still_valid
+M8 TAIL window shrunk to last 20 samples      KILLED by test_late_pulse_inside_tail_window_invalid
+M9 tail vs baseline not plateau               KILLED by test_small_late_change_still_valid
+M10 confirm check removed                     KILLED by test_single_sample_spike_invalid
+M11 CONFIRM_LEVEL 0.75->0.0                   KILLED by test_single_sample_spike_invalid
+M12 CONFIRM_LEVEL 0.75->1.0                   KILLED by test_noisy_valid_step_not_rejected_by_crossing_check
+M13 CONFIRM_MS 10->0.5 (1 sample)             KILLED by test_single_sample_spike_invalid
+M14 median->max                               KILLED by test_single_sample_spike_invalid
+survivors: []

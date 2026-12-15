@@ -1,0 +1,9 @@
+# TASK2 (continuation of session 18) - approved by Charlie via Seren, 2026-12-02 ~00:00 KST
+Analysis only. NO PR, NO push, NO repo changes outside this session folder. Protected values untouched (68.67 ms gate, proportional mode, 30 ms hold, 6 ms margin, 10% miss cap, 1.0 s/12-SD baseline, 2000/150 Hz defaults, 16x3 PLANNED_SHAPE). Follow /workspace/claude_sessions/COMMON_RULES.md. Every number from code; simulated = SYNTHETIC; assumptions marked.
+Before starting, kill your own leftover background wait loops (the `until grep FETCH_DONE ...` shells); the old pass-2 fetch was killed.
+(a) Re-run the fetch for the 23 missing CEMHSEY subset files (/workspace/datasets/cemhsey/meta/missing_after_fetch.txt). Resume-skip complete files.
+(b) Add subjects S4, S5, S6 only (same plan: GRASP, Days 1-11, Session 1, Tasks 1-3, Trial 1). Keep total datasets under the 20 GB cap (disk has ~112 GB free).
+(c) Re-run scripts/cemhsey_drift.py with the extra subjects and extend REPORT.md. Keep SYNTHETIC vs real labels, assumptions marked, same metrics (rms_dlog, mmd2). AUC is saturated: do NOT rank by it.
+Downloads: honest only. Plain curl/python default user agent. NEVER spoof a UA (/workspace/datasets/scripts/fetch.sh now sends a plain curl UA). ULTRA-MoCap stays BLOCKED: do not retry the figshare API or touch figshare.
+Bottleneck rule: no single download may hang > 10 min (use timeouts, kill and move on). If throughput stays under ~1 MB/s or Zenodo stalls repeatedly, STOP at what you have, do not grind: write what is done and what is missing into REPORT.md. Total wall time budget ~3 h; if you will pass ~3 h, write BLOCKED.md and a DONE.txt starting "PAUSED <reason>" and exit.
+Finish: overwrite DONE.txt (first line "DONE <REPORT path>" + a short summary: files fetched, subjects included, GB used, main drift numbers, what's missing). Exit when done; leave no background loops running.

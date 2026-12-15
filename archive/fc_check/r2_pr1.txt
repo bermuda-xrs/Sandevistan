@@ -1,0 +1,87 @@
+{
+ "latency_total_ms": 68.67,
+ "n_trials": 240,
+ "pooled_mean_ms": 75.86829405271183,
+ "t_lb_ms": 74.12208573836931,
+ "subject_mean_sd_ms": 2.6069242777652355,
+ "expected_subject_mean_sd_ms(8,6,10;3x10)": 8.906926143924924,
+ "trial_bias_mean_ms": 0.5531242490750412,
+ "trial_err_sd_ms": 3.3423495799773324,
+ "trial_err_p5_p95_ms": [
+  -4.566467790604554,
+  5.643352001115392
+ ],
+ "true_mean_ms": 75.31516980363678,
+ "causality_violations": 0,
+ "chunking_violations": 0,
+ "bias_sweep_ms(mean_err,n_missed of 40)": {
+  "base(minjerk 0.5s,60deg,rise40ms,snr15)": [
+   4.06,
+   0
+  ],
+  "emg_rise=10ms": [
+   10.41,
+   0
+  ],
+  "emg_rise=20ms": [
+   7.42,
+   0
+  ],
+  "emg_rise=80ms": [
+   -0.09,
+   0
+  ],
+  "emg_rise=150ms": [
+   -4.98,
+   0
+  ],
+  "snr=3.0": [
+   -10.75,
+   0
+  ],
+  "snr=5.0": [
+   -4.19,
+   0
+  ],
+  "snr=30.0": [
+   7.18,
+   0
+  ],
+  "move_T=0.3s": [
+   4.59,
+   0
+  ],
+  "move_T=1.0s": [
+   3.78,
+   0
+  ],
+  "move_T=1.5s": [
+   4.05,
+   0
+  ],
+  "span=10.0deg": [
+   2.88,
+   0
+  ],
+  "span=30.0deg": [
+   4.15,
+   0
+  ],
+  "imu_noise=1.0deg": [
+   4.02,
+   0
+  ],
+  "fs_imu=100Hz": [
+   4.01,
+   0
+  ],
+  "fs_emg=1000Hz": [
+   2.48,
+   0
+  ]
+ },
+ "false_pass_rate_at_68.67": 0.0,
+ "pass_rate_at_75": 0.5333333333333333
+}
+onset error ms (emg, imu): {'base': (-4.36, -0.3), 'move_T=1.0s': (-4.36, -0.58), 'move_T=0.3s': (-4.36, 0.23)}
+true subject-mean SD ms: 2.445031921505935 subject offsets drawn: [1.01, 0.82, -4.8, -2.24, 0.58, -0.76, -3.58, -4.88]

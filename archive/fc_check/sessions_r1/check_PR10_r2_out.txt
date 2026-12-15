@@ -1,0 +1,131 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Note: switching to '90493dc6979f54d3d6eef16974fdc5643e304899'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+== A. FC paired rate check at head 90493dc (seeds 100-115, 4x3x6)
+| SyntheticSource | 1000/125 | -3.93 -> -4.06 | -0.13 (-0.38..+0.13) | 3.10 -> 3.31 | 1.066 | 0 / 0 of 1152 |
+| SyntheticSource | 2048/125 | -3.93 -> -3.93 | +0.01 (-0.18..+0.20) | 3.10 -> 3.24 | 1.045 | 0 / 0 of 1152 |
+| SyntheticSource | 2000/125 | -3.93 -> -4.10 | -0.17 (-0.38..+0.05) | 3.10 -> 3.19 | 1.027 | 0 / 0 of 1152 |
+| SyntheticSource | 1000/150 | -3.93 -> -3.86 | +0.07 (-0.18..+0.32) | 3.10 -> 3.16 | 1.019 | 0 / 0 of 1152 |
+| MinJerkSource | 1000/125 | -3.85 -> -3.95 | -0.10 (-0.37..+0.18) | 3.31 -> 3.48 | 1.053 | 0 / 0 of 1152 |
+| MinJerkSource | 2048/125 | -3.85 -> -3.93 | -0.08 (-0.34..+0.19) | 3.31 -> 3.40 | 1.027 | 0 / 0 of 1152 |
+| MinJerkSource | 2000/125 | -3.85 -> -4.02 | -0.17 (-0.43..+0.09) | 3.31 -> 3.42 | 1.035 | 0 / 0 of 1152 |
+| MinJerkSource | 1000/150 | -3.85 -> -3.89 | -0.04 (-0.37..+0.29) | 3.31 -> 3.27 | 0.990 | 0 / 0 of 1152 |
+Max |shift| 0.170 ms; every 95% CI contains 0: True; per-trial SD change -1.0% to +6.6%; misses per cell 0-0 of 1152.
+A vs round-1 main+#10 (all 8 rows, shift/CI/SD strings identical): True
+== C. FC recompute of test-suite draws (seeds 0-1, 4x3x6)
+| SyntheticSource | 2000/150 | -3.57 | 3.27 | 0 / 144 |
+| SyntheticSource | 1000/125 | -4.01 | 3.61 | 0 / 144 |
+| SyntheticSource | 2048/125 | -3.82 | 3.08 | 0 / 144 |
+| MinJerkSource | 2000/150 | -3.57 | 3.38 | 0 / 144 |
+| MinJerkSource | 1000/125 | -3.87 | 3.79 | 0 / 144 |
+| MinJerkSource | 2048/125 | -3.82 | 3.71 | 0 / 144 |
+== B. FC low-rate CLI recompute at head (2x1x3, seed 0)
+ fs_emg 2000: rc 0; mean of subject means 88.34; mean of trials 88.34; summary pooled 88.34; true mean 91.62; missed 0/6
+ fs_emg 100: rc 0; mean of subject means 111.66; mean of trials 111.66; summary pooled 111.66; true mean 91.62; missed 0/6
+ fs_emg 50: rc 0; mean of subject means 213.11; mean of trials 211.50; summary pooled 213.11; true mean 91.62; missed 1/6
+ fs_emg 45: rc 0; mean of subject means 328.20; mean of trials 328.20; summary pooled 328.20; true mean 91.62; missed 0/6
+== D. Author script from a fresh clone, no PYTHONPATH
+ fresh clone clean before run: True
+ procs 1: rc 0; stderr tail: ''
+ procs 2: rc 0; stderr tail: ''
+ procs 1 vs 2 byte-identical: True ; stdout == --out file: True
+ tracked tree unchanged after run: True ''
+ part1 rows numerically identical to FC A: True
+ part3 rows numerically identical to FC C: True
+ part1 summary line identical to FC A: True
+ part2 rows: [('2000', '0', '88.3', '91.6', '0', '6'), ('100', '0', '111.7', '91.6', '0', '6'), ('50', '0', '213.1', '91.6', '1', '6'), ('45', '0', '328.2', '91.6', '0', '6')]
+ part2 matches FC B (summary pooled, true mean, misses, rc): True
+ FC B: is summary pooled == mean of subject means? True
+== E. README / test comment vs author output
+ at most 0.17 ms: True  (string present in README: True)
+ every 95% interval contains 0: True  (string present in README: True)
+ no misses: True  (string present in README: True)
+ -1.0% to +6.6%: True  (string present in README: True)
+ mean true lead 91.6 ms: True  (string present in README: mean true lead 91.6 ms)
+ 88.3 ms at 2000 Hz: True  (string present in README: True)
+ 111.7 ms at 100 Hz: True  (string present in README: True)
+ 213.1 ms at 50 Hz (1 of 6 missed): True  (string present in README: True)
+ 328.2 ms at 45 Hz: True  (string present in README: True)
+ 45 Hz misses (README silent): 0  (string present in README: 45 Hz misses (README silent))
+ all low-rate exits 0: True  (string present in README: all low-rate exits 0)
+  README contains '0.17 ms': True
+  README contains '-1.0% to +6.6%': True
+  README contains '91.6 ms': True
+  README contains '88.3 ms': True
+  README contains '111.7 ms': True
+  README contains '213.1 ms': True
+  README contains '328.2 ms': True
+  README contains '44.4 Hz': True
+  README contains '(20 Hz or less)': True
+  README contains 'exit 2': True
+ true mean identical across fs_emg runs: True [np.float64(91.62100190752977), np.float64(91.62100190752977), np.float64(91.62100190752977), np.float64(91.62100190752977)]
+ test comment "3.08-3.79 ms measured; 2000/150 gives 3.27-3.38": pooled-over-2-seeds C gives other 3.08-3.79, base 3.27-3.38
+== F. Boundaries (pint + Fraction) and CLI behaviour at head
+ EMG: needs 20 Hz < 0.45*fs -> fs > 44.444444 hertz (exact 400/9 = 44.4444444444 Hz)
+ IMU: needs 10 Hz < 0.5*fs -> fs > 20.000000 hertz (strict; 20 Hz itself rejected)
+ --fs-imu         19.999: rc 2 traceback=False out_written=False emg_onset_lead: error: IMU smooth_hz 10 Hz must be below Nyquist (9.9995 Hz) 
+ --fs-imu             20: rc 2 traceback=False out_written=False emg_onset_lead: error: IMU smooth_hz 10 Hz must be below Nyquist (10 Hz) 
+ --fs-imu           20.0: rc 2 traceback=False out_written=False emg_onset_lead: error: IMU smooth_hz 10 Hz must be below Nyquist (10 Hz) 
+ --fs-imu         20.001: rc 0 traceback=False out_written=True  | demo fs 2000.0/20.001 pooled 75.18152704616222 missed 0/6
+ --fs-imu           20.5: rc 0 traceback=False out_written=True  | demo fs 2000.0/20.5 pooled 82.63121496685002 missed 0/6
+ --fs-imu             21: rc 0 traceback=False out_written=True  | demo fs 2000.0/21.0 pooled 83.35209857453171 missed 0/6
+ --fs-imu             25: rc 0 traceback=False out_written=True  | demo fs 2000.0/25.0 pooled 81.14444110537403 missed 0/6
+ --fs-imu              0: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got 0.0 
+ --fs-imu             -1: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got -1.0 
+ --fs-imu            -20: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got -20.0 
+ --fs-imu            abc: rc 2 traceback=False out_written=False emg_onset_lead run: error: argument --fs-imu: invalid float value: 'abc' 
+ --fs-imu               : rc 2 traceback=False out_written=False emg_onset_lead run: error: argument --fs-imu: invalid float value: '' 
+ --fs-imu            nan: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got nan 
+ --fs-imu            inf: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got inf 
+ --fs-imu         1e-300: rc 2 traceback=False out_written=False emg_onset_lead: error: IMU smooth_hz 10 Hz must be below Nyquist (5e-301 Hz) 
+ --fs-imu           None: rc 0 traceback=False out_written=True  | demo fs 2000.0/150.0 pooled 88.3418883320588 missed 0/6
+ --fs-emg             44: rc 2 traceback=False out_written=False emg_onset_lead: error: EMG band (20.0, 450.0) Hz does not fit fs = 44 Hz (upper edge capped at 0.45 * fs = 19.8 Hz) 
+ --fs-emg           44.4: rc 2 traceback=False out_written=False emg_onset_lead: error: EMG band (20.0, 450.0) Hz does not fit fs = 44.4 Hz (upper edge capped at 0.45 * fs = 19.98 Hz) 
+ --fs-emg         44.444: rc 2 traceback=False out_written=False emg_onset_lead: error: EMG band (20.0, 450.0) Hz does not fit fs = 44.444 Hz (upper edge capped at 0.45 * fs = 19.9998 Hz) 
+ --fs-emg  44.4444444444: rc 2 traceback=False out_written=False emg_onset_lead: error: EMG band (20.0, 450.0) Hz does not fit fs = 44.4444 Hz (upper edge capped at 0.45 * fs = 20 Hz) 
+ --fs-emg        44.4445: rc 0 traceback=False out_written=True  | demo fs 44.4445/150.0 pooled 730.2061379706347 missed 3/6
+ --fs-emg          44.45: rc 0 traceback=False out_written=True  | demo fs 44.45/150.0 pooled 730.3450046273166 missed 3/6
+ --fs-emg             45: rc 0 traceback=False out_written=True  | demo fs 45.0/150.0 pooled 328.1950243851839 missed 0/6
+ --fs-emg              0: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got 0.0 
+ --fs-emg             -1: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got -1.0 
+ --fs-emg            abc: rc 2 traceback=False out_written=False emg_onset_lead run: error: argument --fs-emg: invalid float value: 'abc' 
+ --fs-emg            nan: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got nan 
+ --fs-emg            inf: rc 2 traceback=False out_written=False emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got inf 
+ --fs-emg           None: rc 0 traceback=False out_written=True  | demo fs 2000.0/150.0 pooled 88.3418883320588 missed 0/6
+ --help fs lines: [--fs-emg FS_EMG] [--fs-imu FS_IMU] [--out OUT] --fs-emg FS_EMG       synthetic EMG sample rate in Hz (default 2000; Lucchetti 2025: 1000, Rojas-Martinez 2020: 2048) --fs-imu FS_IMU       synthetic angle/IMU sample rate in Hz (default 150; Lucchetti 2025 markers: 125)
+== G. Defaults: main afafe8b vs head 90493dc
+ [default] trials.csv identical True (262e0ca75603d108); summary minus fs keys identical True; head fs keys {'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+ [triggered] trials.csv identical True (5fea417055c8e7c4); summary minus fs keys identical True; head fs keys {'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+ [seeds3] trials.csv identical True (e7d3ba03ea6659b6); summary minus fs keys identical True; head fs keys {'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+ [lead62] trials.csv identical True (91606a39a8d77896); summary minus fs keys identical True; head fs keys {'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+ explicit 2000/150 == default trials.csv: True
+== H. Python API at too-low rates (README: raises ValueError)
+{'fs_imu': 20.0} constructed -> ValueError: IMU smooth_hz 10 Hz must be below Nyquist (10 Hz)
+{'fs_emg': 44.0} constructed -> ValueError: EMG band (20.0, 450.0) Hz does not fit fs = 44 Hz (upper edge capped at 0.45 * fs = 19.8 Hz)
+{'fs_imu': 20.001} constructed; Harness.run ok, leads [59.8, 60.9]
+{'fs_emg': 44.45} constructed; Harness.run ok, leads [None, None]
+ 

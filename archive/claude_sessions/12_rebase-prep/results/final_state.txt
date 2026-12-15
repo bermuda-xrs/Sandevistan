@@ -1,0 +1,4 @@
+# Final state check 2026-11-25T16:25:29Z
+main afafe8b
+#11 research/ml-ramp-onset 126e56d draft=True state=open merged=False mergeable=None unknown
+#12 research/causal-detectors 38cc50a draft=True state=open merged=False mergeable=True clean

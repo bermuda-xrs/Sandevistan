@@ -1,0 +1,23 @@
+main fast merge-tree #16 alone: clean
+is main an ancestor of #16 head: yes
+files touched by both #16 and #pr14: 
+files touched by both #16 and #pr15: 
+pr16 pr14 pr15 -> pr16:clean pr14:clean pr15:clean  tree 2374462649c9abc80ac268c5a32846f15580aead
+pr16 pr15 pr14 -> pr16:clean pr15:clean pr14:clean  tree 2374462649c9abc80ac268c5a32846f15580aead
+pr14 pr16 pr15 -> pr14:clean pr16:clean pr15:clean  tree 2374462649c9abc80ac268c5a32846f15580aead
+pr14 pr15 pr16 -> pr14:clean pr15:clean pr16:clean  tree 2374462649c9abc80ac268c5a32846f15580aead
+pr15 pr16 pr14 -> pr15:clean pr16:clean pr14:clean  tree 2374462649c9abc80ac268c5a32846f15580aead
+pr15 pr14 pr16 -> pr15:clean pr14:clean pr16:clean  tree 2374462649c9abc80ac268c5a32846f15580aead
+distinct merged trees: 1
+== ruff head
+All checks passed!
+== pytest head 358acf5
+.....                                                                    [100%]
+214 passed, 7 xfailed in 127.54s (0:02:07)
+== pytest head, new test file only
+11 passed in 9.50s
+== ruff merged #16+#14+#15
+All checks passed!
+== pytest merged #16+#14+#15
+................................................                         [100%]
+257 passed, 7 xfailed in 122.71s (0:02:02)

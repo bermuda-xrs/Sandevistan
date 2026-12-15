@@ -1,0 +1,42 @@
+gate 68.67 millisecond powering lead 74.67 millisecond design subject-mean SD 8.906926143924924 millisecond
+no detector bias: 0.823
+SNR 3 rise  10 ms | head bias  -2.06 sd  8.77 P(pass) 0.960 | base bias  -0.62 sd  5.91 P(pass) 0.879
+SNR 3 rise  20 ms | head bias  +1.51 sd  6.32 P(pass) 0.603 | base bias  +4.31 sd  6.03 P(pass) 0.178
+SNR 3 rise  30 ms | head bias  +2.56 sd  7.46 P(pass) 0.427 | base bias  +8.65 sd  5.37 P(pass) 0.003
+SNR 3 rise  40 ms | head bias  +4.06 sd  8.87 P(pass) 0.205 | base bias +12.29 sd  5.83 P(pass) 0.000
+SNR 3 rise  50 ms | head bias  +5.01 sd 10.30 P(pass) 0.109 | base bias +16.43 sd  7.03 P(pass) 0.000
+SNR 3 rise  60 ms | head bias  +5.61 sd 12.42 P(pass) 0.069 | base bias +20.64 sd  7.64 P(pass) 0.000
+SNR 3 rise  70 ms | head bias  +7.45 sd 12.66 P(pass) 0.012 | base bias +23.45 sd  7.49 P(pass) 0.000
+SNR 3 rise  80 ms | head bias  +7.14 sd 12.33 P(pass) 0.017 | base bias +25.75 sd  8.29 P(pass) 0.000
+SNR 3 rise 100 ms | head bias +10.31 sd 13.87 P(pass) 0.000 | base bias +32.54 sd  9.28 P(pass) 0.000
+SNR 3 rise 150 ms | head bias +17.81 sd 14.75 P(pass) 0.000 | base bias +46.85 sd 10.75 P(pass) 0.000
+SNR 5 rise  10 ms | head bias  +0.34 sd  3.69 P(pass) 0.780 | base bias  -5.02 sd  3.56 P(pass) 0.999
+SNR 5 rise  20 ms | head bias  +1.79 sd  3.88 P(pass) 0.561 | base bias  -0.49 sd  3.61 P(pass) 0.870
+SNR 5 rise  30 ms | head bias  +2.95 sd  5.20 P(pass) 0.365 | base bias  +3.44 sd  4.41 P(pass) 0.290
+SNR 5 rise  40 ms | head bias  +4.60 sd  5.14 P(pass) 0.147 | base bias  +7.37 sd  4.32 P(pass) 0.013
+SNR 5 rise  50 ms | head bias  +5.28 sd  5.44 P(pass) 0.091 | base bias +10.17 sd  4.93 P(pass) 0.000
+SNR 5 rise  60 ms | head bias  +7.12 sd  6.10 P(pass) 0.017 | base bias +12.44 sd  5.39 P(pass) 0.000
+SNR 5 rise  70 ms | head bias  +7.86 sd  5.93 P(pass) 0.007 | base bias +15.87 sd  5.75 P(pass) 0.000
+SNR 5 rise  80 ms | head bias  +9.39 sd  7.32 P(pass) 0.001 | base bias +18.64 sd  6.77 P(pass) 0.000
+SNR 5 rise 100 ms | head bias +10.15 sd  9.01 P(pass) 0.000 | base bias +21.89 sd  8.14 P(pass) 0.000
+SNR 5 rise 150 ms | head bias +17.55 sd  8.94 P(pass) 0.000 | base bias +33.52 sd  8.85 P(pass) 0.000
+SNR15 rise  10 ms | head bias  +0.30 sd  2.13 P(pass) 0.787 | base bias -10.01 sd  1.85 P(pass) 1.000
+SNR15 rise  20 ms | head bias  +1.27 sd  1.47 P(pass) 0.648 | base bias  -6.11 sd  1.89 P(pass) 1.000
+SNR15 rise  30 ms | head bias  +3.24 sd  2.00 P(pass) 0.321 | base bias  -3.15 sd  2.35 P(pass) 0.988
+SNR15 rise  40 ms | head bias  +3.80 sd  2.88 P(pass) 0.241 | base bias  -0.63 sd  2.52 P(pass) 0.883
+SNR15 rise  50 ms | head bias  +4.82 sd  2.66 P(pass) 0.127 | base bias  +1.59 sd  2.94 P(pass) 0.596
+SNR15 rise  60 ms | head bias  +5.65 sd  2.72 P(pass) 0.068 | base bias  +3.72 sd  3.38 P(pass) 0.252
+SNR15 rise  70 ms | head bias  +7.21 sd  3.07 P(pass) 0.015 | base bias  +6.01 sd  3.36 P(pass) 0.050
+SNR15 rise  80 ms | head bias  +7.62 sd  3.02 P(pass) 0.010 | base bias  +7.34 sd  4.06 P(pass) 0.013
+SNR15 rise 100 ms | head bias  +9.78 sd  3.77 P(pass) 0.001 | base bias +10.60 sd  4.63 P(pass) 0.000
+SNR15 rise 150 ms | head bias +14.52 sd  4.22 P(pass) 0.000 | base bias +18.40 sd  5.06 P(pass) 0.000
+SNR30 rise  10 ms | head bias  -0.12 sd  1.52 P(pass) 0.835 | base bias -11.88 sd  1.19 P(pass) 1.000
+SNR30 rise  20 ms | head bias  +1.02 sd  1.21 P(pass) 0.687 | base bias  -8.64 sd  1.42 P(pass) 1.000
+SNR30 rise  30 ms | head bias  +2.49 sd  1.46 P(pass) 0.445 | base bias  -5.88 sd  1.59 P(pass) 1.000
+SNR30 rise  40 ms | head bias  +3.36 sd  1.71 P(pass) 0.304 | base bias  -3.73 sd  1.91 P(pass) 0.994
+SNR30 rise  50 ms | head bias  +4.40 sd  1.71 P(pass) 0.169 | base bias  -1.71 sd  2.34 P(pass) 0.951
+SNR30 rise  60 ms | head bias  +5.19 sd  2.05 P(pass) 0.097 | base bias  -0.24 sd  2.42 P(pass) 0.847
+SNR30 rise  70 ms | head bias  +6.04 sd  2.16 P(pass) 0.048 | base bias  +1.44 sd  2.44 P(pass) 0.621
+SNR30 rise  80 ms | head bias  +7.17 sd  2.21 P(pass) 0.016 | base bias  +2.50 sd  3.10 P(pass) 0.441
+SNR30 rise 100 ms | head bias  +8.13 sd  2.53 P(pass) 0.005 | base bias  +5.31 sd  3.38 P(pass) 0.089
+SNR30 rise 150 ms | head bias +12.54 sd  3.19 P(pass) 0.000 | base bias +11.03 sd  4.46 P(pass) 0.000

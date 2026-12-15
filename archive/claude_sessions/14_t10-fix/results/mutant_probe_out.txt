@@ -1,0 +1,8 @@
+after_T0_removed            zero=INVALID(0.0) noise=INVALID(0.0) reversed=INVALID(0.0) below_floor=INVALID(45.0) buried=INVALID(20.5) at_T0=PASS(0.0) fc_slow=INVALID(375.0) two_stage=INVALID(20.5)
+floor_removed               zero=INVALID(0.0) noise=INVALID(0.0) reversed=INVALID(0.0) below_floor=PASS(45.0) buried=INVALID(20.5) at_T0=INVALID(0.0) fc_slow=INVALID(375.0) two_stage=INVALID(20.5)
+guard_removed               zero=PASS(0.0) noise=PASS(0.0) reversed=PASS(0.0) below_floor=PASS(45.0) buried=PASS(20.5) at_T0=PASS(0.0) fc_slow=FAIL(375.0) two_stage=PASS(20.5)
+noise_check_removed         zero=INVALID(0.0) noise=INVALID(0.0) reversed=INVALID(0.0) below_floor=INVALID(45.0) buried=PASS(20.5) at_T0=INVALID(0.0) fc_slow=INVALID(375.0) two_stage=INVALID(20.5)
+none                        zero=INVALID(0.0) noise=INVALID(0.0) reversed=INVALID(0.0) below_floor=INVALID(45.0) buried=INVALID(20.5) at_T0=INVALID(0.0) fc_slow=INVALID(375.0) two_stage=INVALID(20.5)
+settle_removed              zero=INVALID(0.0) noise=INVALID(0.0) reversed=INVALID(0.0) below_floor=INVALID(45.0) buried=INVALID(20.5) at_T0=INVALID(0.0) fc_slow=INVALID(375.0) two_stage=PASS(20.5)
+sign_and_after_T0_removed   zero=INVALID(0.0) noise=INVALID(0.0) reversed=PASS(0.0) below_floor=INVALID(45.0) buried=INVALID(20.5) at_T0=PASS(0.0) fc_slow=INVALID(375.0) two_stage=INVALID(20.5)
+sign_removed                zero=INVALID(0.0) noise=INVALID(0.0) reversed=INVALID(0.0) below_floor=INVALID(45.0) buried=INVALID(20.5) at_T0=INVALID(0.0) fc_slow=INVALID(375.0) two_stage=INVALID(20.5)

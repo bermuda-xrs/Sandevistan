@@ -1,0 +1,24 @@
+FC (check_benchC_rules_revJ.py + check_revJ_extra.py, DOP853) vs HE Rev J (O["revJ"], 0.1 ms Euler)
+HE rerun /tmp/authA8: benchC_rules_out.json byte-identical to shipped; run_revJ.txt identical. JSON revI->revJ: only "revJ" added (revI block unchanged). Script: Rev J block appended (785a786,875), nothing above changed; _revI_bak.py = shipped Rev I script.
+FC full rerun: every earlier FC value reproduces fc_out_revI.json (0 changes).
+item                                       HE          FC (converged)   doc        status
+E single rate (all STO) max                25.6285     25.6340          25.63      OK
+E EMG drop at max, STO                     5.0636      5.0612-5.0617    5.064      OK (Euler +0.003 deg)
+E comm drop at 25.63, STO                  -           9.614            -          (not in doc)
+B T09 comm at 28.82 from cmd (ms)          210.78      210.81           210.8      OK
+B lost drops e/c/emg                       10.308/10.001/10.668  10.307/10.001/10.668  10.31/10.00/10.67  OK
+D lost drops e/c                           11.587/11.428  11.586/11.428  11.59/11.43  OK
+F rmax e/c/emg (cmd at 6.304 only)         39.911/41.593/104.75  39.912/41.593/104.75  39.91/41.59/104.7  numbers OK, basis WRONG (see report)
+F lost drops e/c (emg)                     14.359/14.243 (-)  14.359/14.243 (12.60)  14.36/14.24  OK; EMG omitted
+G rmax / T09 min / need margin             26.636/28.824/76.687; 25.826/33.918; 0.5648  same  OK
+C e for k 1.102/1.152/1.222/1.306          17.841/26.570/38.754/53.286  17.841/26.570/38.754/53.286  OK
+C e-cap at 141.3 mm / k_hi there           31.875 / 1.18244  31.875 (141.33 mm: 31.847) / 1.18247  31.88/1.182  OK
+C T09 rate 40 at k_hi 1.102/1.222          196.264/197.377  196.263/197.377  196.3/197.4  OK
+C 10/k ; Rule B s_min                      9.074/8.183; 93.28/98.19, 103.4/108.9  same  OK
+A comm rmax STO onset / detection          26.954/27.262  26.959/27.267  26.95/27.26  OK (Euler, safe side)
+Steps arm (A comm 26.95; e-stop; E comm, EMG at 25.63)  3.7150/3.9021/4.0241/5.9347  3.7149(26.954)/3.9017/4.0237/5.9345  3.715/3.902/4.024/5.935  OK
+B8 hold column                             177.40/166.21/141.80/123.26  same  177.4/166.2/141.8/123.3  OK
+Catch ceilings 180/200/210/250 ms          37.638/25.629/20.494/3.0503  37.639/25.634/20.502/3.0676  37.64/25.63/20.49/3.050  Euler error only (see convergence)
+Convergence (t_react 250 ms): Euler dt 1e-4 3.0503 | 5e-5 3.0590 | 1e-5 3.0659 | 2e-6 3.0673 | Richardson 3.067643 ; DOP853 rtol 1e-8/1e-10/1e-12: 3.067643/3.067643/3.067643
+Convergence (t_react 210 ms): Euler 20.4939 | 20.4978 | 20.5009 | 20.5015 | Richardson 20.501699 ; DOP853 20.501700/20.501699/20.501699
+FC Euler at dt 1e-4 reproduces HE to 1e-5 (37.63796/25.62850/20.49385/3.05030), so it is HE's scheme.

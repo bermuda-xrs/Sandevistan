@@ -1,0 +1,6 @@
+== wt_base ruff check:
+All checks passed!
+31 files would be reformatted, 25 files already formatted
+== wt_head ruff check:
+All checks passed!
+31 files would be reformatted, 27 files already formatted

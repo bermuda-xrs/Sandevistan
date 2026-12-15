@@ -1,0 +1,2 @@
+T_h 15: argmax err -2.54..-0.13 ms; W15 speed-zero -3.27..-2.07; 1 count noise: argmax -3.86..+124.17, W15 -238.73..-6.56
+T_h 50: argmax err -0.88..+0.02 ms; W15 speed-zero -0.38..+0.52; 1 count noise: argmax -0.30..+184.64, W15 -178.25..+0.05

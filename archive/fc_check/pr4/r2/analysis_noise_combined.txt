@@ -1,0 +1,8 @@
+level 1.0, 2 seeds combined: 499.2 h, 248 hold-triggers (0.497/h), above-thr-at-commit 0, max decayed peak 1.728, n>=1.57: 4
+  1.40x: 15 false onsets = 0.0301/h (95% CI 0.0168-0.0496); share of triggers 0.060; per 1000 study trials (~1 s pre-burst scan) 0.0083
+  1.45x: 12 false onsets = 0.0240/h (95% CI 0.0124-0.0420); share of triggers 0.048; per 1000 study trials (~1 s pre-burst scan) 0.0067
+  1.50x: 8 false onsets = 0.0160/h (95% CI 0.0069-0.0316); share of triggers 0.032; per 1000 study trials (~1 s pre-burst scan) 0.0045
+  1.55x: 7 false onsets = 0.0140/h (95% CI 0.0056-0.0289); share of triggers 0.028; per 1000 study trials (~1 s pre-burst scan) 0.0039
+  1.60x: 4 false onsets = 0.0080/h (95% CI 0.0022-0.0205); share of triggers 0.016; per 1000 study trials (~1 s pre-burst scan) 0.0022
+  1.70x: 2 false onsets = 0.0040/h (95% CI 0.0005-0.0145); share of triggers 0.008; per 1000 study trials (~1 s pre-burst scan) 0.0011
+EB 3/490h vs FC 8/499h: p = 0.22678388622990683

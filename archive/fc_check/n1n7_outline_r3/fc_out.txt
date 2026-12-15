@@ -1,0 +1,344 @@
+
+=== 0 inputs (sha256)
+12d486526c1f7518 OUTLINE_r3.md
+c16befc51ac86e35 OPINION_r3.md
+37c9b77ba8050d7f CHANGES.md
+606e3197a495c538 scripts/r3_check.py
+23452f42c7afcadf results/r3_out.txt
+
+=== 1 schedule arithmetic (OUTLINE_r3 s1b) [r1 row 1-2]
+days [1, 3, 5, 8, 15] span 14 d; >=14: True
+consecutive gaps [2, 2, 3, 7] | from session1 [2, 4, 7, 14] | +day22 gap 7
+r2 text states 'gaps are 2, 2, 3, 7': True | 'from session 1: 2, 4, 7, 14': True | old '1, 2, 3 and 7' still present: False
+
+=== 2 Critique Panel p^5 and the source of p [CP numeric points]
+p=0.9: p^5=0.5905 (CP 0.59) match=True
+p=0.8: p^5=0.3277 (CP 0.33) match=True
+p=0.65: p^5=0.1160 (CP 0.12) match=True
+p=0.47: p^5=0.0229 (CP 0.02) match=True
+row12 doc has 0.836 and 0.668 at 16x3x10: True | 250 studies/cell: True
+OUTLINE_r3 '0.65' contexts: ['ected gate. **Overall P(GO) is screen × gate jointly, about 0.65–0.68, not 0.70 followed by 0.', 't 10 / 20 ms rise (fixed-seed [row12]; replaces the pre-fix 0.65 / 0.47 from PR #4 r3, 40 stud']
+OUTLINE_r3 '0.47' contexts: ['per-subject session-change SD is 9.59 ms, P(|change| < 6) = 0.47 per session [FC §6]; per-subj', '20 ms rise (fixed-seed [row12]; replaces the pre-fix 0.65 / 0.47 from PR #4 r3, 40 studies/cel']
+row12 false pass 0.048/0.024 at 10/20 ms rise (n=16): True | mean lead err -0.25 .. -7.96: True
+r3: 16x3 false-pass pair labelled by rise time, n=16: True | old 'n = 16 / 32' header still present: False
+
+=== 3 INDEPENDENT recompute of author headline numbers (analytic nct + own-seed MC), true lead 74.67, SDs 8/6/10
+Stage 1 single-session go/no-go (one session, t LB on subject means > 68.67):
+  n=16 T=10: analytic 0.705 | MC 0.694 | false stop 0.306 | false GO @68.67 0.052
+  n=16 T=20: analytic 0.722 | MC 0.730 | false stop 0.270 | false GO @68.67 0.053
+  n=16 T=40: analytic 0.731 | MC 0.728 | false stop 0.272 | false GO @68.67 0.048
+  n=20 T=10: analytic 0.794 | MC 0.798 | false stop 0.202 | false GO @68.67 0.050
+  n=21 T=10: analytic 0.812 | MC 0.816 | false stop 0.184 | false GO @68.67 0.045
+  n=22 T=10: analytic 0.829 | MC 0.829 | false stop 0.171 | false GO @68.67 0.058
+  n=24 T=10: analytic 0.859 | MC 0.856 | false stop 0.144 | false GO @68.67 0.050
+  n=24 T=20: analytic 0.872 | MC 0.880 | false stop 0.120 | false GO @68.67 0.049
+  n=24 T=40: analytic 0.879 | MC 0.872 | false stop 0.128 | false GO @68.67 0.052
+  n=32 T=10: analytic 0.936 | MC 0.939 | false stop 0.061 | false GO @68.67 0.046
+  n=32 T=20: analytic 0.945 | MC 0.938 | false stop 0.062 | false GO @68.67 0.049
+  n=32 T=40: analytic 0.949 | MC 0.947 | false stop 0.053 | false GO @68.67 0.050
+H1 at K=5, T=10 (shared subject effects):
+  n=16: H1-S per-session power analytic 0.705 MC 0.709 (= ONE session's power, mean over 5) | P(all 5) 0.398 | P(>=1 of 5) 0.939 | indep p^5 0.179
+        H1-P pooled-5 analytic 0.849 MC 0.852 | boundary: per-session FP 0.051, P(all 5 FP) 0.0025, P(ANY of 5 FP) 0.156, pooled FP 0.050
+  n=32: H1-S per-session power analytic 0.936 MC 0.931 (= ONE session's power, mean over 5) | P(all 5) 0.794 | P(>=1 of 5) 0.996 | indep p^5 0.701
+        H1-P pooled-5 analytic 0.987 MC 0.987 | boundary: per-session FP 0.051, P(all 5 FP) 0.0037, P(ANY of 5 FP) 0.154, pooled FP 0.056
+  Gaussian-only pooled 16x3x10 (no detector error) analytic 0.823 vs row12 detector sim 0.836 (10 ms) / 0.668 (20 ms)
+Stage-1 option (i): session-1 screen at n=16 AND protected 16x3 pooled gate (Gaussian model, joint):
+  P(screen GO) 0.709 | P(16x3 pass) 0.828 | P(both) = overall power 0.679 | P(16x3 pass but screened out) 0.149 | boundary P(both) 0.029
+Stage-1 option (ii): futility stop after session 1 (UB < 68.67), then 16x3 gate:
+  true 74.67: P(stop) 0.0000 | overall P(GO) = P(no stop & 16x3 pass) 0.823
+  true 68.67: P(stop) 0.0485 | overall P(GO) = P(no stop & 16x3 pass) 0.050
+  true 64.00: P(stop) 0.5220 | overall P(GO) = P(no stop & 16x3 pass) 0.001
+  true 60.00: P(stop) 0.9380 | overall P(GO) = P(no stop & 16x3 pass) 0.000
+Def B (hold-confirmed) H1 power, n=16 K=5: usable = true - 30 [- 28.24]
+  true 74.67, loss 30.0: per-session analytic 0.000 | pooled analytic 0.000
+  true 74.67, loss 58.24: per-session analytic 0.000 | pooled analytic 0.000
+  true 104.67, loss 30.0: per-session analytic 0.705 | pooled analytic 0.849
+  true 132.91, loss 58.24: per-session analytic 0.705 | pooled analytic 0.849
+
+=== 3b sensitivity sweep (analytic for Stage-1 and H1-P; MC for H2). Flip = crosses 0.80 vs the base-case conclusion
+one-at-a-time (others at base 8/6/0/T10/m6):  Stage1 n16 | Stage1 n24 | H1-P n16 | H1-P n32
+  sdS=4   : 0.896 | 0.976 | 0.998 | 1.000
+  sdS=6   : 0.811 | 0.934 | 0.961 | 0.999
+  sdS=8   : 0.705 | 0.859 | 0.849 | 0.987
+  sdS=10  : 0.599 | 0.763 | 0.708 | 0.937
+  sdS=12  : 0.507 | 0.664 | 0.581 | 0.850
+  sdSe=3   : 0.807 | 0.931 | 0.872 | 0.991
+  sdSe=6   : 0.705 | 0.859 | 0.849 | 0.987
+  sdSe=9   : 0.577 | 0.741 | 0.811 | 0.978
+  sdD=0   : 0.705 | 0.859 | 0.849 | 0.987
+  sdD=3   : 0.675 | 0.834 | 0.841 | 0.986
+  sdD=6   : 0.599 | 0.763 | 0.818 | 0.980
+  T=5   : 0.672 | 0.831 | 0.840 | 0.985
+  T=10  : 0.705 | 0.859 | 0.849 | 0.987
+  T=40  : 0.731 | 0.879 | 0.855 | 0.989
+  m=3   : 0.290 | 0.388 | 0.380 | 0.616
+  m=6   : 0.705 | 0.859 | 0.849 | 0.987
+  m=9   : 0.948 | 0.992 | 0.991 | 1.000
+H2 'both' (span CI and all 4 changes in +-E), n=32, zero drift, MC 1500 studies; subject SD cancels within-subject:
+  sdSe=3: span 1.000 changes 1.000 both 1.000
+  sdSe=6: span 0.976 changes 0.793 both 0.791
+  sdSe=9: span 0.717 changes 0.158 both 0.152
+  sdD=0: span 0.969 changes 0.799 both 0.793
+  sdD=3: span 0.935 changes 0.643 both 0.637
+  T=10: span 0.969 changes 0.793 both 0.791
+  T=40: span 0.986 changes 0.892 both 0.890
+  E=3: span 0.212 changes 0.000 both 0.000
+  E=6: span 0.971 changes 0.785 both 0.782
+  E=9: span 1.000 changes 0.999 both 0.999
+
+=== 3c existing gate (main_ref LeadStats.summarize): default planned vs planned= argument [r1 row 24]
+summarize signature has 'planned': True | PLANNED_SHAPE (16, 3)
+  input 16x1 planned=default: passed=False bound_ok=True matches_planned_shape=False
+  input 16x3 planned=default: passed=True bound_ok=True matches_planned_shape=True
+  input 16x5 planned=default: passed=False bound_ok=True matches_planned_shape=False
+  input 16x1 planned=(16, 1): passed=True bound_ok=True matches_planned_shape=True
+  input 16x5 planned=(16, 5): passed=True bound_ok=True matches_planned_shape=True
+  input 32x5 planned=(32, 5): passed=True bound_ok=True matches_planned_shape=True
+  latency.py required_ms: proportional 68.67 (conf 30 ignored: 68.67); triggered conf 30 -> 98.67; conf 58.24 -> 126.91
+
+=== 4 onset timestamp: Def A / Def B arithmetic and filter delays [r1 rows 21, 32]
+EMG 8 Hz 2nd-order Butterworth envelope group delay ms @0.5/2/5 Hz: {0.5: np.float64(28.24), 2: np.float64(29.78), 5: np.float64(33.95)}
+  usable B (L-hold): 44.67 ms
+  usable B' (L-hold-env): 16.43 ms
+  needed B: 98.67 ms
+  needed B': 126.91 ms
+  needed B +margin: 104.67 ms
+  needed B' +margin: 132.91 ms
+  extra lead B vs A: 30.00 ms
+  extra lead B' vs A: 58.24 ms
+  '98.67' count OUTLINE/OPINION/CHANGES: 3/1/0
+  '126.91' count OUTLINE/OPINION/CHANGES: 3/1/0
+  '104.67' count OUTLINE/OPINION/CHANGES: 4/0/1
+  '132.91' count OUTLINE/OPINION/CHANGES: 4/0/1
+  '44.67' count OUTLINE/OPINION/CHANGES: 3/1/0
+  '16.43' count OUTLINE/OPINION/CHANGES: 3/1/0
+  '28.24' count OUTLINE/OPINION/CHANGES: 1/1/0
+  OUTLINE says 'about 30-58 ms more true lead': True
+  detect.py: refine_s 0.1 (EMG): True | trigger_s documented as hold time: True | onset_s back-dated: True
+  OPINION: envelope delay does not shift onset_s: True
+
+=== 5 B torque arithmetic withdrawn? (pint) [r1 row 35]
+r1 arithmetic 30 ms x 20 N*m/s = 0.600 m⋅N
+  OUTLINE lines with 20 N / N·m/s: 0
+  OPINION lines with 20 N / N·m/s: 1
+      - **Withdrawn from r1:** "benefit ≈ ramp × lead, 30 ms × 20 N·m/s ≈ 0.6 N·m". The 20 N·m/s had no source in my allowed reading, and FC found the project's 20 N·
+  CHANGES lines with 20 N / N·m/s: 0
+
+=== 6 H2: units (pint) and power/false-pass with span-bounded drift [r1 rows 25-26]
+  slope 0.25 ms/d x span = 3.5 ms; > E? False
+  slope 0.5 ms/d x span = 7.0 ms; > E? True
+  E/span = 0.429 ms/d; slope (ms/day) vs E (ms) same dimension? False; slope*span vs E: True
+  n=16 drift 0.0000 ms/day (0.00 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.664 | changes 0.138 | both 0.130 | per-subj |slope*span|<6 0.510
+  n=16 drift 0.2500 ms/day (3.50 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.274 | changes 0.057 | both 0.050 | per-subj |slope*span|<6 0.475
+  n=16 drift 0.4286 ms/day (6.00 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.047 | changes 0.009 | both 0.007 | per-subj |slope*span|<6 0.421
+  n=16 drift 0.5000 ms/day (7.00 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.020 | changes 0.005 | both 0.004 | per-subj |slope*span|<6 0.389
+  n=32 drift 0.0000 ms/day (0.00 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.970 | changes 0.794 | both 0.790 | per-subj |slope*span|<6 0.511
+  n=32 drift 0.2500 ms/day (3.50 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.462 | changes 0.341 | both 0.307 | per-subj |slope*span|<6 0.476
+  n=32 drift 0.4286 ms/day (6.00 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.050 | changes 0.041 | both 0.027 | per-subj |slope*span|<6 0.417
+  n=32 drift 0.5000 ms/day (7.00 ms/14 d): r1 as-written slope-in-ms 1.000 | span CI 0.012 | changes 0.009 | both 0.005 | per-subj |slope*span|<6 0.387
+  per-subject change SD 9.59 ms; P(|change|<6) 0.468
+
+=== 7 mixed model recovery (statsmodels MixedLM), 3 synthetic datasets 16x5x3 dons x10 trials [r1 row 27]
+  rep 0: converged True | subj 10.68 | vc {'don': np.float64(3.12), 'sess': np.float64(5.06)} | resid 9.80 (design 8/6/3/10)
+  rep 1: converged False | subj 9.62 | vc {'don': np.float64(1.74), 'sess': np.float64(7.3)} | resid 10.15 (design 8/6/3/10)
+  rep 2: converged True | subj 6.87 | vc {'don': np.float64(2.97), 'sess': np.float64(5.29)} | resid 10.20 (design 8/6/3/10)
+  OUTLINE_r3 states don weakly identified + non-convergence: True
+
+=== 8 catch trials [r1 row 40]
+  proposal arithmetic 2 blocks x 40 x 20% = 16.0 per session -> 8.0 per half
+   1/half: per-subject MDD 39.6 ms | pooled n=16 9.9 | n=32 7.0
+   2/half: per-subject MDD 28.0 ms | pooled n=16 7.0 | n=32 5.0
+   8/half: per-subject MDD 14.0 ms | pooled n=16 3.5 | n=32 2.5
+  16/half: per-subject MDD 9.9 ms | pooled n=16 2.5 | n=32 1.8
+  sensitivity: subject x half SD (adaptation varies by subject), 8 catch/half, pooled n=16:
+    sd_sxh=0: pooled MDD 3.5 ms (vs 6 ms margin)
+    sd_sxh=2: pooled MDD 4.0 ms (vs 6 ms margin)
+    sd_sxh=3: pooled MDD 4.6 ms (vs 6 ms margin)
+    sd_sxh=4: pooled MDD 5.3 ms (vs 6 ms margin)
+    sd_sxh=6: pooled MDD 6.9 ms (vs 6 ms margin)
+  T used in H1/Stage-1 sims = 10 trials/session vs catch proposal implying >= 80 assist step trials/session
+
+=== 9 citation tagging and quoted numbers vs abstracts
+  P21 Rainoldi: 3 cites (A+B), untagged 0
+  P17 Waris: 1 cites (A+B), untagged 0
+  P6 Vidovic: 4 cites (A+B), untagged 0
+  P3 Kyranou: 2 cites (A+B), untagged 0
+  P1 Lenzi: 4 cites (A+B), untagged 0
+  P5 Lobo-Prat: 3 cites (A+B), untagged 0
+  Hashemi/Young/Hargrove cited: []
+  Bhat line: offline per-participant + 35%/16%: True
+  Lenzi NEUROExos/1-DOF claimed: False
+    abstract contains 'approximately 10% within the same day and 25% between days': True
+    abstract contains 'between-day ICC of 0.80': True
+    abstract contains 'ICC>.7': True
+    abstract contains 'ICC=.8-.92': True
+    abstract contains '-33% ± 4%': True
+    abstract contains '-31% ± 6%': True
+    abstract contains 'seven different performance metrics': True
+    abstract contains 'around 1 cm electrode shift': True
+    abstract contains 'less than 1 min': True
+    abstract contains 'sweating': True
+    abstract contains 'a resting time of 5 minutes may not be sufficient after a co': True
+    abstract contains 'fatigue-related increase in EMG root-mean-squared': True
+    abstract contains 'learning effect': True
+    abstract contains 'discrete position-tracking task': True
+    abstract contains 'adapt almost instantaneously': True
+    abstract contains '35% and 16% of the models had an R2 > 0.5 and >0.7': True
+    abstract contains 'without requiring any retraining or recalibration': True
+    abstract contains '92%': True
+    abstract contains '75%': True
+  MyoPro '18 analysed' matches REV2 row 29: True
+
+=== 10 block order: does counterbalancing separate the terms? (design-matrix rank) [r1 row 18]
+  blocks(6)+linear time: rank 7/7 | blocks(6)+categorical position: rank 8/11
+  core blocks + linear time: rank 4/4 | core + categorical position: rank 5/5 (re-don separable from time)
+  first-order carryover pairs in a cyclic 3x3 Latin square: {('T', 'A'): 2, ('A', 'R'): 2, ('R', 'T'): 2} | all 6 ordered pairs present: False
+
+=== 11 FAR / matched-FAR (A s5b, B Idea 2) [r1 row 28]
+  detect.py 'k=5 gave ~2/1000 baseline false alarms': True | 0.016/h -> 0.008/h at 1.5x -> 1.6x: True
+  OUTLINE quotes them: True | r3 FAR unit per hour: True | 'per minute' left: False
+  matched-FAR level/range/reference specified (FAR_0 at EMG k=6; 0.1-10 x FAR_0; >=9 log levels; fixed reference never swept; FAR_0=0 rule): True
+  k swept for each detector incl. IMU (the lead reference moves with k): False
+
+=== 12 consistency: values used in several places
+  '0.700': OUTLINE 0 | OPINION 1 | CHANGES 0 | r2_out 0
+  '0.853': OUTLINE 0 | OPINION 1 | CHANGES 0 | r2_out 0
+  '0.937': OUTLINE 0 | OPINION 1 | CHANGES 0 | r2_out 0
+  '0.708': OUTLINE 1 | OPINION 0 | CHANGES 1 | r2_out 1
+  '0.935': OUTLINE 2 | OPINION 0 | CHANGES 1 | r2_out 2
+  '0.854': OUTLINE 1 | OPINION 0 | CHANGES 0 | r2_out 0
+  '0.986': OUTLINE 1 | OPINION 0 | CHANGES 0 | r2_out 2
+  '0.404': OUTLINE 2 | OPINION 0 | CHANGES 0 | r2_out 0
+  '0.801': OUTLINE 2 | OPINION 0 | CHANGES 0 | r2_out 0
+  '0.679': OUTLINE 0 | OPINION 0 | CHANGES 0 | r2_out 0
+  '0.783': OUTLINE 2 | OPINION 0 | CHANGES 0 | r2_out 1
+  '0.836': OUTLINE 5 | OPINION 1 | CHANGES 0 | r2_out 0
+  '0.668': OUTLINE 4 | OPINION 1 | CHANGES 0 | r2_out 0
+  '0.429': OUTLINE 2 | OPINION 0 | CHANGES 0 | r2_out 0
+  '9.59': OUTLINE 1 | OPINION 0 | CHANGES 0 | r2_out 0
+  '0.516': OUTLINE 1 | OPINION 0 | CHANGES 0 | r2_out 0
+  '0.938': OUTLINE 1 | OPINION 1 | CHANGES 0 | r2_out 1
+  '0.048': OUTLINE 5 | OPINION 1 | CHANGES 2 | r2_out 5
+  s1a power heading names Def A: True | global Def A note: True
+
+=== 13 scope: torque/sizing/impulse/arm-model work tagged as a task
+  OUTLINE '[can write now]' lines mentioning torque/sizing/impulse: 0
+  OPINION '[can write now]' lines mentioning torque/sizing/impulse: 0
+  Idea 1 parked: True | 'No desk sim is proposed': True
+  Suguru55 licence NEEDS DECISION stated: True
+  adaptive-baseline claim tagged UNVERIFIED in B: True
+  EMD 'tens of ms' tagged UNVERIFIED: True
+  '12-SD' occurrences: ['ode, 30 ms hold, 6 ms margin, 10% miss cap, 1.0 s/12-SD baseline, 2000/150 '] ['-weights drift because re-estimating "the 1.0 s / 12-SD baseline at every d']
+
+=== 14 SETTLING the author-vs-FC2 differences: large-rep joint sims (16x3x10 Gaussian, t on subject means), FC r3 seeds
+  don0 N=400000: P(gate alone) 0.8217 (SE 0.0006) | (i) screen GO 0.7037, overall 0.6776 (SE 0.0007) | screened-out as fraction of ALL studies 0.1441; as fraction of GATE-PASSERS 0.1754 (SE 0.0007) | (ii) P(stop) 0.00007, overall 0.8217 (SE 0.0006)
+  don3 N=400000: P(gate alone) 0.8101 (SE 0.0006) | (i) screen GO 0.6753, overall 0.6475 (SE 0.0008) | screened-out as fraction of ALL studies 0.1626; as fraction of GATE-PASSERS 0.2007 (SE 0.0007) | (ii) P(stop) 0.00009, overall 0.8101 (SE 0.0006)
+  don3_avg3dons N=400000: P(gate alone) 0.8191 (SE 0.0006) | (i) screen GO 0.6952, overall 0.6686 (SE 0.0007) | screened-out as fraction of ALL studies 0.1505; as fraction of GATE-PASSERS 0.1838 (SE 0.0007) | (ii) P(stop) 0.00008, overall 0.8191 (SE 0.0006)
+  analytic Gaussian 16x3x10 gate alone: don0 0.8225 | don3 (one don per session) 0.81
+  MY r2 numbers (r2 script: draw nstud=4000, one run): option(i) overall 0.672 (also 0.681 in first run), 'P(16x3 pass but screened out)' 0.151 = fraction of ALL studies; P(16x3 pass) 0.823
+  => my r2 '15.1%' re-expressed as a fraction of gate-passers = 0.151/0.823 = 0.183  (first r2 run: 0.141/0.822 = 0.172)
+  author's 17.2% / 19.7% are fractions of gate-passers (author script: (g3 & ~s1).mean()/g3.mean()). Large-rep FC: don0 0.175, don3 0.201
+  z-scores (author value vs FC large-rep value; combined SE from author N=20000, FC N=400000):
+    (i) overall don0: author 0.678 vs FC-large 0.6776: z = +0.12
+    (i) overall don3: author 0.649 vs FC-large 0.6475: z = +0.43
+    (ii) overall don0: author 0.819 vs FC-large 0.8217: z = -0.98
+    (ii) overall don3: author 0.808 vs FC-large 0.8101: z = -0.74
+    gate alone don0: author 0.819 vs FC-large 0.8217: z = -0.98
+    gate alone don3: author 0.808 vs FC-large 0.8101: z = -0.74
+    screen-out of passers don0: author 0.172 vs FC-large 0.1754: z = -1.16 | don3: author 0.197 vs 0.2007: z = -1.18
+  FC r2 values vs FC-large (FC r2 N=4000 per sim): (i) don0 0.672: z = -0.75 | (ii) don0 0.828: z = +1.05 | screen-out FC r2 as of-all 0.151 vs FC-large of-all 0.1441: z = +1.21
+  FC r2 vs author directly: (i) 0.672 (N 4000) vs 0.678 (N 20000): z = -0.74; (ii) 0.828 vs 0.819: z = +1.37
+
+=== 14b Stage-1 n for 0.80: analytic nct vs large MC, don 0 and don 3 (author: n>=21 / n>=22)
+  don 0: smallest analytic n with power >= 0.80: 21; power at n-1, n: 0.7941, 0.8123
+     MC n=20: 0.7946 (SE 0.0006)
+     MC n=21: 0.8123 (SE 0.0006)
+  don 3: smallest analytic n with power >= 0.80: 22; power at n-1, n: 0.7849, 0.8025
+     MC n=21: 0.7858 (SE 0.0006)
+     MC n=22: 0.8036 (SE 0.0006)
+  margin of the don-3 n=22 pass: 0.802 vs 0.8 is +0.002 (about 3 decimal places of slack), i.e. n = 22 is a boundary case; 'n >= 22' holds only under the one-don-per-session assumption.
+  if the session estimate averaged 3 dons (don SD 3/sqrt(3)): smallest n = 21
+
+=== 14c H2 P(both) at zero drift, don 3 (author: n=32 0.628, n=40 0.823; FC r2 0.645 at 1500 studies; 0.628 at 8000 by author)
+  n=32 don 3: span 0.9356 changes 0.6422 both 0.6356 (SE 0.0017, N=80000)
+  n=36 don 3: span 0.9609 changes 0.7457 both 0.7404 (SE 0.0016, N=80000)
+  n=38 don 3: span 0.9706 changes 0.7903 both 0.7862 (SE 0.0014, N=80000)
+  n=40 don 3: span 0.9766 changes 0.8278 both 0.8242 (SE 0.0013, N=80000)
+  n=32 don 0: span 0.9704 changes 0.7865 both 0.7825 (SE 0.0015, N=80000)
+  author n=32 don3 0.628 (N 8000): FC-large 0.6356: z = -1.34
+  FC r2 n=32 don3 0.645 (N 1500): FC-large 0.6356: z = +0.75
+  author n=40 don3 0.823 (N 8000): FC-large 0.8242: z = -0.28
+  author n=32 don0 0.783 (N 8000): FC-large 0.7825: z = +0.10
+  FC r2 n=32 don0 0.795 (N 3000): FC-large 0.7825: z = +1.66
+  r3 text says ~40 subjects give P(H2) >= 0.8: n=36 0.740, n=38 0.786, n=40 0.824
+
+=== 14d sensitivity to the one-don-per-session assumption (A §5d has 3 dons per session): don effect averaged over 3 dons = SD 3/sqrt(3)
+  H2 n=32: P(both) 0.7366 (SE 0.0022) with effective don SD 1.73  (one-don: 0.6356)
+  H2 n=36: P(both) 0.8240 (SE 0.0019) with effective don SD 1.73  (one-don: 0.7404)
+  H2 n=40: P(both) 0.8879 (SE 0.0016) with effective don SD 1.73  (one-don: 0.8242)
+  Stage-1 smallest n for 0.8 with effective don 1.73: 21 | option (i) overall 0.6686, (ii) 0.8191, screened out of passers 0.1838
+
+=== 15 H1 pass-rule table recomputed (don 0 and don 3, N=100000 each, Def A true 74.67)
+  don 0 n=16: power single 0.706 all5 0.397 any5 0.936 pooled 0.851 | boundary FP single 0.050 all5 0.0025 any5 0.159 pooled 0.050
+  don 0 n=32: power single 0.936 all5 0.808 any5 0.996 pooled 0.988 | boundary FP single 0.050 all5 0.0024 any5 0.154 pooled 0.050
+  don 3 n=16: power single 0.675 all5 0.340 any5 0.931 pooled 0.840 | boundary FP single 0.050 all5 0.0016 any5 0.165 pooled 0.050
+  don 3 n=32: power single 0.919 all5 0.759 any5 0.995 pooled 0.985 | boundary FP single 0.050 all5 0.0021 any5 0.162 pooled 0.051
+  text cells to compare: r1-rule 0.404/0.339, 0.801/0.759, FP 0.0015/0.0021 | H1-S 0.708/0.674, 0.935/0.918, FP 0.048/0.051 | any-of-5 0.932/0.995, FP 0.159/0.165 | H1-P 0.854/0.842, 0.986/0.984, FP 0.047/0.052
+  H1-S row labelled 'Pass rule: none' and single-session: True | 'not a valid 5% test': True
+
+=== 15b sensitivity sweep with don SD 3 base (analytic Stage-1 / H1-P; H2 MC 40000), flips vs 0.80
+  base 8/6/3    : Stage-1 n16 0.675 n21 0.785 n22 0.802 n24 0.834 n32 0.919 | n for 0.8 22 | H1-P n16 0.841 n32 0.986
+  subject 10    : Stage-1 n16 0.577 n21 0.687 n22 0.706 n24 0.741 n32 0.846 | n for 0.8 29 | H1-P n16 0.701 n32 0.934
+  subject 12    : Stage-1 n16 0.492 n21 0.594 n22 0.612 n24 0.647 n32 0.761 | n for 0.8 36 | H1-P n16 0.577 n32 0.846
+  session 9     : Stage-1 n16 0.557 n21 0.666 n22 0.685 n24 0.720 n32 0.828 | n for 0.8 30 | H1-P n16 0.803 n32 0.976
+  session 3     : Stage-1 n16 0.771 n21 0.869 n22 0.883 n24 0.908 n32 0.965 | n for 0.8 18 | H1-P n16 0.864 n32 0.990
+  don 0         : Stage-1 n16 0.705 n21 0.812 n22 0.829 n24 0.859 n32 0.936 | n for 0.8 21 | H1-P n16 0.849 n32 0.987
+  don 6         : Stage-1 n16 0.599 n21 0.710 n22 0.728 n24 0.763 n32 0.865 | n for 0.8 27 | H1-P n16 0.818 n32 0.980
+  T=5           : Stage-1 n16 0.645 n21 0.756 n22 0.774 n24 0.807 n32 0.899 | n for 0.8 24 | H1-P n16 0.832 n32 0.984
+  T=40          : Stage-1 n16 0.700 n21 0.808 n22 0.825 n24 0.854 n32 0.933 | n for 0.8 21 | H1-P n16 0.847 n32 0.987
+  margin 3      : Stage-1 n16 0.276 n21 0.335 n22 0.346 n24 0.368 n32 0.451 | n for 0.8 84 | H1-P n16 0.374 n32 0.607
+  margin 9      : Stage-1 n16 0.933 n21 0.977 n22 0.982 n24 0.989 n32 0.998 | n for 0.8 11 | H1-P n16 0.990 n32 1.000
+  subj10+sess9  : Stage-1 n16 0.490 n21 0.592 n22 0.610 n24 0.645 n32 0.759 | n for 0.8 36 | H1-P n16 0.672 n32 0.917
+  H2 n=32 base      : P(both) 0.639
+  H2 n=32 session 9 : P(both) 0.110
+  H2 n=32 session 3 : P(both) 0.981
+  H2 n=32 don 0     : P(both) 0.785
+  H2 n=32 don 6     : P(both) 0.250
+  H2 n=32 T=40      : P(both) 0.761
+  H2 n=32 E=3       : P(both) 0.000
+  H2 n=32 E=9       : P(both) 0.993
+  n=24 falls below 0.8 at subject SD > 8.75 | session SD > 6.97 | don SD > 4.64 (author 8.75 / 6.97 / 4.64)
+
+=== 16 Williams vs Latin: independent rebuild of ordered-pair counts, position balance, and carryover SE (own code)
+  Latin    n=16 K=1: pairs 3/6 counts 10-11 | SE mult prev=A 5.29, prev=R 5.17 | position counts by block (pos0): [6, 5, 5]
+  Latin    n=16 K=5: pairs 3/6 counts 53-54 | SE mult prev=A 5.21, prev=R 5.18 | position counts by block (pos0): [27, 27, 26]
+  Latin    n=32 K=5: pairs 3/6 counts 106-107 | SE mult prev=A 5.20, prev=R 5.19 | position counts by block (pos0): [54, 53, 53]
+  Williams n=16 K=1: pairs 6/6 counts 5-6 | SE mult prev=A 3.19, prev=R 3.38 | position counts by block (pos0): [6, 6, 4]
+  Williams n=16 K=5: pairs 6/6 counts 26-27 | SE mult prev=A 3.28, prev=R 3.28 | position counts by block (pos0): [28, 26, 26]
+  Williams n=32 K=5: pairs 6/6 counts 53-54 | SE mult prev=A 3.28, prev=R 3.29 | position counts by block (pos0): [54, 54, 52]
+  A states Williams gives 'all 6 orders' (needed for 3 conditions: odd t requires 2t sequences): True
+  A states first-order-only carryover limit + 16 not a multiple of 6: True
+  stale label 'r2 order (ASSUMPTION)' still on the block-order list: True
+
+=== 17 r3 text consistency / stale text greps
+  '>= 24' / '≥ 24' mentions: []
+  '~32' mentions: ['13**; subject 10 and session 9 → 0.106. - So "Stage 2 needs ~32 subjects" (r2) was optimistic: **with the §5d don SD, ~40 s']
+  FC2 15.1% placement: [' | 0.050 | | **(i)** session-1 screen (lower bound > 68.67) **and** 16×3 gate | **0.678** (FC2: 0.672) | **0.649** | **17.2%** (don 0; FC2: 15.1%) / **19.7%** (don 3) | 0.025 | | **(ii)', 'bout 0.65–0.68, not 0.70 followed by 0.836.** The screen stops roughly 15–20% of the studies that would have passed the protected gate (FC2 15.1%, ours 17.2% at don SD 0, 19.7% at don S']
+  'Monte Carlo and seed noise on a ratio' wording present: True
+  EMD/PWM/user-agnostic tags: True True True
+  fc-evidence.md row 2 pointer (Norman & Komi 1979, 20-80 ms EMD, ~215 ms kinematic) exists: True
+  slow-onset sim still listed as to-do: True | any slow-onset result number in r3_out: False
+  Def A labels: global note True | '(Def A' occurrences A/B: 18 5
+  s5c H1 recommendation sentence 'only H1 row ... pass rule ... >= 0.8 power at n=16' present: True (protected 16x3 row, detector-level, also 0.836 at 10 ms rise n=16 with FP 0.048)
+  Def A power numbers: H1-S/H1-P rows mix don-0 MC (r2 4000 studies) and don-3 MC (r3 20000): '0.708 / 0.674' vs r3 §3 don-0 single-session 0.706 and analytic 0.705
+
+=== 18 scope / silent-pick scan
+  OUTLINE '[can write now]' lines with torque/sizing/impulse: 0
+  OPINION '[can write now]' lines with torque/sizing/impulse: 0
+  Section 8 lists all six open calls as OPEN: True
+  recommendation H1-P marked 'not a decision': True
+  10 N*m cap / B9 sign-off prerequisite kept: True
+
+=== 19 author script r3_check.py rerun in scratch copy and diff vs results/r3_out.txt
+  exit 0 | byte-identical to author's results/r3_out.txt: True | md5 a565f83d (CHANGES says a565f83d)
+  author reps: draw NSTUD=20000 (sections 1-3, option sims), h2 nstud=8000, section 0 2000 studies; FC r2 reps: 4000 (draw) and 1500 (3b H2) / 3000 (6 H2)

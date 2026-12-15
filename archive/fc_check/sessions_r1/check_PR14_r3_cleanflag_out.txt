@@ -1,0 +1,20 @@
+== A. inputs (PR #9 58cce8d, Rev C) vs PR #14 constants ==
+  ENC_LAT_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  TRIG_SKEW_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  REL_SKEW_S: PR9 3.809696802309475e-05  PR14 3.809696802309475e-05  equal=True
+  U_T_S: PR9 0.0001599868492362151  PR14 0.0001599868492362151  equal=True
+  GUARD_DEG: PR9 0.026270778655533122  PR14 0.026270778655533122  equal=True
+  FS_REQ: PR9 15000.0  PR14 15000.0  equal=True
+  k_hi 1.5862286754583168 T0 6.304261267443454; J 0.333137270208 G 10.2970609532 (PR14 PR9_REF J 0.33313727020800005, G 10.297060953199999)
+  PR9 U_t = period+trig+rel+lat+ang_time = 0.1599868492 ms (json 0.1599868492); q = 0.00274658 deg; guard 0.026271 = U_t*w200_max 0.026344
+  h_B 54.000 mm (r_fa+shell+rail_h), s_mid 175.0 mm, L 0.183142 m, e_src 100 mm, e_cap/1.5 = 46.3333 mm (PR14 uses 46.3 mm exactly)
+
+== B. drop model, governing cell (b) e-stop 21 N*m/s, STO 148 ms, hold 0 ==
+  t10 201.904848 ms (PR14 201.904848, PR9 verdict 201.9048), drop200 9.688777 deg (9.688777), w10 165.046 deg/s (165.046), drop100 1.2102 (1.210), w200 161.723
+decel lattice unit 2746.5820 deg/s^2; PR 38452.148 = 14.0000 units; PR 57678.22 = 21.0000 units; FC 41199 = 15.000
+  one channel, 1 count, 16000 clean: flagged at 38500: 0/16000 = 0.000% CI 0.000-0.023%; P(>=1 of 59) 0.000
+  one channel, 1 count, 16000 clean: flagged at 41500: 0/16000 = 0.000% CI 0.000-0.023%; P(>=1 of 59) 0.000
+  one channel, 1 count, 16000 clean: flagged at 50000: 0/16000 = 0.000% CI 0.000-0.023%; P(>=1 of 59) 0.000
+  two channel, 24000 clean: flagged at 55000: 1/24000 = 0.004% CI 0.000-0.023%
+  two channel, 24000 clean: flagged at 58000: 0/24000 = 0.000% CI 0.000-0.015%
+[elapsed 36 s, exit 0]

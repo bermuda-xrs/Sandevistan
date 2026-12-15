@@ -1,0 +1,16 @@
+== main+#10+#11 ref=mt-10-11-12~1 commit=5969d65 tree=2fcac7e
+All checks passed!
+ruff_exit=0
+139 passed, 7 xfailed in 260.68s (0:04:20)
+pytest_exit=0
+== main+#10+#12 ref=mt-10-12-11~1 commit=7b40b2c tree=a3c9c5a
+All checks passed!
+ruff_exit=0
+129 passed, 7 xfailed in 308.75s (0:05:08)
+pytest_exit=0
+== main+#11+#12 ref=mt-11-12-10~1 commit=f510939 tree=4bb62f3
+All checks passed!
+ruff_exit=0
+120 passed, 7 xfailed in 357.98s (0:05:57)
+pytest_exit=0
+ALL_DONE

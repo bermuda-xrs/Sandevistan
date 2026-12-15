@@ -1,0 +1,163 @@
+== A. Data facts ==
+md5 934818ade5499703f411fe78aa71e858 size 17734689
+fields ['Age', 'Gender', 'BMI', 'DomSide', 'KinFreq', 'EmgFreq', 'DataULdom'] EmgFreq 1000.0 hertz KinFreq 125.0 hertz ntasks 6
+ task1: EMG (12, 45964) Marker (57, 5759) reps 5 first Start 1.54 s EMG/marker len ratio 7.981 8*nM-nE 108
+ task2: EMG (12, 47264) Marker (57, 5922) reps 5 first Start 1.27 s EMG/marker len ratio 7.981 8*nM-nE 112
+ task3: EMG (12, 24763) Marker (57, 3108) reps 5 first Start 1.82 s EMG/marker len ratio 7.968 8*nM-nE 101
+ task4: EMG (12, 25003) Marker (57, 3134) reps 5 first Start 2.74 s EMG/marker len ratio 7.978 8*nM-nE 69
+ task5: EMG (12, 45224) Marker (54, 5664) reps 5 first Start 1.70 s EMG/marker len ratio 7.984 8*nM-nE 88
+ task6: EMG (12, 38063) Marker (57, 4770) reps 5 first Start 2.29 s EMG/marker len ratio 7.980 8*nM-nE 97
+ MCOS string array hdr (1, 2, 12, 1): ('DELPOS', 'DELML', 'DELANT', 'TRICP', 'BICEP', 'FLXCRR', 'FLXDIGS', 'EXTCRR', 'EXTDIGC', 'ABDPOL', 'FDORS', 'ADDMIG'); BICEP 1-based row = 5
+ distinct label lists containing DELPOS: 1
+
+== B. REAL 10-90% spans, own estimator (40 Hz primary, plateau 0.2 s) ==
+FRAC_SMOOTH = 0.60840
+coarse onset rel. Start (ms): n=30 median 271.5 IQR 229.7-419.2 (w 189.5) range -95.0-508.0 SD 147.0 | after Start 28/30 | min -95 max 508
+  10 Hz top 0.1: n=30 median 47.5 IQR 42.2-53.0 (w 10.8) range 24.0-133.0 SD 24.3 | raw bands 0 / 1 / 29 | full-rise med 78.1 IQR 69.4-87.1 bands 0 / 0 / 30
+  10 Hz top 0.2: n=30 median 45.0 IQR 38.2-60.5 (w 22.2) range 26.0-185.0 SD 36.6 | raw bands 0 / 1 / 29 | full-rise med 74.0 IQR 62.9-99.4 bands 0 / 0 / 30  <-- report table
+  10 Hz top 0.3: n=30 median 46.5 IQR 36.0-77.8 (w 41.8) range 22.0-199.0 SD 46.1 | raw bands 0 / 4 / 26 | full-rise med 76.4 IQR 59.2-127.8 bands 0 / 0 / 30
+  20 Hz top 0.1: n=30 median 26.0 IQR 19.2-45.5 (w 26.2) range 6.0-66.0 SD 15.2 | raw bands 11 / 8 / 11 | full-rise med 42.7 IQR 31.6-74.8 bands 2 / 2 / 26
+  20 Hz top 0.2: n=30 median 25.0 IQR 20.2-43.8 (w 23.5) range 14.0-107.0 SD 19.9 | raw bands 8 / 11 / 11 | full-rise med 41.1 IQR 33.3-71.9 bands 0 / 4 / 26  <-- report table
+  20 Hz top 0.3: n=30 median 29.0 IQR 19.2-47.8 (w 28.5) range 10.0-150.0 SD 28.1 | raw bands 10 / 5 / 15 | full-rise med 47.7 IQR 31.6-78.5 bands 1 / 5 / 24
+  40 Hz top 0.1: n=30 median 20.5 IQR 12.5-27.8 (w 15.2) range 4.0-72.0 SD 15.8 | raw bands 15 / 8 / 7 | full-rise med 33.7 IQR 20.5-45.6 bands 8 / 4 / 18
+  40 Hz top 0.2: n=30 median 20.0 IQR 12.2-26.5 (w 14.2) range 4.0-56.0 SD 15.0 | raw bands 16 / 7 / 7 | full-rise med 32.9 IQR 20.1-43.6 bands 8 / 6 / 16  <-- report table
+  40 Hz top 0.3: n=30 median 19.0 IQR 13.0-27.0 (w 14.0) range 5.0-55.0 SD 14.5 | raw bands 16 / 7 / 7 | full-rise med 31.2 IQR 21.4-44.4 bands 7 / 8 / 15
+  80 Hz top 0.1: n=30 median 7.5 IQR 5.0-16.5 (w 11.5) range 3.0-41.0 SD 8.9 | raw bands 25 / 4 / 1 | full-rise med 12.3 IQR 8.2-27.1 bands 16 / 8 / 6
+  80 Hz top 0.2: n=30 median 10.0 IQR 5.0-18.5 (w 13.5) range 3.0-40.0 SD 9.4 | raw bands 25 / 4 / 1 | full-rise med 16.4 IQR 8.2-30.4 bands 16 / 6 / 8  <-- report table
+  80 Hz top 0.3: n=30 median 8.5 IQR 5.0-16.8 (w 11.8) range 2.0-29.0 SD 7.9 | raw bands 25 / 5 / 0 | full-rise med 14.0 IQR 8.2-27.5 bands 17 / 7 / 6
+ 120 Hz top 0.1: n=30 median 6.0 IQR 3.2-13.0 (w 9.8) range 2.0-29.0 SD 7.0 | raw bands 29 / 1 / 0 | full-rise med 9.9 IQR 5.3-21.4 bands 21 / 5 / 4
+ 120 Hz top 0.2: n=30 median 4.5 IQR 3.0-10.5 (w 7.5) range 2.0-29.0 SD 5.8 | raw bands 29 / 1 / 0 | full-rise med 7.4 IQR 4.9-17.3 bands 26 / 3 / 1  <-- report table
+ 120 Hz top 0.3: n=30 median 4.0 IQR 3.0-9.8 (w 6.8) range 2.0-30.0 SD 6.7 | raw bands 29 / 0 / 1 | full-rise med 6.6 IQR 4.9-16.0 bands 25 / 2 / 3
+ burst/baseline env ratio 40 Hz: n=30 median 4.7 IQR 4.0-5.3 (w 1.2) range 1.7-7.7 SD 1.1
+ per task 40 Hz medians: [39.0, 22.0, 14.0, 20.0, 23.0, 14.0]
+ rep1 only 40 Hz: n=6 median 20.0 IQR 10.0-26.2 (w 16.2) range 4.0-48.0 SD 15.9
+ 10 Hz/120 Hz median ratio: 10.0x
+
+== C. Sensitivity (40 Hz, plateau 0.2 s unless noted) ==
+ primary: n=30 median 20.0 IQR 12.2-26.5 (w 14.2) range 4.0-56.0 SD 15.0
+ k=4            n=30 median 18.0 IQR 13.0-26.5 (w 13.5) range 5.0-56.0 SD 14.3
+ k=8            n=30 median 21.0 IQR 13.0-26.8 (w 13.8) range 6.0-56.0 SD 14.5
+ k=12           n=30 median 22.5 IQR 13.0-36.2 (w 23.2) range 6.0-56.0 SD 14.7
+ hold 15        n=30 median 20.0 IQR 12.2-26.5 (w 14.2) range 4.0-56.0 SD 15.0
+ hold 60        n=30 median 21.0 IQR 13.0-27.8 (w 14.8) range 6.0-56.0 SD 14.4
+ coarse 6 Hz    n=30 median 20.0 IQR 12.2-33.0 (w 20.8) range 5.0-58.0 SD 15.0
+ coarse 20 Hz   n=30 median 22.5 IQR 12.2-36.2 (w 24.0) range 3.0-55.0 SD 15.0
+ plateau 0.05 s   n=30 median 15.5 IQR 11.2-32.5 (w 21.2) range 5.0-51.0 SD 13.1
+ plateau 0.5 s   n=30 median 23.0 IQR 13.0-37.8 (w 24.8) range 4.0-150.0 SD 27.7
+ plateau 1.0 s   n=30 median 21.5 IQR 12.0-30.0 (w 18.0) range 5.0-152.0 SD 30.7
+ rep1, documented-rest baseline: n=6 median 25.0 IQR 18.8-26.8 (w 8.0) range 4.0-48.0 SD 14.4
+ [FC] rest baseline, search from -0.2 s: onset rel Start n=30 median 266.0 IQR 214.2-422.3 (w 208.0) range -81.0-517.0 SD 156.9, after Start 28/30 (<-200 ms: 0); span40 n=30 median 19.5 IQR 13.0-25.8 (w 12.8) range 4.0-81.0 SD 18.7; raw bands 16 / 8 / 6
+ [FC] rest baseline, search from -1.0 s: onset rel Start n=30 median 266.0 IQR 214.2-422.3 (w 208.0) range -453.0-517.0 SD 203.6, after Start 27/30 (<-200 ms: 1); span40 n=30 median 19.5 IQR 13.0-25.8 (w 12.8) range 4.0-106.0 SD 22.4; raw bands 16 / 8 / 6
+ [FC] rest baseline, search from -1.0 s, k=12: onset rel Start n=30 median 303.5 IQR 241.5-465.7 (w 224.2) range -41.0-894.0 SD 177.9, after Start 28/30 (<-200 ms: 0); span40 n=30 median 22.0 IQR 14.2-37.2 (w 23.0) range 7.0-80.0 SD 16.9; raw bands 13 / 8 / 9
+ [FC] Start-1.0..-0.2 baseline, search -1.0 s: onset rel Start n=30 median 271.5 IQR 229.7-419.2 (w 189.5) range -95.0-508.0 SD 147.0, after Start 28/30 (<-200 ms: 0); span40 n=30 median 20.0 IQR 12.2-26.5 (w 14.2) range 4.0-56.0 SD 15.0; raw bands 16 / 7 / 7
+ IQR method linear  : 12.25-26.50
+ IQR method midpoint: 12.50-26.00
+ IQR method nearest : 12.00-27.00
+ IQR method hazen   : 12.00-27.00
+ IQR method weibull : 11.25-30.00
+
+== D. Shape fits, own LS fitter, 40 Hz envelope naive (no filter in template) ==
+ smoothstep  median R2 0.6498 wins 8/30 span med 26.5
+ exponential median R2 0.6450 wins 2/30 span med 19.5
+ linear      median R2 0.6499 wins 20/30 span med 28.5
+ best-shape R2 median 0.650 IQR 0.558-0.699; best-minus-worst median 0.0034 max 0.0668
+ smoothstep > exponential 27/30, two-sided sign p 8.43e-06
+ smoothstep > linear 9/30, p 0.0428
+
+== E. Report statistics recomputed from stated counts ==
+ sign 27/30 two-sided p 8.43e-06; 24/30 0.00143
+ Fisher env40_naive ss>exp REAL 27/30 vs exp-truth 29/40: p 0.0805
+ Fisher ML ss>exp REAL 24/30 vs exp-truth 15/40: p 0.00058
+ Fisher ML vs smoothstep-truth 24/40: p 0.118
+ Fisher ML vs linear-truth 23/40: p 0.0714
+ Bonferroni x63: 0.0366; x21 rows only 0.0122
+ calib sec.3 env40_naive real: smoothstep truth 7/6/27, exponential truth 6/9/25 -> linear wins 27/40, 25/40
+ Fisher linear wins REAL 20/30 vs ss-truth 27/40: p 1
+ Fisher vs exp-truth 25/40: p 0.804
+ per-trial SD increase 3.3%-17.0%
+ 113-94 new tests = 19; 1 miss / 1152 trials = 0.00087
+
+== F. Spectra (own Welch) and own SYNTHETIC calibration of the 40 Hz estimator ==
+ burst median freq 51 Hz, baseline 102 Hz; >250 Hz burst 0.017 base 0.244
+ carrier real SNR x1.00 (median ratio 4.7): AUC 20v30 0.56 10v40 0.68 10v80 0.79; misses 0
+   cells R1:13.0(10.0-18.5) R10:13.0(10.5-17.5) R20:14.0(11.0-20.5) R30:17.0(12.5-23.5) R40:21.0(15.5-27.5) R60:26.0(19.0-33.0) R80:30.0(22.5-38.0) R120:37.0(28.5-45.0) R160:39.0(30.0-49.5)
+   R compatible with REAL 40 Hz median 20.0: [20, 30, 40, 60]
+ carrier white SNR x1.00 (median ratio 4.7): AUC 20v30 0.59 10v40 0.78 10v80 0.92; misses 0
+   cells R1:12.0(11.0-15.0) R10:12.0(11.0-16.0) R20:16.0(13.0-19.0) R30:18.0(14.5-22.5) R40:22.0(18.5-26.0) R60:32.0(27.0-35.5) R80:37.0(31.5-42.5) R120:50.0(43.5-55.5) R160:57.0(49.0-65.5)
+   R compatible with REAL 40 Hz median 20.0: [30, 40]
+ carrier real SNR x3.20 (median ratio 15.0): AUC 20v30 0.58 10v40 0.72 10v80 0.87; misses 0
+   cells R1:13.0(11.5-16.5) R10:14.0(12.0-17.0) R20:15.0(13.0-19.0) R30:17.0(14.0-22.0) R40:22.0(17.0-27.0) R60:28.0(23.0-35.0) R80:33.0(27.0-39.0) R120:44.0(38.5-51.0) R160:49.0(41.0-55.0)
+   R compatible with REAL 40 Hz median 20.0: [30, 40]
+ carrier real SNR x0.70 (median ratio 3.3): AUC 20v30 0.52 10v40 0.60 10v80 0.68; misses 74
+   cells R1:13.5(10.0-19.5) R10:13.0(10.0-20.0) R20:14.0(11.0-20.5) R30:17.0(12.0-25.0) R40:20.0(13.5-28.0) R60:23.0(15.0-30.5) R80:26.0(18.0-34.0) R120:33.0(21.5-41.5) R160:29.0(19.5-41.0)
+   R compatible with REAL 40 Hz median 20.0: [10, 20, 30, 40, 60, 80, 160]
+
+== G. Author CSV cross-checks (their outputs, FC arithmetic) ==
+ author vs FC 40 Hz spans: max |diff| 0 ms over 30 reps
+ ML smoothstep > exponential 24/30
+ ML best-shape span: n=30 median 28.0 IQR 4.0-68.0 (w 64.0) range 2.0-198.0 SD 59.1 | at >=198 ms: 1
+ ML smoothstep span (band_infer 'ML span'): n=30 median 26.0 IQR 4.0-60.0 (w 56.0) range 2.0-198.0 SD 58.8
+ rise1090_fc40: n per R [(1.0, 298), (10.0, 300)]..; AUC 20v30 0.562 10v80 0.765; compatible R [20, 30, 40, 60]
+ ml_bp_span: n per R [(1.0, 298), (10.0, 300)]..; AUC 20v30 0.557 10v80 0.762; compatible R [30, 40, 60, 80]
+
+== H. Harness (system under test, FC scratch copies) ==
+defaults 2000.0 150.0 2000.0 150.0
+FC seeds 500-515 SyntheticSource 1000/125: shift -0.013 ms CI -0.297..+0.272; SD ratio 1.088; misses 0 vs 0
+FC seeds 500-515 SyntheticSource 2048/125: shift +0.119 ms CI -0.092..+0.330; SD ratio 1.059; misses 0 vs 0
+FC seeds 500-515 MinJerkSource 1000/125: shift -0.080 ms CI -0.346..+0.186; SD ratio 1.101; misses 0 vs 0
+FC seeds 500-515 MinJerkSource 2048/125: shift +0.026 ms CI -0.266..+0.318; SD ratio 1.044; misses 0 vs 0
+seed collision: corr 1.0 ratio [0.75]
+SNR 4.7 2000/150: mean err -4.24 SD 6.23 misses 0/1152
+SNR 4.7 1000/125: mean err -3.61 SD 7.12 misses 0/1152
+fs_emg 0 -> ValueError fs_emg must be a finite sample rate > 0 Hz, got 0.0
+fs_emg -1 -> ValueError fs_emg must be a finite sample rate > 0 Hz, got -1.0
+fs_emg nan -> ValueError fs_emg must be a finite sample rate > 0 Hz, got nan
+fs_emg inf -> ValueError fs_emg must be a finite sample rate > 0 Hz, got inf
+fs_emg 800 ACCEPTED
+fs_emg 100 ACCEPTED
+fs_imu 10 -> ValueError IMU smooth_hz 10 Hz must be below Nyquist (5 Hz)
+fs_imu 0 -> ValueError fs_imu must be a finite sample rate > 0 Hz, got 0.0
+
+ CLI exit codes 0 0 | trials.csv identical: True
+ summary.json identical except new demo.fs_* keys: True | new keys: {'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+ CLI --fs-emg 0 -> exit 2: emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got 0.0
+ CLI --fs-imu nan -> exit 2: emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got nan
+ CLI --fs-emg 800 -> exit 1: TypeError: unsupported format string passed to NoneType.__format__
+ files changed 504c035..31bf3c4:
+ README.md                     |  16 +++++-
+ src/emg_onset_lead/cli.py     |  18 ++++++-
+ src/emg_onset_lead/detect.py  |   7 ++-
+ src/emg_onset_lead/sources.py |  23 ++++++++-
+ tests/test_dataset_rates.py   | 115 ++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 173 insertions(+), 6 deletions(-)
+
+  protected-value grep '68.67': 0 changed src lines
+  protected-value grep 'PLANNED_SHAPE': 0 changed src lines
+  protected-value grep 'hold': 0 changed src lines
+  protected-value grep 'margin': 0 changed src lines
+  protected-value grep 'miss': 0 changed src lines
+  protected-value grep '12.0': 0 changed src lines
+  protected-value grep 'proportional': 0 changed src lines
+  protected-value grep 'baseline': 0 changed src lines
+
+== I. Paired rate shift at HS02-level SNR 4.7 (not run by the author) ==
+SNR4.7 1000/125: paired shift +0.635 CI -0.252..+1.522 p 0.148; SD 7.12 vs 6.23
+SNR4.7 2048/125: paired shift -0.197 CI -0.760..+0.366 p 0.467; SD 5.94 vs 6.23
+
+
+== J. v2 claim: per-trial lead-error SD, SNR 15 vs 4.7, SAME seeds (FC code, 31bf3c4 copy) ==
+[repo_31bf3c4] seeds 100-115 SNR 15: n 1152 misses 1 mean -4.028 SD(ddof1) 3.045 SD(ddof0) 3.044
+[repo_31bf3c4] seeds 100-115 SNR 4.7: n 1152 misses 1 mean -4.503 SD(ddof1) 6.276 SD(ddof0) 6.273
+[repo_31bf3c4] seeds 100-115: SD ratio 4.7/15 = 2.061
+[repo_31bf3c4] seeds 500-515 SNR 15: n 1152 misses 0 mean -3.888 SD(ddof1) 3.014 SD(ddof0) 3.012
+[repo_31bf3c4] seeds 500-515 SNR 4.7: n 1152 misses 0 mean -4.243 SD(ddof1) 6.228 SD(ddof0) 6.225
+[repo_31bf3c4] seeds 500-515: SD ratio 4.7/15 = 2.066
+
+[repo_524059c] seeds 100-115 SNR 15: n 1152 misses 0 mean -3.935 SD(ddof1) 3.103 SD(ddof0) 3.102
+[repo_524059c] seeds 100-115 SNR 4.7: n 1152 misses 0 mean -4.493 SD(ddof1) 5.873 SD(ddof0) 5.870
+[repo_524059c] seeds 100-115: SD ratio 4.7/15 = 1.893
+[repo_524059c] seeds 500-515 SNR 15: n 1152 misses 0 mean -3.954 SD(ddof1) 3.064 SD(ddof0) 3.063
+[repo_524059c] seeds 500-515 SNR 4.7: n 1152 misses 0 mean -4.490 SD(ddof1) 5.959 SD(ddof0) 5.956
+[repo_524059c] seeds 500-515: SD ratio 4.7/15 = 1.945
+
+ALLDONE

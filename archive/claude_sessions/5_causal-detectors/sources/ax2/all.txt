@@ -1,0 +1,2064 @@
+                                           Beyond boundaries: Gary Lorden’s groundbreaking contributions to
+                                           sequential analysis
+
+                                           Jay Bartroffa and Alexander G. Tartakovskyb
+                                           a
+                                            University of Texas at Austin, Austin, Texas, USA; b AGT StatConsult, Los Angeles,
+                                           California, USA
+arXiv:2403.18782v2 [math.ST] 29 Jun 2024
+
+
+
+
+                                                ARTICLE HISTORY
+                                                Compiled July 2, 2024
+
+                                                ABSTRACT
+                                                Gary Lorden provided several fundamental and novel insights into sequential hy-
+                                                pothesis testing and changepoint detection. In this article, we provide an overview
+                                                of Lorden’s contributions in the context of existing results in those areas, and some
+                                                extensions made possible by Lorden’s work. We also mention some of Lorden’s sig-
+                                                nificant consulting work, including as an expert witness and for NASA, the enter-
+                                                tainment industry, and Major League Baseball.
+
+                                                KEYWORDS
+                                                Sequential hypothesis testing; changepoint detection; CUSUM; multihypothesis
+                                                sequential tests; Caltech.
+
+
+
+                                           1.     Introduction
+
+                                           The purpose of this article is to provide an overview of Gary Lorden’s significant
+                                           contributions to the field of sequential analysis. But first, to give a sense of Lorden’s
+                                           remarkable life and personality, in Sections 1.1-1.2 we give a brief biography of Lorden
+                                           and highlight some of his extra-academic work.
+
+
+                                           1.1.      Biographical Sketch
+                                           Gary Allen Lorden was born in Los Angeles, California, on June 10, 1941. Lorden
+                                           entered Caltech as a freshman in 1958, and Lorden’s undergraduate contemporaries at
+                                           Caltech included a number of others who would also go on to be notable statisticians
+                                           including Larry Brown, Peter Bickel, Brad Efron, and Carl Morris. Lorden received
+                                           a BS from Caltech in 1962 and a PhD from Cornell University in 1966 under the
+                                           supervision of Jack Kiefer. After a faculty position at Northwestern University, Lorden
+                                           rejoined Caltech in 1968, where he stayed until his retirement in 2009.
+                                              Beyond research and teaching, Lorden was known for his leadership roles at Caltech.
+                                           He served as dean of students from 1984 to 1988, vice president for student affairs from
+                                           1989 to 1998, and acting vice president for student affairs in 2002. He was executive
+                                           officer (Caltech’s version of department chair) for the mathematics department from
+                                           2003 to 2006.
+
+                                               CONTACT: Jay Bartroff. Email: bartroff@austin.utexas.edu
+Figure 1. Counter-clockwise from top: Gary Lorden as an undergraduate at Caltech in 1959;
+lecturing in 1987; and lecturing circa 2010. Photos courtesy of Caltech.
+
+
+   Gary and his wife, Louise, were both accomplished pianists and enjoyed playing
+and singing duets for guests, often students, at their home in Pasadena. They also
+enjoyed showing students how well they danced together. Lorden also liked to act and
+regularly participated in plays put on at Caltech.
+   Lorden passed away on October 25, 2023 at the age of 82. He is survived by his
+children Lisa and Diana, and his wife Louise passed away in 2015.
+
+
+1.2.   Consulting, Hollywood, and Major League Baseball
+Lorden was known for his creativity and generosity of ideas, so it is not surprising that
+throughout his career he was in demand as an academic collaborator and consultant,
+and much of his early work on changepoint detection arose from collaborations with
+researchers at the Jet Propulsion Laboratory (JPL) in Pasadena, California, which is
+managed for NASA by Lorden’s home institution of Caltech.
+   But Lorden was also an uncommonly effective, engaging, and entertaining com-
+municator and this caused many outside academics to seek him out as a consultant
+too. Lorden would routinely be interviewed by reporters and appear on the evening
+news, explaining things like the odds of winning the latest lottery jackpot. Lorden also
+“moonlighted” as an expert witness in court cases involving statistics and math.
+   Eventually Hollywood came calling, and in 2005 Lorden was asked to be the math
+consultant for a (then) new CBS television show called NUMB3RS. In a bit of art
+imitating life, the show was about a Caltech professor who used math to help the FBI
+solve crimes, and Lorden worked with the show’s writers to accurately incorporate
+mathematical topics into the storylines. An aspect of the relationship that Lorden
+particulalry relished, that he related to us, was that the show’s creators initially con-
+
+                                           2
+sidered setting the show at MIT (Caltech’s rival), but decided to change the venue after
+learning more about Caltech and Lorden. The show would go on to be a hit, running
+for 118 episodes over 6 seasons. If a viewer of the show knew something of Lorden’s
+work they could see some of his favorite topics (and many topics discussed below in this
+article) woven into the episodes’ plot lines including changepoint detection, hypothesis
+testing, Bayesian methods, gambling math, cryptography, and sports statistics among
+others. With Keith Devlin, Lorden wrote a popular general audience book (Devlin and
+Lorden 2007) on the mathematical topics appearing in the show. For example, Devlin
+and Lorden (2007, Chapter 4) explain the basic concept of changepoint detection:
+     “the determination that a definite change has occurred, as opposed to normal fluctua-
+     tions,”
+and goes on to discuss this method’s importance for quick response to potential bioter-
+rorist attacks and for designing efficient algorithms to pinpoint various kinds of crim-
+inal activity, such as to detect an increase in crime rates in certain geographical areas
+and to track changes in financial transactions that could be criminal.
+   Another high-profile consulting project came in 2018 when Lorden, Bartroff, and
+others were chosen by the Commissioner of Major League Baseball (MLB) to be
+statisticians on a committee with physicists, engineers, and baseball experts study-
+ing MLB’s then-recent surge in home runs. The committee studied vast amounts of
+Statcast game data, as well as laboratory tests on the properties of the baseball that
+can affect home run production, including Lorden traveling to Costa Rica to inspect
+baseball manufacturer Rawlings’ production plant there. The committee made recom-
+mendations (Nathan et al. 2018) to MLB and Rawlings for future monitoring, testing,
+and storage of baseballs.
+
+
+1.3.     The Remainder of this Article
+The remainder of this article is devoted to describing Lorden’s fundamental and far-
+reaching results in sequential hypothesis testing and changepoint detection, which we
+aim to present within the context of those areas. Beginning with hypothesis testing in
+Section 2, after describing the testing setup and optimality of the sequential proba-
+bility ratio test (SPRT) in Section 2.1.1, Lorden’s findings on multi-parameter testing
+and their application to near-optimality of the multihypothesis SPRT are covered
+in Section 2.1.2. We then cover Lorden’s fundamental inequality for excess over the
+boundary in Section 2.2. Additionally, we explore Lorden’s contributions to the Keifer-
+Weiss problem of testing while minimizing the expected sample size at a parameter
+value between the hypotheses and other results stemming from his work (Section 2.3),
+optimal testing of composite hypotheses (Section 2.4), and optimal multistage test-
+ing (Section 2.5). In Section 3 we cover Lorden’s fundamental minimax changepoint
+detection theory and related advancements in the field.
+
+
+2.     Sequential Hypothesis Testing
+
+In this section, we delve into Lorden’s contributions to hypothesis testing, encompass-
+ing the challenges of excess over the boundaries of random walks, the formulation
+of nearly optimal multi-decision sequential rules (including multihypothesis tests and
+multistage tests), and the modified Keifer–Weiss problem. These topics were exten-
+sively explored in the seminal Lorden’s papers (Lorden 1967, 1970, 1976, 1977a, 1972,
+
+                                              3
+1973, 1980, 1983).
+
+
+2.1.     Multihypothesis Testing
+
+2.1.1.    The General Multihypothesis Testing Problem
+One of Lorden’s major fundamental contributions is the proposal of a multihypothesis
+sequential test that achieves third-order asymptotic optimality in the i.i.d. case, akin
+to Wald’s SPRT when error probabilities are small. Further details will be provided in
+Subsection 2.1.2. Additionally, extensions to a more general non-i.i.d. case, where ob-
+servations may exhibit dependency and non-identical distributions, have been explored
+in Lai (1981); Tartakovsky (1998, 2020, 2024); Tartakovsky, Nikiforov, and Basseville
+(2015).
+   We begin with formulating the following multihypothesis testing problem as ad-
+dressed by Lorden (1977a). Let (Ω, F , Fn , P), n ∈ Z+ = {0, 1, 2, . . .}, be a filtered
+probability space, where the sub-σ-algebra Fn = σ(Xn ) of F is generated by the
+sequence of random variables Xn = {Xt , 1 ⩽ t ⩽ n} observed up to time n, which is
+defined on the space (Ω, F ) (F0 is trivial). The focus lies on the N -decision problem
+of testing the hypotheses Hi : P = Pi , i = 1, . . . , N , where P1 , . . . , PN are given
+probability measures assumed to be locally mutually absolutely continuous, i.e., their
+restrictions Pni = P|Fn and Pnj = Pj |Fn to Fn are equivalent for all 1 ⩽ n < ∞ and
+all i, j = 1, . . . , N , i ̸= j. Let Qn be a restriction to Fn of a non-degenerate σ-finite
+measure Q on (Ω, F ).
+   Assume that the observed random variables X1 , X2 , . . . are independent and iden-
+tically distributed (i.i.d.), so that under Pi the sample Xn = (X1 , . . . , Xn ) has joint
+density pi (Xn ) with respect to the dominating measure Qn for all n ∈ N, which can
+be expressed as
+                                         n
+                                         Y
+                            pi (Xn ) =         fi (Xt ),   i = 1, . . . , N,                 (1)
+                                         t=1
+
+where fi (Xt ) represents the respective density for Xt under the hypothesis Hi . Hence,
+the interest lies in determining which of N given densities f1 , . . . , fN is true.
+   A multihypothesis sequential test is a pair δ = (T, d), where T is a stopping time
+with respect to the filtration {Fn }n∈Z+ and d = d(XT ) is an FT -measurable terminal
+decision function with values in the set {1, . . . , N }. Specifically, d = i means that
+the hypothesis Hi is accepted upon stopping, {d = i} = {T < ∞, δ accepts Hi }. Let
+αij (δ) = Pi (d = j), i ̸= j, i, j = 1, . . . , N , denote the error probabilities of the test δ,
+i.e., the probabilities of accepting the hypothesis Hj when Hi is true.
+   Introduce the class of tests with probabilities of errors αij (δ) that do not exceed the
+prespecified numbers 0 < αij < 1:
+
+                   C(α) = {δ : αij (δ) ⩽ αij for i, j = 1, . . . , N, i ̸= j} ,              (2)
+
+where α = (αij ) is a matrix of given error probabilities that are positive numbers less
+than 1 (the diagonal entries αii are immaterial).
+   Let Ei denote the expectation under the hypothesis Hi (i.e., under the measure Pi ).
+The objective is to discover a sequential test that would minimize the expected sample
+sizes Ei [T ] for all hypotheses Hi , i = 1, . . . , N , at least approximately.
+
+
+                                                    4
+  For n ∈ N, define the likelihood ratio (LR) and the log-likelihood ratio (LLR)
+processes between the hypotheses Hi and Hj as
+                                                                    n
+                                    dPni     n     pi (Xn ) Y fi (Xt )
+                          Λij (n) =      (X    ) =           =              ,
+                                    dPnj           pj (Xn )         f (Xt )
+                                                                t=1 j
+                                                    n                 
+                                                   X          fi (Xt )
+                          λij (n) = log Λij (n) =      log               .
+                                                              fj (Xt )
+                                                      t=1
+
+   In a particular case of two hypotheses H1 and H2 (N = 2), Wald (1945, 1947)
+introduced the Sequential Probability Ratio Test (SPRT). Let Zt = log[f1 (Xt )/f2 (Xt )]
+be the LLR for the observation Xt , so the LLR for the sample Xn is the sum
+                                                n
+                                                X
+                              λ12 (n) = λn =           Zt ,   n = 1, 2, . . .                    (3)
+                                                t=1
+
+Letting a0 < 0 and a1 > 0 be thresholds, Wald’s SPRT δ∗ (a0 , a1 ) = (T∗ , d∗ ) is
+                                                                              (
+                                                                               1 if λT∗ ⩾ a1
+         T∗ (a0 , a1 ) = inf {n ⩾ 1 : λn ∈
+                                         / (a0 , a1 )} ,      d∗ (a0 , a1 ) =                    (4)
+                                                                               2 if λT∗ ⩽ a0 .
+
+  In the case of two hypotheses, the class of tests (2) is defined as
+
+                        C(α0 , α1 ) = {δ : α0 (δ) ⩽ α0 and α1 (δ) ⩽ α1 } ,
+
+where α0 represents the upper bound on the Type I error (false positive) probability
+α0 (δ) = α12 (δ), and α1 represents the upper bound on the Type II error (false negative)
+probability α1 (δ) = α21 (δ).
+   Wald’s SPRT possesses an extraordinary optimality property: it minimizes both
+the expected sample sizes E1 [T ] and E2 [T ] within the class of sequential (and non-
+sequential) tests C(α0 , α1 ) as long as the observations are i.i.d. under both hypotheses.
+In other words: Ei [T∗ ] = inf δ∈C(α0 ,α1 ) Ei [T ] for i = 0, 1, as established by Wald and
+Wolfowitz (1948) through a Bayesian approach.
+   Lai (1981) proved that the SPRT is also first-order asymptotically optimal as
+max(α0 , α1 ) → 0 for general non-i.i.d. models with dependent and non-identically
+distributed observations when the normalized log-likelihood ratio n−1 λn converges
+1-quickly to finite numbers Ii under Pi .
+   The central idea of Lorden’s investigation, elaborated in detail in Section 2.1.2, is
+that, similar to how the SPRT is strictly optimal in the class C(α0 , α1 ) for any error
+probabilities α0 and α1 , combinations of SPRTs exhibit third-order asymptotic opti-
+mality for multihypothesis testing problems involving any finite number of densities
+when probabilities of errors are small.
+
+2.1.2.    Near Optimality of the Multihypothesis SPRT
+The problem of sequentially testing many hypotheses is substantially more complex
+than that of testing two hypotheses. Identifying an optimal test in the class (2) that
+minimizes expected sample sizes for all hypotheses H1 , . . . , HN , is daunting. Hence, a
+significant portion of the development of sequential multihypothesis testing in the 20th
+
+                                                   5
+century has focused on the exploration of certain combinations of one-sided SPRTs.
+See Armitage (1950); Chernoff (1959); Kiefer and Sacks (1963); Lorden (1967, 1977a).
+   The results of Lorden’s ingenious paper Lorden (1977a) are of fundamental impor-
+tance as they establish third-order asymptotic optimality of the accepting multihy-
+pothesis test that he proposed. More specifically, Lorden established that just as the
+SPRT is optimal in the class C(α0 , α1 ) for testing two hypotheses, certain combina-
+tions of one-sided SPRTs are nearly optimal in a third-order sense in the class C(α),
+i.e., subject to error probability constraints expected sample sizes are minimized to
+within the negligible additive o(1) term:
+
+              inf Ei [T ] = Ei [T∗ ] + o(1)   as αmax → 0       for all i = 1, . . . , N,     (5)
+            δ∈C(α)
+
+
+where αmax = max1⩽i,j ⩽N,i̸=j αij and T∗ is the stopping time of the multihypothesis
+test δ∗ , which is defined below.
+   We now define a test proposed by Lorden, which we will refer to as the accepting
+Matrix SPRT. Write N = {1, . . . , N }. For a threshold matrix A = (Aij )i,j∈N , with
+Aij > 0 for i ̸= j and the Aii are immaterial (0, say), define the Matrix SPRT (MSPRT)
+δ∗ = (T∗ , d∗ ), built on one-sided SPRTs between the hypotheses Hi and Hj , as follows:
+
+        Stop at the first n ⩾ 1 such that, for some i, Λij (n) ⩾ Aji for all j ̸= i,          (6)
+
+and accept the unique Hi that satisfies these inequalities. Note that for N = 2 the
+MSPRT coincides with Wald’s SPRT.
+  Let aji = log Aji . Introducing the Markov accepting times for the hypotheses Hi as
+                                                       
+                                                       
+               Ti = inf n ⩾ 1 : min [λij (n) − aji ] ⩾ 0 ,           i = 1, . . . , N,        (7)
+                              1⩽j ⩽N                   
+                                     j̸=i
+
+
+the test in (6) can also be written in the following form:
+
+                          T∗ = min Tj ,         d∗ = i if T∗ = Ti .                           (8)
+                                1⩽j ⩽N
+
+
+Thus, in the MSPRT, each component SPRT is extended until, for some i ∈ N , all
+N − 1 SPRTs involving Hi accept Hi .
+    The MSPRT is not strictly optimal for N > 2 but it is a good approximation to the
+optimal multihypothesis test. Under certain conditions and with some choice of the
+threshold matrix A, it minimizes the expected sample sizes Ei [T ] for all i = 1, . . . , N
+to within a vanishing o(1) term for small error probabilities; see (5).
+    Consider first the first-order asymptotic criterion: Find a multihypothesis test
+δ∗ (α) = (d∗ (α), T∗ (α)) such that
+
+                             inf δ∈C(α) Ei [T ]
+                       lim                      =1    for all i = 1, . . . , N.               (9)
+                     αmax →0    Ei [T∗ (α)]
+
+    Using Wald’s likelihood ratio identity, it is easily shown that αij (δ∗ ) ⩽ exp(−aij ) for
+i, j = 1, . . . , N , i ̸= j, so selecting aji = | log αji | implies δ∗ ∈ C(α). These inequalities
+are similar to Wald’s in the binary hypothesis case and are very imprecise. Using Wald’s
+approach it is rather easy to prove that the MSPRT with boundaries aji = | log αji |
+
+                                                6
+is first-order asymptotically optimal, minimizing expected sample sizes as long as
+the Kullback-Leibler information numbers Iij = Ei [λij (1)] are positive and finite; see
+Tartakovsky, Nikiforov, and Basseville (2015, Section 4.3.1).
+   In his ingenious paper, Lorden (1977a) substantially improved this result show-
+ing that with a sophisticated design that includes accurate estimation of thresholds
+accounting for overshoots, the MSPRT is nearly optimal in the third-order sense (5).
+   Specifically, assume the second-moment condition
+
+                             Ei [λij (1)]2 < ∞,          i, j = 1, . . . , N                          (10)
+
+and define the numbers
+              ( ∞                                           )
+                 X1
+    Lij = exp −        [Pj (λij (n) > 0) + Pi (λij (n) ⩽ 0)] ,                 i, j = 1, . . . , N.   (11)
+                     n
+                    n=1
+
+These numbers are symmetric, Lij = Lji , and 0 < Lij ⩽ 1 (Lii ≡ 1). Furthermore,
+Lij = 1 only if the measures Pni and Pnj are singular so that the absolute continuity
+assumption is violated.
+   For i, j ∈ N (i ̸= j) and a > 0, define one-sided SPRTs
+
+                             τij (a) = inf {n ⩾ 0 : λij (n) ⩾ a} .                                    (12)
+
+Using a renewal-theoretic argument, the numbers Lij are tightly related to the over-
+shoots in the one-sided tests. If the LLR λij (1) is non-arithmetic under Hi , then
+
+                 Lij = ζij Iij ,       ζij = lim Ei {exp [−(λij (τij (a)) − a)]}                      (13)
+                                              a→∞
+
+(see, e.g., Theorem 3.1.3 in Tartakovsky, Nikiforov, and Basseville (2015)).
+   It turns out that the L-numbers play a significant role both in the Bayes and the
+frequentist frameworks. They facilitate the adjustment of boundaries necessary to
+achieve optimality.
+   Consider the Bayes multihypothesis problem with the prior distribution of hypothe-
+ses π = (π0 (1), . . . , π0 (N )), where π0 (i) = P(Hi ), and the loss incurred when stopping
+at time T = n and making the decision d = j while the hypothesis Hi is true is
+Ln (Hi , d = j, Xn ) = Lij + cn, where c > 0 is the cost of making one observation or
+sampling cost and where 0 < Lij < ∞ for i ̸= j and 0 if i = j.
+   The average (integrated) risk of the test δ = (T, d) is
+                                                                           
+                                 N
+                                 X             XN
+                     ρπc (δ) =         π0 (i)    Lij Pi (d = j) + c Ei [T ] .
+                                 i=1           j=1
+
+
+It follows from Theorem 1 of Lorden (1977a) that, as c → 0, the MSPRT δ∗ defined
+in (6) with the thresholds Aji (c) = (π0 (j)/π0 (i))Lji Lij /c is asymptotically third-order
+optimal (i.e., to within o(c)) under the second moment condition (10):
+
+                          ρπc (δ ∗ ) = inf ρπc (δ) + o(c)        as c → 0,
+                                          δ
+
+where infimum is taken over all sequential or non-sequential tests.
+
+                                                     7
+   Using this Bayes asymptotic optimality result, it can be proven that the MSPRT
+is also nearly optimal to within o(1) with respect to the expected sample sizes Ei [T ]
+for all hypotheses among all tests with constrained error probabilities. In other words,
+the MSPRT has an asymptotic property similar to the exact optimality of the SPRT
+for two hypotheses. This result is more practical than the above Bayes optimality.
+   The following theorem provides detailed specifications, resembling Theorem 4 and
+its corollary in Lorden (1977a). Recall that αij (δ) = Pi (d = j) represents the prob-
+ability to erroneously accept the hypothesis Hj when Hi is true. In addition, denote
+as α̃i (δ) = Pi (d ̸= i) the probability of erroneously rejecting Hi when it is true,
+and βj (δ) = N
+               P
+                  i=1 wij Pi (d = j) as the weighted probability of accepting Hj , where
+(wij )i,j∈N is a given matrix of positive weights. Recall the definition of the class of
+tests (2) for which the probabilities of errors Pi (d = j) do not exceed prescribed val-
+ues αij and introduce two more classes that upper-bound the weighted probabilities
+of errors βj (δ) and probabilities of errors α̃i (δ), respectively,
+
+                             C(β) = {δ : βj (δ) ⩽ βj for j = 1, . . . , N } ,                         (14)
+                             C̃(α̃) = {δ : α̃i (δ) ⩽ α̃i for i = 1, . . . , N } .                     (15)
+
+   If Aij = Aij (c) is a function of the small parameter c, then the error probabilities
+  ∗ (c), α̃∗ (c) and β ∗ (c) of the MSPRT δ (c) are also functions of this parameter, and
+αij        i           j                           ∗
+                              ∗ (c), β ∗ (c) → 0 as c → 0. Note that α̃∗ (c) =        ∗
+                                                                               P
+if Aji (c) → ∞, then αij              j                                i        j̸=i αij (c), so it
+also goes to zero as c → 0. We denote as β ∗ (c) the vector (β1∗ (c), . . . , βN ∗ (c)), as α̃∗ (c)
+                 ∗             ∗                 ∗                ∗
+the vector (α̃1 (c), . . . , α̃N (c)) and as α (c) the matrix (αij (c))i,j∈N .
+
+Theorem 1 (MSPRT near optimality). Assume that the second moment condi-
+tion (10) holds.
+(i) If the thresholds in the MSPRT are selected as Aji (c) = wji Lij /c, i, j = 1, . . . , N ,
+      then
+
+             Ei [T ∗ (c)] =       inf        Ei [T ] + o(1)   as c → 0 for all i = 1, . . . , N,      (16)
+                              δ∈C(β ∗ (c))
+
+
+      i.e., the MSPRT minimizes to within o(1) the expected sample sizes among all
+      tests whose weighted error probabilities are less than or equal to those of δ ∗ (c).
+(ii) For any matrix B = (Bij ) (Bij > 0, i ̸= j), let Aji = Bji /c. The
+      MSPRT δ ∗ (c) asymptotically minimizes the expected sample sizes for all hypothe-
+      ses to within o(1) as c → 0 among all tests whose error probabilities αij (δ) are
+      less than or equal to those of δ ∗ (c) as well as whose error probabilities α̃i (δ) are
+      less than or equal to those of δ ∗ (c), i.e.,
+
+            Ei [T ∗ (c)] =       inf         Ei [T ] + o(1)   as c → 0    for all i = 1, . . . , N    (17)
+                              δ∈C(α∗ (c))
+
+
+      and
+
+            Ei [T ∗ (c)] =       inf         Ei [T ] + o(1)   as c → 0    for all i = 1, . . . , N.   (18)
+                             δ∈C̃(α̃∗ (c))
+
+
+   The intuition behind these results is that since the MSPRT is a combination of one-
+sided SPRTs τij (aji ) defined in (12) and since the ζij = Lij /Iij are correction factors to
+
+
+                                                          8
+the error probability bound Pj (τij (aji ) < ∞) ⩽ e−aji , the asymptotic approximation
+
+                  Pj (τij (aji ) < ∞) = ζij e−aji (1 + o(1))   as aji → ∞,
+
+works well even for moderate values of aji . So taking aji = log(Iij /Lij α) allows one to
+attain a nearly optimal solution in the frequentist problem. The proofs of these results
+are extremely tedious and require many non-standard and sophisticated mathematical
+tools developed by Lorden.
+   Notice that Theorem 1 only addresses the asymptotically symmetric case where
+
+             log βj∗ (c)            log α̃i∗ (c)                        ∗ (c)
+                                                                   log αij
+         lim             = 1,    lim             =1     and    lim            = 1.   (19)
+         c→0 log β ∗ (c)        c→0 log α̃∗ (c)                c→0 log α∗ (c)
+                  k                       k                             ks
+
+Introducing for the hypotheses Hi different observation costs ci that may go to 0 at
+different rates, i.e., setting Aji = Bji /ci , the results of Theorem 1 can be generalized
+to the more general asymmetric case where the ratios in (19) are bounded away from
+zero and infinity. This generalization is important for certain applications.
+   Lorden’s outlined results and methodologies hold significant potential for appli-
+cation across various problems and domains. For instance, consider their relevance
+in the multistream (or multichannel) problem involving two decisions and multiple
+data streams, as explored by Fellouris and Tartakovsky (2017) and discussed in (Tar-
+takovsky 2020, Chapter 1). Sequential hypothesis testing within multiple data streams,
+such as sensors, populations, or multichannel systems, carries numerous practical im-
+plications and applications.
+   Suppose observations are sequentially acquired over time in N streams. The ob-
+servations in the ith data stream correspond to a realization of a stochastic process
+X(i) = {Xn (i)}n∈N , where i ∈ N := {1, . . . , N } and N = {1, 2, . . . }. Let H0 be the
+null hypothesis according to which all N streams are not affected, i.e., there are no
+“signals” in all streams at all. For any given non-empty subset of components, B ⊂ N ,
+let HB be the hypothesis according to which only the components X(i) with i in B
+contain signals. Denote by P0 and PB the distributions of X under hypotheses H0 and
+HB , respectively. Next, let P be a class of subsets of N that incorporates a priori
+information that may be available regarding the subset of affected streams. Denote by
+|B| the size of a subset B, i.e., the number of signals under HB , and by |P| the size of
+class P, i.e., the number of possible alternatives in P. For example, if we know upper
+K ⩽ N and lower K ⩾ 1 bounds on the size of the affected subset or when we know
+that at most K streams can be affected, then P = PK,K = {B ⊂ N : K ⩽ |B| ⩽ K}
+and P = PK = {B ⊂ N : 1 ⩽ |B| ⩽ K}, respectively.
+   We aim to test H0 , the simple null hypothesis indicating no signals in any data
+stream, against the composite alternative H1 , according to which the subset of streams
+with signals belongs to P. We denote Pn0 = P0 |Fn and PnB = PB |Fn as restrictions
+of probability measures P0 and PB to the σ-algebra Fn , and let p0 (Xn ) and pB (Xn )
+denote the corresponding probability densities of these measures with respect to some
+non-degenerate σ-finite measure, where Xn = (X1 , . . . , Xn ) denotes the concatenation
+of the first n observations from all data streams.
+   In what follows, we confine ourselves to the i.i.d. scenario where observations across
+streams are independent. Moreover, within specific streams, observations are also in-
+dependent, possessing densities gi (x) and fi (x) if the i-th stream is unaffected and
+contains a signal, respectively. Hence, the hypothesis testing problem can be formu-
+
+
+                                              9
+lated as
+                                                              N Y
+                                                              Y n
+                         H0 : p(Xn ) = p0 (Xn ) =                       gi (Xt (i));
+                                                              i=1 t=1
+                  [                                n
+                                                  YY                            n
+                                                                              Y Y
+           H1 =         HB : pB (Xn ) =                      fi (Xt (i)) ×                gi (Xt (i)).
+                  B∈P                             i∈B t=1                    i∈N \B t=1
+
+
+Since the hypothesis testing problem is binary the terminal decision d takes two values
+0 and 1, so d ∈ {0, 1} is a FT -measurable random variable such that {d = j} = {T <
+∞, Hj is selected}, j = 0, 1.
+   A sequential test should be designed in such a way that the type-I (false alarm)
+and type-II (missed detection) error probabilities are controlled, i.e., do not exceed
+given, user-specified levels. Denote by CP (α0 , α1 ) the class of sequential tests with the
+probability of false alarm below α0 ∈ (0, 1) and the probability of missed detection
+below α1 ∈ (0, 1), i.e.,
+                                                                     
+           CP (α0 , α1 ) = δ : P0 (d = 1) ⩽ α0 and max PB (d = 0) ⩽ α1 .                                 (20)
+                                                                    B∈P
+
+
+In general, it is not possible to design the tests that are third-order (to within o(1)) or
+even second-order (to within a constant term O(1)) asymptotically optimal as αmax =
+max(α0 , α1 ) → 0. Only finding a test T∗ that minimizes the expected sample sizes
+E0 [T ] and EB [T ] for every B ∈ P to first order is possible, that is,
+
+                          E0 [T∗ ] ∼        inf         E0 [T ],
+                                       δ∈CP (α0 ,α1 )
+
+                         EB [T∗ ] ∼         inf         EB [T ]    for all B ∈ P,
+                                       δ∈CP (α0 ,α1 )
+
+
+where E0 and EB are expectations under P0 and PB , respectively.
+   Hereafter we use the notation xα ∼ yα as α → 0 when limα→0 (xα /yα ) = 1.
+   Let P be an arbitrary class of subsets of N . For any B ∈ P, let ΛB (n) be the
+likelihood ratio of HB against H0 given the observations from all streams up to time
+n, and let λB (n) be the corresponding log-likelihood ratio (LLR),
+                                                        n
+                                 dPnB     Y Y fi (Xt (i))
+                        ΛB (n) =       =                     ,
+                                  dPn0           gi (Xt (i))
+                                         i∈B t=1
+                                                     n                    
+                                              XX               fi (Xt (i))
+                        λB (n) = log ΛB (n) =          log                   .
+                                                               gi (Xt (i))
+                                                        i∈B t=1
+
+The natural popular statistic for testing H0 against H1 at time n is the maximum (gen-
+eralized) likelihood ratio (GLR) statistic Λ(n)
+                                           b    = maxB∈P ΛB (n). However, applying
+the conventional GLR statistic leads only to the first-order asymptotically optimal
+test. In order to obtain second and third-order optimality, we need to modify the GLR
+                                b π) = maxB∈P πB ΛB (n), where π = {πB , B ∈ P}
+statistic into the weighed GLR Λ(n;
+Pa probability mass function on N fully supported on P, i.e., πB > 0 for all B ∈ P and
+is
+   B∈P πB = 1. The corresponding weighted generalized log-likelihood ratio (GLLR)
+
+
+
+                                                        10
+statistic is λ(n;
+             b π) = maxB∈P (λB (n) + log πB ) .
+   The Generalized Sequential Likelihood Ratio Test (GSLRT) δb = (Tb, d)
+                                                                      b is defined as
+                                                                           (
+                                                                            1      b Tb; π1 ) ⩾ a1
+                                                                                if λ(
+ Tb = inf{n ⩾ 1 : λ(n;           b π0 ) ⩽ −a0 },
+                  b π1 ) ⩾ a1 or λ(n;                                 db =
+                                                                            0      b Tb; π0 ) ⩽ −a0 ,
+                                                                                if λ(
+
+where πj = {πj,B , B ∈ P}, j = 0, 1 are not necessarily identical weights and
+a0 , a1 > 0 are thresholds that should be selected appropriately in order to guar-
+antee the desired error probabilities, i.e., so that Tb belongs to class CP (α0 , α1 )
+for givenPα0 and α1 with almost exact equalities. ThePLLR in the i-th stream is
+λi (n) = nt=1 log[fi (Xn (i))/gi (Xn (i))], so that λB (n) = i∈B λi (n).
+    The L-number is
+                          ( ∞                                            )
+                              X 1h                                     i
+              LB = exp −              P0 (λB (n) > 0) + PB (λB (n) ⩽ 0) ,       (21)
+                                   n
+                                      n=1
+
+which takes into account the overshoot; compare with Lorden’s L-numbers (11).
+  Denote by δb∗ (π) = (Tb∗ (π), db∗ (π)) the GSLRT with weights
+
+                          πB                                      πB LB
+       π1,B =        P                         and π0,B = P                   ,     B ∈ P.        (22)
+                LB      B∈P (πB /LB )                            B∈P (πB LB )
+
+
+   The next theorem states that δb∗ (π) is third-order asymptotically optimal, mini-
+mizing the weighted expected sample size Eπ [T ] to within anPo(1) term, where Eπ
+is expectation with respect toPthe probability measure Pπ = B∈P πB PB , i.e., the
+weighted expectation Eπ [·] = B∈P πB EB [·].
+
+Theorem 2. Assume the second moment conditions for LLRs Ei |λi (1)|2 < ∞ and
+E0 |λi (1)|2 < ∞, i = 1, . . . , N . Let α0 and α1 approach 0 so that | log α0 |/| log α1 | → 1.
+If thresholds a0 and a1 are selected so that δb∗ (π) belongs to CP (α0 , α1 ), P0 (db∗ (π) =
+1) ∼ α0 , and P1 (db∗ (π) = 0) ∼ α1 , then the GSLRT is asymptotically optimal to third
+order in the class CP (α0 , α1 ):
+
+                          inf         Eπ [T ] = Eπ [Tb∗ (π)] + o(1)    as αmax → 0.
+                     δ∈CP (α0 ,α1 )
+
+
+   The central idea of the proof of this result is to consider a purely Bayesian sequential
+testing problem with the 1 + |P| states “H0 : density gi for all i = 1, . . . , N ” and
+“HB1 : density fB forS B ∈ P”, and two terminal decisions d = 0 (accept H0 ) and
+d = 1 (accept H1 = B∈P H1B ). Then we can exploit Lorden’s methods and results to
+get the proof. Without Lorden’s (1977a) paper this would not be possible. Moreover,
+the whole idea of using L-numbers for corrections is based on Lorden’s fundamental
+contribution to the field.
+
+
+2.2.   Lorden’s (1970) Inequality for the Excess Over the Boundary
+Partially motivated by seeking improved estimates of the error probabilities and other
+operating characteristics of Wald’s SPRT discussed above, Lorden (1970) considered
+
+
+                                                     11
+an upper bound for estimating a random walk’s “worst case” expected overshoot
+
+                                        sup E[Ra ],                                   (23)
+                                        a⩾0
+
+
+where a ⩾ 0 is the boundary,
+
+                           Ra = ST (a) − a     is the overshoot,                      (24)
+
+Sn = nt=1 Zt is the random walk, T (a) = inf{n ⩾ 1 : Sn > a} is the stopping time,
+       P
+and, relaxing slightly our notation from Section 2.1.1, here the Zn are i.i.d. random
+variables with positive mean m; let Z denote a variate with the same distribution as
+the Zn . Wald’s (1946) equation tells us that, whenever the following quantities are
+finite, mE[T (a)] = E[ST (a) ] = a + E[Ra ], so an upper bound on E[Ra ] provides an
+upper bound on the expected stopping time E[T (a)] for the random walk Sn to cross
+the boundary a. This is closely related to estimates of the expected stopping time E[T∗ ]
+of the SPRT in (4), as we shall see below.
+   Wald (1947) provided the upper bound for (23) of supa⩾0 E[Z − a|Z > a], which is
+exact for the exponential distribution and provides reasonable bounds in some other
+cases, but has serious deficiencies in general: it can be difficult to calculate, is overly
+conservative in cases like when the distribution of Z has large “gaps,” and may be
+infinite even when E[(Z + )2 ] < ∞, a sufficient condition for finiteness of (23). Here and
+throughout this section, z + = max{z, 0} is the positive part of z.
+   For nonnegative Z, results from renewal theory (see Feller 1966) provide estimates
+of E[Ra ] close to E[Z 2 ]/m = E[(Z + )2 ]/m for both a = 0 and as a → ∞. Lorden
+showed that this is indeed an upper bound for (23) more generally: for arbitrary i.i.d.
+Zn allowed to be discrete or continuous, and take both positive and negative values,
+a necessary generalization of the renewal theory results for application to sequential
+testing and changepoint detection and analysis in which the Zn are log-likelihood
+summands or other sequential test statistic terms.
+
+Theorem 3 (Lorden (1970), Theorem 1). If Z, Z1 , Z2 , . . . are i.i.d. random variables
+with mean E[Z] > 0 and E[(Z + )2 ] < ∞, then Ra as defined in (24) satisfies
+
+                                                   E[(Z + )2 ]
+                                 sup E[Ra ] ⩽                  .                      (25)
+                                 a⩾0                 E[Z]
+
+   Lorden’s proof of this theorem involves a number of characteristically clever tech-
+niques, of which we highlight a few here. First, he considers the stochastic process
+a 7→ Ra , noting that (w.p. 1) it is piecewise-linear, each “piece” having slope −1.
+Next, since a 7→ Ra and even a 7→ E[Ra ] can behave erratically and be resistant to
+estimation and bounding, Lorden uses the smoothing technique of instead estimating
+Rb
+ 0 E[Ra ]da for b ⩾ 0, which is R
+                                more regularly behaved, as Lorden shows. Finally, the
+                                  b
+smoothed expected overshoot 0 E[Ra ]da is bounded from above using properties of
+the process Ra , and then bounded from below using the following sub-additivity prop-
+erty of the integrand a 7→ E[Ra ] established from the sub-additivity of a 7→ E[T (a)]
+
+
+
+
+                                              12
+and Wald’s equation: For any 0 ⩽ a ⩽ b,
+
+        E[Ra ] + E[Rb−a ] = E[ST (a) ] − a + E[ST (b−a) ] − (b − a)
+                          = mE[T (a)] + mE[T (b − a)] − b (Wald’s equation)
+                          ⩾ mE[T (b)] − b (sub-additivity of E[T (b)])
+                          = E[ST (b) ] − b (Wald’s equation)
+                          = E[Rb ].
+
+   Returning to the stopping time T∗ of the SPRT in (4), now let the Zn be the log-
+likelihood ratio terms as in (3), a0 and a1 the boundaries in (4), and expectation and
+probability are under the alternative hypothesis density f1 . The random walk Sn now
+coincides with the log-likelihood ratio statistic λn in (3), although we continue to use
+the S notation here for clarity. In order to relate T∗ to T (a1 ) Lorden observes that
+
+                          ST∗ ⩽ min{ST∗ , a1 } + (ST (a1 ) − a1 ),                 (26)
+
+and then applying (25) to the latter term gives the upper bound
+
+                                   (1 − α1 )a1 − α1 a0 E[(Z + )2 ]
+                        E[T∗ ] ⩽                      +                            (27)
+                                            m             m2
+on the expected stopping time of the SPRT under the alternative hypothesis, with a
+bound under the null hypothesis obtained analogously. Wald (1947) provides a well-
+known upper bound on the type II error probability α1 , but in order to apply (27) what
+is needed is clearly a lower bound on α1 , and a lower bound on α0 for the corresponding
+bound under the null. Both of these can be obtained by another application of Lorden’s
+theorem, as follows. Wald’s argument gives that
+                             α0
+                                  = E[exp(−ST∗ )|ST∗ > a1 ].
+                           1 − α1
+
+Using the conditional Jensen’s inequality with a bound like (26) after multiplying by
+the indicator of the event {ST∗ > a1 }, Lorden obtains
+
+                                                          E[(Z + )2 ]
+                                                                    
+            α0
+                 ⩾ exp[−E[(ST∗ |ST∗ > a1 )] ⩾ exp − a1 +                 .
+          1 − α1                                         (1 − α1 )m
+
+Using the standard upper bound α1 ⩽ e−a1 , this gives
+
+                                                       E[(Z + )2 ]
+                                                                    
+                                −a1
+                    α0 ⩾ (1 − e       ) exp − a1 +                         ,
+                                                     (1 − e−a1 )m
+
+with an analogous lower bound for α1 .
+   Lorden (1970, Section 2) also obtains generalizations of (25) to cases in which the
+variates Zn are not necessarily i.i.d. They key property is the sub-additivity of T (a)
+for which Lorden assumes the sufficient condition
+
+                        E[(Zn+ )2 |T (a) ⩾ n] ⩽ r · E[Zn |T (a) ⩾ n]
+
+
+
+                                             13
+for some factor r. Under this condition Lorden obtains analogous bounds on E[Ra ]
+and bounds on the moments supa⩾0 E[(Ra )p ] for non-i.i.d. observations Zn (Lorden
+1970, Theorems 2 and 3), as well as bounds on the tail probability P(Ra > x) for i.i.d.
+observations (Lorden 1970, Theorem 4).
+   Other than his seminal 1971 paper on changepoint detection, Lorden (1970) is his
+most highly cited paper. In addition to its uses in sequential testing, changepoint
+detection, and renewal theory, it has found applications in reliability theory (Rausand
+and Hoyland 2003), clinical trial design (Whitehead 1997), finance (Novak 2011), and
+queuing theory (Kalashnikov 2013), among other applications. Perhaps reflecting its
+fundamental nature and wealth of applications, Lorden’s Inequality – as (25) has
+become known – even has its own Wikipedia entry (https://en.wikipedia.org/
+wiki/Lorden%27s_inequality).
+
+
+2.3.   Lorden’s 2-SPRT and the Kiefer–Weiss Minimax Optimality
+Suppose that based on a sequence of independent observations {Xn }n⩾1 with common
+parametric density fθ one wishes to test the hypothesis H0 : θ = θ0 versus H1 : θ = θ1
+(θ0 < θ1 ) with error probabilities at most α0 and α1 . Even though the SPRT has
+the remarkable optimality property of minimizing the expected sample size for both
+statistical hypotheses Eθi [T ], i = 0, 1, its performance may be poor when the true
+parameter value θ = ϑ ∈ (θ0 , θ1 ) differs from putative ones θ0 or θ1 . Its expected
+sample size Eϑ [T ] can be even much larger than that of the fixed sample size of the
+Neyman-Pearson test. See, e.g., Section 5.2 in Tartakovsky, Nikiforov, and Basseville
+(2015). Much work has been directed toward finding sequential tests that reduce the
+expected sample size of the SPRT for parameter values between the hypotheses.
+   Let C(α0 , α1 ) = {δ : αi (δ) ⩽ αi , i = 0, 1} denote the class of tests with error
+probabilities at most α0 and α1 and let
+
+                           ESS(α0 , α1 ) =        inf   sup Eθ [T ]
+                                             δ∈C(α0 ,α1 ) θ
+
+
+denote the expected sample size of an optimal test in the class C(α0 , α1 ) in the worst-
+case scenario. The problem of finding a test δ0 = (T0 , d0 ) such that supθ Eθ [T0 ] =
+ESS(α0 , α1 ) subject to the error probability constraints α0 and α1 is known as the
+Kiefer–Weiss problem. No strictly optimal test has been found so far. Kiefer and Weiss
+(1957) presented structured results about tests which minimize the expected sample
+size Eθ [T ] at a selected point θ = ϑ ∈ (θ0 , θ1 ), which is referred to as the modified
+Kiefer–Weiss problem. Weiss (1962) proved that the Kiefer–Weiss problem reduces
+to the modified problem in symmetric cases for normal and binomial distributions.
+Lorden (1976) made a valuable contribution to the modified Kiefer–Weiss problem for
+two not necessarily parametric hypotheses Hi : P = Pi , i = 0, 1, when the observations
+X1 , X2 , . . . are i.i.d. and their true distribution P2 may be different from P0 and P1 .
+Lorden (1976) introduced a simple combination of one-sided SPRTs, called the 2-
+SPRT, and proved that it is third-order asymptotically optimal. Later, Lorden (1980)
+proved theorems that characterize the basic structure of optimal sequential tests for
+the modified Kiefer–Weiss problem. His work has generated several works related to
+both the modified Kiefer–Weiss problem and the original Kiefer–Weiss problem of
+minimizing the maximal expected sample size; see, e.g., Huffman (1983), Dragalin and
+Novikov (1987), and Tartakovsky, Nikiforov, and Basseville (2015, Section 5.3).
+   Consider the following modified Kiefer–Weiss problem. Let (Ω, F , Fn , P), n ∈ Z+ ,
+
+
+                                             14
+be a filtered probability space where the sub-σ-algebra Fn = σ(Xn ) of F is gen-
+erated by the observations Xn = {Xt , 1 ⩽ t ⩽ n}. The goal is to test the hypothe-
+ses Hi : P = Pi , i = 0, 1, where P0 , P1 are given probability measures which are locally
+mutually absolutely continuous. The true probability measure is either one of Pi or
+an “intermediate” measure P2 which is also locally absolute continuous with respect
+to Pi . Let Qn be a dominating measure. The observations areQi.i.d. under P0 , P1 , P2 so
+the sample Xn = (X1 , . . . , Xn ) has joint densities pi (Xn ) = nt=1 fi (Xt ) for i = 0, 1, 2
+with respect to Qn , where fi (Xt ), t ⩾ 1, are densities for the t-th observation.
+   For n ∈ N and i = 0, 1, define the LR and LLR processes
+                                n                                       n
+                dPn2 n     Y f2 (Xt )                                                     
+                                                                        X         f2 (Xt )
+       Λi (n) =   n (X ) =            ,         λi (n) = log Λi (n) =         log            ,
+                dPi          fi (Xt )                                             fi (Xt )
+                               t=1                                      t=1
+
+with Λi (0) = 1 and λi (0) = 0.
+  Define two parallel one-sided SPRTs
+
+            T0 = inf {n ⩾ 1 : λ1 (n) ⩾ a1 } ,        T1 = inf {n ⩾ 1 : λ0 (n) ⩾ a0 } .           (28)
+
+The stopping time of Lorden’s 2-SPRT (Lorden 1976) is T ⋆ = min(T0 , T1 ) and the
+terminal decision is d⋆ = arg mini=0,1 Ti . If ai = log(1/αi ), i = 0, 1, then αi (δ ⋆ ) =
+Pi (d⋆ ̸= i) ⩽ αi , i.e., this test belongs to class C(α0 , α1 ) = {δ : α0 (δ) ⩽ α0 , α1 (δ) ⩽
+α1 }. These upper bounds may be rather conservative. For example, in the symmetric
+case P2 (d⋆ = 1) = P2 (d⋆ = 0) = 1/2, we have αi (δ ⋆ ) ⩽ αi /2.
+   Let E2 denote expectation under P2 , and let Ii = E2 [λi (1)], i = 0, 1, denote
+Kullback–Leibler information numbers. The following theorem, proved by Lorden
+(1976), establishes third-order asymptotic optimality of Lorden’s 2-SPRT for small
+probabilities of errors αi . Its proof is based on Bayesian arguments. This theorem
+emerges from Theorem 1 in Lorden (1977a), which was proved a year later.
+
+Theorem 4. Let the observations {Xn }n⩾1 be i.i.d. under Pi , i = 0, 1, 2. Assume that
+the Kullback-Leibler information numbers I0 and I1 are positive and, in addition, the
+second-moment conditions E2 |λi (1)|2 < ∞, i = 0, 1, hold. Let α0⋆ (a0 , a1 ) and α1⋆ (a0 , a1 )
+denote the error probabilities of the 2-SPRT δ ⋆ (a0 , a1 ) = (T ⋆ (a0 , a1 ), d⋆ (a0 , a1 )). Let
+ESS(a0 , a1 ) denote infimum of the expected sample size E2 [T ] over all tests with P0 (d =
+1) ⩽ α0⋆ (a0 , a1 ) and P1 (d = 0) ⩽ α1⋆ (a0 , a1 ). Then
+
+               ESS(a0 , a1 ) = E2 [T ⋆ (a0 , a1 )] + o(1)   as min(a0 , a1 ) → ∞,                (29)
+
+where o(1) → 0 as min(a0 , a1 ) → ∞.
+
+   This theorem implies that if the thresholds a0 and a1 in the 2-SPRT are selected so
+that the error probabilities α0⋆ (a0 , a1 ) = α0 and α1⋆ (a0 , a1 ) = α1 are exactly equal to
+the given values α0 and α1 , then it is third-order asymptotically optimal as αmax → 0
+in the class C(α0 , α1 ). The requirement of exact error probabilities can also be relaxed
+to the asymptotic equalities αi⋆ (a0 , a1 ) = αi (1 + o(1)), i = 0, 1.
+   The significance of this result cannot be overstated, as Lorden’s simple test is nearly
+optimal. Simultaneously, the optimal test can be computed using Bellman’s backward
+induction algorithm since the optimal sequential test is truncated, meaning it has
+a bounded maximal sample size, as demonstrated by Kiefer and Weiss (1957). For
+one-parameter exponential families {Pθ , θ ∈ θ}, the optimal bounds exhibit curvature
+
+
+                                                15
+                                      Pn
+in the (Sn , n) plane, where Sn =      t=1 Xi , and determining them typically entails
+substantial computation. In contrast, Lorden’s 2-SPRT approximates optimal curved
+boundaries with simple linear ones, resulting in a continuation region shaped like a
+triangle, as illustrated in Figure 2.
+
+                            䃗
+                           㻿㼚
+                                   䃗
+                                   㼔㻝㻔㼚㻕
+                                                 㻭㼏㼏㼑㼜㼠㻌㻴㻜
+              㼘㼛㼓㻔㻝㻛䃐㻜㻕
+                                                               㼛㼜㼠㼕㼙㼍㼘㻌㼎㼛㼡㼚㼐㼍㼞㼕㼑㼟
+
+
+
+
+                                                                                    㼚
+                                                       㼚㻌㻔䃗㻕
+
+                                                 㻭㼏㼏㼑㼜㼠㻌㻴㻝
+                                       䃗
+                                       㼔㻜㻔㼚㻕
+              㼘㼛㼓㻔㻝㻛䃐㻝㻕
+
+
+
+
+Figure 2. The boundaries hθ1 (n) and hθ0 (n) of the 2-SPRT (solid) and optimal boundaries
+(dashed) as functions of n. Snθ = Sn − nEθ [X1 ].
+
+
+   Lorden (1976) performed an extensive performance analysis for testing the mean θ
+of the Gaussian distribution Xn ∼ N (θ, 1) with the hypotheses Hi : θ = θi , (i = 0, 1) in
+the symmetric case where α0 = α1 and P2 ∼ N (θ⋆ , 1), θ⋆ = (θ0 +θ1 )/2. The conclusion
+is that the 2-SPRT performs very closely to the optimal test with its curved boundaries
+obtained using backward induction. The efficiency depends on the error probabilities,
+but it was over 99% in all his performed experiments. Similar results were obtained
+by Huffman (1983) for the exponential example fθ (x) = θe−θx , x ⩾ 0, θ > 0. Here
+the 2-SPRT has efficiency over 98% and almost always over 99% for a broad range of
+error probabilities and parameter values.
+   The results of Theorem 4 can be extended to the multiple hypothesis case with
+N + 1 hypotheses, N > 1. Specifically, the modified matrix SPRT is also third-order
+asymptotically optimal as αmax = max0⩽i⩽N αi → 0 in the class of tests
+
+                          C(α) = {δ : αi (δ) ⩽ αi for i = 0, 1, . . . , N } ,
+
+where αi (δ) = Pi (d ̸= i) and α = (α0 , α1 , . . . , αN ) is a vector of given error probabili-
+ties, c.f. Tartakovsky, Nikiforov, and Basseville (2015, Theorem 5.3.3 (page 240)).
+   Lorden’s results have sparked further research into the minimax Kiefer–Weiss prob-
+lem, which aims to establish near-optimal solutions for the least favorable interme-
+diate distribution P2 within the single-parameter exponential family. Consider the
+parametric case P2 = Pθ , Pi = Pθi where the hypotheses are H0 : P0 = Pθ0
+and H1 : P1 = Pθ1 , θ0 < θ1 . Let θ be an arbitrary point belonging to the inter-
+val (θ0 , θ1 ) and let δ ⋆ (θ) = (d⋆ (θ), T ⋆ (θ)) denote the 2-SPRT tuned to θ. In other
+
+                                                  16
+words, T ⋆ (θ) = min(T0θ , T1θ ), where the Tiθ ’s are defined by (28) with the LLRs
+λθi (n) = log[dPnθ /dPnθi ](Xn ), i = 0, 1, tuned to θ.
+    Theorem 4 implies that the 2-SPRT δ ⋆ (θ) is third-order asymptotically optimal for
+minimizing Eθ [T ] at the intermediate point θ ∈ (θ0 , θ1 ) when the second moments
+Eθ |λθ0 (1)|2 and Eθ |λθ1 (1)|2 are finite, and the thresholds ai are selected so that the
+error probabilities are either exactly equal, or at least close, to the given numbers αi ,
+a challenging task. However, setting ai = | log αi | embeds the 2-SPRT into the class
+C(α0 , α1 ), and Theorem 4 suggests that if one can find a nearly least favorable point
+θ∗ , i.e., θ∗ can be selected so that supθ Eθ [T ⋆ (θ∗ )] ≈ Eθ∗ [T ⋆ (θ∗ )], then δ ⋆ (θ∗ ) is an
+approximate solution to the Kiefer–Weiss problem of minimizing supθ Eθ [T ].
+    For the single-parameter exponential family with density {fθ (x), θ ∈ Θ}, where
+
+                          fθ (x)       n                          o
+                                  = exp (θ − θ̃)x − (b(θ) − b(θ̃)) ,                           (30)
+                          fθ̃ (x)
+
+with b(θ) being a convex and infinitely differentiable function on Θ    e ⊂ Θ, it is feasible
+                                                  ∗
+to identify the nearly least favorable point θ (α0 , α1 , θ0 , θ1 ) such that the 2-SPRT
+with thresholds ai = log(1/αi ) achieves second-order asymptotic minimaxity, meaning
+the residual term in the discrepancy between the expectation of the sample size of
+the optimal test and the 2-SPRT is of order O(1) for small αi . Initially addressed by
+Huffman (1983), who proposed θ∗ (α0 , α1 , θ0 , θ1 ) leading to a residual term of order
+o(| log α|1/2 ), this problem was further advanced by Dragalin and Novikov (1987), who
+demonstrated the second-order optimality of Huffman’s version of the 2-SPRT.
+    As previously noted, the formulas ai = | log αi |, ensuring the inequalities αi (δ ⋆ (θ)) ⩽
+αi , tend to be overly conservative. A refinement can be achieved by observing that
+                                                    n        θ   θ
+                                                                                 o
+               α1 (δ ⋆ (θ)) = Pθ (T ⋆ = T0θ )e−a1 Eθ e−(a1 −λ1 (T0 )) |T ⋆ = T0θ ,
+                                                    n        θ   θ
+                                                                                 o
+               α0 (δ ⋆ (θ)) = Pθ (T ⋆ = T1θ )e−a0 Eθ e−(a0 −λ0 (T1 )) |T ⋆ = T1θ
+
+where, asymptotically as ai → ∞,
+          n        θ   θ
+                                      o                 n        θ   θ
+                                                                                    o
+        Eθ e−(a0 −λ0 (T1 )) |T ⋆ = T1θ → ζ0θ ,        Eθ e−(a1 −λ1 (T0 )) |T ⋆ = T0θ → ζ1θ .
+
+For the non-arithmetic case, ζiθ can be computed using the renewal-theoretic argument
+similar to (11) and (13):
+                                  ( ∞                                       )
+                        1            X1h                                  i
+             ζiθ =             exp −          θ                 θ
+                                         Pθ (λi (n) > 0) + Pi (λi (n) ⩽ 0) ,
+                     I(θ, θi )        n
+                                    n=1
+
+                            .
+where I(θ, θi ) = (θ − θi )b(θ) − (b(θ) − b(θi )) are the Kullback–Leibler numbers.
+   The efficiency of Lorden’s 2-SPRT in stopping to both reject and accept the null
+was appealing in clinical trial designs, where these actions are known as efficacy and
+futility stopping. Lai and Shih (2004) extended the 2-SPRT from the fully sequential
+setting to the group sequential setting while maintaining its efficiency, and balancing
+the tradeoff between efficacy and futility stopping.
+
+
+
+
+                                                 17
+2.4.   Near Uniform Optimality of the GLR SPRT for Composite
+       Hypotheses
+For practical purposes, it is considerably more significant to devise tests that minimize
+the expected sample size Eθ [T ] for all possible parameter values (i.e., uniformly opti-
+mal) rather than to address the minimax Kiefer–Weiss problem of minimizing Eθ [T ] at
+a least favorable point. In this section, our primary objective is to explore the design
+of sequential tests that are at least approximately uniformly optimal for small error
+probabilities or asymptotically Bayesian for a small cost of observations for testing
+composite hypotheses.
+   Consider a sequence of i.i.d. observations X1 , X2 , . . . originating from a common
+distribution Pθ with density fθ (x) with respect to some non-degenerate sigma-finite
+measure, where the ℓ-dimensional parameter θ = (θ1 , . . . , θℓ ) belongs to a subset Θ
+of the Euclidean space Rℓ . The  S parameter
+                                       S       space Θ is partitioned into 3 disjoint sets
+Θ0 , Θ1 and Iin , i.e., Θ = Θ0 Θ2 Iin . The objective is to test the two composite
+hypotheses H0 : θ ∈ Θ0 against H1 : θ ∈ Θ1 . The subset Iin of Θ denotes an indif-
+ference zone where the loss L(θ, d) associated with correct or incorrect decisions d is
+zero, i.e., no constraints on the probabilities Pθ (d = i) are imposed if θ ∈ Iin . The
+introduction of an indifference zone is typically motivated by the recognition that in
+many applications, the correct action is not crucial and often not even feasible when
+the hypotheses are very close. However, in principle Iin may be an empty set.
+   We aim to find a sequential test δ = (T, d) that minimizes the expected sample
+size Eθ [T ] uniformly for all θ ∈ Θ in the class of tests C(α0 , α1 ) in which the maximal
+error probabilities supθ∈Θi Pθ (d ̸= i) are upper-bounded by the given values:
+                                                                                                
+           C(α0 , α1 ) = δ : sup Pθ (d = 1) ⩽ α0 and                  sup Pθ (d = 0) ⩽ α1 .                (31)
+                                θ∈Θ0                                  θ∈Θ1
+
+Thus, we are interested in the frequentist problem of finding a test δopt such that
+
+                          inf        Eθ [T ] = Eθ [Topt ]      uniformly in θ ∈ Θ.                         (32)
+                      δ∈C(α0 ,α1 )
+
+
+Unfortunately, such a uniformly optimal solution does not exist, and one has to resort
+to finding asymptotic approximations for small error probabilities. In the frequentist
+setting, it is possible to find first-order asymptotically optimal tests that satisfy
+
+                                inf δ∈C(α0 ,α1 ) Eθ [T ]
+                          lim                            =1         for all θ ∈ Θ.                         (33)
+                        αmax →0        Eθ [T ]
+
+   In addition to the frequentist problems (32)-(33), it is of interest to consider a
+Bayesian approach putting an a priori distribution W (θ) on Θ with a cost c per
+observation and a loss function L(θ) at the point θ associated with accepting the
+incorrect hypothesis and find asymptotically optimal tests when the cost c is small.
+The Bayes average (integrated) risk of a sequential test δ = (T, d) is
+           Z                                      Z                                      Z
+ρW
+ c (δ) =           L(θ)Pθ (d = 1) W (dθ) +                   L(θ)Pθ (d = 0) W (dθ) + c           Eθ [T ] W (dθ).
+            θ⩽θ0                                      θ⩾θ1                                   Θ
+
+It turns out that in the Bayesian context, it is possible to find tests that are not only
+asymptotically (as c → 0) first-order optimal, inf δ ρW         W
+                                                      c (δ) = ρc (δ)(1 + o(1)), but also
+
+
+                                                       18
+second-order optimal, i.e., inf δ ρW         W
+                                    c (δ) = ρc (δ) + O(c) and even third-order optimal,
+             W        W
+i.e., inf δ ρc (δ) = ρc (δ) + o(c).
+   In the case of the one-parameter exponential family (30), using optimal stopping
+theory, it can be shown that the optimal Bayesian test δopt = (Topt , dopt ) is
+
+        Topt = inf {n ⩾ 1 : (Sn , n) ∈ Bc } ,       dopt = j if (Sn , n) ∈ Bcj ,      j = 0, 1,
+
+where Sn = X1 + · · · + Xn and Bc = Bc0 Bc1 is a set that can be found numerically.
+                                            S
+
+   Schwarz (1962) derived the test δ ⋆ (θ̂) with θ̂ = {θ̂n } being the maximum likelihood
+estimator (MLE) of θ, as an asymptotic solution as c → 0 to the Bayesian problem
+with the 0 − 1 loss function. Specifically, the a posteriori risk of stopping is
+                                         (R                                   )
+                                              Θi exp {θSn − nb(θ)} W (dθ)
+                    Rnst (Sn ) = min      R                                       ,               (34)
+                                              Θ exp {θSn − nb(θ)} W (dθ)
+                                 i=0,1
+
+
+where Θ0 = {θ ⩽ θ0 }, Θ1 = {θ ⩾ θ1 }. Schwarz showed that Bc /| log c| → B0 as c → 0
+and proposed a simple procedure: continue sampling until Rnst (Sn ) is less than c and
+upon stopping accept the hypothesis for which the minimum is attained in (34). De-
+note this procedure by δ(c)
+                       e = (Te(c), d(c)).
+                                       e        Applying Laplace’s asymptotic integration
+method to evaluate the integrals in (34) leads to the likelihood ratio test where the
+true parameter is replaced by the MLE θ̂n . This approximation prescribes stopping
+sampling at the time Tb(θ̂) = min(Tb0 (θ̂), Tb1 (θ̂)), where
+                                                                             
+             Ti (θ̂) = inf n : sup[θSn − nb(θ)] − [θi Sn − nb(θi )] ⩾ | log c| .
+             b                                                                                    (35)
+                                θ∈Θ
+
+                            ˆ θ̂) of the test δ̂(θ̂) = (Tb(θ̂), d(
+The terminal decision rule d(                                   ˆ θ̂)) accepts H0 if θ̂ b < θ∗ ,
+                                                                                       T
+       ∗                 ∗            ∗
+where θ is such that I(θ , θ0 ) = I(θ , θ1 ). Note also that
+                         n                                                    o
+                 Tb = inf n ⩾ 1 : n max[I(θ̂n , θ0 ), I(θ̂n , θ1 )] ⩾ | log c| .                  (36)
+
+  The tests which use the maximum likelihood estimators of unknown parameters are
+usually referred to as the Generalized Sequential Likelihood Ratio Tests (GSLRT).
+  Wong (1968) showed that the GSLRT δ̂ is first-order asymptotically Bayes as c → 0:
+
+                                                                   | log c|
+                                      Z
+                                      W (dθ)
+   ρW             W
+    c (δ̂) ∼ inf ρc (δ) ∼ c| log c|            ,        Eθ [Tb] ∼             for every θ ∈ Θ,
+              δ                     Θ Imax (θ)                    Imax (θ)
+
+where Imax (θ) = max {I(θ, θ0 ), I(θ, θ1 )}.
+   Kiefer and Sacks (1963) showed that the procedure δ(c)  e     = (Te(c), d(c))
+                                                                            e    with the
+                                       st
+                             
+stopping time Te(c) = inf n ⩾ 1 : Rn (Sn ) ⩽ c , proposed by Schwarz (1962), is also
+first-order asymptotically Bayes. In other words, for any prior distribution W , ρW
+                                                                                  c (δ(c))
+                                                                                      e
+                                     W
+behaves asymptotically like inf δ ρc (δ) as c → 0. Lorden (1967) refined this result by
+introducing the stopping region as the first n such that Rnst (Sn ) ⩽ Qc, where Q is a
+positive constant, and demonstrated that it can be made second-order asymptotically
+optimal, i.e., inf δ ρW        W e                                     W
+                      c (δ) = ρc (δ(Qc)) + O(c) as c → 0, while inf δ ρc (δ) = O(c| log c|).
+It’s noteworthy that the problem addressed by Lorden (1967) is more general than
+what we are discussing here since it encompasses general i.i.d. models, not limited to
+
+                                                  19
+exponential families, and multiple-decision cases. Additionally, see Lorden (1972) for
+multiple hypotheses in one-parameter exponential families.
+   A significant advancement in Bayesian theory for testing separated hypotheses
+about the parameter of the one-parameter exponential family (30) was made by Lor-
+den (1977b) (an unpublished manuscript). In this work, Lorden demonstrated that the
+family of GSLRTs can be devised to ensure third-order asymptotic optimality. This
+implies that they achieve the Bayes risk to within o(c) as c → 0.
+   Lorden provided sufficient conditions for families of tests to be third-order asymp-
+totically Bayes and presented examples of such procedures based not only on the Gen-
+eralized Likelihood Ratio (GLR) approach but also on mixtures of likelihood ratios.
+Furthermore, the error probabilities of the GSLRTs were evaluated asymptotically as
+a consequence of a general theorem on boundary-crossing probabilities.
+   Due to the significance of this work, let’s delve into a more detailed overview of
+Lorden’s theory. It’s worth noting that the paper by Lorden (1977b) extends the
+results obtained by Lorden (1977a) for multiple discrete cases, which we discussed in
+Subsection 2.1.2, to the continuous parameter case.
+   The hypotheses to be tested are H0 : θ ⩽ θ ⩽ θ0 and H1 : θ ⩾ θ ⩾ θ1 , where θ
+and θ are interior points of the natural parameter space Θ. Let θ̂n ∈ [θ, θ] be the MLE
+that maximizes the likelihood over θ in [θ, θ]. Lorden’s GSLRT stops at Tb which is the
+minimum of the Markov times Tb0 , Tb1 defined as
+                                        n
+                            (                                                                  )
+                                                        fθ̂n (Xk )
+                                        X                                    
+           Tb0 (θ̂) = inf   n⩾1:              log                    h0 (θ̂n ) ⩾ a and θ̂n ⩾ θ∗ ,
+                                                        fθ0 (Xk )
+                                        k=1
+                            (            n
+                                                                                               )    (37)
+                                                        fθ̂n (Xk )
+                                        X                                    
+           Tb1 (θ̂) = inf   n⩾1:              log                    h1 (θ̂n ) ⩾ a and θ̂n ⩽ θ∗ ,
+                                                        fθ1 (Xk )
+                                        k=1
+
+where a is a threshold, θ∗ satisfies I(θ∗ , θ0 ) = I(θ∗ , θ1 ), and h0 , h1 are positive con-
+tinuous functions on [θ∗ , θ], [θ, θ∗ ], respectively. The hypothesis Hi is rejected when
+Tb = Tbi . To summarize, Lorden’s family of GSPRTs is defined as
+                                                                    (
+                            n                  o                     0 if Tb(θ̂) = Tb1 (θ̂)
+                Tb(θ̂) = min Tb0 (θ̂), Tb1 (θ̂) ,              dˆ =                         ,       (38)
+                                                                     1 if Tb(θ̂) = Tb0 (θ̂)
+
+with the Tbi (θ̂)’s in (37).
+  Denote by
+                                n                  
+                                X         fθ (Xk )
+               λn (θ, θi ) =          log             = (θ − θi )Sn − [b(θ) − b(θi )]n
+                                          fθi (Xk )
+                                k=1
+
+the LLR between points θ and θi .
+  Lorden assumes that the prior distribution W (θ) has a continuous density w(θ)
+positive on [θ, θ], and that the loss L(θ) equals zero in the indifference zoneS(θ0 , θ1 )
+and is continuous and positive elsewhere and bounded away from 0 on [θ, θ0 ] [θ1 , θ].
+The main results in (Lorden 1977b, Theorem 1) can be briefly outlined as follows.
+(i) Under these assumptions the family of GSLRTs defined by (37)–(38) with a =
+
+
+
+                                                          20
+      | log c| − 12 log | log c| is second-order asymptotically optimal, i.e.,
+
+                                    ρw             w
+                                     c (δ̂) = inf ρc (δ) + O(c)        as c → 0,
+                                                 δ
+
+      where ρw
+             c (δ) is the average risk of the test δ = (T, d):
+
+                 Z θ0                         Z θ                         Z θ
+      ρw
+       c (δ) =          L(θ)Pθ (d = 1)w(θ) dθ+    L(θ)Pθ (d = 0)w(θ) dθ+c     Eθ [T ]w(θ) dθ.
+                  θ                                      θ1                                 θ
+
+(ii) This result can be improved from O(c) to o(c), i.e., to the third order
+
+                                    ρw             w
+                                     c (δ̂) = inf ρc (δ) + o(c)        as c → 0,
+                                                 δ
+
+      making the right choice of the functions h0 and h1 by setting
+                                    s                           .       .
+                                             2π         w(θ)|b(θ) − b(θi )|
+                         hi (θ) =                                             ,    i = 0, 1,
+                                        I (θ, θi )b̈(θ) w(θi )L(θi )ζ(θ, θi )
+                                         3
+
+
+      where ζ(θ, θi ) = L(θ, θi )/I(θ, θi ) is a correction for the overshoot over the bound-
+      ary, the factor which is the subject of renewal theory. Specifically,
+
+        ζ(θ, θi ) = lim Eθ exp {−[λτa (θ, θi ) − a]} ,              τa = inf {n : λn (θ, θi ) ⩾ a} ,   (39)
+                       a→∞
+
+      where in the non-arithmetic case ζ(θ, θi ) can be computed as
+                                ( ∞                                                 )
+                      1            X1
+       ζ(θ, θi ) =           exp −    [Pθ (λn (θ, θi ) ⩽ 0) + Pθi (λn (θ, θi ) > 0)] . (40)
+                   I(θ, θi )        n
+                                           n=1
+
+      Since the Bayes average risk inf δ ρwc (δ) is of order c| log c|, this implies that the
+      asymptotic relative efficiency Ec = [ρw                 w       w
+                                              c (δ̂) − inf δ ρc (δ)]/ρc (δ̂) of Lorden’s test is
+      of order 1 − o(1/| log c|) as c → 0.
+  Note the crucial difference between Schwarz’s GSLRT (35) and Lorden’s GSLRT
+(38). In the Schwarz test, hi ≡ 1 and the threshold is set as a = | log c|. However, in the
+Lorden test, two innovations emerge. Firstly, the threshold is reduced by 12 log | log c|,
+and secondly, adaptive weights hi (θ̂n ) are incorporated into the GLR statistic. Since
+the stopping times Tbi can be written as
+                          n                                                       o
+            Tb0 (θ̂) = inf n ⩾ 1 : λn (θ̂n , θ0 ) ⩾ a − log h0 (θ̂n ) and θ̂n ⩾ θ∗ ,
+                          n                                                       o                    (41)
+            Tb1 (θ̂) = inf n ⩾ 1 : λn (θ̂n , θ1 ) ⩾ a − log h1 (θ̂n ) and θ̂n ⩽ θ∗ ,
+
+Lorden’s GSLRT can alternatively be perceived as the GSLRT with curved adaptive
+boundaries
+
+                      ai (θ̂n ) = | log c| − 21 log | log c| − log hi (θ̂n ),   i = 0, 1,
+
+
+
+                                                      21
+which depend on the behavior of the MLE θ̂n . These two innovations render this
+modification of the GLR test nearly optimal.
+   Given the complexity of Lorden’s formal mathematical proof, we offer a heuris-
+tic sketch that captures the main ideas of the approach. The Bayesian perspective
+naturally guides us toward the mixture LR statistics
+                                      R θ θS −nb(θ)
+                                       θ e          w(θ) dθ
+                                            n
+
+                          Λ̄in = R              θSn −nb(θ) w(θ) dθ
+                                                                      ,       i = 0, 1,
+                                     Θi L(θ)e
+
+
+where Θ0 = [θ, θ0 ], Θ1 = [θ1 , θ] and L(θ) = 1 for the simple 0 − 1 loss function. Indeed,
+the a posteriori stopping risk is given by
+                                        R                            
+                                                   θSn −nb(θ)
+                                           Θi L(θ)e           w(θ) dθ 
+                                        
+                     Rnst (Sn ) = min       Rθ                          .              (42)
+                                  i=0,1 
+                                               eθSn −nb(θ) w(θ) dθ 
+                                                     θ
+
+A candidate for the approximate optimum is the procedure that stops as soon as
+Rnst (Sn ) ⩽ Ac for some Ac ≈ c. This is equivalent to stopping as soon as maxi=0,1 Λ̄in ⩾
+1/Ac . The GLR statistics are approximated as
+
+                      maxθ∈[θ,θ] eθSn −nb(θ)             maxθ∈[θ,θ] eθSn −nb(θ)
+             Λ̂in =                  θS −nb(θ)
+                                               ≈                                       ,    i = 0, 1,
+                      maxθ∈Θi e        n                      eθi Sn −nb(θi )
+
+and the stopping posterior risk (42) is approximated as
+
+                                           w(θi )L(θi )[b̈(θ̂n )/2πn]1/2
+                   Rnst (Sn ) ≈ min                   .           .             e−λn (θ̂n ,θi ) ,       (43)
+                                 i=0,1        w(θ̂n )|b(θi ) − b(θ̂n )|
+
+where i = 0 if θ̂n ⩽ θ∗ and i = 1 otherwise. These approximations stem from Laplace’s
+method for asymptotic integral expansions, and its variations.
+   Subsequently, Lorden demonstrated the existence of Q > 1 such that if the stopping
+risk exceeds Qc, then the continuation risk becomes smaller than the stopping risk.
+Therefore, it is approximately optimal to stop at the first instance such that Rnst
+falls below Qc. This finding, coupled with the approximation (43), results in Topt ≈
+min(τ0 , τ1 ), where
+        n                                       o     n                                           o
+τi = inf n : e−λn (θ̂n ,θi ) /e
+                              hi (θ̂n )n1/2 ⩽ Qc = inf n : λn (θ̂n , θi ) ⩾ − log[n1/2e
+                                                                                      hi (θ̂n )Qc]
+
+with e
+     hi (θ̂n ) given by
+                                            s                 .           .
+                                                  2π w(θ)|b(θ̂n ) − b(θi )|
+                             hi (θ̂n ) =
+                             e                                              .
+                                                b̈(θ̂n ) w(θi )L(θi )
+
+For small c, the expectation Eθ [τi ] is of order | log c|, so n1/2 can be replaced
+by | log c|1/2 , which yields
+                              n                                                   o
+                τi ≈ Tbi = inf n : λn (θ̂n , θi ) ⩾ − log[c| log c|1/2 Qe
+                                                                        hi (θ̂n )] .
+
+                                                      22
+Note that these stopping times look exactly like the ones defined in (41) with the
+stopping boundaries
+
+                   ai (θ̂n ) = | log c| − 12 log | log c| − log[Qe
+                                                                 hi (θ̂n )],    i = 0, 1.
+
+The test based on these stopping times is already optimal to the second order. However,
+to achieve third-order optimality, one must carefully choose the constant Q to address
+the overshoots. Specifically, leveraging this result, Lorden demonstrates that the risks
+of an optimal rule and of the GSLRT are both linked to the risks of the family of one-
+sided tests τa (θ) = inf{n : λn (θ, θi ) ⩾ a}, which are strictly optimal in the problem:
+
+                                                                               T
+                                                                   (                            )
+                                                                               Y pθ (Xn )
+            ρ(θ, v) = inf {Eθ T + vPθi (T < ∞)} = inf Eθ              T +v            i
+                                                                                                    .
+                         T                                   T                       pθ (Xn )
+                                                                               n=1
+
+If we set a = log[vL(θ, θi )], then by taking Q = 1/L(θ, θi ) the resulting test will be
+nearly optimal to within o(c). Since θ is unknown, we need to replace it with the
+estimate θ̂n to obtain
+
+ai (θ̂n ) = | log c|− 21 log | log c|−log[e
+                                          hi (θ̂n )/L(θ̂n , θi )] = | log c|− 21 log | log c|−log[hi (θ̂n )].
+
+  It’s intriguing to compare Lorden’s approach with the Kiefer–Sacks test that stops
+the first time Rnst becomes smaller than c. Lorden’s approach allows us to show that
+the test with the stopping time
+                                        n                          o
+                                Tb = inf n : Rnst (Sn ) ⩽ c/L(θ̂n ) ,
+
+where L(θ̂n ) = L(θ̂n , θ1 ) if θ̂n < θ∗ and L(θ̂n ) = L(θ̂n , θ0 ) otherwise, is nearly optimal
+to within o(c). It’s worth recalling that the factor ζ(θ, θi ) = I(θ, θi )−1 L(θ, θi ) provides a
+necessary correction for the excess over the thresholds at stopping; see (39). This offers
+a significant enhancement over the Kiefer–Sacks test, which disregards the overshoots.
+Notably, this improvement is not limited to testing close hypotheses when L(θ, θi ) ≪ 1.
+Even in cases where the parameter values are well-separated, this correction could be
+crucial. For instance, in the binomial case with the success probabilities θ1 = 0.6
+and θ0 = 0.4, we have L(θ1 , θ0 ) ≈ 1/15, so Lorden’s test will terminate much earlier.
+   Certainly, it’s important to note that implementing Lorden’s fully optimized GSLRT
+may encounter difficulties. This is primarily because computing the numbers ζ(θ, θi )
+analytically is often not feasible, except for specific models such as the exponential.
+For instance, when testing the mean in the Gaussian case, these numbers can only
+be computed numerically. While Siegmund’s (1985) corrected Brownian motion ap-
+proximations can be utilized, they are sufficiently accurate only when the difference
+between θ and θi is relatively small. Hence, for practical purposes, only partially opti-
+mized solutions, which provide O(c)-optimality, are typically feasible. A workaround
+involves discretizing the parameter space.
+   Let α̂0 (θ) = Pθ (dˆ = 1), θ ∈ Θ0 = [θ, θ0 ] and α̂1 (θ) = Pθ (dˆ = 0), θ ∈ Θ1 = [θ1 , θ]
+denote the error probabilities of the GSLRT δ̂a . Note that due to the monotonicity
+of α̂i (θ), supθ∈Θi α̂i (θ) = α̂i (θi ). In addition to the Bayesian third-order optimality
+property, Lorden established asymptotic approximations to the error probabilities of
+
+
+
+                                                     23
+the GSLRT. Specifically, by Theorem 2 of Lorden (1977b),
+                               √
+                 α̂i (θi ) =       ae−a Ci (θi )(1 + o(1)),       i = 0, 1   as a → ∞,             (44)
+
+where
+                                                              s
+                                        Z θ
+                                                              b̈(θ)
+                           C0 (θ0 ) =          ζ(θ, θ0 )h0 (θ)           dθ,
+                                       θ   ∗               2πI(θ,   θ0 )
+                                                          s
+                                      Z θ∗
+                                                                b̈(θ)
+                           C1 (θ1 ) =      ζ(θ, θ1 )h1 (θ)                dθ
+                                       θ                    2πI(θ, θ1 )
+
+and where ζ(θ, θi ), i = 0, 1, are defined in (39)–(40). These approximations hold sig-
+nificance for frequentist problems, which are typically of primary interest in most
+applications. While there are no strict upper bounds on the error probabilities, lead-
+ing to no specific prescription on how to embed the GSLRT into class C(α0 , α1 ),
+the asymptotic approximations (44) enable us to select thresholds ai in the stopping
+times Tbi so that α̂i (θi ) ≈ αi , i = 0, 1, at least for sufficiently small αi . Note that in
+this latter case, the threshold a in (41) should be replaced with ai , the roots of the
+transcendental equations
+
+                                    1
+                             ai −     log ai = log[Ci (θi )/αi ],      i = 0, 1.
+                                    2
+With this choice, the GSLRT is asymptotically uniformly first-order optimal with
+respect to the expected sample size, i.e.,
+
+              inf        Eθ [T ] = Eθ [Tb](1 + o(1))       as αmax → 0       for all θ ∈ [θ, θ],
+          δ∈C(α0 ,α1 )
+
+
+where the o(1) term is of order O(log | log αmax |/| log αmax |). It’s noteworthy that this
+result holds true not only in the asymptotically symmetric case where log α0 ∼ log α1
+and a0 ∼ a1 as αmax → 0, but also in the asymmetric case where a0 and a1 diverge
+with different rates, as long as a1 e−a0 → 0.
+   Note that the Schwarz–Lorden asymptotic theory operates under the assumption
+of a fixed indifference zone that does not permit local alternatives, meaning that θ1
+cannot approach θ0 as c → 0. In simpler terms, this theory is confined to scenarios
+where the width of the indifference zone θ1 − θ0 is considerably larger than c1/2 .
+   We conclude this section by mentioning Lorden’s (1973) paper on the properties of
+the one-sided (open-ended) GSLRTs for the one-parameter exponential family. These
+tests reject a null hypothesis θ = θ0 in favor of θ > θ0 within the class of stopping
+times satisfying Pθ0 (T < ∞) ⩽ α for a prescribed 0 < α < 1/3.
+
+
+2.5.    Optimal Multistage Testing
+What is the fewest number of stages for which a multistage hypothesis test can be
+asymptotically equivalent to an optimal fully sequential test? Lorden (1983) took up
+this question and reached the definitive answer of needing 3 stages in general, except
+in a special symmetric situation in which 2 stages are possible, described in the next
+section. Here, “needing 3 stages” means allowing the possibility of 3 stages, although
+
+
+                                                      24
+Lorden’s optimal procedures can (and do, with probability approaching 1) terminate
+earlier; see Section 2.5.3. Lorden (1983) shows this first in the simple vs. simple testing
+setup, and then for testing separated composite hypotheses in an exponential family.
+In this area again, Lorden’s work was groundbreaking and formed the foundation
+for later, more general theoretical investigations in optimal multistage testing (e.g.
+Bartroff 2006a,b, 2007; Xing and Fellouris 2023) and in applications to clinical trial
+designs where the problem is sometimes known as “sample size adjustment” or “re-
+estimation” (e.g., Bartroff and Lai 2008a,b; Bartroff, Lai, and Shih 2013). In this
+literature especially, multistage procedures are often referred to as group sequential.
+Throughout this section, i.i.d. observations are assumed.
+
+2.5.1.   Simple vs. Simple Testing: Multistage Competitors of the SPRT
+Beginning with the simple vs. simple testing setup of Section 2.1.1 and adopting the
+notation there, some of Lorden’s main ideas can be seen by first considering the sym-
+metric case where the error probabilities α0 , α1 → 0 in such a way that
+
+                                   log α1−1   log α0−1
+                                            ∼          .                              (45)
+                                      I0         I1
+
+Letting λn be the log-likelihood ratio statistic in (3) and t → ∞ an argument pa-
+rameterizing α0 , α1 → 0, Lorden (1983) begins by arguing that there is a sample size
+n = n(t) ⩾ t such that n = t + o(t),
+
+                    P0 (−λn < tI0 ) → 0,      and P1 (λn < tI1 ) → 0.                 (46)
+
+More explicitly, this is achievable by taking n = t + δt with
+                                       √
+                                           t ≪ δt ≪ t                                 (47)
+
+since, assuming finite second moments Ei [λ21 ] < ∞, Chebyshev’s inequality gives
+
+                                                    var1 (λ1 )/n
+                              P1 (λn < tI1 ) ⩽
+                                                   I12 (1 − t/n)2
+
+which, ignoring constants, under (47) is
+
+                        1/n       n   t + δt
+                                = 2 =        = o(1)              as t → ∞.
+                     (1 − t/n)2  δt     δt2
+
+A similar argument shows that the other probability in (46) approaches 0 as well.
+   In this symmetric situation, an optimal 2-stage competitor to the SPRT can be
+described in terms of n(t), which is the size of the first stage with t taken to be the
+                                                                                       −1
+larger of the two sides of (45). Note that, for either i = 0 or 1, we have tIi ∼ log α1−i
+so that t is asymptotically the same as the expected stopping time of the SPRT (under
+either hypothesis) and the first stage n(t) is of the same order but slightly larger. The
+procedure stops after the first stage if
+
+                                λn(t) ̸∈ (log α1 , log α0−1 ),                        (48)
+
+
+
+                                              25
+making the appropriate terminal decision. Using (46), the probability under the null
+of terminating and making the correct terminal decision after this first stage is
+
+          P0 (λn(t) ⩽ log α1 ) = P0 (−λn(t) ⩾ log α1−1 ) ⩾ P0 (−λn(t) ⩾ tI0 ) → 1,    (49)
+
+with a similar argument showing that
+
+                                  P1 (λn(t) ⩾ log α0−1 ) → 1.                         (50)
+
+Otherwise, the test continues to a total sample size n2 which is that of the fixed-sample
+size test with error probabilities α0 , α1 and uses that terminal decision rule. This can
+be accomplished in at most n2 ⩽ Ct ⩽ Cn(t) total observations for some constant C.
+Thus, under the null, the total expected sample size is at most
+
+                                                                      log α1−1
+            n(t) + Cn(t)P0 (λn(t) > log α1 ) = n(t)[1 + o(1)] ∼ t ∼            ,
+                                                                         I0
+
+and is of the same order I1−1 log α0−1 under the alternative by a similar argument. By
+definition of the 2 stages, the procedure has type I error probability at most 2α0 , and
+type II error probability at most 2α1 , so repeating the construction with αi /2 replacing
+αi (i = 0, 1) controls the error probabilities at the nominal levels and does not affect
+the asymptotic estimates above. Thus, this 2-stage procedure is asymptotically as
+efficient as the SPRT in this symmetric case.
+   If the asymptotic equivalence (45) does not hold but we assume that
+
+                       log α0−1
+                                   is bounded away from 0 and ∞,                      (51)
+                       log α1−1
+
+Lorden shows that no 2-stage test can be asymptotically optimal, itself a nontrivial
+result that we discuss in the next section. For this case Lorden gives a 3-stage pro-
+cedure that is a slight modification of the one above. Letting t1 and t2 be the left-
+and right-hand sides of (45), respectively, the first stage of the procedure is of size
+min{n(t1 ), n(t2 )}, and the second stage (if needed) brings the total sample size to
+max{n(t1 ), n(t2 )}, both using the stopping rule (48) and corresponding decision rule.
+If not stopped by the second stage, a third stage brings the total sample size to that
+of the fixed-sample size with error probabilities αi , which is ⩽ C max{n(t1 ), n(t2 )}
+                                                                              −1
+as above, and uses that terminal decision rule. Since n(ti+1 ) ∼ ti+1 ∼ log α1−i /Ii for
+both i = 0, 1, and (49) and (50) hold for n(t1 ) and n(t2 ), respectively, the expected
+sample size of this 3-stage procedure is asymptotically equal to the corresponding side
+of (45), and is thus minimized under both the null and alternative.
+
+2.5.2.   The Necessity of 3 Stages
+Continuing with the simple vs. simple testing setup of the previous section, Lor-
+den’s (1983, Corollary 1) result mentioned above that, in the absence of symmetry (45),
+3 stages are necessary for asymptotic optimality, is far from obvious since it may seem
+that the first 2 stages of the 3 stage procedure defined above would suffice. That is, why
+is it that a first stage of min{n(t1 ), n(t2 )} and (if needed) a second stage giving total
+sample size max{n(t1 ), n(t2 )} would not be optimal? One clue may be that, if that
+were true, then the same reasoning would seem to imply that a single-stage test could
+
+                                              26
+be optimal under symmetry (45), which is known to not hold. More generally, Lorden
+provides the following general result about asymptotically optimal k-stage (k ⩾ 2)
+tests: that their expected sample size after k − 1 stages must be asymptotically the
+same as after k stages. In other words, the final stage of an asymptotically optimal
+multistage test is asymptotically negligible in size, but necessary. In what follows let
+I(f, g) denote the information number for arbitrary densities f, g.
+
+Theorem 5 (Lorden (1983), Theorem 3). For testing f0 vs. f1 in the setup of Sec-
+tion 2.1.1, let N denote the sample size of a k-stage (k ⩾ 2) test with error probabilities
+α0 and α1 , and let M be the total sample size of this test after k − 1 stages. If N is
+asymptotically optimal as α0 , α1 → 0 and g is a density distinct from f0 such that
+
+                                  log α1−1     I(g, f1 )
+                                           ⩾Q>
+                                  log α0−1     I(g, f0 )
+
+for some Q > 0 as α0 , α1 → 0, then
+
+           log α0−1                                        log α0−1
+    M→                 in g-probability, and   Eg [M ] ∼             ∼ Eg [N ]   as α0 → 0.
+           I(g, f0 )                                       I(g, f0 )
+
+   Lorden’s proof of this theorem is technical and requires detailed upper bounds on
+the conditional error probabilities after the (k − 1)st stage; that is, the probabilities of
+test error given the first M observations. Roughly speaking, showing that these error
+probabilities are small shows that their corresponding sample size M must be large,
+so large in fact that it is asymptotically equivalent to its maximum value N .
+   Lorden (1983, Corollary 1) then uses Theorem 5 to show that there is an asymp-
+totically optimal 2-stage test if and only if the symmetry condition (45) holds, with
+the construction of the 2-stage test above providing the “if” argument. For the con-
+verse, applying Theorem 5 with g = f1 shows that the first stage of an optimal 2-stage
+test must be asymptotic to (log α0−1 )/I1 . After reversing the roles of f0 and f1 in the
+theorem and applying it again with g = f0 , it also shows that the first stage must be
+asymptotic to (log α1−1 )/I0 , establishing symmetry (45).
+
+2.5.3.   Composite Hypotheses
+For testing separated hypotheses θ ⩽ θ0 vs. θ ⩾ θ1 > θ0 about the 1-dimensional
+parameter θ of an exponential family, Lorden (1983, Section 3) constructs an asymp-
+totically optimal 3-stage test utilizing a description of the optimal stopping boundary
+related to Schwarz’s (1962) study of Bayes asymptotic shapes for fully sequential
+tests, described in Section 2.4. Let n(θ) denote the expected sample size to Schwarz’s
+boundary under θ. Lorden’s test utilizes the “worst case” competing parameter
+value θ∗ ∈ (θ0 , θ1 ) which maximizes the expected sample size n(θ∗ ) = maxθ n(θ) ≡ n⋆ .
+The first stage size of Lorden’s procedure is a fixed fraction of n⋆ . If the procedure does
+not stop after the first stage, utilizing Schwarz’s boundary, the second stage brings the
+total sample size to min{n⋆ , (1 + ε)n(θ)},
+                                          b where θb is the MLE of θ from the first stage
+data and ε ↘ 0 is a chosen sequence. Finally, if needed, the third stage brings the
+total sample size up to n⋆ . Under (51), Lorden (1983, Theorem 1) proves that this
+test asymptotically minimizes the expected sample size to first order, not just for θ in
+the hypotheses but uniformly in θ over any interval in the parameter space containing
+[θ0 , θ1 ]. The first order term is of order log αi−1 , as above, and the second order term
+
+
+                                               27
+is of order O(((log αi−1 ) log log αi−1 )1/2 ), i = 0, 1.
+   These results were extended to asymptotically optimal 3-stage tests of multidimen-
+sional parameters in Bartroff (2006a) and Bartroff and Lai (2008a), and more general
+multidimensional composite hypotheses in Bartroff and Lai (2008b). On the other
+hand, Lorden’s procedures were generalized to optimal k-stage tests, for arbitrary
+k ⩾ 3, in Bartroff (2006b, 2007).
+   Regarding the necessity of 3 stages in this composite hypothesis setting, Lorden
+(1983, Corollary 2) proves that, under (51), 3 stages are necessary (and sufficient,
+by his own procedure) for asymptotic optimality at more than 3 values of θ, and so
+certainly for asymptotic optimality over an interval of θ values, as in Lorden’s result.
+An interesting detail that shows this result to be best possible is that an optimal
+2-stage test can be constructed at 3 values of θ if the special symmetry condition
+I(θ′ , θ0 )I(θ0 , θ1 ) = I(θ′ , θ1 )I(θ1 , θ0 ) holds for some θ′ ̸= θ0 , θ1 . Then a 2-stage proce-
+dure similar to the one described in Section 2.5.1 that uses second stage total sample
+size of log α0−1 /I(θ′ , θ0 ) will be optimal at the 3 values θ = θ′ , θ0 , and θ1 .
+
+
+3.   Sequential Changepoint Detection: Lorden’s Minimax Change
+     Detection Theory
+
+In numerous practical applications, the observed process undergoes an abrupt change
+in statistical properties at an unknown point in time. Examples encompass aerospace
+navigation and flight systems integrity monitoring, cyber-security, identification of
+terrorist activity, industrial monitoring, air pollution monitoring, radar, sonar, and
+electrooptics surveillance systems. Consequently, this problem has garnered interest
+from many practitioners for some time.
+   In classical quickest changepoint detection, the objective is to detect changes in the
+distribution as swiftly as possible, thereby minimizing the expected delay to detection
+assuming the change is in effect.
+   More specifically, the changepoint problem posits that one obtains a series of ob-
+servations X1 , X2 , . . . such that, for some value ν, ν ∈ Z+ = {0, 1, 2, . . . } (the change-
+point), X1 , X2 , . . . , Xν have one distribution and Xν+1 , Xν+2 , . . . have another dis-
+tribution. The changepoint ν is unknown, and the sequence {Xn }n⩾1 is being moni-
+tored for detecting a change. A sequential detection procedure is a stopping time T
+with respect to the Xs, so that after observing X1 , X2 , . . . , XT it is declared that a
+change is in effect. That is, T is an integer-valued random variable, such that the event
+{T = n} belongs to the sigma-algebra Fn = σ(X1 , . . . , Xn ) generated by observations
+X1 , . . . , Xn .
+   Historically, the field of changepoint detection began to take shape in the 1920s
+to 1930s, spurred by considerations in quality control. Shewhart’s charts were par-
+ticularly influential during this period (Shewhart 1931). However, optimal and nearly
+optimal sequential detection procedures didn’t come into prominence until much later,
+in the 1950s to 1970s, following the advent of Sequential Analysis (Wald 1947). The
+concepts initiated by Shewhart and Wald laid the foundation for extensive research
+into sequential changepoint detection.
+   The desire to detect the change quickly often leads to being “trigger-happy,” which,
+on one hand, results in an unacceptably high false alarm rate – terminating the process
+prematurely before a real change has occurred. On the other hand, attempting to avoid
+false alarms too strenuously causes a long delay between the true change point and
+its detection. Thus, the essence of the problem lies in achieving a tradeoff between
+
+                                                28
+two conflicting performance measures – the loss associated with the delay in detecting
+a true change and that associated with raising a false alarm. An efficient detection
+procedure is expected to minimize the average loss associated with the detection delay,
+while subject to a constraint on the loss associated with false alarms, or vice versa.
+   Let pν (Xn ) = p(X1 , . . . , Xn |ν) denote the joint probability density of the sample
+X = (X1 , . . . , Xn ) when the changepoint ν is fixed (0 ⩽ ν < ∞) and p∞ (Xn ) the
+  n
+
+joint density when ν = ∞, i.e., when there is never a change. Let Pν , P∞ and Eν , E∞
+denote the corresponding probability measures and expectations. Assume that the
+observations {Xn }n⩾1 are independent and such that X1 , . . . , Xν are each distributed
+according to a common (pre-change) density f0 (x), while Xν+1 , Xν+2 , . . . each follows
+a common (post-change) density f1 (x). Hence, the model can be represented as
+                          (Q
+                             ν              Qn
+                    n        t=1 f0 (Xt ) ×      f1 (X)             for n ⩾ ν + 1
+              pν (X ) =          n
+                                       Qn t=ν+1                                   .   (52)
+                           p∞ (X ) = t=1 f0 (Xt )                   for 1 ⩽ n ⩽ ν
+
+Note that we assume that Xν is the last pre-change observation, which is different
+from many publications (including Lorden’s) where it is assumed that Xν is the first
+post-change observation. The diagram below illustrates this case
+
+                              X , · · · , Xν , Xν+1 , Xν+2 , · · · .
+                              | 1 {z       } |        {z        }
+                                 i.i.d., f0           i.i.d., f1
+
+
+   Denote by H∞ : ν = ∞ the hypothesis that the change never occurs and by Hν the
+hypothesis that the change occurs at time 0 ⩽ ν < ∞. Let Zt = log[f1 (Xt )/f0 (Xt )]
+denote the LLR for the t-th observation Xt .
+   We now introduce the CUMULATIVE SUM (CUSUM) detection procedure, which
+was first proposed by Page (1954). The changepoint detection problem can be viewed
+as a problem of testing two hypotheses: Hν that the change occurs at a fixed point
+0 ⩽ ν < ∞ against the alternative H∞ P  : ν = ∞ that the change never occurs. The
+LLR between these hypotheses is λνn = nt=ν+1 Zt for ν < n and 0 for ν ⩾ n. Since
+the hypothesis Hν is composite, we may employ the GLR approach, maximizing the
+LLR λνn over ν, to obtain the log-GLR statistic:
+                                                     n
+                                                     X
+                                     Wn = max                Zt ,                     (53)
+                                              ν ⩾0
+                                                     t=ν+1
+
+which follows the recursion
+
+                        Wn = (Wn−1 + Zn )+ ,           n ⩾ 1, W0 = 0.                 (54)
+
+This statistic is called the CUSUM statistic. Page’s CUSUM procedure is the first
+time n ⩾ 1 such that the CUSUM statistic Wn exceeds a positive threshold a:
+
+                                 Ta = inf{n ⩾ 1 : Wn ⩾ a}.                            (55)
+
+   Page (1954) proposed measuring the risk due to a false alarm by the mean time to
+false alarm E∞ [T ] and the risk associated with a true change detection by the mean
+time to detection E0 [T ] when the change occurs at the very beginning. These are
+
+
+                                                29
+commonly known as the Average Run Length (ARL). Page also analyzed the CUSUM
+procedure defined by equations (53)–(55) using these operating characteristics.
+   While the false alarm rate is reasonable to measure by the ARL to false alarm
+ARLFA(T ) = E∞ [T ], the risk due to a true change detection is better measured by
+the conditional expected delay to detection Eν [T − ν|T > ν] for any possible change
+point ν ∈ Z+ , rather than by the ARL to detection E0 [T ]. Ideally, a good detection
+procedure should guarantee small values of the expected detection delay for all change
+points ν ∈ Z+ when ARLFA(T ) is set at a certain level. However, if the false alarm risk
+is measured in terms of the ARL to false alarm, i.e., it is required that ARLFA(T ) ⩾ γ
+for some γ ⩾ 1, then a procedure that minimizes the conditional expected delay to
+detection Eν [T − ν|T > ν] uniformly over all ν does not exist. For this reason, we must
+resort to different optimality criteria, such as Bayesian and minimax criteria.
+   The minimax approach posits that the changepoint is an unknown not necessarily
+random number. Even if it is random its distribution is unknown.
+   Lorden (1971) was the first who addressed the minimax change detection problem
+and developed the first minimax theory. He proposed to measure the false alarm risk by
+the ARL to false alarm ARLFA(T ) = E∞ [T ], i.e., to consider the class of change detec-
+tion procedures C(γ) = {T : ARLFA(T ) ⩾ γ} for some γ ⩾ 1, and the risk associated
+with detection delay by the worst-case expected detection delay
+                                                                    
+                                                  +
+               ESEDD(T ) = sup ess sup Eν [(T − ν) |X1 , . . . , Xν ] .             (56)
+                              0⩽ν<∞
+
+
+In other words, the conditional expected detection delay is maximized over all possible
+trajectories (X1 , . . . , Xν ) up to the changepoint and then over the changepoint ν.
+   Lorden’s minimax criterion is
+
+           inf sup ess sup Eν [T − ν | T > ν, Fν ]   subject to ARLFA(T ) ⩾ γ,
+           T ν ⩾0    ω
+
+
+i.e., Lorden’s minimax optimization problem seeks to
+
+ Find Topt ∈ C(γ) such that ESEDD(Topt ) = inf ESEDD(T ) for every γ ⩾ 1. (57)
+                                                  T ∈C(γ)
+
+
+   Lorden (1971) demonstrated that Page’s CUSUM procedure achieves first-order
+asymptotic minimax optimality as γ approaches infinity. This groundbreaking finding
+marked the initial optimality result in the minimax change detection problem. Given
+the significance of this outcome and the widespread adoption of Lorden’s minimax
+criterion not only within statistical circles but also across various practical domains,
+we proceed to provide further elaboration.
+   To establish the asymptotic optimality of Page’s CUSUM procedure, Lorden em-
+ploys an intriguing method that permits the utilization of one-sided hypothesis tests
+to assess a collection of change detection procedures, among them Page’s method. Let
+τ = τ (α) be a stopping time with respect to X1 , X2 , . . . such that
+
+                                     P∞ (τ < ∞) ⩽ α,                                (58)
+
+where α ∈ (0, 1). For k = 0, 1, 2, . . . define the stopping time τk obtained by applying
+τ to the sequence Xk+1 , Xk+2 , . . . and let τ ∗ = mink⩾0 (τk + k).
+
+
+                                             30
+   The subsequent theorem, resembling Theorem 2 in Lorden (1971), empowers the
+construction of nearly optimal change detection procedures and facilitates the demon-
+stration of the near optimality of the CUSUM procedure. It’s important to recall that
+P∞ denotes the distribution characterized by the density f0 (x), while P0 corresponds
+to the distribution with density f1 (x).
+
+Theorem 6. The random variable τ ∗ is a stopping time with respect to X1 , X2 , . . .
+and if condition (58) is satisfied, then the following two inequalities hold:
+
+                                          E∞ [τ ∗ ] ⩾ 1/α                            (59)
+
+and
+
+                                          E0 [τ ∗ ] ⩽ E0 [τ ].                       (60)
+
+   The cumulative LLR for the sample (Xk+1 , . . . , Xn ) is λkn = nt=k+1 Zt . Let τ (α) =
+                                                                  P
+
+inf n ⩾ 1 : λ0n ⩾ | log α| denote the stopping time of the one-sided SPRT for testing
+    
+f0 versus f1 with threshold | log α|. Then P∞ (τ (α) < ∞) ⩽ α, so condition (58) holds.
+If the Kullback-Leibler information number I = E0 [Z1 ] is positive and finite, then it
+is well-known that
+
+                                         | log α|
+                          E0 [τ (α)] =            (1 + o(1))     as α → 0.
+                                             I
+
+   Next, note that the CUSUM statistic defined in (53) is the maximum of λkn over
+k ⩾ 0, so the stopping time of the CUSUM procedure (54) can obviously be written
+as Ta = mink⩾0 {τk (α) + k} ≡ τ ∗ for a = aα = | log α|, where
+                                       n                        o
+                           τk (α) = inf n ⩾ 1 : λkk+n ⩾ | log α| .
+
+It follows from Theorem 6 that setting α = γ −1 gives E∞ [Taγ ] ⩾ γ, so Taγ ∈ C(γ), and
+
+                                                  log γ
+                ESEDD(Taγ ) ≡ E0 [Taγ ] =               (1 + o(1))    as γ → ∞.
+                                                    I
+  To complete the proof of the first-order asymptotic optimality of the CUSUM pro-
+cedure with threshold a = aγ = log γ it suffices to establish that this is the best one
+can do, i.e., to prove the asymptotic lower bound
+
+                                               log γ
+                      inf ESEDD(T ) ⩾                (1 + o(1))    as γ → ∞,         (61)
+                     T ∈C(γ)                     I
+
+which also yields
+
+                                           log γ
+                    inf ESEDD(T ) ∼              ∼ ESEDD(Taγ )        as γ → ∞.
+                T ∈C(γ)                      I
+
+Theorem 3 of Lorden (1971) establishes this fact using a rather sophisticated argument.
+Note, however, that Lai (1998) established the lower bound (61) in a general non-i.i.d.
+case, assuming that n−1 λνν+n converges to a positive and finite number I as n → ∞,
+
+
+                                                  31
+under a certain additional condition. In the i.i.d. case, by the SLLN n−1 λνν+n converges
+to the Kullback–Leibler information number I almost surely under Pν . This implies
+that as M → ∞ for all ε > 0
+                                                                        
+            1           ν                           1          0
+   sup Pν       max λ       ⩾ (1 + ε)I = P0             max λ ⩾ (1 + ε)I → 0. (62)
+   ν ⩾0     M 0⩽n⩽M ν+n                            M 0⩽n⩽M n
+
+Using (62), the lower bound (61) can be obtained from Theorem 1 in Lai (1998).
+   To handle a composite parametric post-change hypothesis, which is typical in many
+applications, let fθ (x) be the post-change density, where θ ∈ Θ. Denote Zn (θ) =
+log[fθ (Xn )/f0 (Xn )]. Then, inequality (60) in Theorem 6 holds for expectation Eθ [τ ∗ ].
+Additionally, assuming that the Kullback-Leibler information number I(θ) = Eθ [Z1 (θ)]
+is positive and finite, then asymptotic lower bound (61) holds with I(θ), i.e.,
+
+                                                  log γ
+                        inf ESEDDθ (T ) ⩾               (1 + o(1))    as γ → ∞,         (63)
+                      T ∈C(γ)                     I(θ)
+
+where ESEDDθ (T ) = sup0⩽ν<∞ ess sup Eν,θ [(T − ν)+ |Fν ] and Eν,θ is the expectation
+under Pν,θ when the change occurs at ν with the post-change density fθ .
+  Lorden (1971) addressed the composite hypothesis for the exponential family (30)
+with f0 = fθ=0 , i.e.,
+
+                     fθ (Xn )
+                              = exp {θXn − b(θ)} ,           θ ∈ Θ,   n = 1, 2, . . .
+                     f0 (Xn )
+
+where b(θ) is a convex and infinitely differentiable function on the natural parameter
+                       e = Θ − 0.
+space Θ, b(0) = 0. Let Θ
+  In order to find asymptotically optimal procedures by applying Theorem 6 along
+with inequality (63) we need to determine stopping times, τ (γ) ∈ C(γ), such that
+
+                                   P0 (τ (γ) < ∞) ⩽ 1/γ       for γ > 0                 (64)
+
+and
+                                   log γ
+                    Eθ [τ (γ)] =         (1 + o(1))       as γ → ∞ for all θ ∈ Θ,
+                                                                               e        (65)
+                                   I(θ)
+                .
+where I(θ) = θb(θ) − b(θ).
+  The LLR for the sample (Xk+1 , . . . , Xn ) is
+
+                                            n
+                                        "              #
+                                            Y fθ (Xt )
+                      λkn (θ) =: log                     = θSnk − (n − k)b(θ),
+                                              f0 (Xt )
+                                        t=k+1
+
+
+where Snk = Xk+1 + · · · + Xn . Define the GLR one-sided test
+                                    (                                )
+                                                    0        
+                      τ (h) = inf      n ⩾ 1 : sup θSn − nb(θ) > h(γ) ,
+                                                θ⩾|θ1 |
+
+
+
+
+                                                     32
+where θ1 may be either a fixed value if the alternative hypothesis is θ ⩽ −θ1 or θ ⩾ θ1
+or θ1 (γ) → 0 as γ → ∞ if the hypothesis is θ ̸= 0. Lorden demonstrates that
+                                                                        
+                                                           h(γ)
+                P0 (τ (h) < ∞) ⩽ exp {−h(γ)} 1 +                           ,          (66)
+                                                     min(I(θ1 ), I(−θ1 )
+
+so h(γ) can be selected so that h(γ) ∼ log γ as γ → ∞. Hence, (64) and (65) hold.
+Applying τ (h) to Xk+1 , Xk+2 , . . . we obtain the stopping time τk (h), so that τ ∗ (h) =
+mink⩾0 (τk + k) is the stopping time of the GLR CUSUM procedure,
+                            (                                                  )
+            τ ∗ (h) = inf   n ⩾ 1 : max sup [θSnν − (n − ν)b(θ)] > h(γ) .
+                                  0⩽ν ⩽n θ⩾|θ1 |
+
+
+Thus, the GLR CUSUM procedure is asymptotically first-order minimax.
+   The inequality (66) is usuallypoverly pessimistic. A much better result gives the
+approximation P0 (τ (h) < ∞) ≈ h(γ) exp {−h(γ)} C, which follows from (44). How-
+ever, the latter one does not guarantee the inequality P0 (τ (h) < ∞) ⩽ γ −1 , and
+therefore, the inequality E∞ [τ ∗ (h)] ⩾ γ.
+   Later, Lorden and Pollak (2005, 2008) proposed adaptive Shiryaev-Roberts and
+CUSUM procedures that utilize one-step delayed estimators of unknown post-change
+parameters θ. In these procedures, an estimate θ̂n−1 (X1 , . . . , Xn−1 ) is used after ob-
+serving the sample of size n, similar to the Robbins–Siegmund one-sided adaptive
+SPRT; see Robbins and Siegmund (1972, 1974). They compared the performance of
+these adaptive procedures with that of the mixture-based Shiryaev-Roberts proce-
+dure. Notably, these adaptive procedures are computationally simpler than the GLR
+CUSUM procedure.
+   We conclude with some remarks on later, related developments.
+  REMARKS
+   1. Fifteen years later, Moustakides (1986) advanced Lorden’s asymptotic theory by
+demonstrating, using optimal stopping theory, that the CUSUM procedure is strictly
+optimal for any ARL to false alarm γ ⩾ 1 if the threshold a = a(γ) is chosen such
+that ARLFA(Ta ) = γ.
+   2. Shiryaev (1996) showed that the CUSUM procedure is strictly optimal in the
+continuous-time scenario for detecting the change in the mean of the Wiener process
+according to Lorden’s minimax criterion.
+   3. Pollak (1985) introduced a distinct minimax criterion aimed at minimizing the
+supremum expected detection delay supν ⩾0 E[T − ν|T > ν]. Additionally, Pollak pro-
+posed a modification of the conventional Shiryaev–Roberts (SR) procedure known
+as the SRP procedure, which initiates from a randomly distributed point following
+the quasi-stationary distribution of the SR statistic. He proved that this procedure is
+third-order asymptotically minimax, minimizing supν ⩾0 E[T − ν|T > ν] to within o(1)
+as γ → ∞ within the class C(γ).
+   4. Tartakovsky, Pollak, and Polunchenko (2012) proved that the specially designed
+SR-r procedure that starts from a fixed point r = r(γ) is third-order asymptotically
+optimal with respect to Pollak’s measure supν ⩾0 E[T − ν|T > ν] within the class C(γ)
+as γ → ∞.
+   5. Polunchenko and Tartakovsky (2010) demonstrated that the specially designed
+SR-r procedure, which commences from a predetermined point r = r(γ), is strictly
+
+
+                                             33
+optimal with respect to Pollak’s measure supν ⩾0 E[T − ν|T > ν] within the class C(γ)
+for a specific model.
+   6. Pollak and Tartakovsky (2009) proved strict optimality of the repeated SR pro-
+cedure that starts from zero in the problem of detecting distant changes.
+   7. Moustakides, Polunchenko, and Tartakovsky (2009) conducted a thorough com-
+parison of CUSUM and SR procedures, demonstrating that CUSUM outperforms SR
+in terms of the conditional expected detection delay Eν [T − ν|T > ν] for relatively
+small values of the change point ν. However, SR proves to be more effective than
+CUSUM for relatively large ν.
+
+
+Acknowledgements
+
+We express our gratitude to the reviewers, the associate editor, and the editor for their
+valuable comments, which greatly enhanced the quality of the paper. We also thank
+Caltech for the use of the photos in Figure 1.
+   AT: I am grateful to Gary Lorden for multiple helpful and insightful conversations
+starting in 1993 and Gary’s many papers that we have discussed in this article. Gary’s
+work meaningfully influenced my research, from 1977 on.
+   JB: I am lucky to be able to call Gary Lorden not only my PhD advisor, but also
+a mentor and friend. Gary had a profound effect on my life, both within and “beyond
+the boundaries” of academics.
+
+
+References
+
+Armitage, P. 1950. “Sequential analysis with more than two alternative hypotheses, and its
+  relation to discriminant function analysis.” Journal of the Royal Statistical Society - Series
+  B Methodology 12 (1): 137–144.
+Bartroff, J. 2006a. “Efficient three-stage t-tests.” In Recent Developments in Nonparametric
+  Inference and Probability: Festschrift for Michael Woodroofe, edited by Michael Woodroofe
+  and Jiayang Sun, Vol. 50 of IMS Lecture Notes Monograph Series, Hayward, 105–111. In-
+  stitute of Mathematical Statistics.
+Bartroff, J. 2006b. “Optimal multistage sampling in a boundary-crossing problem.” Sequential
+  Analysis 25: 59–84.
+Bartroff, J. 2007. “Asymptotically optimal multistage tests of simple hypotheses.” The Annals
+  of Statistics 35: 2075–2105.
+Bartroff, J., and T. L. Lai. 2008a. “Efficient adaptive designs with mid-course sample size
+  adjustment in clinical trials.” Statistics in Medicine 27: 1593–1611.
+Bartroff, J., and T. L. Lai, 2008b. “Generalized likelihood ratio statistics and uncertainty
+  adjustments in adaptive design of clinical trials.” Sequential Analysis 27: 254–276.
+Bartroff, J., T. L. Lai, and M. Shih. 2013. Sequential Experimentation in Clinical Trials: Design
+  and Analysis. New York: Springer.
+Chernoff, Herman. 1959. “Sequential design of experiments.” Annals of Mathematical Statistics
+  30 (3): 755–770.
+Devlin, Keith, and Gary Lorden. 2007. The Numbers Behind NUMB3RS: Solving Crime With
+  Mathematics. New York: Penguin Books.
+Dragalin, V. P., and A. A. Novikov. 1987. “Asymptotic solution of the Kiefer–Weiss problem
+  for processes with independent increments.” Theory of Probability and its Applications 32
+  (4): 617–627.
+Feller, William. 1966. An Introduction to Probability Theory and Its Applications (2nd ed.).
+  Vol. 2 of Series in Probability and Mathematical Statistics. John Wiley & Sons, Inc.
+
+
+                                               34
+Fellouris, Georgios, and Alexander G. Tartakovsky. 2017. “Multichannel sequential detection—
+  Part I: Non-i.i.d. data.” IEEE Transactions on Information Theory 63 (7): 4551–4571.
+Huffman, M. D. 1983. “An efficient approximate solution to the Kiefer–Weiss problem.” Annals
+  of Statistics 11 (1): 306–316.
+Kalashnikov, Vladimir V. 2013. Mathematical Methods in Queuing Theory. Vol. 271. Springer
+  Science & Business Media.
+Kiefer, Jack, and J. Sacks. 1963. “Asymptotically optimal sequential inference and design.”
+  Annals of Mathematical Statistics 34 (3): 705–750.
+Kiefer, Jack, and Lionel Weiss. 1957. “Properties of generalized sequential probability ratio
+  tests.” Annals of Mathematical Statistics 28 (1): 57–74.
+Lai, Tze Leung. 1981. “Asymptotic optimality of invariant sequential probability ratio tests.”
+  Annals of Statistics 9 (2): 318–333.
+Lai, Tze Leung. 1998. “Information bounds and quick detection of parameter changes in
+  stochastic systems.” IEEE Transactions on Information Theory 44 (7): 2917–2929.
+Lai, Tze Leung, and Mei-Chiung Shih. 2004. “Power, Sample Size and Adaptation Consider-
+  ations in the Design of Group Sequential Clinical Trials.” Biometrika 91(3): 507-528.
+Lorden, Gary. 1967. “Integrated risk of asymptotically Bayes sequential tests.” Annals of
+  Mathematical Statistics 38 (5): 1399–1422.
+Lorden, Gary. 1970. “On excess over the boundary.” Annals of Mathematical Statistics 41 (2):
+  520–527.
+Lorden, Gary. 1971. “Procedures for reacting to a change in distribution.” Annals of Mathe-
+  matical Statistics 42 (6): 1897–1908.
+Lorden, Gary, 1972. “Likelihood Ratio Tests for Sequential k-Decision Problems.” Annals of
+  Mathematical Statistics 43 (5):1412–1427.
+Lorden, Gary, 1973. “Open-Ended Tests for Koopman-Darmois Families.” Annals of Statistics
+  1(4): 633–643.
+Lorden, Gary. 1976. “2-SPRT’s and the modified Kiefer-Weiss problem of minimizing an ex-
+  pected sample size.” Annals of Statistics 4 (2): 281–291.
+Lorden, Gary. 1977a. “Nearly-optimal sequential tests for finitely many parameter values.”
+  Annals of Statistics 5 (1): 1–21.
+Lorden, Gary. 1977b. “Nearly optimal sequential tests for exponential families.” Unpublished
+  Manuscript. Available from http://jaybartroff.com/research/gary.pdf
+Lorden, Gary. 1980. “Structure of sequential tests minimizing an expected sample size.” Prob-
+  ability Theory and Related Fields 51 (2): 291–302.
+Lorden, Gary. 1983. “Asymptotic efficiency of three-stage hypothesis tests.” The Annals of
+  Statistics 11: 129–140.
+Lorden, Gary, and Moshe Pollak. 2005. “Nonanticipating estimation applied to sequential
+  analysis and changepoint detection.” Annals of Statistics 33 (3): 1422–1454.
+Lorden, Gary, and Moshe Pollak. 2008. “Sequential change-point detection procedures that
+  are nearly optimal and computationally simple.” Sequential Analysis 27 (4): 476–512.
+Moustakides, George V. 1986. “Optimal stopping times for detecting changes in distributions.”
+  Annals of Statistics 14 (4): 1379–1387.
+Moustakides, George V., Aleksey S. Polunchenko, and Alexander G. Tartakovsky. 2009. “Nu-
+  merical comparison of CUSUM and Shiryaev–Roberts procedures for detecting changes in
+  distributions.” Communications in Statistics - Theory and Methods 38 (16–17): 3225–3239.
+Nathan, A., Albert, J., Bartroff, J., Blandford, R., Brooks, D., Derenski, J., Goldstein, L.,
+  Hosoi, P., Lorden, G., and Smith, L. 2018. Report of the committee studying home run
+  rates in major league baseball. Technical report, Commissioner of Major League Baseball.
+Novak, Serguei Y. 2011. Extreme Value Methods with Applications to Finance. CRC Press.
+Page, E. S. 1954. “Continuous inspection schemes.” Biometrika 41 (1–2): 100–114.
+Pollak, M., and A. G. Tartakovsky. 2009. “Optimality properties of the Shiryaev–Roberts
+  procedure.” Statistica Sinica 19 (4): 1729–1739.
+Pollak, Moshe. 1985. “Optimal detection of a change in distribution.” Annals of Statistics 13
+  (1): 206–227.
+
+
+                                             35
+Polunchenko, A. S., and A. G. Tartakovsky. 2010. “On Optimality of the Shiryaev–Roberts
+   Procedure for Detecting a Change in Distribution.” Annals of Statistics 38 (6): 3445–3457.
+Rausand, Marvin, and Arnljot Hoyland. 2003. System Reliability Theory: Models, Statistical
+   Methods, and Applications. Vol. 396. John Wiley & Sons.
+Robbins, Herbert, and David Siegmund. 1972. “A class of stopping rules for testing parameter
+   hypotheses.” In Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics
+   and Probability, June 21–July 18, 1970, edited by L. M. Le Cam, J. Neyman, and E. L.
+   Scott, Vol. 4: Biology and Health, 37–41. Berkeley, CA, USA: University of California Press.
+Robbins, Herbert, and David Siegmund. 1974. “The expected sample size of some tests of
+   power one.” Annals of Statistics 2 (3): 415–436.
+Schwarz, G. 1962. “Asymptotic shapes of Bayes sequential testing regions.” Annals of Mathe-
+   matical Statistics 33 (1): 224–236.
+Shewhart, Walter Andrew. 1931. Economic Control of Quality of Manufactured Products. New
+   York, USA: D. Van Nostrand Co.
+Shiryaev, A. N. 1996. “Minimax optimality of the method of cumulative sums (CUSUM) in
+   the case of continuous time.” Russian Mathematical Surveys 51 (4): 750–751.
+Siegmund, David. 1985. Sequential Analysis: Tests and Confidence Intervals. Series in Statis-
+   tics. New York, USA: Springer-Verlag.
+Siegmund, David. 2013. “Change-points: From Sequential Detection to Biology and Back.”
+   Sequential Analysis 32 (1): 2–14.
+Tartakovsky, A. G. 1998. “Asymptotic Optimality of Certain Multihypothesis Sequential Tests:
+   Non-i.i.d. Case.” Statistical Inference for Stochastic Processes 1 (3): 265–295.
+Tartakovsky, A.G. 2024. “Nearly Optimum Properties of Certain Multi-Decision Sequential
+   Rules for General Non-i.i.d. Stochastic Models.” Annals of Mathematical Sciences and Ap-
+   plications (submitted). arXiv2405.00928 available at http://arxiv.org/abs/2405.00928
+Tartakovsky, A. G. 2020. Sequential Change Detection and Hypothesis Testing: General Non-
+   i.i.d. Stochastic Models and Asymptotically Optimal Rules. Monographs on Statistics and
+   Applied Probability 165. Boca Raton, London, New York: Chapman & Hall/CRC Press,
+   Taylor & Francis Group.
+Tartakovsky, A. G., I. V. Nikiforov, and M. Basseville. 2015. Sequential Analysis: Hypothesis
+   Testing and Changepoint Detection. Monographs on Statistics and Applied Probability 136.
+   Boca Raton, London, New York: Chapman & Hall/CRC Press, Taylor & Francis Group.
+Tartakovsky, Alexander G., Moshe Pollak, and Aleksey S. Polunchenko. 2012. “Third-order
+   Asymptotic Optimality of the Generalized Shiryaev–Roberts Changepoint Detection Pro-
+   cedures.” Theory of Probability and its Applications 56 (3): 457–484.
+Wald, Abraham. 1945. “Sequential tests of statistical hypotheses.” Annals of Mathematical
+   Statistics 16 (2): 117–186.
+Wald, Abraham. 1946. “Differentiation Under the Expectation Sign in the Fundamental Iden-
+   tity of Sequential Analysis.” Annals of Mathematical Statistics 17 (4): 493–497.
+Wald, Abraham. 1947. Sequential Analysis. New York, USA: John Wiley & Sons, Inc.
+Wald, Abraham, and J. Wolfowitz. 1948. “Optimum Character of the Sequential Probability
+   Ratio Test.” Annals of Mathematical Statistics 19 (3): 326–339.
+Weiss, Lionel. 1962. “On Sequential Tests Which Minimize the Maximum Expected Sample
+   Size.” Journal of the American Statistical Association 57 (299): 551–557.
+Whitehead, John. 1997. The Design and Analysis of Sequential Clinical Trials. John Wiley &
+   Sons.
+Wong, Seok Pin. 1968. “Asymptotically Optimum Properties of Certain Sequential Tests.”
+   Annals of Mathematical Statistics 39 (4): 1244–1263.
+Xing, Yiming, and Georgios Fellouris. 2023. “Signal recovery with multistage tests and without
+   sparsity constraints.” IEEE Transactions on Information Theory 69 (11): 7220–7245.
+
+
+
+
+                                              36
+

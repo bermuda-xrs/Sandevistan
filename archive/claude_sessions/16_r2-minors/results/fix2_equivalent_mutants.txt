@@ -1,0 +1,2 @@
+random traces: 4000 head statuses: {'INVALID': 3692, 'FAIL': 251, 'PASS': 57}
+status differences vs head: {'R2 abs(step) removed in settle': 0, 'N never-crossing -> True': 0}

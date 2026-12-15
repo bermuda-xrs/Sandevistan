@@ -1,0 +1,11 @@
+== A. seed tree ==
+entropy-list zero-pad bug reproduces on this numpy ([5,7]==[5,7,0]): True
+spawn_key (1000, 3) == (1000, 3, 0): False
+spawn_key (1000, 3, 1) == (1000, 3, 1, 0): False
+spawn_key (1000, 3, 1, 1) == (1000, 3, 1, 1, 0): False
+distinct spawn keys in two studies: 3008 of 3008
+distinct generated states: 3008 of 3008
+study ids used here 1000-1999 vs row-12 doc 0-249 overlap: False
+(12, 4, 10) margin 8.0: exact power 794/1000 = 0.794 CP (0.768, 0.819); approx 796/1000 = 0.796; studies differing 4; per-trial exact-approx lead: mean +0.000 ms, SD 2.809 ms, max |.| 4.76 ms; missed exact 87 vs approx 87
+(8, 6, 10) margin 5.5: exact power 737/1000 = 0.737 CP (0.709, 0.764); approx 738/1000 = 0.738; studies differing 9; per-trial exact-approx lead: mean +0.003 ms, SD 1.686 ms, max |.| 5.91 ms; missed exact 87 vs approx 87
+(12, 4, 10) margin 6.0: exact power 569/1000 = 0.569 CP (0.538, 0.6); approx 569/1000 = 0.569; studies differing 0; per-trial exact-approx lead: mean -0.000 ms, SD 0.000 ms, max |.| 0.00 ms; missed exact 87 vs approx 87

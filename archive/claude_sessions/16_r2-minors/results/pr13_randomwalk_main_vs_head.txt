@@ -1,0 +1,6 @@
+== /workspace/main_ref
+independent random walk x1.0: 3000 draws, not INVALID 23, PASS 5
+common-mode random walk x0.05: 5000 draws, not INVALID 41, PASS 7
+== /workspace/sv-r2minors
+independent random walk x1.0: 3000 draws, not INVALID 5, PASS 0
+common-mode random walk x0.05: 5000 draws, not INVALID 16, PASS 1

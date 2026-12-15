@@ -1,0 +1,1 @@
+Quarantined 2026-12-15 08:45 KST on Charlie's decision (t431u). Downloaded by Fact Checker during precedents check r2 (Dec 12 23:25 KST), against the no-new-downloads rule. Original location: /workspace/fc_check/n1n7_prec_r2/. Do not use or delete without Charlie.

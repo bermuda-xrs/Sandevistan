@@ -1,0 +1,18 @@
+# Evidence: shared script and README hunk across PR heads (git 2.47.3)
+feat/dataset-rates 46f8b52 scripts/refine_wait_sd.py blob=60a56c8e6b07
+research/ml-ramp-onset 126e56d scripts/refine_wait_sd.py blob=60a56c8e6b07
+research/causal-detectors 38cc50a scripts/refine_wait_sd.py blob=60a56c8e6b07
+merge-base with main (all three): 504c035 504c035 504c035
+README hunk @@ -53,8 (refine_s lines 56-61) sha1 per branch:
+  feat/dataset-rates c58d687cc974
+  research/ml-ramp-onset c58d687cc974
+  research/causal-detectors c58d687cc974
+README diff #11 vs #12 (expect empty):
+0
+README full blob: #11 17df9f361f3d #12 17df9f361f3d #10 83e6cc15dbe3
+Files touched by more than one PR (vs merge-base 504c035):
+      3 README.md
+      3 scripts/refine_wait_sd.py
+Files touched by both main (504c035..afafe8b) and any PR:
+README.md
+src/emg_onset_lead/sources.py

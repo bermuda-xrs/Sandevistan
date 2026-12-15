@@ -1,0 +1,7 @@
+done /workspace/fc_check/sessions_r1/src_PR16/rerun/scored.json
+report rc 0
+score_head rerun / committed: 358acf5ef9ae16ac25962d22682c65c4cd7fcfc1 / c81862254a328e82764e79beea79277778ebbcec
+scored.json identical apart from score_head: True
+tables.md diff lines vs committed: 0
+sha256 manifest check:
+40/40 OK

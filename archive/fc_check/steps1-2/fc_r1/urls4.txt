@@ -1,0 +1,9 @@
+pn_grabmyoflow.html https://physionet.org/content/grabmyo-flow/
+pn_hdfwkin_real.html https://physionet.org/content/hand-kinematics-semg/
+art_ultra.html https://www.nature.com/articles/s41597-026-06687-5
+art_lucchetti.html https://www.nature.com/articles/s41597-025-06174-3
+art_cemhsey.html https://www.nature.com/articles/s41597-025-05733-y
+art_rojas.html https://www.nature.com/articles/s41597-020-00717-6
+cr_3dc2.json https://api.crossref.org/works?query.bibliographic=Cote-Allard+Virtual+Reality+Gap+Offline+Real-Time+EMG+Gesture+Recognition&filter=from-pub-date:2019&rows=5
+gh_3dc_readme.md https://raw.githubusercontent.com/UlysseCoteAllard/LongTermEMG/master/README.md
+gh_melb_readme.md https://raw.githubusercontent.com/tianshi-yu/UpperLimbReachingData_HRL_Unimelb/main/README.md

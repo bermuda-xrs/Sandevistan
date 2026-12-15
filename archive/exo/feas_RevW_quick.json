@@ -1,0 +1,16 @@
+{
+ "joint_need_at_klo": 11.691638472692121,
+ "joint_need_at_khi": 3.0500567393771276,
+ "lever_span_ratio": 3.833252779120348,
+ "arm_window_ratio_cap8": 1.6535758577924762,
+ "arm_window_ratio_max10": 2.0669698222405954,
+ "L_min_joint": 11.691638472692121,
+ "L_max_joint_cap8": 5.043500189131257,
+ "L_max_joint_10": 6.304375236414071,
+ "feasible_fixed_cap8": false,
+ "feasible_fixed_10": false,
+ "limiter_scale_needed": 2.271103044423489,
+ "arm_at_khi_if_L_min": 18.545276945384245,
+ "k_lo_min_given_khi_cap8": 0.9592544500000001,
+ "k_hi_max_given_klo_cap8": 0.6842496899545266
+}

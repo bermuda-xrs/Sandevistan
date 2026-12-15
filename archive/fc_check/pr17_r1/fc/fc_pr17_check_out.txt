@@ -1,0 +1,161 @@
+fatal: path 'scripts/final_cleanup_mutants.py' does not exist in '3ec4ef8'
+fatal: path 'scripts/final_cleanup_t10_probes.py' does not exist in '3ec4ef8'
+============================== (0) PR facts
+head a32f2058ae2904e75c7cc39d591433f8e0124548 == claimed: True; ref fix/final-cleanup
+base 3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5 startswith 3ec4ef8: True; base ref main; main at fetch: 3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5
+draft True; state open; merged False; mergeable True / clean; commits 1; created 2026-12-01 07:41 KST
+API changed_files 17, +662 -32
+git numstat: 17 files, +662 -32; merge-base == base: True; commits base..head: 1
+check-runs at head: 4; test (3.11) success done 2026-12-01 07:44 KST (run 46529655847); test (3.12) success done 2026-12-01 07:45 KST (run 46529655847); test (3.12) success done 2026-12-01 07:45 KST (run 46529613689); test (3.11) success done 2026-12-01 07:45 KST (run 46529613689)
+all success: True (4/4)
+============================== (5) changed files, classified
+  doc          +   4 -  4 docs/angle_detector_risk.md
+  doc          +   2 -  2 docs/sd_stress.md
+  doc          +   7 -  5 docs/t10-assist-arrived.md
+  result/log   + 224 -  2 results/angle_detector_risk.json
+  result/log   +   6 -  0 results/final_cleanup/angle_check.log
+  result/log   +   6 -  0 results/final_cleanup/angle_regen.log
+  result/log   +   6 -  0 results/final_cleanup/mutants.txt
+  result/log   +   6 -  0 results/final_cleanup/pytest_full.log
+  result/log   +  36 -  0 results/final_cleanup/t10_probes.txt
+  script       +  29 -  1 scripts/angle_detector_risk.py
+  doc          +   3 -  3 scripts/angle_detector_risk.template.md
+  script(new)  + 101 -  0 scripts/final_cleanup_mutants.py
+  script(new)  +  78 -  0 scripts/final_cleanup_t10_probes.py
+  script       +   8 -  7 scripts/t10_protocol.py
+  test         +  22 -  2 tests/test_angle_detector_risk.py
+  test         +  98 -  3 tests/test_sd_stress.py
+  test         +  26 -  3 tests/test_t10_guard.py
+src/ touched: []; .github/ touched: []; pyproject touched: False
+PR #9 files touched: []
+  scripts/t10_protocol.py: code (AST, no comments/docstrings) identical base->head: True
+  scripts/sd_stress.py: code (AST, no comments/docstrings) identical base->head: True
+  scripts/angle_detector_risk.py: code (AST, no comments/docstrings) identical base->head: False
+  angle_detector_risk.py functions: added ['_fine_one'], removed [], changed ['derive', 'r3_tables', 'round3']
+============================== (5) test-file diff: removed lines, xfail/skip, tolerances
+  tests/test_angle_detector_risk.py: -2 +22
+     - The full Monte Carlo (about 100 s) is not run here; ``python scripts/angle_detector_risk.py --check``
+     - reruns it and compares with the committed results and doc.
+  tests/test_sd_stress.py: -3 +98
+     - def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0):
+     - off = rng.normal(0, 8, (n_sub, nc, 3, 10)) + rng.normal(0, 6, (n_sub, nc, 3, 1))
+     - emg = np.full((n_sub, nr, 3, 10), 2.0)
+     token 'approx': base 25 -> head 26
+  tests/test_t10_guard.py: -3 +26
+     - # ---- fix round 2: pin every threshold from both sides (noise-free traces, exact margins) -----------------
+     - def test_rise_before_T0_pinned_both_sides():
+     - def test_late_change_pinned_both_sides(late, status):
+     token 'approx': base 7 -> head 8
+  'xfail' occurrences in tests/: base 6, head 6
+============================== (4) protected values: every changed line (+/-) in base..head matched against the tokens
+  [68.67 ms gate] 4 changed lines
+     + results/final_cleanup/mutants.txt: KILLED   sd_stress sensitivity: no-detector row at 68.67 ms  (1 failing tests)
+     + scripts/final_cleanup_mutants.py: "sd_stress sensitivity: no-detector row at 68.67 ms",
+     + tests/test_sd_stress.py: row that reads the wrong rise, the wrong config's offsets, or the 68.67 ms lead instead of 74.67 ms
+     + tests/test_sd_stress.py: assert ss.LEADS[0] == 74.67  # the lead the no-detector row uses, 6 ms above the 68.67 ms gate
+  [proportional mode] 0 changed lines
+  [30 ms hold] 2 changed lines
+     - docs/t10-assist-arrived.md: Tests: `tests/test_t10_guard.py` (zero, noise only, reversed, below the floor, buried in noise, crossing at T0, FC slow ramp, two-stage late response, normal steps, uncha
+     + docs/t10-assist-arrived.md: Tests: `tests/test_t10_guard.py` (zero, noise only, reversed, below the floor, buried in noise, crossing at T0, FC slow ramp, two-stage late response, normal steps, uncha
+  [6 ms margin] 16 changed lines
+     - docs/sd_stress.md: - **At 12/4/10 the conclusion "16 subjects do not reach 0.8" depends on the 6 ms margin.** With bias, 10 ms rise, power is 0.796 (0.770-0.821) at an 8 ms margin and 0.871
+     + docs/sd_stress.md: - **At 12/4/10 the conclusion "16 subjects do not reach 0.8" depends on the 6 ms margin, and the margin at which it flips depends on the row.** With bias and a 10 ms rise
+     - docs/sd_stress.md: - **At 12/4/10 the planned 16 subjects do not reach 0.8 at any rise time.** With bias, power is 0.569 (10 ms rise), 0.418, 0.223, 0.127 and 0.010 (80 ms). Even with no de
+     + docs/sd_stress.md: - **At 12/4/10 and the 6 ms margin, the planned 16 subjects do not reach 0.8 at any rise time.** With bias, power is 0.569 (10 ms rise), 0.418, 0.223, 0.127 and 0.010 (80
+     + scripts/final_cleanup_mutants.py: 'LEADS[0] + _D["off"][:, ci]',
+     + scripts/final_cleanup_mutants.py: '(LEADS[0] - 6.0) + _D["off"][:, ci]',
+     + scripts/final_cleanup_mutants.py: 'LEADS[0] + _D["off"][:, ci]',
+     + scripts/final_cleanup_mutants.py: 'LEADS[0] + _D["off"][:, 0]',
+     + tests/test_sd_stress.py: row that reads the wrong rise, the wrong config's offsets, or the 68.67 ms lead instead of 74.67 ms
+     + tests/test_sd_stress.py: ] + [("no detector", ss.LEADS[0] + d["off"][:, ci])]
+     + tests/test_sd_stress.py: # the rows are not all the same: the check above can tell the rises, configs and leads apart
+     + tests/test_sd_stress.py: assert ss.LEADS[0] == 74.67  # the lead the no-detector row uses, 6 ms above the 68.67 ms gate
+     + tests/test_sd_stress.py: assert ss.LEADS[0] - sim.GATE_MS == pytest.approx(6.0)
+     + tests/test_sd_stress.py: """At the protected 6 ms margin the committed sensitivity table is the main scored result."""
+     + tests/test_sd_stress.py: if c["lead"] == ss.LEADS[0]:
+     + tests/test_sd_stress.py: if t["lead"] == ss.LEADS[0]:
+  [10% miss cap] 5 changed lines
+     + scripts/angle_detector_risk.py: # NOT taken from this grid: its worst case sits on a narrow phase set that a 4001-point grid can miss.
+     - tests/test_sd_stress.py: def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0):
+     + tests/test_sd_stress.py: def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0, rise_step=0.0, off_sd=(8, 6)):
+     + tests/test_sd_stress.py: mean, miss = ss.subject_stats(lead + (m - 6.0))
+     + tests/test_sd_stress.py: p = ss.gate_blocks(mean, miss, ss.N_SUB)
+  [1.0 s / 12-SD baseline] 0 changed lines
+  [2000/150 Hz defaults] 0 changed lines
+  [16x3 PLANNED_SHAPE] 0 changed lines
+  [PR #9 thresholds] 8 changed lines
+     - docs/angle_detector_risk.md: **Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop
+     + docs/angle_detector_risk.md: **Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop
+     - docs/angle_detector_risk.md: 1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FA
+     + docs/angle_detector_risk.md: 1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FA
+     - scripts/angle_detector_risk.template.md: **Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop
+     + scripts/angle_detector_risk.template.md: **Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop
+     - scripts/angle_detector_risk.template.md: 1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FA
+     + scripts/angle_detector_risk.template.md: 1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FA
+  occurrences of /68\.67/ in tracked .py/.md/.toml/.yml/.txt: base 106 head 110
+  occurrences of /74\.67/ in tracked .py/.md/.toml/.yml/.txt: base 34 head 36
+  occurrences of /\b2000\b/ in tracked .py/.md/.toml/.yml/.txt: base 129 head 129
+  occurrences of /\b150\b/ in tracked .py/.md/.toml/.yml/.txt: base 117 head 117
+  occurrences of /PLANNED_SHAPE/ in tracked .py/.md/.toml/.yml/.txt: base 27 head 27
+  occurrences of /0\.15999/ in tracked .py/.md/.toml/.yml/.txt: base 4 head 4
+  occurrences of /0\.02627/ in tracked .py/.md/.toml/.yml/.txt: base 5 head 5
+  occurrences of /\b12\b.{0,3}SD/ in tracked .py/.md/.toml/.yml/.txt: base 1 head 1
+  occurrences of /proportional/ in tracked .py/.md/.toml/.yml/.txt: base 10 head 10
+  diff stat of src/, pyproject, .github, ba15_numcheck: EMPTY
+============================== (1) angle JSON key diff and doc numbers
+  JSON: added 130 keys (prefixes ['r3.sweep_fine.fail_ks', 'r3.sweep_fine.grid', 'r3.sweep_fine.n', 'r3.sweep_fine.n_coarse_only_fail', 'r3.sweep_fine.n_t10_fail', 'r3.sweep_fine.rows[]', 'r3.sweep_fine.t10_max_k', 'r3.sweep_fine.t10_max_ms']), removed [], changed [('r3.t10_over_ms', 0.0009552609057610073, 0.0012246449313195462), ('r3.t10_worst_ms', 0.16094211014197612, 0.16121149416753466)]
+  r3.sweep (coarse): 4/41 fail at [0.7743, 1.0398, 1.2257, 1.2655]; max 0.16094211014197612 at k 1.2257; grid 401 phases x 64 x 64 mounts
+  r3.sweep_fine: 5/41 fail at [0.7743, 0.8141, 1.0398, 1.2257, 1.2655]; max 0.16121149416753466 (8 dp 0.16121149) at k 1.2257; grid 4001 phases x 512 x 512 mounts; coarse-only 0
+  r3.t10_worst_ms 0.16121149416753466; t10_over_ms 0.0012246449313195462 (doc says 1.2e-03); lattice bound {'one_channel': 0.14470963410204357, 'two_channel': 0.16135091660472994}
+  doc count '0.16121': base 0 head 3
+  doc count 'at least 5 of 41': base 0 head 2
+  doc count 'no fewer than 5 of 41': base 0 head 1
+  doc count '0.16094': base 3 head 1
+  doc count '4 of 41': base 3 head 1
+  doc count '1.2e-03': base 0 head 2
+  doc count '9.6e-04': base 2 head 0
+  doc count 'SYNTHETIC': base 5 head 5
+  doc count 'a finer grid can only raise a maximum': base 0 head 1
+  doc count 'lower bound': base 4 head 6
+  SYNTHETIC label on the doc status line (head): True
+  A10 row @3ec4ef8: ['| A10 | Arresting torque 15–50 N·m: **ASSUMPTION, no source.** Section 5, finding 3 and the stuck sensitivity scale with it. |']
+  A10 row @a32f205: ['| A10 | Arresting torque 15–50 N·m: **ASSUMPTION, no source.** Section 5, finding 3 and the stuck sensitivity scale with it. |']
+============================== (2)/(3) text claims
+  'pinned from both sides': head files containing it: []
+  'pinned both sides': head files containing it: []
+  'pinned_both_sides': head files containing it: []
+  'pinned by the tests': head files containing it: []
+  'NOT PUSHED': head files containing it: []
+  'not pushed': head files containing it: []
+  'blocked on the token': head files containing it: []
+  t10 doc 'reasons' disclosure present: True; '6580 and 2913' True
+  nit 8: comment 'up to 31' base 1 head 0; 'up to 32' head 1
+  nit 11: '100 ms rise' in comment True, doc True
+  nit 12: '7.5 x P/L' comment True, doc '7.5 × P/L' 2
+  nit 13: '87.5 to 100' comment True, doc True; '90 ms or later' head 0
+  22-survivor disclosure: True; '34 new mutants' True; cites row 5 True
+  named examples: QUIET_TOL 0.09 / 0.11, tail tolerance 0.13, CONFIRM_LEVEL 0.65 / 0.70, K_NOISE 8 / 12, MIN_STEP 0.6, the tail window dropping its last 10 samples, a hold check that counts crossings before T0
+============================== (2) nit probes, own traces + analytic (guard = system under test)
+  FS 2000.0 Hz, T0 0.4 s, record end 0.5995 s after T0
+  pre-T0 ramp rise  50 ms: last PASS D 5.0 ms, first non-PASS 5.5 ms (analytic D/R=0.10 -> 5.0 ms); at 9.5 INVALID, 12 INVALID, 5 PASS
+  pre-T0 ramp rise 100 ms: last PASS D 10.0 ms, first non-PASS 10.5 ms (analytic D/R=0.10 -> 10.0 ms); at 9.5 PASS, 12 INVALID, 5 PASS
+  pre-T0 ramp rise 200 ms: last PASS D 20.5 ms, first non-PASS 0.0 ms (analytic D/R=0.10 -> 20.0 ms); at 9.5 PASS, 12 PASS, 5 PASS
+  late change L/P 0.5: first PASS 585.0 ms, blind span 15.0 ms; 7.5 P/L = 15.00; analytic first PASS 585.00 ms
+  late change L/P 0.6: first PASS 587.5 ms, blind span 12.5 ms; 7.5 P/L = 12.50; analytic first PASS 587.50 ms
+  late change L/P 1.0: first PASS 592.5 ms, blind span 7.5 ms; 7.5 P/L = 7.50; analytic first PASS 592.50 ms
+  late change L/P 1.5: first PASS 595.0 ms, blind span 5.0 ms; 7.5 P/L = 5.00; analytic first PASS 595.00 ms
+  late change L/P 2.0: first PASS 596.5 ms, blind span 3.5 ms; 7.5 P/L = 3.75; analytic first PASS 596.25 ms
+  spike on ramp 40/140 (no spike FAIL t50 110.50): PASS window 87.5-100.0 ms, contiguous True; 85 INVALID, 100.5 FAIL; analytic hold edge s+5 ms at 37.5 %: 87.5 ms
+============================== (3) 0.8-power sentence vs committed results/sd_stress/sensitivity.md
+  sensitivity.md identical base/head: True
+  margins [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 9.0]
+  12/4/10 10 ms rise, with bias   : 5:0.424 5.5:0.495 6:0.569 6.5:0.626 7:0.686 7.5:0.752 8:0.796 9:0.871  -> first margin >= 0.8: 9.0
+  12/4/10 20 ms rise, with bias   : 5:0.297 5.5:0.365 6:0.418 6.5:0.471 7:0.549 7.5:0.612 8:0.671 9:0.789  -> first margin >= 0.8: None
+  12/4/10 30 ms rise, with bias   : 5:0.124 5.5:0.166 6:0.223 6.5:0.282 7:0.346 7.5:0.405 8:0.449 9:0.599  -> first margin >= 0.8: None
+  12/4/10 40 ms rise, with bias   : 5:0.080 5.5:0.101 6:0.127 6.5:0.167 7:0.228 7.5:0.295 8:0.352 9:0.463  -> first margin >= 0.8: None
+  12/4/10 80 ms rise, with bias   : 5:0.006 5.5:0.008 6:0.010 6.5:0.016 7:0.019 7.5:0.030 8:0.045 9:0.081  -> first margin >= 0.8: None
+  12/4/10 no detector             : 5:0.451 5.5:0.537 6:0.610 6.5:0.659 7:0.725 7.5:0.780 8:0.811 9:0.891  -> first margin >= 0.8: 8.0
+  12/4/10 with-bias rows reaching 0.8 by 9 ms: ['10 ms rise, with bias']
+  doc: 'between 8 and 9 ms' 1, 'between 7.5 and 8 ms' 1, '0.789 at 9 ms' 1
+   > - **The design value is close to 0.8.** At 8/6/10, 10 ms rise, with bias, power is 0.807 (0.781-0.831) at the 6 ms margin; its interval includes values below 0.8, and at a 5.5 ms margin it is 0.738 (0.710-0.765). This PR does not claim the design reaches 0.8.
+   > - **At 12/4/10 the conclusion "16 subjects do not reach 0.8" depends on the 6 ms margin, and the margin at which it flips depends on the row.** With bias and a 10 ms rise, power is 0.796 (0.770-0.821) at an 8 ms margin and 0.871 at 9 ms: the point estimate crosses 0.8 between 8 and 9 ms, the only with-bias row that reaches 0.8 by 9 ms. With no detector it crosses earlier, between 7.5 and 8 ms (0.7

@@ -1,0 +1,4 @@
+LP  20 Hz | R10: est  37.8 (err +27.8) | R20: est  41.1 (err +21.1) | R30: est  46.0 (err +16.0) | R40: est  51.0 (err +11.0) | R80: est  83.8 (err  +3.8)
+LP  40 Hz | R10: est  21.4 (err +11.4) | R20: est  26.3 (err  +6.3) | R30: est  32.9 (err  +2.9) | R40: est  42.7 (err  +2.7) | R80: est  80.5 (err  +0.5)
+LP  80 Hz | R10: est  13.1 (err  +3.1) | R20: est  21.4 (err  +1.4) | R30: est  31.2 (err  +1.2) | R40: est  41.1 (err  +1.1) | R80: est  80.5 (err  +0.5)
+LP 120 Hz | R10: est  11.5 (err  +1.5) | R20: est  21.4 (err  +1.4) | R30: est  31.2 (err  +1.2) | R40: est  41.1 (err  +1.1) | R80: est  80.5 (err  +0.5)

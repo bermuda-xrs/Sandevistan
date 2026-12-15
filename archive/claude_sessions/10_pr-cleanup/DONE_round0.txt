@@ -1,0 +1,6 @@
+DONE
+1. PR #8 (https://github.com/bermuda-xrs/Sandevistan/pull/8, fix/seed-followups e1792cb) holds A and B, since #6/#7 were already merged. CI 4/4 success (test (3.11) x2, test (3.12) x2). Not merged.
+2. A: new stream tests catch one-draw offsets, cross-seed reuse, gain and noise draws; 20/20 mutants caught, 11/11 tests can fail (old tests let 12 of 20 through). README: pre-#7 outputs don't reproduce (seed 0 SD 9.40 -> 8.76 ms); bias 3.9 vs 4.00 is one bias at two sample sizes (p = 0.556). SYNTHETIC.
+3. C: S6 REPORT_v2 uses 42.71 / 96.74 ms, has the Farrell & Weir 2008 caveat (EMG-to-command 90% point 97.00 ms), and that paper is read and cited. SYNTHETIC model values.
+4. D: S2 46f8b52, S3 126e56d, S5 38cc50a committed locally, not pushed; README 24 ms -> 19-20 ms with scripts/refine_wait_sd.py; S2 headline on one seed set (3.05 -> 6.28 ms). SYNTHETIC.
+5. E: T10 is not in the repo, so it was updated locally only (RevC line 203, render_revC.py, t10_protocol.py): t50 on the ensemble mean is the pass criterion, t10/t90 reported. No PR for E. Open: main's README still says 24 ms until S2/S3/S5 land.
