@@ -1,0 +1,92 @@
+skip S2/D1/S2_Day1_Session1_Task1_Trial1.mat
+skip S2/D1/S2_Day1_Session1_Task2_Trial1.mat
+skip S2/D1/S2_Day1_Session1_Task3_Trial1.mat
+skip S2/D1/S2_Day1_Session2_Task1_Trial1.mat
+skip S1/D1/S1_Day1_Session1_Task1_Trial1.mat
+skip S1/D1/S1_Day1_Session1_Task2_Trial1.mat
+skip S1/D1/S1_Day1_Session1_Task3_Trial1.mat
+skip S1/D1/S1_Day1_Session2_Task1_Trial1.mat
+skip S1/D1/S1_Day1_Session2_Task2_Trial1.mat
+skip S1/D1/S1_Day1_Session2_Task3_Trial1.mat
+FAIL S1/D10/S1_Day10_Session1_Task1_Trial1.mat TimeoutError The read operation timed out
+FAIL S2/D1/S2_Day1_Session2_Task2_Trial1.mat TimeoutError The read operation timed out
+ok S1/D10/S1_Day10_Session1_Task2_Trial1.mat 42872505
+ok S2/D1/S2_Day1_Session2_Task3_Trial1.mat 44986793
+ok S2/D10/S2_Day10_Session1_Task1_Trial1.mat 40613811
+ok S1/D10/S1_Day10_Session1_Task3_Trial1.mat 45848210
+ok S1/D11/S1_Day11_Session1_Task1_Trial1.mat 39475403
+ok S2/D10/S2_Day10_Session1_Task2_Trial1.mat 45477509
+ok S2/D10/S2_Day10_Session1_Task3_Trial1.mat 47470118
+ok S1/D11/S1_Day11_Session1_Task2_Trial1.mat 43860000
+ok S2/D11/S2_Day11_Session1_Task1_Trial1.mat 41450374
+ok S1/D11/S1_Day11_Session1_Task3_Trial1.mat 46723640
+ok S2/D11/S2_Day11_Session1_Task2_Trial1.mat 46105635
+ok S1/D2/S1_Day2_Session1_Task1_Trial1.mat 40290768
+ok S1/D2/S1_Day2_Session1_Task2_Trial1.mat 43698209
+ok S2/D11/S2_Day11_Session1_Task3_Trial1.mat 47774378
+FAIL S1/D2/S1_Day2_Session1_Task3_Trial1.mat URLError <urlopen error _ssl.c:1012: The handshake operation timed out>
+FAIL S2/D2/S2_Day2_Session1_Task1_Trial1.mat TimeoutError The read operation timed out
+ok S1/D3/S1_Day3_Session1_Task1_Trial1.mat 39191173
+ok S2/D2/S2_Day2_Session1_Task2_Trial1.mat 45322640
+ok S1/D3/S1_Day3_Session1_Task2_Trial1.mat 42992408
+ok S2/D2/S2_Day2_Session1_Task3_Trial1.mat 47396719
+ok S1/D3/S1_Day3_Session1_Task3_Trial1.mat 45542408
+ok S2/D3/S2_Day3_Session1_Task1_Trial1.mat 41429609
+ok S1/D4/S1_Day4_Session1_Task1_Trial1.mat 39037456
+ok S2/D3/S2_Day3_Session1_Task2_Trial1.mat 45676151
+ok S1/D4/S1_Day4_Session1_Task2_Trial1.mat 42628295
+ok S2/D3/S2_Day3_Session1_Task3_Trial1.mat 48026443
+ok S1/D4/S1_Day4_Session1_Task3_Trial1.mat 45690146
+ok S2/D4/S2_Day4_Session1_Task1_Trial1.mat 40934005
+ok S1/D5/S1_Day5_Session1_Task1_Trial1.mat 39988085
+ok S2/D4/S2_Day4_Session1_Task2_Trial1.mat 45055103
+FAIL S1/D5/S1_Day5_Session1_Task2_Trial1.mat IncompleteRead IncompleteRead(2244650 bytes read, 6143958 more expected)
+ok S2/D4/S2_Day4_Session1_Task3_Trial1.mat 47339343
+ok S1/D5/S1_Day5_Session1_Task3_Trial1.mat 46485666
+ok S2/D5/S2_Day5_Session1_Task1_Trial1.mat 41579347
+ok S1/D6/S1_Day6_Session1_Task1_Trial1.mat 38937777
+ok S2/D5/S2_Day5_Session1_Task2_Trial1.mat 45597878
+ok S1/D6/S1_Day6_Session1_Task2_Trial1.mat 43210579
+ok S2/D5/S2_Day5_Session1_Task3_Trial1.mat 47731714
+ok S1/D6/S1_Day6_Session1_Task3_Trial1.mat 45822335
+ok S2/D6/S2_Day6_Session1_Task1_Trial1.mat 41378416
+ok S1/D7/S1_Day7_Session1_Task1_Trial1.mat 39996891
+ok S2/D6/S2_Day6_Session1_Task2_Trial1.mat 45657069
+ok S1/D7/S1_Day7_Session1_Task2_Trial1.mat 44014845
+ok S2/D6/S2_Day6_Session1_Task3_Trial1.mat 47060094
+ok S1/D7/S1_Day7_Session1_Task3_Trial1.mat 46167294
+ok S1/D8/S1_Day8_Session1_Task1_Trial1.mat 40150933
+ok S2/D7/S2_Day7_Session1_Task1_Trial1.mat 40538256
+ok S1/D8/S1_Day8_Session1_Task2_Trial1.mat 44376406
+ok S2/D7/S2_Day7_Session1_Task2_Trial1.mat 45343530
+ok S1/D8/S1_Day8_Session1_Task3_Trial1.mat 46684910
+ok S2/D7/S2_Day7_Session1_Task3_Trial1.mat 48068724
+ok S1/D9/S1_Day9_Session1_Task1_Trial1.mat 39672113
+ok S2/D8/S2_Day8_Session1_Task1_Trial1.mat 40797811
+ok S1/D9/S1_Day9_Session1_Task2_Trial1.mat 43302809
+ok S2/D8/S2_Day8_Session1_Task2_Trial1.mat 44713275
+ok S1/D9/S1_Day9_Session1_Task3_Trial1.mat 45923683
+S1 exit 0
+skip S3/D1/S3_Day1_Session1_Task1_Trial1.mat
+skip S3/D1/S3_Day1_Session1_Task2_Trial1.mat
+skip S3/D1/S3_Day1_Session1_Task3_Trial1.mat
+skip S3/D1/S3_Day1_Session2_Task1_Trial1.mat
+ok S2/D8/S2_Day8_Session1_Task3_Trial1.mat 46745429
+ok S2/D9/S2_Day9_Session1_Task1_Trial1.mat 41748446
+ok S3/D1/S3_Day1_Session2_Task2_Trial1.mat 45430551
+ok S2/D9/S2_Day9_Session1_Task2_Trial1.mat 45310525
+ok S3/D1/S3_Day1_Session2_Task3_Trial1.mat 46522774
+ok S2/D9/S2_Day9_Session1_Task3_Trial1.mat 47383523
+S2 exit 0
+ok S3/D10/S3_Day10_Session1_Task1_Trial1.mat 42591978
+ok S3/D10/S3_Day10_Session1_Task2_Trial1.mat 46464262
+ok S3/D10/S3_Day10_Session1_Task3_Trial1.mat 48433041
+FAIL S3/D11/S3_Day11_Session1_Task1_Trial1.mat IncompleteRead IncompleteRead(4170740 bytes read, 4217868 more expected)
+ok S3/D11/S3_Day11_Session1_Task2_Trial1.mat 47347817
+ok S3/D11/S3_Day11_Session1_Task3_Trial1.mat 49102930
+ok S3/D2/S3_Day2_Session1_Task1_Trial1.mat 42225343
+FAIL S3/D2/S3_Day2_Session1_Task2_Trial1.mat IncompleteRead IncompleteRead(179012 bytes read, 8209596 more expected)
+ok S3/D2/S3_Day2_Session1_Task3_Trial1.mat 48224766
+ok S3/D3/S3_Day3_Session1_Task1_Trial1.mat 42805815
+FAIL S3/D3/S3_Day3_Session1_Task2_Trial1.mat IncompleteRead IncompleteRead(5625316 bytes read, 2763292 more expected)
+KILLED by operator agent at 03:22:30: S3 fetch hung >30 min on S3_Day3_Session1_Task3_Trial1.mat (0 bytes)

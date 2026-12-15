@@ -1,0 +1,40 @@
+F. #12 position-hold bias. Probe torque D splits: EMG-driven beta*D, intrinsic stiffness K*theta. est/true = 1/beta, beta = 1 - K*theta/D
+  K 1.00 N*m/rad, theta 2.00 deg: stiffness share 0.080, est/true 1.087
+  K 1.00 N*m/rad, theta 1.00 deg: stiffness share 0.040, est/true 1.042
+  K 1.00 N*m/rad, theta 0.50 deg: stiffness share 0.020, est/true 1.020
+  K 1.00 N*m/rad, theta 0.25 deg: stiffness share 0.010, est/true 1.010
+  K 1.65 N*m/rad, theta 2.00 deg: stiffness share 0.132, est/true 1.153
+  K 1.65 N*m/rad, theta 1.00 deg: stiffness share 0.066, est/true 1.071
+  K 1.65 N*m/rad, theta 0.50 deg: stiffness share 0.033, est/true 1.034
+  K 1.65 N*m/rad, theta 0.25 deg: stiffness share 0.017, est/true 1.017
+  K 2.30 N*m/rad, theta 2.00 deg: stiffness share 0.184, est/true 1.226
+  K 2.30 N*m/rad, theta 1.00 deg: stiffness share 0.092, est/true 1.102
+  K 2.30 N*m/rad, theta 0.50 deg: stiffness share 0.046, est/true 1.048
+  K 2.30 N*m/rad, theta 0.25 deg: stiffness share 0.023, est/true 1.024
+  gate for |bias|<=5% (uncorrected, K=2.3): probe-locked theta amplitude <= 0.52 deg at D 0.435 N*m
+  gate for |bias|<=5% (corrected with measured theta and K_mid 1.65, residual |dK| 0.65): probe-locked theta amplitude <= 1.83 deg at D 0.435 N*m
+G. #23 kill-test power. Observed day-to-day sd^2 = sd_P^2 + sd_m^2; sd_m = sd_m1/sqrt(m holds per level); pass if sample sd <= c
+   requirement: pass >= 0.90 when true sd_P = 0.05 (stable) and pass <= 0.10 when sd_P = 0.15 (drifting)
+  sd_m1 0.064: cheapest = 9 days x 2 levels x 1 holds/level (18 holds of 30 s), threshold sd <= 0.105, drifting-P pass 0.087
+  sd_m1 0.111: cheapest = 20 days x 2 levels x 1 holds/level (40 holds of 30 s), threshold sd <= 0.146, drifting-P pass 0.097
+  r1 test (3 days, 1 hold, c 0.1), sd_m1 0.064, sd_P 0.05: pass 0.780
+  r1 test (3 days, 1 hold, c 0.1), sd_m1 0.064, sd_P 0.15: pass 0.313
+  r1 test (3 days, 1 hold, c 0.1), sd_m1 0.111, sd_P 0.05: pass 0.491
+  r1 test (3 days, 1 hold, c 0.1), sd_m1 0.111, sd_P 0.15: pass 0.250
+H. #17/#25 limits. Open-loop peak = assist + probe = s*L + depth*(1-s)*L, s = k*a/(1+k*a). Two readings of the 1.5862 lever:
+   (i) r1: L is joint-side, arm = x1.5862   (ii) HE default-k Rev A: L is arm-side, joint = /1.5862
+  k 1.0 a 1.0 share 0.500 1x: peak 2.888 | (i) joint 2.888 arm 4.58 OK | (ii) joint 1.821 arm 2.89 OK
+  k 1.0 a 1.0 share 0.500 2x: peak 5.776 | (i) joint 5.776 arm 9.16 FAIL | (ii) joint 3.641 arm 5.78 OK
+  k 1.0 a 1.4 share 0.583 1x: peak 3.209 | (i) joint 3.209 arm 5.09 OK | (ii) joint 2.023 arm 3.21 OK
+  k 1.0 a 1.4 share 0.583 2x: peak 6.417 | (i) joint 6.417 arm 10.18 FAIL | (ii) joint 4.046 arm 6.42 OK
+  k 0.58 a 1.0 share 0.367 1x: peak 2.376 | (i) joint 2.376 arm 3.77 OK | (ii) joint 1.498 arm 2.38 OK
+  k 0.58 a 1.0 share 0.367 2x: peak 4.752 | (i) joint 4.752 arm 7.54 OK | (ii) joint 2.996 arm 4.75 OK
+  k 0.58 a 1.4 share 0.448 1x: peak 2.688 | (i) joint 2.688 arm 4.26 OK | (ii) joint 1.695 arm 2.69 OK
+  k 0.58 a 1.4 share 0.448 2x: peak 5.376 | (i) joint 5.376 arm 8.53 FAIL | (ii) joint 3.389 arm 5.38 OK
+  k 0.5 a 1.0 share 0.333 1x: peak 2.246 | (i) joint 2.246 arm 3.56 OK | (ii) joint 1.416 arm 2.25 OK
+  k 0.5 a 1.0 share 0.333 2x: peak 4.492 | (i) joint 4.492 arm 7.13 OK | (ii) joint 2.832 arm 4.49 OK
+  k 0.5 a 1.4 share 0.412 1x: peak 2.548 | (i) joint 2.548 arm 4.04 OK | (ii) joint 1.606 arm 2.55 OK
+  k 0.5 a 1.4 share 0.412 2x: peak 5.096 | (i) joint 5.096 arm 8.08 FAIL | (ii) joint 3.213 arm 5.10 OK
+  (i) at 2x, k 0.58, a 1.4: max depth keeping joint<=4.838 and arm<=8: 0.099 (0 or below = no probe headroom)
+  (i) 1x, k 0.58, a 1.4: max probe depth on tau_h = 1.009
+  (i) 2x, k 0.58, a 1.4: max probe depth on tau_h = 0.099
