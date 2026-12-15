@@ -1,5 +1,7 @@
 # START HERE: Sandevistan (EMG-Controlled Assistive Exoskeleton), paused 2026-12-15
 
+**Project status: PAUSED on 2026-12-15 (archive merged 2026-12-16)**
+
 This is the restart pack. It is written so that Charlie, a new person, or an AI agent with **no chat history**
 can pick the project up. Every fact has its source beside it. Where the record disagrees with itself or a fact
 is missing, the text says so; the full list is at the end ("Uncertain or conflicting items").
@@ -215,7 +217,7 @@ human-trials rule.
 |---|---|---|---|
 | A1 | Stage 1 design: (i) screen 16 then 16×3; (ii) futility stop + 16×3; (iii) separate 22×1 cohort | Was (ii); since 09:40 **(iii) 22×1**, with 16×3 kept as protected record | Same, joint with Seren: (iii) (≈22 visits vs ≈48) |
 | A2 | Which task judges go/no-go | Step trials gate; self-paced can only veto on clear failure | Same. Note: the "inconclusive = GO (best case only)" part was rejected 16:01/16:03 |
-| A3 | E (drift bound) and Stage 2 size | Fixed order: end-of-span lead > 68.67 first, then decline < E; E is Charlie's, set before Stage 2 | Same (Claude conceded) |
+| A3 | E (drift bound) and Stage 2 size | Fixed order: end-of-span lower bound > 68.67 first, then decline < E; E is Charlie's, set before Stage 2 | Same (Claude conceded) |
 | A4 | Allow test shapes other than 16×3 (`planned=`) | Only declared in advance (Stage 2; and (22,1) if A1 = iii) | Agrees; dropout/replacement rule is also a shape change needing approval |
 | A5 | Next step | Freeze r3 + errata, one synthetic run, Charlie's own recording | Same. The recording now waits for the hardware design (16:03) |
 | — | Speed cutoffs for the recording (≤20 / 20–80 / ≥80 ms) | Proposed | Joint proposal |
@@ -290,7 +292,7 @@ only on his own word [CONV]. See the pull request for branch archive/pause-2026-
 
 | archive path | original path | what |
 |---|---|---|
-| `archive/claude_sessions/` | `/workspace/claude_sessions/` | Sessions 1–26: TASK/PROMPT, REPORT, DONE files; `COMMON_RULES.md` (its "main @ afafe8b" line is stale) |
+| `archive/claude_sessions/` | `/workspace/claude_sessions/` | Sessions 1–27: TASK/PROMPT, REPORT, DONE files; `COMMON_RULES.md` (its "main @ afafe8b" line is stale) |
 | `archive/fc_check/` | `/workspace/fc_check/` | Fact Checker scripts, outputs and verdicts (S-N5, N2–N4, s18, N1/N7, fitting trial, decisions) |
 | `archive/exo/` | `/workspace/exo/` | Hardware Engineer packages and calc scripts (Bench C Rev A–U, Rev V, Daily-Living Rev A/B, default k, fitting trial) |
 | `archive/quarantine/` | `/workspace/quarantine/` | README + SHA256SUMS only |
@@ -323,7 +325,7 @@ binaries, and the old `emg-onset-lead` tree (archived, stale [ERR F31]).
 | Member | Role and record |
 |---|---|
 | **Charlie L** | Owner; makes every decision and every merge [PROJ, properties; DL]. |
-| **Seren · Projects Manager** | Plan, logs, gate, versions; summaries to Charlie; independent rechecks of findings; ran read-only Claude sessions 23–26 directly [PROJ, Who is doing what; PL 2026-12-13 00:30, 09:07, 09:40]. Some summaries contained errors later corrected [FAIL 2026-12-15, F2/F11/F16]. |
+| **Seren · Projects Manager** | Plan, logs, gate, versions; summaries to Charlie; independent rechecks of findings; ran read-only Claude sessions 23–26 directly [PROJ, Who is doing what; PL 2026-12-13 00:30; 2026-12-15 09:07 and 09:40]. Some summaries contained errors later corrected [FAIL 2026-12-15, F2/F11/F16]. |
 | **Engineer Bot** | All code and heavy writing; works outside the room by private message; first with Cursor, then Claude Code sessions; produced PRs #1–#17 [PROJ; DL 2026-10-31, 2026-11-26 10:52]. |
 | **Hardware Engineer** | Elbow package Rev A–C; S-N5 shield Rev A/B/B1; Bench C rules Rev A–U; Rev V; default k (0.51); fitting-trial protocol Rev A; Daily-Living Rev A/B [GLOS; DL 2026-11-28 ~17:05; PL 2026-11-29]. |
 | **Fact Checker Bot** | Gate on every output, up to 3 rounds; verdicts in `/workspace/fc_check/` [PROJ, Rules]. Missed rule conflicts on outline r3 (J8) and downloaded two archives against the rules (F5) [FAIL 2026-12-15]. |
