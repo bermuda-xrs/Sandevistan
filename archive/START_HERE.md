@@ -287,8 +287,9 @@ Not dead, but held: Innovator Idea 1 (resistor short at STO) [FAIL 2026-11-16]; 
 | #16 | SD stress runs (3ec4ef8) |
 | #17 | Final cleanup (c3e8efe) |
 
-**`archive/` folder:** on branch `archive/pause-2026-12-15`, as an **open pull request, not merged**; Charlie merges
-only on his own word [CONV]. See the pull request for branch archive/pause-2026-12-15 on GitHub (it stays open until Charlie merges it). Contents (from listing the folder):
+**`archive/` folder:** added on branch `archive/pause-2026-12-15` and **merged into `main` via PR #18**
+(merge commit ccc22a6fbb96b994c98a89c25a8115fd1b936af3, 2026-12-16 02:51 KST); Charlie merges
+only on his own word [CONV]. Contents (from listing the folder):
 
 | archive path | original path | what |
 |---|---|---|
@@ -297,8 +298,11 @@ only on his own word [CONV]. See the pull request for branch archive/pause-2026-
 | `archive/exo/` | `/workspace/exo/` | Hardware Engineer packages and calc scripts (Bench C Rev A–U, Rev V, Daily-Living Rev A/B, default k, fitting trial) |
 | `archive/quarantine/` | `/workspace/quarantine/` | README + SHA256SUMS only |
 
-Not in `archive/` (stay on the box only, as far as the listing shows): `/workspace/datasets/`, `/workspace/inn/`,
-`/workspace/sourcing_constraints/REPORT.md`, `/workspace/exo-failures.md` (stale copy [ERR F28]), the quarantined
+Archived later (PR #19, 2026-12-16): `archive/inn/` (30 files, copy of `/workspace/inn/`), `archive/datasets_ours/`
+(58 team-written files from `/workspace/datasets/`) and `archive/datasets_MANIFEST.md` (external datasets recorded as
+links and licenses only, no raw data). Added after that: `archive/sourcing_constraints/REPORT.md` and
+`archive/exo-failures.md` (stale copy [ERR F28]).
+Not in `archive/` (stay on the box only): the third-party raw data in `/workspace/datasets/`, the quarantined
 binaries, and the old `emg-onset-lead` tree (archived, stale [ERR F31]).
 
 **Notion page ids**
@@ -343,7 +347,7 @@ These respect the current rules and need no chat history.
 1. **Re-open the record and the tools (Charlie, ~30 min).** Read this page, then [PROJ] Rules and the top of [DL].
    Record the pause/restart in Notion (Status field; a decision-log line). Check the Claude Code login used by
    Engineer Bot; it expires 2026-12-28 16:49 KST, so it will need a new sign-in [TODO, Housekeeping]. Confirm
-   `main` is still at c3e8efe and decide whether to merge the `archive/pause-2026-12-15` PR (only Charlie merges).
+   `archive/` is on `main` (PR #18 merged 2026-12-16, merge commit ccc22a6; later additions in PR #19); only Charlie merges.
    No version or bot work starts until Charlie approves it [PROJ, Rules].
 2. **Unblock the hardware design, because everything else now waits on it.** Human trials and the self-recording
    both wait for "the hardware design" [DL 2026-12-15 16:01, 16:03], but no finish line for it exists

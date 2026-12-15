@@ -2503,3 +2503,16 @@ Added on branch archive/leftovers-2026-12-16, after Charlie asked on 2026-12-16 
 - archive/datasets_ours/: two team download header files (lucchetti/paper/paper.html.hdr, lucchetti/paper/table2.html.hdr) were left out because they contain set-cookie values. No file over 5 MB.
 - /workspace/datasets/: no third-party raw file was committed (public repo). No per-file sha256 list was committed (Charlie, 2026-12-16).
 - Lint: pyproject.toml already has extend-exclude = ["archive"], so the new files under archive/ are not linted.
+
+## Additions 2026-12-16: final notes
+
+Added on branch archive/final-notes, after Charlie said on 2026-12-16 to add these two notes. Both were copied, never moved; the originals are untouched and each copy is byte-identical to its original (cmp).
+
+| Added | What it is | Files | Size |
+| --- | --- | --- | --- |
+| archive/sourcing_constraints/REPORT.md | Team-written sourcing report for 5 design constraints (2026-12-03), with the second-pass addendum and Rev 3 FC round-2 minor fixes. Original: /workspace/sourcing_constraints/REPORT.md | 1 | 1,814 bytes |
+| archive/exo-failures.md | Team-written export of the Notion failures, mistakes and dead ends page (2026-11-23 02:25 KST). Stale: its newest entry is 2026-11-22, while the Notion failures page has entries up to 2026-12-10 [ERR F28]. Original: /workspace/exo-failures.md | 1 | 14,456 bytes |
+
+- Secret scan of both files: checked for API keys, tokens, secret-like strings (ghp_, github_pat_, sk-, AKIA, AIza, xox, private-key headers), cookies, passwords, email addresses and phone numbers. Nothing found. The only names are Charlie and the team bots, as elsewhere in the archive.
+- Only REPORT.md was copied from /workspace/sourcing_constraints/; its src/ folder of downloaded sources and calc_output.txt were not added.
+- Lint: pyproject.toml already has extend-exclude = ["archive"], so the new files under archive/ are not linted.
