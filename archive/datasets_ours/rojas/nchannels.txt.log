@@ -1,0 +1,8 @@
+try 1: 23:13:39 code=403 bytes=520 final=https://ndownloader.figshare.com/files/21741072
+try 2: 23:13:42 code=202 bytes=0 final=https://ndownloader.figshare.com/files/21741072
+x-amzn-waf-action: challenge
+try 3: 23:13:47 code=202 bytes=0 final=https://ndownloader.figshare.com/files/21741072
+x-amzn-waf-action: challenge
+try 4: 23:13:55 code=403 bytes=520 final=https://ndownloader.figshare.com/files/21741072
+try 5: 23:14:12 code=403 bytes=520 final=https://ndownloader.figshare.com/files/21741072
+FAIL

@@ -1,0 +1,46 @@
+{
+ "kscan_I1_bj3.7_catch250": {
+  "estop": 9.193,
+  "comm": 8.933,
+  "emg": 9.969
+ },
+ "kscan_I1_bj3.7_catch200_def1": {
+  "estop": 8.895,
+  "comm": 8.651,
+  "emg": 9.621
+ },
+ "b_joint_natural": 15.0,
+ "kscan_I2nat_I1bj3.7_catch300": {
+  "estop": 8.865,
+  "comm": 8.817,
+  "emg": 5.284
+ },
+ "I2b_nat": {
+  "estop": {
+   "r": 39.93,
+   "worstk_drop200": 3.286,
+   "worstk_drop250": 6.422,
+   "worstk_drop300": 10.425,
+   "worstk_drop250_def1": 8.933,
+   "step_khi": 0.5
+  },
+  "comm": {
+   "r": 40.74,
+   "worstk_drop200": 3.239,
+   "worstk_drop250": 6.375,
+   "worstk_drop300": 10.377,
+   "worstk_drop250_def1": 8.864,
+   "step_khi": 0.5
+  }
+ },
+ "Vmode_start_torque_err_pct": {
+  "0C": 8.53,
+  "40C": -7.29
+ },
+ "Vmode_start_step_arm_Nm": {
+  "0C": 0.853,
+  "40C": 0.729
+ },
+ "emg_DB_passive_torque_at200_Nm": 12.478,
+ "emg_w200_degps": 76.8
+}

@@ -2487,3 +2487,19 @@ Notes:
 
 sha256 of every file in the source folders was recorded before copying (/workspace/archive_work/hashes/, kept on the project machine). Each copied file was compared with its source by sha256 after copying.
 - CI note: the repo CI runs `ruff check .` over the whole tree, and the archived scripts raised 37,720 lint errors, so CI failed on the first push. pyproject.toml on this branch adds `extend-exclude = ["archive"]` so lint skips the frozen copies. No archived file was changed. The test suite (pytest) only looks in tests/.
+
+## Additions 2026-12-16: leftover folders
+
+Added on branch archive/leftovers-2026-12-16, after Charlie asked on 2026-12-16 to archive the remaining project folders. Everything copied was copied, never moved; the originals are untouched.
+
+| Added | What it is | Files | Size |
+| --- | --- | --- | --- |
+| archive/inn/ | Copy of /workspace/inn/: margin Rev O scripts and outputs (margin_revO*.py/.json/.txt, t09_margin.py) and the n2/, n3/, n4/ calculation scripts, outputs and reports (n4_report*.md). | 30 | 213,869 bytes (0.21 MB) |
+| archive/datasets_MANIFEST.md | Link-only record of the third-party datasets in /workspace/datasets/: name, official source link, license as stated, file count and size. The raw data itself is NOT in the repo; location: TBD by Charlie. | 1 | |
+| archive/datasets_ours/ | The files the team itself wrote inside /workspace/datasets/, copied with the folder structure kept: helper scripts, SOURCE/DOWNLOAD_LOG notes, download logs, subset lists, zip listings and response headers. Third-party raw files and downloads are not included. Details and uncertain files: archive/datasets_MANIFEST.md. | 58 | 221,426 bytes (0.22 MB) |
+
+- archive/inn/ exclusions: none. The folder had no venvs, caches, .git folders, symlinks or files over 5 MB. All 30 copied files are byte-identical to the originals (sha256 compared).
+- Secret scan of /workspace/inn: rg for "token", "api_key", "sk-", "ghp_" and "password" found 0 matching lines, so nothing was dropped.
+- archive/datasets_ours/: two team download header files (lucchetti/paper/paper.html.hdr, lucchetti/paper/table2.html.hdr) were left out because they contain set-cookie values. No file over 5 MB.
+- /workspace/datasets/: no third-party raw file was committed (public repo). No per-file sha256 list was committed (Charlie, 2026-12-16).
+- Lint: pyproject.toml already has extend-exclude = ["archive"], so the new files under archive/ are not linted.

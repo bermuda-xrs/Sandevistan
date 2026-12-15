@@ -1,0 +1,111 @@
+skip S1/D1/S1_Day1_Session1_Task1_Trial1.mat
+skip S1/D1/S1_Day1_Session1_Task2_Trial1.mat
+ok S2/D1/S2_Day1_Session1_Task1_Trial1.mat 41200033
+ok S3/D1/S3_Day1_Session1_Task1_Trial1.mat 45002750
+ok S1/D1/S1_Day1_Session1_Task3_Trial1.mat 45958053
+ok S2/D1/S2_Day1_Session1_Task2_Trial1.mat 45325788
+ok S1/D1/S1_Day1_Session2_Task1_Trial1.mat 36911591
+ok S3/D1/S3_Day1_Session1_Task2_Trial1.mat 49366063
+ok S1/D1/S1_Day1_Session2_Task2_Trial1.mat 41174256
+ok S2/D1/S2_Day1_Session1_Task3_Trial1.mat 47136374
+ok S3/D1/S3_Day1_Session1_Task3_Trial1.mat 49529148
+ok S3/D1/S3_Day1_Session2_Task1_Trial1.mat 42478303
+ok S2/D1/S2_Day1_Session2_Task1_Trial1.mat 37101729
+ok S1/D1/S1_Day1_Session2_Task3_Trial1.mat 43313216
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 49, in <module>
+    b = src.read(16 << 20)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1031, in read
+    data = self._read1(n)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1099, in _read1
+    data += self._read2(n - len(data))
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1131, in _read2
+    data = self._fileobj.read(n)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 850, in read
+    data = self._file.read(n)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 28, in readinto
+    b = self.read(len(buf)); buf[:len(b)] = b; return len(b)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 25, in read
+    b = r.read()
+  File "/usr/lib/python3.13/http/client.py", line 500, in read
+    s = self._safe_read(self.length)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 49, in <module>
+    b = src.read(16 << 20)
+  File "/usr/lib/python3.13/http/client.py", line 660, in _safe_read
+    data.write(self.fp.read(delta))
+               ~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1031, in read
+    data = self._read1(n)
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1099, in _read1
+    data += self._read2(n - len(data))
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1131, in _read2
+    data = self._fileobj.read(n)
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 850, in read
+    data = self._file.read(n)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 28, in readinto
+    b = self.read(len(buf)); buf[:len(b)] = b; return len(b)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 25, in read
+    b = r.read()
+  File "/usr/lib/python3.13/http/client.py", line 500, in read
+    s = self._safe_read(self.length)
+TimeoutError: The read operation timed out
+  File "/usr/lib/python3.13/http/client.py", line 660, in _safe_read
+    data.write(self.fp.read(delta))
+               ~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+Traceback (most recent call last):
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 49, in <module>
+    b = src.read(16 << 20)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1031, in read
+    data = self._read1(n)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1099, in _read1
+    data += self._read2(n - len(data))
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1131, in _read2
+    data = self._fileobj.read(n)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 850, in read
+    data = self._file.read(n)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 28, in readinto
+    b = self.read(len(buf)); buf[:len(b)] = b; return len(b)
+  File "/workspace/claude_sessions/18_datasets-drift-onset/scripts/httpzip.py", line 25, in read
+    b = r.read()
+  File "/usr/lib/python3.13/http/client.py", line 500, in read
+    s = self._safe_read(self.length)
+  File "/usr/lib/python3.13/http/client.py", line 660, in _safe_read
+    data.write(self.fp.read(delta))
+               ~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+S2 exit 1
+S3 exit 1
+S1 exit 1
+FETCH_DONE

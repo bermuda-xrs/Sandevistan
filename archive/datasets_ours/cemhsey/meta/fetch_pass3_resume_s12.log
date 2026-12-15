@@ -1,0 +1,8 @@
+ok S1/D10/S1_Day10_Session1_Task1_Trial1.mat 39121715
+ok S1/D2/S1_Day2_Session1_Task3_Trial1.mat 46359235
+FAIL S1/D5/S1_Day5_Session1_Task2_Trial1.mat TimeoutError The read operation timed out
+S1 exit 0
+ok S2/D1/S2_Day1_Session2_Task2_Trial1.mat 42307670
+ok S2/D2/S2_Day2_Session1_Task1_Trial1.mat 41353530
+S2 exit 0
+RESUME_DONE

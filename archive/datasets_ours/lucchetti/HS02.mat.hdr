@@ -1,0 +1,26 @@
+HTTP/2 302 
+date: Sat, 21 Nov 2026 14:15:24 GMT
+content-type: text/html; charset=UTF-8
+content-length: 215
+location: https://ndownloader.figshare.com/files/56891492
+server: nginx
+x-request-id: 3f97ee715951bdf3748860c3d0f0007e
+x-forwarded-for: 2a09:bac1:3f00:a0::77:e0
+x-forwarded-proto: https
+x-forwarded-port: 443
+host: api.figshare.com
+x-amzn-trace-id: Root=1-6b01a77c-0ce94bde7174cb7c37611329
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36
+accept: */*
+access-control-allow-credentials: true
+vary: Origin
+access-control-allow-methods: GET, POST, OPTIONS, DELETE, PUT, PATCH
+access-control-allow-headers: Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization,X-API-Revision
+access-control-expose-headers: Location
+
+HTTP/2 403 
+server: awselb/2.0
+date: Sat, 21 Nov 2026 14:15:24 GMT
+content-type: text/html
+content-length: 520
+

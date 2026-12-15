@@ -1,0 +1,4 @@
+try 1: 23:06:31 code=403 bytes=520 final=https://api.figshare.com/v2/articles/12808307
+try 2: 23:06:34 code=403 bytes=520 final=https://api.figshare.com/v2/articles/12808307
+try 3: 23:06:39 code=200 bytes=6382 final=https://api.figshare.com/v2/articles/12808307
+OK

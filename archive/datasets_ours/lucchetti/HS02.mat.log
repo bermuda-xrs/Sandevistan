@@ -1,0 +1,14 @@
+try 1: 23:14:17 code=403 bytes=520 final=https://api.figshare.com/v2/file/download/56891492
+try 2: 23:14:19 code=403 bytes=520 final=https://api.figshare.com/v2/file/download/56891492
+try 3: 23:14:25 code=202 bytes=0 final=https://ndownloader.figshare.com/files/56891492
+location: https://ndownloader.figshare.com/files/56891492
+x-request-id: 3d55dd64f64344d481545a457f6129b6
+x-forwarded-for: 2a09:bac1:3f00:a0::3dc:12
+x-forwarded-proto: https
+x-forwarded-port: 443
+x-amzn-trace-id: Root=1-6b01a740-75ce9097626d487323083812
+x-amzn-waf-action: challenge
+try 4: 23:14:34 code=403 bytes=520 final=https://ndownloader.figshare.com/files/56891492
+try 5: 23:14:51 code=403 bytes=520 final=https://api.figshare.com/v2/file/download/56891492
+try 6: 23:15:24 code=403 bytes=520 final=https://ndownloader.figshare.com/files/56891492
+FAIL
