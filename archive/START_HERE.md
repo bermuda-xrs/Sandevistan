@@ -297,8 +297,11 @@ only on his own word [CONV]. See the pull request for branch archive/pause-2026-
 | `archive/exo/` | `/workspace/exo/` | Hardware Engineer packages and calc scripts (Bench C Rev A–U, Rev V, Daily-Living Rev A/B, default k, fitting trial) |
 | `archive/quarantine/` | `/workspace/quarantine/` | README + SHA256SUMS only |
 
-Not in `archive/` (stay on the box only, as far as the listing shows): `/workspace/datasets/`, `/workspace/inn/`,
-`/workspace/sourcing_constraints/REPORT.md`, `/workspace/exo-failures.md` (stale copy [ERR F28]), the quarantined
+Archived later (PR #19, 2026-12-16): `archive/inn/` (30 files, copy of `/workspace/inn/`), `archive/datasets_ours/`
+(58 team-written files from `/workspace/datasets/`) and `archive/datasets_MANIFEST.md` (external datasets recorded as
+links and licenses only, no raw data). Added after that: `archive/sourcing_constraints/REPORT.md` and
+`archive/exo-failures.md` (stale copy [ERR F28]).
+Not in `archive/` (stay on the box only): the third-party raw data in `/workspace/datasets/`, the quarantined
 binaries, and the old `emg-onset-lead` tree (archived, stale [ERR F31]).
 
 **Notion page ids**
