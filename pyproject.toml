@@ -21,6 +21,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 110
+# archive/ holds frozen copies of past session and check files; keep them byte-identical and out of lint.
+extend-exclude = ["archive"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]

@@ -2486,3 +2486,4 @@ Notes:
 ## Source integrity
 
 sha256 of every file in the source folders was recorded before copying (/workspace/archive_work/hashes/, kept on the project machine). Each copied file was compared with its source by sha256 after copying.
+- CI note: the repo CI runs `ruff check .` over the whole tree, and the archived scripts raised 37,720 lint errors, so CI failed on the first push. pyproject.toml on this branch adds `extend-exclude = ["archive"]` so lint skips the frozen copies. No archived file was changed. The test suite (pytest) only looks in tests/.
