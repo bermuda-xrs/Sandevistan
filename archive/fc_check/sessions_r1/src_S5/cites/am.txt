@@ -1,0 +1,392 @@
+                                                                  Bayesian Online Changepoint Detection
+
+
+
+                                                              Ryan Prescott Adams                                David J.C. MacKay
+                                                               Cavendish Laboratory                              Cavendish Laboratory
+                                                               Cambridge CB3 0HE                                 Cambridge CB3 0HE
+arXiv:0710.3742v1 [stat.ML] 19 Oct 2007
+
+
+
+
+                                                                 United Kingdom                                    United Kingdom
+
+
+
+                                                                Abstract                              few exceptions [16, 20], the Bayesian papers on change-
+                                                                                                      point detection focus on segmentation and techniques
+                                                                                                      to generate samples from the posterior distribution
+                                              Changepoints are abrupt variations in the
+                                                                                                      over changepoint locations.
+                                              generative parameters of a data sequence.
+                                              Online detection of changepoints is useful in           In this paper, we present a Bayesian changepoint de-
+                                              modelling and prediction of time series in              tection algorithm for online inference. Rather than
+                                              application areas such as finance, biomet-              retrospective segmentation, we focus on causal predic-
+                                              rics, and robotics. While frequentist meth-             tive filtering; generating an accurate distribution of the
+                                              ods have yielded online filtering and predic-           next unseen datum in the sequence, given only data al-
+                                              tion techniques, most Bayesian papers have              ready observed. For many applications in machine in-
+                                              focused on the retrospective segmentation               telligence, this is a natural requirement. Robots must
+                                              problem. Here we examine the case where                 navigate based on past sensor data from an environ-
+                                              the model parameters before and after the               ment that may have abruptly changed: a door may
+                                              changepoint are independent and we derive               be closed now, for example, or the furniture may have
+                                              an online algorithm for exact inference of the          been moved. In vision systems, the brightness change
+                                              most recent changepoint. We compute the                 when a light switch is flipped or when the sun comes
+                                              probability distribution of the length of the           out.
+                                              current “run,” or time since the last change-
+                                                                                                      We assume that a sequence of observations
+                                              point, using a simple message-passing algo-
+                                                                                                      x1 , x2 , . . . , xT may be divided into non-overlapping
+                                              rithm. Our implementation is highly modu-
+                                                                                                      product partitions [3].        The delineations between
+                                              lar so that the algorithm may be applied to
+                                                                                                      partitions are called the changepoints. We further
+                                              a variety of types of data. We illustrate this
+                                                                                                      assume that for each partition ρ, the data within it
+                                              modularity by demonstrating the algorithm
+                                                                                                      are i.i.d. from some probability distribution P (xt | η ρ ).
+                                              on three different real-world data sets.
+                                                                                                      The parameters η ρ , ρ = 1, 2, . . . are taken to be i.i.d.
+                                                                                                      as well. We denote the contiguous set of observations
+                                                                                                      between time a and b inclusive as xa:b . The discrete
+                                          1   INTRODUCTION                                            a priori probability distribution over the interval
+                                                                                                      between changepoints is denoted as Pgap (g).
+                                          Changepoint detection is the identification of abrupt
+                                                                                                      We are concerned with estimating the posterior dis-
+                                          changes in the generative parameters of sequential
+                                                                                                      tribution over the current “run length,” or time since
+                                          data. As an online and offline signal processing tool, it
+                                                                                                      the last changepoint, given the data so far observed.
+                                          has proven to be useful in applications such as process
+                                                                                                      We denote the length of the current run at time t by
+                                          control [1], EEG analysis [5, 2, 17], DNA segmentation                                      (r)
+                                                                                                      rt . We also use the notation xt to indicate the set
+                                          [6], econometrics [7, 18], and disease demographics [9].
+                                                                                                      of observations associated with the run rt . As r may
+                                          Frequentist approaches to changepoint detection, from       be zero, the set x(r) may be empty. We illustrate the
+                                          the pioneering work of Page [22, 23] and Lorden [19]        relationship between the run length r and some hypo-
+                                          to recent work using support vector machines [10], of-      thetical univariate data in Figures 1(a) and 1(b).
+                                          fer online changepoint detectors. Most Bayesian ap-
+                                          proaches to changepoint detection, in contrast, have
+                                          been offline and retrospective [24, 4, 26, 13, 8]. With a
+ xt          g1                    g2                   g3            To find the posterior distribution
+
+                                                                                                               P (rt , x1:t )
+                                                                                           P (rt | x1:t ) =                   ,         (2)
+                                                                                                                P (x1:t )
+
+                                                                      we write the joint distribution over run length and
+                                                                      observed data recursively.
+                                                                                           X
+                                 (a)                                   P (rt , x1:t ) =           P (rt , rt−1 , x1:t )
+                                                                                           rt−1
+rt                                                                          =
+                                                                                X
+                                                                                       P (rt , xt | rt−1 , x1:t−1 )P (rt−1 , x1:t−1 )   (3)
+    4                                                                           rt−1
+    3                                                                       =
+                                                                                X                                         (r)
+                                                                                       P (rt | rt−1 )P (xt | rt−1 , xt )P (rt−1 , x1:t−1 )
+    2                                                                           rt−1
+    1
+    0                                                                 Note that the predictive distribution P (xt | rt−1 , x1:t )
+                                                                                                            (r)
+         1 2 3 4 5 6 7 8 9 10 11 12 13 14 t                           depends only on the recent data xt . We can thus
+                                 (b)                                  generate a recursive message-passing algorithm for the
+                                                                      joint distribution over the current run length and the
+    rt                                                                data, based on two calculations: 1) the prior over rt
+                                                                      given rt−1 , and 2) the predictive distribution over the
+    4                                                                 newly-observed datum, given the data since the last
+    3                                                                 changepoint.
+    2
+    1                                                                 2.1    THE CHANGEPOINT PRIOR
+    0
+                                 (c)                                  The conditional prior on the changepoint P (rt | rt−1 )
+                                                                      gives this algorithm its computational efficiency, as it
+                                                                      has nonzero mass at only two outcomes: the run length
+Figure 1: This figure illustrates how we describe a
+                                                                      either continues to grow and rt = rt−1 + 1 or a change-
+changepoint model expressed in terms of run lengths.
+                                                                      point occurs and rt = 0.
+Figure 1(a) shows hypothetical univariate data divided
+by changepoints on the mean into three segments of                                      
+lengths g1 = 4, g2 = 6, and an undetermined length                                       H(rt−1 +1)     if rt = 0
+                                                                       P (rt | rt−1 ) =   1 − H(rt−1 +1) if rt = rt−1 + 1
+g3 . Figure 1(b) shows the run length rt as a function
+                                                                                          0              otherwise
+                                                                                        
+of time. rt drops to zero when a changepoint occurs.
+Figure 1(c) shows the trellis on which the message-                                                                      (4)
+passing algorithm lives. Solid lines indicate that prob-
+ability mass is being passed “upwards,” causing the                   The function H(τ ) is the hazard function. [11].
+run length to grow at the next time step. Dotted lines
+indicate the possibility that the current run is trun-                                                Pgap (g=τ )
+                                                                                            H(τ ) = P∞                                  (5)
+cated and the run length drops to zero.                                                              t=τ Pgap (g=t)
+
+                                                                      In the special case is where Pgap (g) is a discrete expo-
+2        RECURSIVE RUN LENGTH                                         nential (geometric) distribution with timescale λ, the
+                                                                      process is memoryless and the hazard function is con-
+         ESTIMATION                                                   stant at H(τ ) = 1/λ.
+                                                                      Figure 1(c) illustrates the resulting message-passing
+We assume that we can compute the predictive distri-
+                                                                      algorithm. In this diagram, the circles represent run-
+bution conditional on a given run length rt . We then
+                                                                      length hypotheses. The lines between the circles show
+integrate over the posterior distribution on the current
+                                                                      recursive transfer of mass between time steps. Solid
+run length to find the marginal predictive distribution:
+                                                                      lines indicate that probability mass is being passed
+                                                                      “upwards,” causing the run length to grow at the next
+                                            (r)
+                         X
+    P (xt+1 | x1:t ) =        P (xt+1 | rt , xt )P (rt | x1:t ) (1)   time step. Dotted lines indicate that the current run
+                         rt                                           is truncated and the run length drops to zero.
+2.2     BOUNDARY CONDITIONS                                     1. Initialize
+A recursive algorithm must not only define the recur-                        P (r0 ) = S̃(r) or P (r0=0) = 1
+rence relation, but also the initialization conditions.                                        (0)
+                                                                                             ν1      = νprior
+We consider two cases: 1) a changepoint occurred a                                           (0)
+priori before the first datum, such as when observing                                       χ1 = χprior
+a game. In such cases we place all of the probability           2. Observe New Datum xt
+mass for the initial run length at zero, i.e. P (r0=0) = 1.
+                                                                3. Evaluate Predictive Probability
+2) We observe some recent subset of the data, such as                         (r)          (r)  (r)
+when modelling climate change. In this case the prior                        πt = P (xt | νt , χt )
+over the initial run length is the normalized survival          4. Calculate Growth Probabilities
+function [11]                                                                                                           (r)
+                                                                   P (rt=rt−1+1, x1:t ) = P (rt−1 ,x1:t−1 )πt (1−H(rt−1 ))
+                                   1
+                   P (r0=τ ) =       S(τ ),            (6)      5. Calculate Changepoint Probabilities
+                                   Z                                                  X                    (r)
+                                                                    P (rt=0, x1:t ) =   P (rt−1 , x1:t−1 )πt H(rt−1 )
+where Z is an appropriate normalizing constant, and                                         rt−1
+                           ∞
+                           X                                    6. Calculate Evidence X
+                S(τ ) =            Pgap (g=t).         (7)
+                          t=τ +1
+                                                                             P (x1:t ) = P (rt , x1:t )
+                                                                                                     rt
+
+2.3     CONJUGATE-EXPONENTIAL                                   7. Determine Run Length Distribution
+        MODELS                                                           P (rt | x1:t ) = P (rt , x1:t )/P (x1:t )
+                                                                8. Update Sufficient Statistics
+Conjugate-exponential models are particularly conve-                             (0)
+                                                                                νt+1 = νprior
+nient for integrating with the changepoint detection
+                                                                                        (0)
+scheme described here. Exponential family likelihoods                                 χt+1 = χprior
+allow inference with a finite number of sufficient statis-                            (r+1)          (r)
+tics which can be calculated incrementally as data ar-                               νt+1     = νt         +1
+                                                                                      (r+1)  (r)
+rives. Exponential family likelihoods have the form                                  χt+1 = χt + u(xt )
+         P (x | η) = h(x) exp (η⊺ U (x) − A(η))        (8)      9. Perform Prediction
+                                                                                                    (r)
+                                                                                        X
+where                                                                P (xt+1 | x1:t ) =   P (xt+1 |xt , rt )P (rt |x1:t )
+                      Z                                                                      rt
+
+         A(η) = log       dη h(x) exp (η U (x)) .
+                                              ⊺
+                                                       (9)     10. Return to Step 2
+
+                                                              Algorithm 1: The online changepoint algorithm with
+The strength of the conjugate-exponential representa-         prediction. An additional optimization not shown is
+tion is that both the prior and posterior take the form       to truncate the per-timestep vectors when the tail of
+of an exponential-family distribution over η that can         P (rt |x1:t ) has mass beneath a threshold.
+be summarized by succinct hyperparameters ν and χ.
+                                                  
+   P (η|χ, ν) = h̃(η) exp η ⊺ χ − νA(η) − Ã(χ, ν)
+                                                              This marginal predictive distribution, while gener-
+                                                              ally not itself an exponential-family distribution, is
+                                                      (10)    usually a simple function of the sufficient statistics.
+                                                              When exact distributions are not available, compact
+We wish to infer the parameter vector η associated            approximations such as that described by Snelson and
+with the data from a current run length rt . We denote        Ghahramani [25] may be useful. We will only ad-
+                                          (r)
+this run-specific model parameter as η t . After find-        dress the exact case in this paper, where the predictive
+                                    (r)       (r)             distribution associated with a particular current run
+ing the posterior distribution P (η t | rt , xt ), we can
+                                                                                             (r)     (r)
+marginalize out the parameters to find the predictive         length is parameterized by νt and χt .
+distribution, conditional on the length of the current
+run.
+                                                                               (r)
+                  Z                                                           νt     = νprior + rt                            (12)
+                                        (r)         (r)
+  P (xt+1 | rt ) = dη P (xt+1 | η)P (η t =η | rt , xt )                       (r)
+                                                                                                 X
+                                                                             χt = χprior +                    u(xt′ )         (13)
+                                                      (11)                                           t′ ∈rt
+Figure 2: The top plot is a 1100-datum subset of nuclear magnetic response during the drilling of a well. The
+data are plotted in light gray, with the predictive mean (solid dark line) and predictive 1-σ error bars (dotted
+lines) overlaid. The bottom plot shows the posterior probability of the current run P (rt | x1:t ) at each time step,
+using a logarithmic color scale. Darker pixels indicate higher probability.
+
+
+2.4   COMPUTATIONAL COST                                    rock surrounding the well. The variations in mean
+                                                            reflect the stratification of the earth’s crust. These
+The complete algorithm, assuming exponential-family         data have been studied in the context of changepoint
+likelihoods, is shown in Algorithm 1. The space- and        detection by Ó Ruanaidh and Fitzgerald [21], and by
+time-complexity per time-step are linear in the number      Fearnhead and Clifford [12].
+of data points so far observed. A trivial modification of
+the algorithm is to discard the run length probability      The changepoint detection algorithm was run on these
+estimates in the tail of the distribution which have a      data using a univariate Gaussian model with prior pa-
+total mass less than some threshold, say 10−4 . This        rameters µ = 1.15×105 and σ = 1×104. The rate of
+yields a constant average complexity per iteration on       the discrete exponential prior, λgap , was 250. A sub-
+the order of the expected run length E[r], although         set of the data is shown in Figure 2, with the predic-
+the worst-case complexity is still linear in the data.      tive mean and standard deviation overlaid on the top
+                                                            plot. The bottom plot shows the log probability over
+                                                            the current run length at each time step. Notice that
+3     EXPERIMENTAL RESULTS                                  the drops to zero run-length correspond well with the
+                                                            abrupt changes in the mean of the data. Immediately
+In this section we demonstrate several implementa-          after a changepoint, the predictive variance increases,
+tions of the changepoint algorithm developed in this        as would be expected for a sudden reduction in data.
+paper. We examine three real-world example datasets.
+The first case is a varying Gaussian mean from well-
+log data. In the second example we consider abrupt          3.2   1972-75 DOW JONES RETURNS
+changes of variance in daily returns of the Dow Jones
+Industrial Average. The final data are the intervals        During the three year period from the middle of 1972
+between coal mining disasters, which we model as a          to the middle of 1975, several major events occurred
+Poisson process. In each of the three examples, we use      that had potential macroeconomic effects. Significant
+a discrete exponential prior over the interval between      among these are the Watergate affair and the OPEC
+changepoints.                                               oil embargo. We applied the changepoint detection
+                                                            algorithm described here to daily returns of the Dow
+                                                            Jones Industrial Average from July 3, 1972 to June 30,
+3.1   WELL-LOG DATA
+                                                            1975. We modelled the returns
+These data are 4050 measurements of nuclear magnetic
+                                                                                       pclose
+                                                                                        t
+response taken during the drilling of a well. The data                          Rt =          − 1,              (14)
+are used to interpret the geophysical structure of the                                 pclose
+                                                                                        t−1
+Figure 3: The top plot shows daily returns on the Dow Jones Industrial Average, with an overlaid plot of the
+predictive volatility. The bottom plot shows the posterior probability of the current run length P (rt | x1:t ) at
+each time step, using a logarithmic color scale. Darker pixels indicate higher probability. The time axis is in
+business days, as this is market data. Three events are marked: the conviction of G. Gordon Liddy and James
+W. McCord, Jr. on January 30, 1973; the beginning of the OPEC embargo against the United States on October
+19, 1973; and the resignation of President Nixon on August 9, 1974.
+
+
+(where pclose is the daily closing price) with a zero-     Possion process determines the local average of the
+mean Gaussian distribution and piecewise-constant          slope. The posterior probability of the current run
+variance. Hsu [14] performed a similar analysis on a       length is shown in the bottom plot. The introduc-
+subset of these data, using frequentist techniques and     tion of the Coal Mines Regulations Act in 1887 (cor-
+weekly returns.                                            responding to weeks 1868 to 1920) is also marked.
+We used a gamma prior on the inverse variance, with
+a = 1 and b = 10−4 . The exponential prior on change-
+point interval had rate λgap = 250. In Figure 3, the       4   DISCUSSION
+top plot shows the daily returns with the predictive
+standard deviation overlaid. The bottom plot shows
+                                                           This paper contributes a predictive, online interpeta-
+the posterior probability of the current run length,
+                                                           tion of Bayesian changepoint detection and provides
+P (rt | x1:t ). Three events are marked on the plot:
+                                                           a simple and exact method for calculating the poste-
+the conviction of Nixon re-election officials G. Gordon
+                                                           rior probability of the current run length. We have
+Liddy and James W. McCord, Jr., the beginning of
+                                                           demonstrated this algorithm on three real-world data
+the oil embargo against the United States by the Or-
+                                                           sets with different modelling requirements.
+ganization of Petroleum Exporting Countries (OPEC),
+and the resignation of President Nixon.                    Additionally, this framework provides convenient de-
+                                                           lineation between the implementation of the change-
+3.3   COAL MINE DISASTER DATA                              point algorithm and the implementation of the model.
+                                                           This modularity allows changepoint-detection code to
+These data from Jarrett [15] are dates of coal mining      use an object-oriented, “pluggable” type architecture.
+explosions that killed ten or more men between March
+15, 1851 and March 22, 1962. We modelled the data
+as an Poisson process by weeks, with a gamma prior         Acknowledgements
+on the rate with a = b = 1. The rate of the exponen-
+tial prior on the changepoint inverval was λgap = 1000.    The authors would like to thank Phil Cowans and Mar-
+The data are shown in Figure 4. The top plot shows         ian Frazier for valuable discussions. This work was
+the cumulative number of accidents. The rate of the        funded by the Gates Cambridge Trust.
+Figure 4: These data are the weekly occurrence of coal mine disasters that killed ten or more people between
+1851 and 1962. The top plot is the cumulative number of accidents. The accident rate determines the local
+average slope of the plot. The introduction of the Coal Mines Regulations Act in 1887 is marked. The year 1887
+corresponds to weeks 1868 to 1920 on this plot. The bottom plot shows the posterior probability of the current
+run length at each time step, P (rt | x1:t ).
+
+
+References                                                 [7] Jie Chen and A. K. Gupta. Testing and locating
+                                                               variance changepoints with application to stock
+ [1] Leo A. Aroian and Howard Levene. The effec-               prices. Journal of the American Statistical Asso-
+     tiveness of quality control charts. Journal of the        ciation, 92(438):739–747, June 1997.
+     American Statistical Association, 45(252):520–
+                                                           [8] Siddhartha Chib. Estimation and comparison of
+     529, 1950.
+                                                               multiple change-point models. Journal of Econo-
+                                                               metrics, 86(2):221–241, October 1998.
+ [2] J. S. Barlow, O. D. Creutzfeldt, D. Michael,
+     J. Houchin, and H. Epelbaum.         Automatic        [9] D. Denison and C. Holmes. Bayesian partitioning
+     adaptive segmentation of clinical EEGs,. Elec-            for estimating disease risk, 1999.
+     troencephalography and Clinical Neurophysiology,
+     51(5):512–525, May 1981.                             [10] F. Desobry, M. Davy, and C. Doncarli. An on-
+                                                               line kernel change detection algorithm. IEEE
+ [3] D. Barry and J. A. Hartigan. Product partition            Transactions on Signal Processing, 53(8):2961–
+     models for change point problems. The Annals of           2974, August 2005.
+     Statistics, 20:260–279, 1992.                        [11] Merran Evans, Nicholas Hastings, and Brian
+                                                               Peacock.      Statistical Distributions. Wiley-
+ [4] D. Barry and J. A. Hartigan. A Bayesian analysis          Interscience, June 2000.
+     of change point problems. Journal of the Ameri-
+     can Statistical Association, 88:309–319, 1993.       [12] Paul Fearnhead and Peter Clifford. On-line in-
+                                                               ference for hidden Markov models via particle fil-
+ [5] G. Bodenstein and H. M. Praetorius. Feature ex-           ters. Journal of the Royal Statistical Society B,
+     traction from the electroencephalogram by adap-           65(4):887–899, 2003.
+     tive segmentation. Proceedings of the IEEE,          [13] P. Green. Reversible jump Markov chain Monte
+     65(5):642–652, 1977.                                      Carlo computation and Bayesian model determi-
+                                                               nation, 1995.
+ [6] J. V. Braun, R. K. Braun, and H. G. Müller.
+     Multiple changepoint fitting via quasilikelihood,    [14] D. A. Hsu. Tests for variance shift at an un-
+     with application to DNA sequence segmentation.            known time point. Applied Statistics, 26(3):279–
+     Biometrika, 87(2):301–314, June 2000.                     284, 1977.
+[15] R. G. Jarrett. A note on the intervals between
+     coal-mining disasters. Biometrika, 66(1):191–193,
+     1979.
+[16] Timothy T. Jervis and Stuart I. Jardine. Alarm
+     system for wellbore site. United States Patent
+     5,952,569, October 1997.
+[17] A. Y. Kaplan and S. L. Shishkin. Application of
+     the change-point analysis to the investigation of
+     the brain’s electrical activity. In B. E. Brodsky
+     and B. S. Darkhovsky, editors, Non-Parametric
+     Statistical Diagnosis : Problems and Methods,
+     pages 333–388. Springer, 2000.
+[18] Gary M. Koop and Simon M. Potter. Forecast-
+     ing and estimating multiple change-point models
+     with an unknown number of change points. Tech-
+     nical report, Federal Reserve Bank of New York,
+     December 2004.
+[19] G. Lorden. Procedures for reacting to a change in
+     distribution. The Annals of Mathematical Statis-
+     tics, 42(6):1897–1908, December 1971.
+[20] J. J. Ó Ruanaidh, W. J. Fitzgerald, and K. J.
+     Pope. Recursive Bayesian location of a discon-
+     tinuity in time series. In Acoustics, Speech, and
+     Signal Processing, 1994. ICASSP-94., 1994 IEEE
+     International Conference on, volume iv, pages
+     IV/513–IV/516 vol.4, 1994.
+[21] Joseph J. K. Ó Ruanaidh and William J. Fitzger-
+     ald. Numerical Bayesian Methods Applied to
+     Signal Processing (Statistics and Computing).
+     Springer, February 1996.
+[22] E. S. Page. Continuous inspection schemes.
+     Biometrika, 41(1/2):100–115, June 1954.
+[23] E. S. Page. A test for a change in a parame-
+     ter occurring at an unknown point. Biometrika,
+     42(3/4):523–527, 1955.
+[24] A. F. M. Smith. A Bayesian approach to infer-
+     ence about a change-point in a sequence of ran-
+     dom variables. Biometrika, 62(2):407–416, 1975.
+[25] Edward Snelson and Zoubin Ghahramani. Com-
+     pact approximations to Bayesian predictive dis-
+     tributions. In ICML ’05: Proceedings of the
+     22nd international conference on Machine learn-
+     ing, pages 840–847, New York, NY, USA, 2005.
+     ACM Press.
+[26] D. A. Stephens. Bayesian retrospective multiple-
+     changepoint identification. Applied Statistics,
+     43:159–178, 1994.
+

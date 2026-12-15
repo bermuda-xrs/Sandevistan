@@ -1,0 +1,84 @@
+== 1. chi-square SD upper bound
+df65 chi2_lo 47.450 factor 1.1704 s_crit 5.981
+N_min(sigma 4, power .8) 13 power 0.8090
+ N 10 factor 1.6452 UB@4 6.581 s_crit 4.255 power 0.6641
+ N 13 factor 1.5153 UB@4 6.061 s_crit 4.619 power 0.8090
+ N 20 factor 1.3704 UB@4 5.482 s_crit 5.108 power 0.9595
+ N 30 factor 1.2797 UB@4 5.119 s_crit 5.470 power 0.9970
+ N 66 factor 1.1704 UB@4 4.682 s_crit 5.981 power 1.0000
+ N 100 factor 1.1336 UB@4 4.534 s_crit 6.175 power 1.0000
+ P(pass|sigma 3.0) 1
+ P(pass|sigma 4.0) 1
+ P(pass|sigma 5.0) 0.987
+ P(pass|sigma 5.5) 0.851
+ P(pass|sigma 6.0) 0.509
+ P(pass|sigma 6.5) 0.194
+ P(pass|sigma 7.0) 0.05
+ P(pass|sigma 8.0) 0.00152
+ P(pass|sigma 10.0) 3.81e-07
+sigma at P=0.5: 6.012 ; UB at obs 10: 11.70 ; 1.96*7 = 13.72
+df 21 (ICC->1, 22 subjects) factor 1.3460 s_crit 5.201 ; df 65 s_crit 5.981
+== 1b. nested design (22 subjects x 3 repeats), true total SD 7.0 mm: actual pass rate of HE rule (nominal 0.05)
+ ICC 0.00 pass rate 0.0505 (x1.0 nominal); rms pooled SD 7.000
+ ICC 0.25 pass rate 0.0640 (x1.3 nominal); rms pooled SD 6.972
+ ICC 0.50 pass rate 0.1013 (x2.0 nominal); rms pooled SD 6.945
+ ICC 0.75 pass rate 0.1599 (x3.2 nominal); rms pooled SD 6.919
+ ICC 0.90 pass rate 0.1969 (x3.9 nominal); rms pooled SD 6.902
+ ICC 1.00 pass rate 0.2205 (x4.4 nominal); rms pooled SD 6.892
+ single operator: between-operator variance not sampled (A-T15). Brinckmann 2007: SD 1.0 cm = 4 CPOs x 5 trials on ONE subject
+== 1c. event = mean of signed s error over 14 angles (A-T14): attenuation vs per-angle error
+ SD event-mean 0.774 ; RMS of per-angle |proj| max 1.394 ; per-angle SD (any one angle) 1.000 ; ratio max/mean-SD 1.80
+ -> an observed event-SD of 5.981 mm corresponds to a per-angle worst-case RMS of 10.77 mm
+== 2. drift: success-run and limits
+ p 0.90 C 0.90 n 21.85 -> 22
+ p 0.95 C 0.95 n 58.40 -> 59
+ P(0 exceedances in 22 | true in-limit fraction 0.95) = 0.3235
+ P(0 exceedances in 22 | true in-limit fraction 0.90) = 0.0985
+ P(0 exceedances in 22 | true in-limit fraction 0.80) = 0.0074
+ rail-only limit G*d_basis 4.669 ; at d 183.14 8.626 ; at 135.24 6.370 ; with 0.0446 4.421
+ HE screening worst sqrt(1+k^2)/d = 0.01536 /mm at d 105.60 k 1.2769 -> limit 3.067 mm
+ physical |grad k| worst = 0.01020 /mm at d 103.29 k 0.7740 -> limit 4.619 mm
+ physical worst in fitted region (k>=1, e<=31.85) 0.00618 -> limit 7.622 mm
+ Brinckmann ~20 mm shift: rail-only dk at d 99.12/183.14 = 0.2018/0.1092 (both > G); 10 mm at d 175 = 0.0571 (FC Rev V basis of 0.057)
+ geometry grid: k range 0.4138-1.5862 d range 99.12-183.14
+ k_lo point s 67.68 d 163.56 ; k_hi point s 259.44 d 163.56
+ HE dk_conv 20mm worst-direction at k 1, d 99.12: 0.2854 ; at d 183.14: 0.1544
+== 3. conflict
+ 7.0 mm -> dk 0.0706 ; covered by G 3.245 mm ; band for 7.0 0.0850 ; +drift linear 0.1321 ; RSS(7.5/d, drift)+samp 0.0984
+ if 7.0 is an SD: one-sided 95% bound 1.645*7 = 11.52 mm -> band 0.1305 ; 2-sided 13.72 -> band 0.1528
+ Rev V FC feasibility threshold delta_s 7.0 mm was a worst-case bound (k_acc,lo 1.0852), not an SD
+ Brinckmann SD 10 mm as a worst-case bound (1.645 sigma) 16.4 mm -> band 0.1803
+== 4. loads
+ 0.25 x need = 1.210 N*m, 0.151 of cap
+ 0.50 x need = 2.419 N*m, 0.302 of cap
+ 1.00 x need = 4.838 N*m, 0.605 of cap
+ 1.25 x need = 6.048 N*m, 0.756 of cap
+ 1.50 x need = 7.257 N*m, 0.907 of cap
+ 1.65 x need = 7.983 N*m, 0.998 of cap
+ 1.75 x need = 8.467 N*m, 1.058 of cap
+ tol 0.242 ; top+tol 5.080 (63.5% cap) ; warn 6.40 ; cap/need 1.6536
+ protocol: 14*2*2*2 = 112 contractions, 63.5 min, cohort 2464
+ resolution: 7/10 0.700, 3.067/10 0.3067, 7/3 2.333, 3.067/3 1.022, torque 0.0242
+ MVC F flex mean 33.0 SD 7.8 -> P(MVC < 8 N*m) normal approx 0.0007 ; P(MVC<6.4) 0.0003
+ MVC F ext mean 20.6 SD 6.0 -> P(MVC < 8 N*m) normal approx 0.0179 ; P(MVC<6.4) 0.0090
+ MVC M flex mean 71.1 SD 15.1 -> P(MVC < 8 N*m) normal approx 0.0000 ; P(MVC<6.4) 0.0000
+ MVC M ext mean 41.3 SD 10.7 -> P(MVC < 8 N*m) normal approx 0.0009 ; P(MVC<6.4) 0.0006
+ indicative release: J ~0.077 kg m^2 ; alpha at 4.838 N*m 63 rad/s^2 ; omega after 0.1 s 6.3 rad/s
+== 5. feasibility quick check
+ joint need klo 11.6925 (2.2714 x limiter) khi 3.0500
+ 8/khi 5.0434 10/khi 6.3043 span 3.8336 allowed 1.6536 / 2.0670
+ 1.586/0.959 1.65381 ; 1.5862/0.959 1.65404 vs 1.65356 ; arm at khi if L=need/klo 18.547
+ with slip band hi/lo 1.1053: allowed span 8: 1.4961, 10: 1.8701
+== 6. md sweep rows re-derived
+ conf 0.90 N_min 10 s_crit(66) 6.193
+ conf 0.99 N_min 21 s_crit(66) 5.589
+ power 0.7 N_min 11
+ power 0.9 N_min 17
+ sigma 3.0 N_min 7 power(66) 1.0000
+ sigma 5.0 N_min 32 power(66) 0.9871
+ sigma 6.0 N_min 137 power(66) 0.5088
+ sigma 6: s_crit(138) 6.300 ; limit 5: N_min 67 power(66) 0.7952 s_crit(69) 4.288 s_crit(66) 4.272 ; limit 10: N_min 7 s_crit(66) 8.544
+ events 44 s_crit 5.745
+ events 88 s_crit 6.120
+ events 110 s_crit 6.214
+ bias CI half-width at sigma 4, N 66: 0.983 mm

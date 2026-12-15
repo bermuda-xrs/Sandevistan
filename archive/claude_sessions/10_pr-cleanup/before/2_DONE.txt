@@ -1,0 +1,6 @@
+DONE
+1. REAL HS02 biceps (n=30 reps, 1 subject), 40 Hz envelope: 10-90% span median 20.0 ms, IQR 12.2-26.5, range 4-56; smoothstep full-rise equivalent 32.9 ms. Raw readings, not bias-free.
+2. Band (<=20 vs >=30 ms) NOT resolvable: the median goes 45 -> 4.5 ms from 10 to 120 Hz cutoff, and SYNTHETIC calibration shows R=20 vs 30 is separable only 0.56 (chance 0.5). Weak lean to >=30 only.
+3. Shape: smoothstep vs linear indistinguishable (R2 gap ~0.003); weak ML evidence against exponential; raw sign tests mislead without the SYNTHETIC null.
+4. Harness rates are parameters, defaults unchanged: commits eaceb3f + 31bf3c4 on feat/dataset-rates (not pushed); full pytest on eaceb3f 113 passed/7 xfailed on 3.11 and 3.12, ruff clean; SYNTHETIC rate shift <=0.14 ms. PR_BODY.md written.
+5. Flags: HS02 biceps starts AFTER marker Start in 28/30 reps; burst/baseline ratio 4.7 vs sim SNR 15; SyntheticSource seed collision (session 0 = 0.75 x subject) still in shipped code; harness not run on real data.

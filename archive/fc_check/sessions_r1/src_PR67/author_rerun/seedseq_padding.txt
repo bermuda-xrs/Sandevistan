@@ -1,0 +1,12 @@
+numpy 2.5.5 default pool_size 4
+[5, 3] == [5, 3, 0]: True
+[5, 3] == [5, 3, 0, 0]: True
+[5, 3] == [5, 3, 0, 0, 0]: False
+[1, 2, 3] == [1, 2, 3, 0]: True
+[1, 2, 3, 4] == [1, 2, 3, 4, 0]: False
+[5] == [5, 0]: True
+[0] == [0, 0, 0, 0]: True
+[0] == [0, 0, 0, 0, 0]: False
+spawn_key (0,3) == (0,3,0): False
+spawn_key () == (0,): False
+2**32+5 as one entry == [5, 1] (word-split, low word first): True

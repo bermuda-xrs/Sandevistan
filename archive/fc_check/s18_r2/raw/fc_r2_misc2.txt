@@ -1,0 +1,5 @@
+vs_prev medians S1,S3,S4: [0.132, 0.155, 0.126] vs D1: [0.105, 0.122, 0.112]
+S1 mmd2 range vsD1 0.209-0.986
+S2 mmd2 range vsD1 0.691-1.295
+kinds ['trial1_vs_trial2', 'vs_day1', 'vs_prev_day', 'within_day1_ses2_vs_ses1', 'within_trial_halves']
+channels good in all files of both sides: min 298 max 319

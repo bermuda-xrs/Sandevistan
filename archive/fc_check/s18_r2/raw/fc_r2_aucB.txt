@@ -1,0 +1,4 @@
+scratch/feat_len AUC refB median 0.639 [0.451-0.864] | floorA median 0.630 [0.462-0.726] (report: B 0.591 [0.425-0.757], A 0.599 [0.445-0.719])
+scratch/feat AUC refB median 0.645 [0.451-0.826] | floorA median 0.557 [0.420-0.727] (report: B 0.591 [0.425-0.757], A 0.599 [0.445-0.719])
+group (1, 2, 3) rms 0.117 mmd2 1.187 map_r 0.873
+group (4, 5, 6) rms 0.221 mmd2 1.222 map_r 0.781

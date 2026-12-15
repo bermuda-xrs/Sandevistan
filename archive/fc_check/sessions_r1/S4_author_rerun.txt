@@ -1,0 +1,68 @@
+=== A. Published values -> SD-scale quantities (arithmetic only) ===
+normal IQR/SD factor = 1.3490
+Dieterich2017 computed: median 96 ms, IQR 121 ms -> SD-equivalent (if normal) 89.7 ms [pooled trial+subject+detector; skew: q3-med 67, med-q1 54]
+Dieterich2017 visual: median 48 ms, IQR 72 ms -> SD-equivalent (if normal) 53.4 ms [pooled trial+subject+detector; skew: q3-med 31, med-q1 41]
+Eilfort2025 MAS all tasks: median 57.3 ms, IQR 41.9 ms -> SD-equivalent 31.1 ms [pooled subject+task(+trial?)]
+Eilfort2025 LAS all tasks: median 51.5 ms, IQR 37.1 ms -> SD-equivalent 27.5 ms [pooled subject+task(+trial?)]
+Zhou1995 MVC knee ext: SEM 1.18 x sqrt(21) = between-subject SD 5.41 ms (mean 38.7; CV 0.140)
+
+=== B. Hopkins 2007 (gastrocnemius, voluntary 22.8 +/- 8.2 ms, ICC(2,1)=0.972, 4 trials, n=15) -> within-subject trial SD ===
+(a) SD is of 4-trial subject means: between-subject SD 8.17 ms, within-subject trial SD 1.39 ms
+(b) SD is of single trials:        between-subject SD 8.08 ms, within-subject trial SD 1.37 ms
+
+=== C. Between-subject SD and CV from voluntary-EMD studies, scaled to the 74.67 ms lead (CV-scaling assumption) ===
+Vint2001 elbow flex isometric 0-25% from rest        mean  83.5 SD 12.90 (95% CI 10.0-18.1, n=24) CV 0.154 -> CV x 74.67 =  11.5 ms
+Vint2001 elbow flex 0-50% from rest                  mean  70.3 SD 10.00 (95% CI  7.8-14.0, n=24) CV 0.142 -> CV x 74.67 =  10.6 ms
+Vint2001 elbow flex 0-75% from rest                  mean  68.9 SD  8.70 (95% CI  6.8-12.2, n=24) CV 0.126 -> CV x 74.67 =   9.4 ms
+NormanKomi1979 biceps conc (EMG->forearm accel)      mean  41.0 SD 13.00 (95% CI  8.9-23.7, n=10) CV 0.317 -> CV x 74.67 =  23.7 ms
+NormanKomi1979 biceps ecc slow                       mean  38.0 SD 13.00 (95% CI  8.9-23.7, n=10) CV 0.342 -> CV x 74.67 =  25.5 ms
+NormanKomi1979 biceps ecc fast                       mean  28.0 SD 10.00 (95% CI  6.9-18.3, n=10) CV 0.357 -> CV x 74.67 =  26.7 ms
+Hopkins2007 gastroc voluntary                        mean  22.8 SD  8.20 (95% CI  6.0-12.9, n=15) CV 0.360 -> CV x 74.67 =  26.9 ms
+Zhou1995 knee ext MVC                                mean  38.7 SD  5.41 (95% CI  4.1- 7.8, n=21) CV 0.140 -> CV x 74.67 =  10.4 ms
+Chandra2021 contralat biceps 50%MVC (stroke pts)     mean  25.0 SD 12.00 (95% CI  7.9-24.4, n=8) CV 0.480 -> CV x 74.67 =  35.8 ms
+Chandra2021 contralat biceps 30%MVC (stroke pts)     mean  45.0 SD  9.00 (95% CI  6.0-18.3, n=8) CV 0.200 -> CV x 74.67 =  14.9 ms
+Lacourpaille2013 biceps EVOKED 50deg                 mean  10.2 SD  1.40 (95% CI  1.0- 2.6, n=10) CV 0.137 -> CV x 74.67 =  10.2 ms
+Lacourpaille2013 biceps EVOKED 120deg                mean  17.2 SD  3.40 (95% CI  2.3- 6.2, n=10) CV 0.198 -> CV x 74.67 =  14.8 ms
+Voluntary studies: absolute between-subject SD range 5.4-13.0 ms, median 10.0 ms
+
+=== D. Between-session (day-to-day) components ===
+Howatson2009 intra-subject CV 0.031 x 74.67 = 2.31 ms ; x 68.67 = 2.13 ms
+Howatson2009 intra-subject CV 0.065 x 74.67 = 4.85 ms ; x 68.67 = 4.46 ms
+Almosnino2009 between-day SEM 2.5-4.8 ms (neck, ext/flex/lat-bend) = upper bound on pure session SD (SEM^2 = sd_sess^2 + sd_trial^2/k_trials)
+  SEM 2.5: trial SD 10, 3 trials -> trial term alone (5.77) exceeds SEM: inconsistent, trial SD must be smaller
+  SEM 2.5: trial SD 10, 5 trials -> trial term alone (4.47) exceeds SEM: inconsistent, trial SD must be smaller
+  SEM 4.8: trial SD 10, 3 trials -> trial term alone (5.77) exceeds SEM: inconsistent, trial SD must be smaller
+  SEM 4.8: if trial SD 10 ms and 5 trials/session -> implied session SD 1.74 ms
+Lacourpaille2013 JEK biceps EVOKED inter-day CV 6.8-12.5%, SEM <0.79 ms (n=9): lower bound for the non-recruitment part
+Chandra2021 contralateral: max variation of session means <=18% -> at mean 25/45 ms: <= 4.5/8.1 ms (range, not SD)
+
+=== E. ANALYTIC sensitivity of the row-12 gate design (SYNTHETIC design, nct one-sided t on subject means) ===
+design 16x3x10; effect = 74.67-68.67 = 6 ms (detector bias ignored); detector error 2.9 ms/trial added as 2.9^2/30 (FC r1 convention)
+case                         SD subj-mean power n16    n24    n32 n for 0.8
+current 8/6/10                       8.92     0.821  0.939  0.981        16
+recommended 12/4/10                 12.37     0.582  0.746  0.851        28
+low 8/2.5/5                          8.20     0.874  0.967  0.992        14
+high 20/6/20                        20.63     0.297  0.397  0.486        75
+subj 5 (Zhou-like)                   5.83     0.989  0.999  1.000         8
+subj 10 (Vint 0-50%)                10.44     0.708  0.861  0.938        21
+subj 13 (Vint/Norman-Komi)          13.34     0.529  0.689  0.800        32
+subj 16                             16.28     0.406  0.543  0.653        47
+subj 20                             20.22     0.305  0.407  0.499        72
+subj 27 (CV-scaled max)             27.17     0.212  0.276  0.336       129
+sess 2.3 (Howatson lo)               8.33     0.865  0.962  0.990        14
+sess 4.9 (Howatson hi)               8.70     0.838  0.949  0.985        15
+trial 1.4 (Hopkins-a)                8.74     0.835  0.947  0.984        15
+trial 20                             9.47     0.780  0.914  0.969        17
+trial 30                            10.31     0.718  0.869  0.942        20
+
+Share of subject-mean variance by level under current 8/6/10 (+det): subj 0.804, sess 0.151, trial+det 0.045
+False pass of a t-bound gate is ~0.05 by construction for any SD (normal, unbiased): SDs move power/required n, not the 5% target.
+
+=== F. Almosnino 2009 Table 1 (neck, voluntary MVC, EMD vs force onset; 3-trial means; 2 days 7-8 d apart; n=21) ===
+rows=24; between-subject SD of 3-trial means (pooled D1/D2): median 5.10, range 3.30-6.51 ms
+between-day SEM (of 3-trial means): median 3.95, range 2.5-4.8 ms
+ratio SEM / between-subject SD: median 0.74  (our design: sqrt(6^2+10^2/3)/sqrt(8^2+6^2+10^2/3) = 0.72, using 3-trial-mean convention)
+  if trial SD = 3 ms: implied pure between-session SD = 3.55 ms
+  if trial SD = 5 ms: implied pure between-session SD = 2.70 ms
+  if trial SD = 7 ms: trial term alone exceeds median SEM
+  max trial SD consistent with median SEM (sess SD=0): 6.84 ms; with max SEM 4.8: 8.31 ms

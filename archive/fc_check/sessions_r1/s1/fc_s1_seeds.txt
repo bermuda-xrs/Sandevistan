@@ -1,0 +1,10 @@
+entropy list [5,3] == [5,3,0]: True
+entropy list [1,2,3,4] == [1,2,3,4,0]: False
+spawn_key (5,3) == (5,3,0): False ; (5,) == (5,0): False ; () vs (0,): False
+keys used: 1128000, distinct states: 1128000, collisions: 0
+root state collides with any key: False
+prefix nodes (s,),(s,i) colliding with used keys: 0
+legacy [seed,i]==[seed,i,0] collisions: 12000 of 12000
+raw: subjects 12000; SD subj 7.953, sess 6.013, trial 9.978; subject-mean SD 8.871 (design 8.907); 95% CI of SD [8.760,8.985]
+corr(so,se_j): [-0.0011, 0.0077, 0.0006]  max|se0/so - 0.75| check: frac(|se0-0.75so|<1e-9) = 0.0
+independent regen of subject offsets == raw: True

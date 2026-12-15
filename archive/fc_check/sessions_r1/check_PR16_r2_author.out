@@ -1,0 +1,35 @@
+head: fed38af3d670936af481cec6be52fcc3da296ad4
+fast-forward of 358acf5: yes
+commits 358acf5..HEAD: 2 (fed38af d52844d )
+files changed 358acf5..HEAD: docs/sd_stress.md results/sd_stress/sensitivity.md results/sd_stress/tables.md scripts/sd_stress.py tests/test_sd_stress.py 
+scored.json / raw_manifest changed since 358acf5: no
+simulation code (simulate_subject, scaled_design, cmd_run, score_cell, score_true, subjects_needed, gate_blocks, subject_stats, load) changed since c818622:
+  simulate_subject: unchanged
+  scaled_design: unchanged
+  _onset: unchanged
+  cmd_run: unchanged
+  subject_stats: unchanged
+  gate_blocks: unchanged
+  gate_summarize: unchanged
+  fit_probit: unchanged
+  crossing: unchanged
+  nct_n: unchanged
+  sweep: unchanged
+  subjects_needed: unchanged
+  load: unchanged
+  score_cell: unchanged
+  score_true: unchanged
+  realised: unchanged
+  cmd_score: unchanged
+  functions added since c818622: ['_claims', '_summary', 'cmd_sensitivity']
+raw chunks vs committed manifest:
+  40/40 OK
+raw chunk mtimes: 2026-11-26_19:07:48 2026-11-26_19:07:49 2026-11-26_19:07:50 2026-11-26_19:07:51 2026-11-26_19:07:52 2026-11-26_19:07:53 2026-11-26_19:07:54 2026-11-26_19:07:55 2026-11-26_19:07:57 2026-11-26_19:07:58 2026-11-26_19:07:59 2026-11-26_19:08:00 
+done /workspace/fc_check/sessions_r1/src_PR16_r2/rerun/scored.json
+report rc 0
+sensitivity rc 0
+score_head rerun / committed: fed38af3d670936af481cec6be52fcc3da296ad4 / c81862254a328e82764e79beea79277778ebbcec
+scored.json identical apart from score_head: True
+tables.md diff lines vs committed: 0
+sensitivity.md diff lines vs committed: 0
+committed tables.md vs round-1 committed: added lines 9, removed 0

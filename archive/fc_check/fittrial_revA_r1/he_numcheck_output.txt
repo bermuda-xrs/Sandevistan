@@ -1,0 +1,1 @@
+NUMCHECK PASS: fresh calc matches JSON; 825 manifest entries; 825 md numeric tokens in order and found in JSON; appendix identical

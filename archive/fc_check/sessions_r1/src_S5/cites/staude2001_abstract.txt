@@ -1,0 +1,2 @@
+Fetched 2026-11-22 from https://asp-eurasipjournals.springeropen.com/articles/10.1155/S1110865701000191 (abstract):
+"... Results indicate that detection behavior strongly depends on SEMG parameters, such as onset rise time, signal-to-noise ratio or background activity level. It is shown that some of the threshold-based signal-power-estimation procedures are very sensitive to signal parameters, whereas statistically optimized algorithms are generally more robust."

@@ -1,0 +1,14 @@
+== A. seed tree ==
+entropy-list zero-pad bug reproduces on this numpy ([5,7]==[5,7,0]): True
+spawn_key (1000, 3) == (1000, 3, 0): False
+spawn_key (1000, 3, 1) == (1000, 3, 1, 0): False
+spawn_key (1000, 3, 1, 1) == (1000, 3, 1, 1, 0): False
+distinct spawn keys in two studies: 3008 of 3008
+distinct generated states: 3008 of 3008
+study ids used here 1000-1999 vs row-12 doc 0-249 overlap: False
+
+== B. offsets of all 16000 subjects x 6 configs ==
+max |mine - raw| = 1.421e-14 ms; exact equal: 0.865886 of 2880000 values
+
+== C. full re-simulation of 48 subjects (7200 EMG + 17280 IMU onsets) ==
+NaN pattern identical: True; max |EMG onset diff| = 0.000e+00 s; max |IMU onset diff| = 4.885e-15 s

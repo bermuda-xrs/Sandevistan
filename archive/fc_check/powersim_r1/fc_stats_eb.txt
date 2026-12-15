@@ -1,0 +1,39 @@
+== EB false pass @68.67 (n=200), one-sided binomial H1: rate>0.05; Holm over 5 rises (corrected, 40 Hz)
+rise 10 raw    8/200 = 0.040  CP95 [0.017,0.077]  p(>0.05) = 7.87e-01
+rise 10 c20  101/200 = 0.505  CP95 [0.434,0.576]  p(>0.05) = 2.32e-75
+rise 10 c40   38/200 = 0.190  CP95 [0.138,0.251]  p(>0.05) = 1.40e-12
+rise 10 c80   20/200 = 0.100  CP95 [0.062,0.150]  p(>0.05) = 2.66e-03
+          paired: corr-only passes 30, uncorr-only 0, exact McNemar p = 1.86e-09
+rise 20 raw    2/200 = 0.010  CP95 [0.001,0.036]  p(>0.05) = 1.00e+00
+rise 20 c20   65/200 = 0.325  CP95 [0.261,0.395]  p(>0.05) = 1.06e-34
+rise 20 c40   29/200 = 0.145  CP95 [0.099,0.202]  p(>0.05) = 2.95e-07
+rise 20 c80   17/200 = 0.085  CP95 [0.050,0.133]  p(>0.05) = 2.38e-02
+          paired: corr-only passes 27, uncorr-only 0, exact McNemar p = 1.49e-08
+rise 30 raw    0/200 = 0.000  CP95 [0.000,0.018]  p(>0.05) = 1.00e+00
+rise 30 c20   38/200 = 0.190  CP95 [0.138,0.251]  p(>0.05) = 1.40e-12
+rise 30 c40   17/200 = 0.085  CP95 [0.050,0.133]  p(>0.05) = 2.38e-02
+rise 30 c80    9/200 = 0.045  CP95 [0.021,0.084]  p(>0.05) = 6.73e-01
+          paired: corr-only passes 17, uncorr-only 0, exact McNemar p = 1.53e-05
+rise 40 raw    0/200 = 0.000  CP95 [0.000,0.018]  p(>0.05) = 1.00e+00
+rise 40 c20   36/200 = 0.180  CP95 [0.129,0.240]  p(>0.05) = 2.71e-11
+rise 40 c40   16/200 = 0.080  CP95 [0.046,0.127]  p(>0.05) = 4.44e-02
+rise 40 c80    6/200 = 0.030  CP95 [0.011,0.064]  p(>0.05) = 9.38e-01
+          paired: corr-only passes 16, uncorr-only 0, exact McNemar p = 3.05e-05
+rise 80 raw    0/200 = 0.000  CP95 [0.000,0.018]  p(>0.05) = 1.00e+00
+rise 80 c20   25/200 = 0.125  CP95 [0.083,0.179]  p(>0.05) = 2.61e-05
+rise 80 c40   12/200 = 0.060  CP95 [0.031,0.102]  p(>0.05) = 3.00e-01
+rise 80 c80    2/200 = 0.010  CP95 [0.001,0.036]  p(>0.05) = 1.00e+00
+          paired: corr-only passes 12, uncorr-only 0, exact McNemar p = 4.88e-04
+Holm (c40): [(10, np.float64(0.0)), (20, np.float64(0.0)), (30, np.float64(0.0714)), (40, np.float64(0.0887)), (80, np.float64(0.3002))]
+
+== 0.8 crossing (EB data)
+rise 10: k=[144 184 196]  probit-sqrt 3pt fit: pred [0.72  0.921 0.98 ], crossing 20.4 subj, 95% seed-bootstrap [17.2,23.3]
+         2pt probit-sqrt 20.4; 2pt linear 22.4 subj, bootstrap 95% [18.0,25.4]
+         3pt probit chi2 (1 df) = 0.00, p = 0.955
+rise 20: k=[108 165 183]  probit-sqrt 3pt fit: pred [0.549 0.806 0.924], crossing 31.4 subj, 95% seed-bootstrap [27.2,35.8]
+         2pt probit-sqrt 29.9; 2pt linear 30.6 subj, bootstrap 95% [27.8,33.7]
+         3pt probit chi2 (1 df) = 0.75, p = 0.387
+
+== FC 40-study baseline vs EB 200
+rise 10: FC 26/40=0.650 CP[0.483 0.794]; EB 144/200=0.720 CP[0.652 0.781]; EB seeds 1040-1199 only: 118/160=0.738; Fisher p(FC 40 vs EB new 160)=0.325
+rise 20: FC 19/40=0.475 CP[0.315 0.639]; EB 108/200=0.540 CP[0.468 0.611]; EB seeds 1040-1199 only: 89/160=0.556; Fisher p(FC 40 vs EB new 160)=0.380

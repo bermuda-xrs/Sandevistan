@@ -1,0 +1,1 @@
+EB ps_study.py re-run in scratch on tree 504c035 vs EB raw p2_L68.67.json: 48 studies (rise 10 & 80, seeds 1000-1023), max |diff| in lb / rise-err = 0, pass mismatches = 0

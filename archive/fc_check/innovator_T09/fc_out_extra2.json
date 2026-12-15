@@ -1,0 +1,10 @@
+{
+ "opt2_10_40_first_suspect_1ms_margin": 12.523823237561377,
+ "opt2_10_40_first_suspect_10ms_margin": 10.273823237561375,
+ "opt2_10_40_first_suspect_25ms_margin": 6.523823237561399,
+ "opt2_10_40_first_suspect_40ms_margin": 2.773823237561368,
+ "opt2_10_40_first_suspect_49ms_margin": 0.5238232375613661,
+ "opt3_c400_tdet_flip_ms": 77.63735179285159,
+ "opt2_10_40_tdet_flip_ms": 66.69843098341518,
+ "opt1_r60_emg_drop_khi_cons_clampcmd": 6.457396707779305
+}

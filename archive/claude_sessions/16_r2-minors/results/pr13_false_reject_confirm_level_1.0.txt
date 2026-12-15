@@ -1,0 +1,1 @@
+M=10 sensor noise 0.10: INVALID 47/300 (T0-sample reason 0)

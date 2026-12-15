@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments v1.0.1</title>
+    
+  <!-- wfdb-python: <p>Version: 1.0.1</p> -->
+  
+    <meta name="description" content="Multimodal (ECG, EMG, EDA, PPG, TEMP, ACC) biosignal dataset of everyday activities. Created with 3 wearable devices based on ScientISST Sense and Empatica E4.">
+  
+  
+    <meta name="citation_title" content="ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments">
+
+  <meta name="citation_author" content="Areias Saraiva, João">
+
+  <meta name="citation_author" content="Abreu, Mariana">
+
+  <meta name="citation_author" content="Carmo, Ana Sofia">
+
+  <meta name="citation_author" content="Plácido da Silva, Hugo">
+
+  <meta name="citation_author" content="Fred, Ana">
+
+<meta name="citation_publication_date" content="2024/3/25">
+
+  <meta name="citation_doi" content="10.13026/hyxq-r919">
+
+<meta name="citation_technical_report_institution" content="PhysioNet">
+
+  
+
+    
+<link rel="stylesheet" type="text/css" href="/static/bootstrap/css/bootstrap.css"/>
+<link rel="stylesheet" type="text/css" href="/static/font-awesome/css/all.css"/>
+<link rel="stylesheet" type="text/css" href="/static/custom/css/physionet.css?v=2"/>
+    
+  <link rel="stylesheet" type="text/css" href="/static/project/css/project-content.css?v=3"/>
+  <link rel="stylesheet" type="text/css" href="/static/highlight/css/default.min.css"/>
+
+    
+<script src="/static/jquery/jquery.min.js"></script>
+<script src="/static/popper/popper.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-87592301-7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-87592301-7');
+</script>
+    
+  <script src="/static/mathjax/MathJax.js?config=MML_HTMLorMML"></script>
+  <script src="/static/highlight/js/highlight.min.js"></script>
+  <script src="/static/custom/js/copy-to-clipboard.js"></script>
+
+    <link rel="shortcut icon" type="image/png" href="/static/favicon.ico"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/bootstrap/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/fonts/inter-local.css">
+    <link rel="stylesheet" type="text/css" href="/static/custom/css/style.css?v=2">
+  </head>
+
+  
+  <body class="modern-ui flexbody">
+    
+
+
+
+
+<div class="modern-ui nav-wrapper">
+  <nav class="nav">
+    <div class="container my-0 h-100 d-flex justify-content-between align-items-center">
+      <button type="button" class="nav__hamburger circle-button mr-2"
+              popovertarget="nav__hamburger_popup"
+              title="Menu">
+        <i class="nav__hamburger__list bi bi-list"></i>
+        <i class="nav__hamburger__x bi bi-x"></i>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <a href="/">
+        
+          <img src="/static/images/physionet-logo.svg" width="200px" alt="PhysioNet">
+        
+      </a>
+      <div class="nav__links align-items-center">
+        
+          
+            <a href="/about/publish/" class="nav-link">Share</a>
+          
+        
+          
+            <a href="/about/" class="nav-link">About</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <a href="/about/faqs/" class="nav-link">FAQs</a>
+          
+        
+          
+        
+          
+        
+
+        <div>
+          <button type="button" class="nav-link nav-link--expandable"
+                  popovertarget="nav__explore_popup">
+            Explore <i class="bi bi-chevron-down ml-2"></i>
+          </button>
+          <dialog class="nav-link__popup" id="nav__explore_popup" popover
+                  aria-label="Explore">
+            <div class="nav-sublinks">
+              
+                <a class="nav-sublink" href="/about/database/">
+                  <div class="nav-sublink__icon">
+                    
+                      <img src="/static/images/icons/data.png" alt="" height="32px">
+                    
+                  </div>
+                  <div class="nav-sublink__text">
+                    <span class="nav-sublink__title">Data</span>
+                    <span class="nav-sublink__description">View datasets</span>
+                  </div>
+                </a>
+              
+                <a class="nav-sublink" href="/about/software/">
+                  <div class="nav-sublink__icon">
+                    
+                      <img src="/static/images/icons/software.png" alt="" height="32px">
+                    
+                  </div>
+                  <div class="nav-sublink__text">
+                    <span class="nav-sublink__title">Software</span>
+                    <span class="nav-sublink__description">View software</span>
+                  </div>
+                </a>
+              
+                <a class="nav-sublink" href="/about/challenge/">
+                  <div class="nav-sublink__icon">
+                    
+                      <img src="/static/images/icons/challenges.png" alt="" height="32px">
+                    
+                  </div>
+                  <div class="nav-sublink__text">
+                    <span class="nav-sublink__title">Challenges</span>
+                    <span class="nav-sublink__description">View challenges</span>
+                  </div>
+                </a>
+              
+                <a class="nav-sublink" href="/about/tutorial/">
+                  <div class="nav-sublink__icon">
+                    
+                      <img src="/static/images/icons/tutorials.png" alt="" height="32px">
+                    
+                  </div>
+                  <div class="nav-sublink__text">
+                    <span class="nav-sublink__title">Tutorials</span>
+                    <span class="nav-sublink__description">View tutorials</span>
+                  </div>
+                </a>
+              
+              </div>
+          </dialog>
+        </div>
+      </div>
+      <div class="nav__actions d-flex ml-md-4">
+        <form action="/content/" class="mr-2">
+          <div class="nav__search">
+            <input type="text" name="topic" placeholder="Search for anything...">
+            <div class="nav__search__actions">
+              <button type="button" class="nav__search__close mr-2"
+                      title="Cancel">
+                <i class="bi bi-x"></i>
+                <span class="visually-hidden">Cancel</span>
+              </button>
+              <button type="submit" class="circle-button">Search</button>
+            </div>
+          </div>
+        </form>
+        <button type="button" class="nav__search__open circle-button mr-md-2"
+                title="Search PhysioNet">
+          <i class="bi bi-search"></i>
+          <span class="visually-hidden">Search PhysioNet</span>
+        </button>
+        
+          <a class="nav__user" href="/login/"
+             title="Log in">
+            <i class="bi bi-person"></i>
+            <span class="visually-hidden">Log in</span>
+          </a>
+        
+      </div>
+    </div>
+
+    <dialog class="nav__mobile" id="nav__hamburger_popup" popover
+            aria-label="Menu">
+      
+        
+          <a href="/about/publish/" class="nav-link">Share</a>
+        
+      
+        
+          <a href="/about/" class="nav-link">About</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a href="/about/faqs/" class="nav-link">FAQs</a>
+        
+      
+        
+      
+        
+      
+      <hr>
+      <div class="nav-sublinks">
+        
+          <a class="nav-sublink" href="/about/database/">
+            <div class="nav-sublink__icon">
+              
+                <img src="/static/images/icons/data.png" alt="" height="32px">
+              
+              </div>
+            <div class="nav-sublink__text">
+              <span class="nav-sublink__title">Data</span>
+              <span class="nav-sublink__description">View datasets</span>
+            </div>
+          </a>
+        
+          <a class="nav-sublink" href="/about/software/">
+            <div class="nav-sublink__icon">
+              
+                <img src="/static/images/icons/software.png" alt="" height="32px">
+              
+              </div>
+            <div class="nav-sublink__text">
+              <span class="nav-sublink__title">Software</span>
+              <span class="nav-sublink__description">View software</span>
+            </div>
+          </a>
+        
+          <a class="nav-sublink" href="/about/challenge/">
+            <div class="nav-sublink__icon">
+              
+                <img src="/static/images/icons/challenges.png" alt="" height="32px">
+              
+              </div>
+            <div class="nav-sublink__text">
+              <span class="nav-sublink__title">Challenges</span>
+              <span class="nav-sublink__description">View challenges</span>
+            </div>
+          </a>
+        
+          <a class="nav-sublink" href="/about/tutorial/">
+            <div class="nav-sublink__icon">
+              
+                <img src="/static/images/icons/tutorials.png" alt="" height="32px">
+              
+              </div>
+            <div class="nav-sublink__text">
+              <span class="nav-sublink__title">Tutorials</span>
+              <span class="nav-sublink__description">View tutorials</span>
+            </div>
+          </a>
+        
+      </div>
+    </dialog>
+  </nav>
+</div>
+
+    <div class="nav-spacer"></div>
+
+    <main>
+  <div class="container">
+    
+
+    <div class="project-header">
+      <div class="mb-2">
+        <span class="badge badge-dark"><i class="fa fa-database"></i> Database</span>
+        <span class="badge badge-success"><i class="fas fa-lock-open"></i> Open Access</span>
+        <a href="/content/scientisst-move-biosignals/metrics/1.0.1/" class="badge badge-dataset-index" title="Dataset Index (2025) from Scholar Data"><span class="badge-dataset-index-label"><i class="fas fa-chart-line"></i> Dataset Index</span><span class="badge-dataset-index-value">1</span></a>
+      </div>
+      <h1>ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments</h1>
+      <p class="project-authors">
+        
+          <button type="button" class="author-popover-trigger" data-toggle="popover" data-placement="bottom" data-html="true" data-content="&lt;p&gt;&lt;strong&gt;Affiliations&lt;/strong&gt;&lt;br&gt;Department of Bioengineering, Instituto Superior Técnico, Universidade de Lisboa, Portugal&lt;br&gt;Department of Computer Science and Engineering, Instituto Superior Técnico, Universidade de Lisboa, Portugal&lt;br&gt;Instituto de Telecomunicações, Lisboa, Portugal&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Profile&lt;/strong&gt;&lt;br&gt;&lt;a href=&quot;/users/jomykk/&quot; target=&quot;_blank&quot;&gt;jomykk&lt;/a&gt;&lt;/p&gt;" aria-label="João Areias Saraiva: show author information" aria-expanded="false">João Areias Saraiva<i class="fas fa-caret-down" aria-hidden="true"></i></button><a class="author-orcid" href="https://orcid.org/0000-0003-3715-0304" target="_blank" rel="noopener" title="ORCID iD: https://orcid.org/0000-0003-3715-0304"><img src="/static/images/orcid-id-icon.svg" alt="ORCID iD for João Areias Saraiva" width="16" height="16"></a>,&nbsp;
+        
+          <button type="button" class="author-popover-trigger" data-toggle="popover" data-placement="bottom" data-html="true" data-content="&lt;p&gt;&lt;strong&gt;Affiliations&lt;/strong&gt;&lt;br&gt;IT - Instituto de Telecomunicações&lt;br&gt;ULisboa - Instituto Superior Técnico&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Profile&lt;/strong&gt;&lt;br&gt;&lt;a href=&quot;/users/mlabreu/&quot; target=&quot;_blank&quot;&gt;mlabreu&lt;/a&gt;&lt;/p&gt;" aria-label="Mariana Abreu: show author information" aria-expanded="false">Mariana Abreu<i class="fas fa-caret-down" aria-hidden="true"></i></button>,&nbsp;
+        
+          <button type="button" class="author-popover-trigger" data-toggle="popover" data-placement="bottom" data-html="true" data-content="&lt;p&gt;&lt;strong&gt;Affiliations&lt;/strong&gt;&lt;br&gt;IT - Instituto de Telecomunicações&lt;br&gt;Department of Bioengineering, IST - Instituto Superior Técnico&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Profile&lt;/strong&gt;&lt;br&gt;&lt;a href=&quot;/users/anascacais/&quot; target=&quot;_blank&quot;&gt;anascacais&lt;/a&gt;&lt;/p&gt;" aria-label="Ana Sofia Carmo: show author information" aria-expanded="false">Ana Sofia Carmo<i class="fas fa-caret-down" aria-hidden="true"></i></button>,&nbsp;
+        
+          <button type="button" class="author-popover-trigger" data-toggle="popover" data-placement="bottom" data-html="true" data-content="&lt;p&gt;&lt;strong&gt;Affiliations&lt;/strong&gt;&lt;br&gt;IT - Instituto de Telecomunicações&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Profile&lt;/strong&gt;&lt;br&gt;&lt;a href=&quot;/users/hugoslv/&quot; target=&quot;_blank&quot;&gt;hugoslv&lt;/a&gt;&lt;/p&gt;" aria-label="Hugo Plácido da Silva: show author information" aria-expanded="false">Hugo Plácido da Silva<i class="fas fa-caret-down" aria-hidden="true"></i></button>,&nbsp;
+        
+          <button type="button" class="author-popover-trigger" data-toggle="popover" data-placement="bottom" data-html="true" data-content="&lt;p&gt;&lt;strong&gt;Affiliations&lt;/strong&gt;&lt;br&gt;Instituto de Telecomunicações - Lisbon, Portugal&lt;br&gt;Department of Bioengineering, Instituto Superior Técnico, Technical University of Lisbon , Portugal&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Profile&lt;/strong&gt;&lt;br&gt;&lt;a href=&quot;/users/afred/&quot; target=&quot;_blank&quot;&gt;afred&lt;/a&gt;&lt;/p&gt;" aria-label="Ana Fred: show author information" aria-expanded="false">Ana Fred<i class="fas fa-caret-down" aria-hidden="true"></i></button>
+        
+      </p>
+      <div class="project-meta">
+        <span>Published March 25, 2024</span>
+        <span class="project-meta-sep">&middot;</span>
+        <span>Version 1.0.1</span>
+      </div>
+    </div>
+
+    
+
+    
+
+    <!-- Latest news and announcements -->
+    
+
+    <div class="row">
+      <!-- Main column -->
+      <div class="col-md-8">
+        
+        
+        
+          <div class="citation-box">
+
+  
+    <div class="citation-section">
+      <span class="citation-label">When using this resource, please cite:</span>
+      <span class="citation-actions">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#citationModal" title="View citation formats"><i class="bi bi-quote"></i> Cite</button>
+        
+          <button type="button" class="btn btn-sm btn-outline-secondary ml-1 btn-copy-bibtex" title="Copy BibTeX" data-clipboard-target="bibtex-data"><i class="bi bi-clipboard"></i> Copy BibTeX</button>
+        
+      </span>
+      <p class="citation-text">Areias Saraiva, J., Abreu, M., Carmo, A. S., Plácido da Silva, H., &amp; Fred, A. (2024). ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments (version 1.0.1). <i>PhysioNet</i>. RRID:SCR_007345. <a href="https://doi.org/10.13026/hyxq-r919" rel="nofollow">https://doi.org/10.13026/hyxq-r919</a></p>
+      <textarea id="bibtex-data" style="display:none;">@article{PhysioNet-scientisst-move-biosignals-1.0.1,
+  author = {{Areias Saraiva}, João and Abreu, Mariana and Carmo, Ana Sofia and {Plácido da Silva}, Hugo and Fred, Ana},
+  title = {{ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments}},
+  journal = {{PhysioNet}},
+  year = {2024},
+  month = mar,
+  note = {Version 1.0.1},
+  doi = {10.13026/hyxq-r919},
+  url = {https://doi.org/10.13026/hyxq-r919}
+}</textarea>
+    </div>
+
+    <div class="modal fade" id="citationModal">
+  <div class="modal-dialog citation" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+
+    <table><tbody>
+      
+        
+        <tr>
+          <th>MLA</th>
+          <td>Areias Saraiva, João, et al. "ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments" (version 1.0.1). <i>PhysioNet</i> (2024). RRID:SCR_007345. <a href="https://doi.org/10.13026/hyxq-r919" rel="nofollow">https://doi.org/10.13026/hyxq-r919</a></td>
+        </tr>
+        
+      
+        
+        <tr>
+          <th>APA</th>
+          <td>Areias Saraiva, J., Abreu, M., Carmo, A. S., Plácido da Silva, H., &amp; Fred, A. (2024). ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments (version 1.0.1). <i>PhysioNet</i>. RRID:SCR_007345. <a href="https://doi.org/10.13026/hyxq-r919" rel="nofollow">https://doi.org/10.13026/hyxq-r919</a></td>
+        </tr>
+        
+      
+        
+        <tr>
+          <th>Chicago</th>
+          <td>Areias Saraiva, João, Abreu, Mariana, Carmo, Ana Sofia, Plácido da Silva, Hugo, and Ana Fred. "ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments" (version 1.0.1). <i>PhysioNet</i> (2024). RRID:SCR_007345. <a href="https://doi.org/10.13026/hyxq-r919" rel="nofollow">https://doi.org/10.13026/hyxq-r919</a></td>
+        </tr>
+        
+      
+        
+        <tr>
+          <th>Harvard</th>
+          <td>Areias Saraiva, J., Abreu, M., Carmo, A. S., Plácido da Silva, H., and Fred, A. (2024) 'ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments' (version 1.0.1), <i>PhysioNet</i>. RRID:SCR_007345. Available at: <a href="https://doi.org/10.13026/hyxq-r919" rel="nofollow">https://doi.org/10.13026/hyxq-r919</a></td>
+        </tr>
+        
+      
+        
+        <tr>
+          <th>Vancouver</th>
+          <td>Areias Saraiva J, Abreu M, Carmo A S, Plácido da Silva H, Fred A. ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments (version 1.0.1). PhysioNet. 2024. RRID:SCR_007345. Available from: <a href="https://doi.org/10.13026/hyxq-r919" rel="nofollow">https://doi.org/10.13026/hyxq-r919</a></td>
+        </tr>
+        
+      
+        
+      
+    </tbody></table>
+    
+    <div class="mt-3">
+      <strong>BibTeX</strong>
+      <button class="btn btn-sm btn-outline-secondary ml-2 btn-copy-bibtex btn-copy-bibtex-modal" data-clipboard-target="bibtex-data">Copy</button>
+      <pre class="mt-2 p-2 border rounded" style="white-space: pre-wrap; background-color: #f8f9fa;">@article{PhysioNet-scientisst-move-biosignals-1.0.1,
+  author = {{Areias Saraiva}, João and Abreu, Mariana and Carmo, Ana Sofia and {Plácido da Silva}, Hugo and Fred, Ana},
+  title = {{ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments}},
+  journal = {{PhysioNet}},
+  year = {2024},
+  month = mar,
+  note = {Version 1.0.1},
+  doi = {10.13026/hyxq-r919},
+  url = {https://doi.org/10.13026/hyxq-r919}
+}</pre>
+    </div>
+    
+          </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+  
+    <div class="citation-section">
+      <span class="citation-label">Additionally, please cite the original publication:</span>
+      <p class="citation-text">Areias Saraiva, J.; Abreu, M.; Carmo, S.; Plácido da Silva, H.; Fred A., &quot;Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities&quot;, Scientific Data (2024) </p>
+    </div>
+  
+
+  
+    <div class="citation-section">
+      <span class="citation-label">Please include the standard citation for PhysioNet:</span>
+      <span class="citation-actions">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#citationModalPlatform" title="View citation formats"><i class="bi bi-quote"></i> Cite</button>
+        
+          <button type="button" class="btn btn-sm btn-outline-secondary ml-1 btn-copy-bibtex" title="Copy BibTeX" data-clipboard-target="bibtex-data-platform"><i class="bi bi-clipboard"></i> Copy BibTeX</button>
+        
+      </span>
+      <p class="citation-text">Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., &amp; Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. <a href="https://doi.org/10.1038/s44360-026-00096-z" rel="nofollow">https://doi.org/10.1038/s44360-026-00096-z</a>. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/" rel="nofollow">https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/</a></p>
+      <textarea id="bibtex-data-platform" style="display:none;">@article{pollard_physionet_2026, title = {{PhysioNet} as a global platform for biomedical research}, volume = {1}, issn = {3005-0693}, url = {https://doi.org/10.1038/s44360-026-00096-z}, doi = {10.1038/s44360-026-00096-z}, abstract = {Twenty-five years after its first public repository was established, the PhysioNet resource for biomedical and clinical data has enabled tens of thousands of research papers. Further efforts are ongoing to advance secure data sharing, community engagement and scalable research infrastructure.}, number = {8}, journal = {Nature Health}, author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas}, month = aug, year = {2026}, pages = {792--795},}</textarea>
+    </div>
+  
+
+  <div class="modal fade" id="citationModalPlatform">
+  <div class="modal-dialog citation" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+
+  <table><tbody>
+    
+      
+        <tr>
+          <th>APA</th>
+          <td>Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., &amp; Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. <a href="https://doi.org/10.1038/s44360-026-00096-z" rel="nofollow">https://doi.org/10.1038/s44360-026-00096-z</a>. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/" rel="nofollow">https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/</a></td>
+        </tr>
+      
+    
+      
+        <tr>
+          <th>MLA</th>
+          <td>Pollard, Tom, et al. “PhysioNet as a Global Platform for Biomedical Research.” Nature Health, 2026, <a href="https://doi.org/10.1038/s44360-026-00096-z" rel="nofollow">https://doi.org/10.1038/s44360-026-00096-z</a>. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/" rel="nofollow">https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/</a></td>
+        </tr>
+      
+    
+      
+        <tr>
+          <th>CHICAGO</th>
+          <td>Pollard, Tom, Benjamin E. Moody, Li-wei Lehman, Brian Gow, Chrystinne Fernandes, Chen Xie, Alistair Johnson, Roger G. Mark, and Thomas Heldt. “PhysioNet as a Global Platform for Biomedical Research.” Nature Health (2026). <a href="https://doi.org/10.1038/s44360-026-00096-z.i" rel="nofollow">https://doi.org/10.1038/s44360-026-00096-z.i</a> Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/" rel="nofollow">https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/</a></td>
+        </tr>
+      
+    
+      
+        <tr>
+          <th>HARVARD</th>
+          <td>Pollard, T., Moody, B.E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R.G. and Heldt, T., 2026. PhysioNet as a global platform for biomedical research. Nature Health. Available at: <a href="https://doi.org/10.1038/s44360-026-00096-z" rel="nofollow">https://doi.org/10.1038/s44360-026-00096-z</a>. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/" rel="nofollow">https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/</a></td>
+        </tr>
+      
+    
+      
+        <tr>
+          <th>VANCOUVER</th>
+          <td>Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, et al. PhysioNet as a global platform for biomedical research. Nature Health. 2026. doi:10.1038/s44360-026-00096-z. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/" rel="nofollow">https://pmc.ncbi.nlm.nih.gov/articles/PMC13641116/</a></td>
+        </tr>
+      
+    
+      
+    
+  </tbody></table>
+  
+  <div class="mt-3">
+    <strong>BibTeX</strong>
+    <button class="btn btn-sm btn-outline-secondary ml-2 btn-copy-bibtex btn-copy-bibtex-modal" data-clipboard-target="bibtex-data-platform">Copy</button>
+    <pre class="mt-2 p-2 border rounded" style="white-space: pre-wrap; background-color: #f8f9fa;">@article{pollard_physionet_2026, title = {{PhysioNet} as a global platform for biomedical research}, volume = {1}, issn = {3005-0693}, url = {https://doi.org/10.1038/s44360-026-00096-z}, doi = {10.1038/s44360-026-00096-z}, abstract = {Twenty-five years after its first public repository was established, the PhysioNet resource for biomedical and clinical data has enabled tens of thousands of research papers. Further efforts are ongoing to advance secure data sharing, community engagement and scalable research infrastructure.}, number = {8}, journal = {Nature Health}, author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas}, month = aug, year = {2026}, pages = {792--795},}</pre>
+  </div>
+  
+        </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+        
+        
+          
+
+  
+    <h2 id="abstract">Abstract</h2>
+    <p>Existing datasets containing physiological data are mostly acquired at rest or in controlled scenarios. As a result, algorithms developed using such data may not perform as well as with biosignals acquired in dynamic and uncontrolled environments. ScientiSST MOVE is a multimodal dataset recording natural everyday activities, including lifting a chair, greeting, gesticulating, walking and running. Data was collected using three wearable devices, namely: a chestband, an armband, and the Empatica E4 wristband. This setup enabled recording of multi-channel Electrodermal Activity (EDA), Photoplethysmography (PPG) and Electrocardiography (ECG). Additionally, recordings were also made for bicep Electromyography (EMG), wrist temperature and chest and wrist actigraphy. A total of 17 healthy volunteers participated in the experimental data acquisition sessions, resulting in an average of 37 useful minutes of synchronised data from all sensors. ScientISST MOVE has been primarily designed to study the effect of daily activities on physiological data acquisition. Having been acquired with multiple wearable devices, some of which measuring the same modalities, it can also be useful in signal quality comparison studies.</p>
+    <hr>
+  
+
+  
+    <h2 id="background">Background</h2>
+    <p>The human physiology responds dynamically to factors such as age, sex, and health conditions [1-3]. It is also influenced by daily activities, such as sitting or walking [4], performing physical efforts [5] or highly cognitive tasks [6]. The human body behaves differently when at rest or at stress&nbsp;[7, 8], when at different temperatures [3, 9], and it is also influenced by circadian rhythms [10, 11].</p>
+
+<p>Recorded biosignals provide insights into these physiological changes [12, 13]. Key biosignal modalities include ECG, PPG, SpO2, EMG, EDA, and motion sensors like ACC and GYR. Wearable devices have gained popularity for biosignal acquisition [14-16], since they offer portability, ease of use, and continuous monitoring, making it feasible to capture daily-life physiological phenomena [17].</p>
+
+<p>Wearable biosignal datasets are crucial for developing and testing denoising, feature extraction, and event detection algorithms that can perform well in real-world conditions [18]. Our contribution, the ScientISST MOVE dataset, includes 7 biosignal modalities, 3 sensor-equipped devices, and over 6 everyday activities, allowing different projects in signal denoising and wearable comparison, studying the physiological differences between daily activities, or that aim at getting a full picture of the body state on daily environments.</p>
+    <hr>
+  
+
+  
+    <h2 id="methods">Methods</h2>
+    <p>We collected the electrocardiogram (ECG), the electrodermal activity (EDA), the photoplethysmogram (PPG), the electromyogram (EMG), the skin temperature (TEMP), the chest acceleration (C-ACC), and the wrist&nbsp;acceleration (W-ACC), of healthy volunteers. The following subsection describes the hardware setup.</p>
+
+<h3>Hardware</h3>
+
+<p>In total, 10 sensors were used, distributed over three devices, each identified as <em>Sx</em>, where <em>x</em> is a number from 1 to 10. The following Table&nbsp;summarises the modalities and placement of each sensor:</p>
+
+<table>
+	<tbody>
+		<tr>
+			<td><strong>Sensor</strong></td>
+			<td><strong>Modality</strong></td>
+			<td><strong>Unit</strong></td>
+			<td><strong>Body Location</strong></td>
+			<td><strong>Type of Electrode</strong></td>
+			<td><strong>Device</strong></td>
+		</tr>
+		<tr>
+			<td>S1</td>
+			<td>ECG</td>
+			<td>mV</td>
+			<td>Chest</td>
+			<td>Gel</td>
+			<td>ScientISST Chest</td>
+		</tr>
+		<tr>
+			<td>S2</td>
+			<td>ECG</td>
+			<td>mV</td>
+			<td>Chest</td>
+			<td>Dry conductive textile</td>
+			<td>ScientISST Chest</td>
+		</tr>
+		<tr>
+			<td>S3</td>
+			<td>EDA</td>
+			<td>uS</td>
+			<td>Left wrist</td>
+			<td>Gel</td>
+			<td>ScientISST Forearm</td>
+		</tr>
+		<tr>
+			<td>S4</td>
+			<td>EDA</td>
+			<td>uS</td>
+			<td>Left wrist</td>
+			<td>Dry</td>
+			<td>Empatica E4</td>
+		</tr>
+		<tr>
+			<td>S5</td>
+			<td>PPG</td>
+			<td>-</td>
+			<td>Left index finger</td>
+			<td>-</td>
+			<td>ScientISST Forearm</td>
+		</tr>
+		<tr>
+			<td>S6</td>
+			<td>PPG</td>
+			<td>-</td>
+			<td>Left wrist</td>
+			<td>-</td>
+			<td>Empatica E4</td>
+		</tr>
+		<tr>
+			<td>S7</td>
+			<td>ACC</td>
+			<td>g</td>
+			<td>Chest</td>
+			<td>-</td>
+			<td>ScientISST Chest</td>
+		</tr>
+		<tr>
+			<td>S8</td>
+			<td>ACC</td>
+			<td>g</td>
+			<td>Left wrist</td>
+			<td>-</td>
+			<td>Empatica E4</td>
+		</tr>
+		<tr>
+			<td>S9</td>
+			<td>EMG</td>
+			<td>mV</td>
+			<td>Left bicep</td>
+			<td>Gel</td>
+			<td>ScientISST Forearm</td>
+		</tr>
+		<tr>
+			<td>S10</td>
+			<td>TEMP</td>
+			<td>&ordm;C</td>
+			<td>Left wrist</td>
+			<td>-</td>
+			<td>Empatica E4</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>Two of the devices were crafted out of ScientISST Core boards [19], one to be worn on the chest and another to be worn on the left forearm, hence herein they will be referred to as ScientISST-Chest and ScientISST-Forearm, respectively. In these two, all sensors were synchronously sampling at&nbsp;500 Hz.&nbsp;S1 is connected&nbsp;to three gel electrodes, two of them were placed contralaterally on the chest - equivalent to Lead I - and the ground on the left iliac crest, all of them secured in place with surgical tape. S2 is connected to the dry contacts of a Polar chest band with no ground reference. S1 electrodes were placed right below the dry contacts, so that they capture a double-view of the same biosignal -&nbsp;potentially, one channel more resistant to noise (S1) and the other more prone to noise (S2). The same arrangement was prepared for the pairs S3-S4 and S5-S6.&nbsp;S5 was placed on the left index finger, using a gold-standard optical interface,&nbsp;also secured in place with surgical tape, whereas S6 recorded with the Empatica E4 wrist optical interface. The third device -&nbsp;the Empatica E4 wristband [20]&nbsp;- acquired EDA at 4 Hz, PPG at 64 Hz, temperature at 4 Hz and ACC at 32 Hz sampling frequency.</p>
+
+<h3>Acquisition Protocol</h3>
+
+<p>Each session with a volunteer was divided in five stages:</p>
+
+<ol>
+	<li><strong>Briefing and Questionnaire:</strong> Demographic and clinical information was collected from the volunteers.</li>
+	<li><strong>Wearing and Adjusting the Hardware Setup:</strong> All the devices and electrodes were placed on the volunteers&#39; body. The researcher operating the experiment would check if every sensor was properly acquiring and sending data to the dedicated devices. Two mobile phones were used for mobility convenience. On these, both the <em>ScientISST Sense Web App</em> and the <em>Empatica E4 Connect App</em> were installed, to deal with the synchronous acquisition and data storage. Before proceeding, the initial timepoint of the session was marked on all three devices, in order to later synchronise the biosignals.</li>
+	<li><strong>Acquisition of Biosignals:</strong>&nbsp;The protocol was thought out to include a wide range of activities humans execute on a daily basis. During each session, upon request of the accompanying researcher, subjects would press the Empatica E4 event button to mark the onset and offset of each activity.&nbsp;The volunteers were asked to execute the following main activities:
+	<ol>
+		<li><em>Lift</em>: To repeatedly lift a chair;</li>
+		<li><em>Greetings</em>: To repeatedly handshake and to wave with the left hand;</li>
+		<li><em>Gesticulate</em>: To gesticulate with both hands while talking;</li>
+		<li><em>Jumps</em>: To repeatedly jump;</li>
+		<li><em>Walk-Before</em>: To walk outside before running;</li>
+		<li><em>Run</em>: To run outside;</li>
+		<li><em>Walk-After</em>: To walk outside after running.</li>
+	</ol>
+	</li>
+	<li><strong>Uploading and De-Identifying the Data:</strong> All files from the ScientISST and Empatica E4 devices were retrieved to a computer and opened on Python with LTBio [21]. According to the initial timepoints of each device, LTBio synchronises all biosignals. Also with LTBio, regarding the subject, the following associations were made to the biosignals - age, gender, any reported medical conditions, surgical procedures, and current medication -&nbsp;information which was gathered in Stage 1. Moreover, a subject code was attributed to each volunteer. Subject codes were sequences of 4 alphanumeric figures randomly generated. Also, the start date and time of the biosignals was shifted to midnight of the first of January of 2000. Finally, the biosignals were saved in the <em>.biosignal</em>&nbsp;format, the serialisation format offered by LTBio, and the original files were deleted. No name, birthdate, session date, or any other unique identifier, according to the&nbsp;HIPAA Safe Harbor De-Identification guidelines, was present in the biosignal files.</li>
+	<li><strong>Annotating the Biosignals:</strong>&nbsp;Later on the same day of each session, after the volunteer had left, the research operating the experiment annotated the biosignals with&nbsp;LTBio&#39;s Events. Every event was reviewed and annotated with a standard set of labels (e.g. &quot;run&quot;, &quot;lift&quot;, etc.), which is described in Data Description. Additionally, more associations were made to the biosignal, namely, location of the electrodes and name of the channels, which was an automated equal procedure for all subjects.</li>
+</ol>
+    <hr>
+  
+
+  
+    <h2 id="description">Data Description</h2>
+    <h3>Participants</h3>
+
+<p>Seventeen volunteers were selected to participate in the acquisition trial.&nbsp;The cohort comprehends 10 (59%) male and 7 (41%) female Caucasian subjects, with a median age of 24 years old. In the file&nbsp;<em>subjects_info.csv</em>&nbsp;​​, find each subject details in a tabular form. For each subject (row), you can access in each column their age at the time of acquisition, their gender, and their relevant clinical history.</p>
+
+<p>All subjects completed their session without quitting and, to the present day, none has requested the deletion of any of their biosignals or associated data. However, for different reasons, not all activities were performed in all sessions. The following Table shows which activities were performed in each session and the useful recorded duration of each. By &quot;useful&quot; it should be understood &quot;after discarding the periods in which no activity was being executed&quot;.</p>
+
+<table>
+	<tbody>
+		<tr>
+			<td><strong>Subject Code</strong></td>
+			<td><em><strong>Baseline</strong></em></td>
+			<td><em><strong>Lift</strong></em></td>
+			<td><em><strong>Greetings</strong></em></td>
+			<td><em><strong>Gesticulate</strong></em></td>
+			<td><em><strong>Jumps</strong></em></td>
+			<td><em><strong>Walk-before</strong></em></td>
+			<td><em><strong>Run</strong></em></td>
+			<td><em><strong>Walk-After</strong></em></td>
+			<td><strong>Total</strong></td>
+		</tr>
+		<tr>
+			<td><strong>3B8D</strong></td>
+			<td>65</td>
+			<td>56</td>
+			<td>44</td>
+			<td>102</td>
+			<td>-</td>
+			<td>304</td>
+			<td>1649</td>
+			<td>329</td>
+			<td>2552</td>
+		</tr>
+		<tr>
+			<td><strong>03FH</strong></td>
+			<td>9</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>1300</td>
+			<td>346</td>
+			<td>1655</td>
+		</tr>
+		<tr>
+			<td><strong>3RFH</strong></td>
+			<td>184</td>
+			<td>121</td>
+			<td>43</td>
+			<td>239</td>
+			<td>64</td>
+			<td>116</td>
+			<td>1784</td>
+			<td>209</td>
+			<td>2764</td>
+		</tr>
+		<tr>
+			<td><strong>4JF9</strong></td>
+			<td>101</td>
+			<td>65</td>
+			<td>67</td>
+			<td>108</td>
+			<td>-</td>
+			<td>118</td>
+			<td>1753</td>
+			<td>-</td>
+			<td>2215</td>
+		</tr>
+		<tr>
+			<td><strong>93DK</strong></td>
+			<td>150</td>
+			<td>47</td>
+			<td>52</td>
+			<td>-</td>
+			<td>43</td>
+			<td>65</td>
+			<td>1540</td>
+			<td>-</td>
+			<td>1900</td>
+		</tr>
+		<tr>
+			<td><strong>93JD</strong></td>
+			<td>93</td>
+			<td>145</td>
+			<td>47</td>
+			<td>85</td>
+			<td>-</td>
+			<td>271</td>
+			<td>1285</td>
+			<td>239</td>
+			<td>2166</td>
+		</tr>
+		<tr>
+			<td><strong>AP3H</strong></td>
+			<td>258</td>
+			<td>62</td>
+			<td>53</td>
+			<td>81</td>
+			<td>-</td>
+			<td>94</td>
+			<td>1824</td>
+			<td>88</td>
+			<td>2463</td>
+		</tr>
+		<tr>
+			<td><strong>F408</strong></td>
+			<td>37</td>
+			<td>65</td>
+			<td>40</td>
+			<td>100</td>
+			<td>-</td>
+			<td>131</td>
+			<td>1480</td>
+			<td>7</td>
+			<td>1863</td>
+		</tr>
+		<tr>
+			<td><strong>H39D</strong></td>
+			<td>48</td>
+			<td>59</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>58</td>
+			<td>4333</td>
+			<td>90</td>
+			<td>4590</td>
+		</tr>
+		<tr>
+			<td><strong>JD3K</strong></td>
+			<td>43</td>
+			<td>95</td>
+			<td>31</td>
+			<td>68</td>
+			<td>-</td>
+			<td>267</td>
+			<td>1831</td>
+			<td>130</td>
+			<td>2468</td>
+		</tr>
+		<tr>
+			<td><strong>KF93</strong></td>
+			<td>177</td>
+			<td>81</td>
+			<td>31</td>
+			<td>127</td>
+			<td>-</td>
+			<td>229</td>
+			<td>1927</td>
+			<td>86</td>
+			<td>2661</td>
+		</tr>
+		<tr>
+			<td><strong>KS03</strong></td>
+			<td>171</td>
+			<td>147</td>
+			<td>64</td>
+			<td>279</td>
+			<td>-</td>
+			<td>318</td>
+			<td>-</td>
+			<td>-</td>
+			<td>983</td>
+		</tr>
+		<tr>
+			<td><strong>LAS2</strong></td>
+			<td>-</td>
+			<td>91</td>
+			<td>38</td>
+			<td>75</td>
+			<td>25</td>
+			<td>164</td>
+			<td>659</td>
+			<td>-</td>
+			<td>1055</td>
+		</tr>
+		<tr>
+			<td><strong>LDM5</strong></td>
+			<td>57</td>
+			<td>60</td>
+			<td>39</td>
+			<td>102</td>
+			<td>-</td>
+			<td>234</td>
+			<td>2229</td>
+			<td>37</td>
+			<td>2726</td>
+		</tr>
+		<tr>
+			<td><strong>ME93</strong></td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>-</td>
+			<td>899</td>
+			<td>-</td>
+			<td>899</td>
+		</tr>
+		<tr>
+			<td><strong>LK27</strong></td>
+			<td>159</td>
+			<td>102</td>
+			<td>40</td>
+			<td>103</td>
+			<td>-</td>
+			<td>321</td>
+			<td>1896</td>
+			<td>247</td>
+			<td>2869</td>
+		</tr>
+		<tr>
+			<td><strong>K2Q2</strong></td>
+			<td>91</td>
+			<td>66</td>
+			<td>89</td>
+			<td>-</td>
+			<td>-</td>
+			<td>280</td>
+			<td>564</td>
+			<td>889</td>
+			<td>1983</td>
+		</tr>
+		<tr>
+			<td><strong>Total</strong></td>
+			<td>1643</td>
+			<td>1262</td>
+			<td>767</td>
+			<td>1469</td>
+			<td>132</td>
+			<td>2970</td>
+			<td>26953</td>
+			<td>2697</td>
+			<td>37821</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>Additionally, as part of technical difficulties, natural to experimental data gathering studies, the ScientISST-Forearm acquisition of session ME93 and a portion of session H39D were considered invalid and, therefore, excluded from the dataset.</p>
+
+<h3>EDF Files Structure</h3>
+
+<p>The biosignals are provided in EDF+C files, which can be opened in Python or MATLAB, for instance. These files are&nbsp;grouped by subject, each subject having its own directory. The following tree structure is found <em>subject/x.edf</em>, where <em>subject</em> is the &nbsp;subject&#39;s code, and <em>x</em> is any of the following&nbsp;{<em>scientisst_chest, scientisst_forearm, empatica&nbsp;</em>}.</p>
+
+<p>Each file:</p>
+
+<ul>
+	<li>Includes the <strong>signals</strong> from the device after which the file is named. For instance, <em>scientisst_chest.edf </em>files contain S1, S2 and S7. The <strong>channels</strong> can be identified by the names { <em>ecg-gel, ecg-dry, eda-gel, eda-dry, ppg-index, ppg-wrist, acc-chest-AXIS, acc-wrist-AXIS, emg, temp&nbsp;</em>}, respectfully from S1 to S10, where <em>AXIS</em>&nbsp;can take the values { <em>x, y, z</em>&nbsp;}.</li>
+	<li>Includes the <strong>activities</strong> onsets and durations,&nbsp;in the EDF annotations channel, with the labels {&nbsp;<em>baseline, lift, greetings, jumps, walk_before, run, walk_after</em>&nbsp;}.</li>
+	<li>Includes, in the header, the subject&#39;s <strong>code</strong> and <strong>gender</strong>.</li>
+</ul>
+
+<p>In some sessions, sub-activities were annotated, such as if the subject was going downstairs (<em>walk_before_downstairs</em>), or when running if the subject sprinted (<em>sprint</em>), or when lifting the chair if the activity was repeated (<em>lift-1</em>, <em>lift-2</em>).</p>
+    <hr>
+  
+
+  
+    <h2 id="usage-notes">Usage Notes</h2>
+    <p>We provide a Jupyter notebook to get started with the dataset in our GitHub repository [22], which&nbsp;were developed and tested on Python 3.10.4. There, this notebook (<em>edf.ipynb</em>) lets you get a grasp on how to open the files and index activity periods of interest. At the end, it also presents some examples on how to preprocess (e.g. filter, normalize, etc.) the signals. If using EDF files, the MNE package [23] is a recommended choice for Python users, as it also offers post-processing methods.</p>
+    <hr>
+  
+
+  
+
+  
+    <h2 id="ethics">Ethics</h2>
+    <p>This trial and respective acquisition protocol were unanimously approved by the Ethics Committee of Instituto Superior T&eacute;cnico (Lisbon, Portugal), under the process of internal reference number 22/2022. There were no adverse events to declare in the course of the trial. Moreover, volunteers were informed they could take breaks between the activities of the third stage, or even during the activities if they were feeling any discomfort. Volunteers also had the right to drop out of the trial at any stage of the protocol, or even after the session had ended, in which case all their biosignals and data would be immediately and permanently deleted.</p>
+
+<p>Volunteers were informed that all biosignals and data acquired from them were stored unlinked from their name, address, date of session, or any other piece of information that could be linked to their identity. They were informed that, on the other hand, their age, sex, and relevant clinical history would be linked to their data, for research purposes. By signing the consent form, volunteers also gave permission to anonymously share their biosignals and data in a public dataset for research purposes.</p>
+    <hr>
+  
+
+  
+    <h2 id="acknowledgements">Acknowledgements</h2>
+    <p>This work was partially funded by the IST research grants BL88/2022 and BL16/2023, under the scope of project&nbsp;1018P.06071.1.01.01 &quot;CardioLeather&quot;, by the IT research grant BI16/2021, under the project PCIF/SSO/0163/2019 &rdquo;SafeFire&rdquo;, and by the Funda&ccedil;&atilde;o para a Ci&ecirc;ncia e Tecnologia (FCT) / Minist&eacute;rio da Ci&ecirc;ncia,&nbsp;Tecnologia e Ensino Superior (MCTES) research grants 2021.08297.BD and 2022.12369.BD, through national&nbsp;funds and when applicable co-funded by EU funds. The authors also thank to the participants that volunteered for&nbsp;this trial and Jos&eacute; Gouveia for the hardware support.</p>
+    <hr>
+  
+
+  
+    <h2 id="conflicts-of-interest">Conflicts of Interest</h2>
+    <p>The authors declare that they have no known competing financial interests or personal relationships which have or could be perceived to have influenced the acquisition trials. ScientISST boards and the LTBio software were provided free-of-charge by ScientISST, a non-profitable educational organisation. H.P.S. was involved in the development of the ScientISST boards and J.A.S. and M.A. in the development of LTBio. The authors have no relation with Empatica, from which the Empatica E4 device was bought.</p>
+    <hr>
+  
+
+
+
+  <h2 id="references">References</h2>
+  <ol>
+  
+    <li id="ref-1">Hunter, S. K., Critchlow, A. &amp; Enoka, R. M. Influence of aging on sex differences in muscle fatigability. J. Appl. Physiol. 97, 1723–1732, 10.1152/japplphysiol.00460.2004 (2004).</li>
+  
+    <li id="ref-2">Macfarlane, P. W. The influence of age and sex on the electrocardiogram. In Kerkhof, P. L. M. &amp; Miller, V. M. (eds.) Sex-Specific Analysis of Cardiovascular Function, Advances in Experimental Medicine and Biology, 93–106, 10.1007/978-3-319-77932-4_6 (Springer International Publishing, Cham, 2018).</li>
+  
+    <li id="ref-3">Cramer, M. N., Gagnon, D., Laitano, O. &amp; Crandall, C. G. Human temperature regulation under heat stress in health, disease, and injury. Physiol. Rev. 102, 1907–1989, 10.1152/physrev.00047.2021 (2022).</li>
+  
+    <li id="ref-4">Cook, G., Burton, L., Hoogenboom, B. J. &amp; Voight, M. Functional movement screening: The use of fundamental movements as an assessment of function - Part 1. Int J Sports Phys Ther 9, 396–409 (2014).</li>
+  
+    <li id="ref-5">Seshadri, D. R. et al. Wearable sensors for monitoring the physiological and biochemical profile of the athlete. NPJ Digit. Med. 2, 1–16, 10.1038/s41746-019-0150-9 (2019).</li>
+  
+    <li id="ref-6">Posada-Quintero, H. F. &amp; Bolkhovsky, J. B. Machine learning models for the identification of cognitive tasks using autonomic reactions from heart rate variability and electrodermal activity. Behav. Sci. 9, 45, 10.3390/bs9040045 (2019).</li>
+  
+    <li id="ref-7">McArdle, W. D., Katch, F. I. &amp; Katch, V. L. Exercise physiology: nutrition, energy, and human performance (Wolters Kluwer Health/Lippincott Williams &amp; Wilkins, Philadelphia, 2015).</li>
+  
+    <li id="ref-8">Ladakis, I. &amp; Chouvarda, I. Overview of biosignal analysis methods for the assessment of stress. Emerg. Sci. J. 5, 233–244, 10.28991/esj-2021-01267 (2021).</li>
+  
+    <li id="ref-9">Majumder, R., Mohamed Nazer, A. N., Panfilov, A. V., Bodenschatz, E. &amp; Wang, Y. Electrophysiological characterization of human atria: The understated role of temperature. Front. Physiol. 12 (2021).</li>
+  
+    <li id="ref-10">Black, N. et al. Circadian rhythm of cardiac electrophysiology, arrhythmogenesis, and the underlying mechanisms. Hear. Rhythm. 16, 298–307, 10.1016/j.hrthm.2018.08.026 (2019).</li>
+  
+    <li id="ref-11">Miklošíková, M., Tomaszek, L. &amp; Malcˇík, M. Circadian rhythm and skin conductivity, their measurement and use of obtained data to plan daily activities. In Proc. of the 20th Int’l Conf. on Emerging eLearning Technologies and Applications (ICETA), 422–427, 10.1109/ICETA57911.2022.9974888 (2022).</li>
+  
+    <li id="ref-12">Penzel, T., Kesper, K. &amp; Becker, H. F. Biosignal monitoring and recording. In Zielinski, K., Duplaga, M. &amp; Ingram, D. (eds.) Information Technology Solutions for Healthcare, Health Informatics, 288–301, 10.1007/1-84628-141-5_13 (Springer, London, 2006).</li>
+  
+    <li id="ref-13">Mukhopadhyay, S. C. Wearable sensors for human activity monitoring: A review. IEEE Sensors J. 15, 1321–1330, 10.1109/JSEN.2014.2370945 (2015).</li>
+  
+    <li id="ref-14">Prieto-Avalos, G. et al. Wearable devices for physical monitoring of heart: A review. Biosensors 12, 292, 10.3390/ bios12050292 (2022).</li>
+  
+    <li id="ref-15">Ates, H. C. et al. End-to-end design of wearable sensors. Nat Rev Mater 7, 887–907, 10.1038/s41578-022-00460-x (2022).</li>
+  
+    <li id="ref-16">Kim, M. et al. Emerging bio-interfacing wearable devices for signal monitoring: Overview of the mechanisms and diverse sensor designs to target distinct physiological bio-parameters. Adv. Sens. Res. n/a, 2200049, 10.1002/adsr.202200049 (2023).</li>
+  
+    <li id="ref-17">Stuart, T., Hanna, J. &amp; Gutruf, P. Wearable devices for continuous monitoring of biosignals: Challenges and opportunities. APL Bioeng 6, 021502, 10.1063/5.0086935 (2022).</li>
+  
+    <li id="ref-18">Yoon, D., Jang, J.-H., Choi, B. J., Kim, T. Y. &amp; Han, C. H. Discovering hidden information in biosignals from patients using artificial intelligence. Korean J Anesth. 73, 275–284, 10.4097/kja.19475 (2020).</li>
+  
+    <li id="ref-19">ScientISST Sense: <a href="https://scientisst.com/sense">https://scientisst.com/sense</a> [Accessed 20/09/2023]</li>
+  
+    <li id="ref-20">Empatica E4: <a href="https://empatica.com/research/e4">https://empatica.com/research/e4</a> [Accessed 20/09/2023]</li>
+  
+    <li id="ref-21">LTBio: <a href="https://pypi.org/project/LongTermBiosignals/">https://pypi.org/project/LongTermBiosignals/</a> [Accessed 20/09/2023]</li>
+  
+    <li id="ref-22">ScientISST MOVE Repository: <a href="https://github.com/jomy-kk/ScientISST-MOVE/tree/main/usage">https://github.com/jomy-kk/ScientISST-MOVE/tree/main/usage</a> [Accessed 20/09/2023]</li>
+  
+    <li id="ref-23">MNE Library: <a href="https://mne.tools">https://mne.tools</a> [Accessed 20/09/2023]</li>
+  
+</ol>
+
+  <hr>
+
+
+        
+        
+  <h2 id="cited-by">Cited by</h2>
+  <p>
+    10 publications cite this project.
+    The most recent are listed below.
+  </p>
+  
+<ul class="list-unstyled citing-works">
+  
+    <li class="mb-3">
+      <a href="https://doi.org/10.48550/arxiv.2609.16804" rel="noopener">SOTER: A Generative Time-Series Foundation Model for Wearable Human Physiological Signals</a><br>
+      <small class="text-muted">
+        Fangke Chen, Sirry Chen, Wei Chen et al.
+        <em>arXiv</em>,
+        2026.
+        
+      </small>
+    </li>
+  
+    <li class="mb-3">
+      <a href="https://doi.org/10.1088/1361-6579/ae8b71" rel="noopener">Automated analysis of wearable ECG: machine learning methods, preprocessing pipelines, and benchmark datasets</a><br>
+      <small class="text-muted">
+        Bartosz Puszkarski.
+        <em>Physiological Measurement</em>,
+        2026.
+        
+      </small>
+    </li>
+  
+    <li class="mb-3">
+      <a href="https://doi.org/10.1038/s41746-026-02872-3" rel="noopener">LLM research on public biosignals data is needed to protect patients</a><br>
+      <small class="text-muted">
+        James Anibal, Jasmine Gunkel, Hannah B. Huth et al.
+        <em>npj Digital Medicine</em>,
+        2026.
+        
+      </small>
+    </li>
+  
+    <li class="mb-3">
+      <a href="https://doi.org/10.1109/secon68281.2026.11578437" rel="noopener">Poster: DiSC2: Bandwidth-Efficient Distributed Semantic Communication for Cross-Modal Redundancy Suppression in the Internet of Bodies</a><br>
+      <small class="text-muted">
+        Jiaxuan Li, Dahua Gao, Minxi Yang et al.
+        <em>IEEE International Conference on Sensing, Communication, and Networking (SECON)</em>,
+        2026.
+        
+      </small>
+    </li>
+  
+    <li class="mb-3">
+      <a href="https://doi.org/10.1016/j.eswa.2026.132747" rel="noopener">State-disentangled multi-task learning framework for robust photoplethysmography-based biometric authentication on smartwatches</a><br>
+      <small class="text-muted">
+        Yuxuan Zhao, Haitao He, Ke Xu et al.
+        <em>Expert Systems with Applications</em>,
+        2026.
+        
+      </small>
+    </li>
+  
+</ul>
+
+  <p>
+    <a href="/content/scientisst-move-biosignals/citations/1.0.1/">View all 10 publications</a>
+  </p>
+  <p><small class="text-muted">Citation data from <a href="https://openalex.org" rel="noopener">OpenAlex</a>. Papers that use the project without citing it may be missing.</small></p>
+  <hr>
+
+
+        
+      </div>
+      <!-- /.main column -->
+
+      <!-- Sidebar Column -->
+      <div class="col-md-4">
+        
+        
+        
+        <div class="card mb-3">
+          <div class="card-body sidebar-info contents-nav">
+            <h6 class="sidebar-heading">Contents</h6>
+            <ul>
+              
+                
+                  <li><a href="#abstract" >Abstract</a></li>
+                
+              
+                
+                  <li><a href="#background" >Background</a></li>
+                
+              
+                
+                  <li><a href="#methods" >Methods</a></li>
+                
+              
+                
+                  <li><a href="#description" >Data Description</a></li>
+                
+              
+                
+                  <li><a href="#usage-notes" >Usage Notes</a></li>
+                
+              
+                
+              
+                
+                  <li><a href="#ethics" >Ethics</a></li>
+                
+              
+                
+                  <li><a href="#acknowledgements" >Acknowledgements</a></li>
+                
+              
+                
+                  <li><a href="#conflicts-of-interest" >Conflicts of Interest</a></li>
+                
+              
+              
+                <li><a href="#references" >References</a></li>
+              
+              
+                <li><a href="#cited-by" >Cited by</a></li>
+              
+              <li><a href="#files" >Files</a></li>
+              
+            </ul>
+          </div>
+        </div>
+        
+
+        
+
+        <div class="card mb-3">
+          <div class="card-body sidebar-info">
+            <h6 class="sidebar-heading">Share</h6>
+            <div class="d-flex flex-wrap" style="gap: 8px;">
+              <a class="sharebtn"
+                href="mailto:?subject=ScientISST%20MOVE%3A%20Annotated%20Wearable%20Multimodal%20Biosignals%20recorded%20during%20Everyday%20Life%20Activities%20in%20Naturalistic%20Environments&body=https://physionet.org/content/scientisst-move-biosignals/1.0.1/"
+                title="Share with email"><i class="far fa-envelope"></i> Email</a>
+              <a class="sharebtn"
+                href="https://www.linkedin.com/shareArticle?url=https://physionet.org/content/scientisst-move-biosignals/1.0.1/"
+                title="Share on LinkedIn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+              <a class="sharebtn"
+                href="https://www.reddit.com/submit?url=https://physionet.org/content/scientisst-move-biosignals/1.0.1/&title=ScientISST%20MOVE%3A%20Annotated%20Wearable%20Multimodal%20Biosignals%20recorded%20during%20Everyday%20Life%20Activities%20in%20Naturalistic%20Environments"
+                title="Share on Reddit"><i class="fab fa-reddit"></i> Reddit</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body sidebar-info">
+            <h6 class="sidebar-heading">Access</h6>
+            <dl class="sidebar-dl">
+              <dt>Access Policy</dt>
+              <dd>Anyone can access the files, as long as they conform to the terms of the specified license.</dd>
+              <dt>License</dt>
+              <dd><a href="/content/scientisst-move-biosignals/view-license/1.0.1/">Creative Commons Attribution 4.0 International Public License</a></dd>
+              
+              
+            </dl>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body sidebar-info">
+            <h6 class="sidebar-heading">Discovery</h6>
+            <dl class="sidebar-dl">
+              
+              <dt>DOI (v1.0.1)</dt>
+              <dd><a href="https://doi.org/10.13026/hyxq-r919">10.13026/hyxq-r919</a></dd>
+              
+              
+              <dt>DOI (latest)</dt>
+              <dd><a href="https://doi.org/10.13026/0ppk-ha30">10.13026/0ppk-ha30</a></dd>
+              
+              
+              
+              <dt>Topics</dt>
+              <dd><a href="/content/?topic=greet"><span class="badge badge-pn">greet</span></a> <a href="/content/?topic=lift"><span class="badge badge-pn">lift</span></a> <a href="/content/?topic=uncontrolled+environments"><span class="badge badge-pn">uncontrolled environments</span></a> <a href="/content/?topic=run"><span class="badge badge-pn">run</span></a> <a href="/content/?topic=jump"><span class="badge badge-pn">jump</span></a> <a href="/content/?topic=gesticulate"><span class="badge badge-pn">gesticulate</span></a> <a href="/content/?topic=walk"><span class="badge badge-pn">walk</span></a> <a href="/content/?topic=multimodal"><span class="badge badge-pn">multimodal</span></a> <a href="/content/?topic=wearable"><span class="badge badge-pn">wearable</span></a> </dd>
+              
+              
+              <dt>Cited by</dt>
+              <dd><a href="/content/scientisst-move-biosignals/citations/1.0.1/">10 publications</a></dd>
+              
+              
+              <dt>Website</dt>
+              <dd><a href="https://www.scientisst.com/projects/run-like-a-scientisst"><i class="fas fa-external-link-alt"></i> https://www.scientisst.com/projects/run-like-a-scientisst</a></dd>
+              
+            </dl>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body sidebar-info">
+            <h6 class="sidebar-heading">Project Views</h6>
+            <dl class="sidebar-dl">
+              <dt>Current Version</dt>
+              <dd>662</dd>
+              <dt>All Versions</dt>
+              <dd>774</dd>
+            </dl>
+            <div class="mt-2">
+              <a href="/content/scientisst-move-biosignals/metrics/1.0.1/" class="btn btn-sm btn-outline-secondary">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body sidebar-info">
+            <h6 class="sidebar-heading">Corresponding Author</h6>
+            
+              <em>You must be logged in to view the contact information.</em>
+            
+          </div>
+        </div>
+
+        <div class="card mb-3">
+  <div class="card-body sidebar-info">
+    <h6 class="sidebar-heading">Versions</h6>
+    <ul class="list-group list-group-flush project-version-list">
+      
+        <li class="list-group-item px-0">
+          <a href="/content/scientisst-move-biosignals/1.0.0/">
+            <span class="project-version">1.0.0</span>
+            <time datetime="2023-11-13">
+              Nov. 13, 2023
+            </time>
+          </a>
+        </li>
+      
+        <li class="list-group-item px-0">
+          <a href="/content/scientisst-move-biosignals/1.0.1/">
+            <span class="project-version">1.0.1</span>
+            <time datetime="2024-03-25">
+              March 25, 2024
+            </time>
+          </a>
+        </li>
+      
+    </ul>
+  </div>
+</div>
+
+      </div>
+      <!-- /.sidebar -->
+    </div>
+    <h2 id="files">Files</h2>
+    
+      
+        
+          
+            <p>Total uncompressed size: 446.9 MB.</p>
+          
+        
+        <h5>Access the files</h5>
+        
+
+        <ul>
+          
+            <li><a href="/content/scientisst-move-biosignals/get-zip/1.0.1/">Download
+              the ZIP file</a> (197.0 MB)
+            </li>
+          
+          
+            
+          
+           
+
+          
+            
+              <li>
+                Download with the <a href="https://github.com/MIT-LCP/physionet#installation">PhysioNet Python package</a>:
+                <pre class="shell-command">physionet download scientisst-move-biosignals --version 1.0.1</pre>
+                
+              </li>
+            
+            <li>
+              Download the files using your terminal:
+              <pre class="shell-command">wget -r -N -c -np https://physionet.org/files/scientisst-move-biosignals/1.0.1/</pre>
+            </li>
+          
+
+          
+            
+              <li>
+                Download the files using AWS command line tools:
+                <pre class="shell-command">aws s3 sync --no-sign-request s3://physionet-open/scientisst-move-biosignals/1.0.1/ DESTINATION</pre>
+              </li>
+            
+          
+
+        </ul>
+        
+
+        
+          
+        
+
+        <div id="files-panel" class="card">
+          
+<div class="card-header"
+     data-dfp-panel-url="/content/scientisst-move-biosignals/files-panel/1.0.1/"
+     data-dfp-cur-dir="">
+  Folder Navigation:
+  <span class="dir-breadcrumbs"><span class="dir-breadcrumb-self">&lt;base&gt;</span></span>
+</div>
+
+  
+<table class="files-panel">
+  <col class="files-panel-name"></col>
+  <col class="files-panel-size"></col>
+  <col class="files-panel-date"></col>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Size</th>
+      <th>Modified</th>
+    </tr>
+  </thead>
+  <tbody>
+  
+  
+    <tr class="subdir">
+      <td><a href="03FH/#files-panel" data-dfp-dir="03FH">03FH</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="3B8D/#files-panel" data-dfp-dir="3B8D">3B8D</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="3RFH/#files-panel" data-dfp-dir="3RFH">3RFH</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="4JF9/#files-panel" data-dfp-dir="4JF9">4JF9</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="93DK/#files-panel" data-dfp-dir="93DK">93DK</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="93JD/#files-panel" data-dfp-dir="93JD">93JD</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="AP3H/#files-panel" data-dfp-dir="AP3H">AP3H</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="F408/#files-panel" data-dfp-dir="F408">F408</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="H39D/#files-panel" data-dfp-dir="H39D">H39D</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="JD3K/#files-panel" data-dfp-dir="JD3K">JD3K</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="K2Q2/#files-panel" data-dfp-dir="K2Q2">K2Q2</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="KF93/#files-panel" data-dfp-dir="KF93">KF93</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="KS03/#files-panel" data-dfp-dir="KS03">KS03</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="LAS2/#files-panel" data-dfp-dir="LAS2">LAS2</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="LDM5/#files-panel" data-dfp-dir="LDM5">LDM5</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="LK27/#files-panel" data-dfp-dir="LK27">LK27</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+    <tr class="subdir">
+      <td><a href="ME93/#files-panel" data-dfp-dir="ME93">ME93</a></td>
+      <td></td>
+      <td></td>
+    </tr>
+  
+  
+    <tr>
+      <td><a href="LICENSE.txt">LICENSE.txt</a>
+        <a class="download" href="/files/scientisst-move-biosignals/1.0.1/LICENSE.txt?download"
+           title="Download LICENSE.txt">
+          <span class="visually-hidden">(download)</span>
+        </a>
+      </td>
+      <td>14.5 KB</td>
+      <td>2024-03-19</td>
+    </tr>
+  
+    <tr>
+      <td><a href="RECORDS.txt">RECORDS.txt</a>
+        <a class="download" href="/files/scientisst-move-biosignals/1.0.1/RECORDS.txt?download"
+           title="Download RECORDS.txt">
+          <span class="visually-hidden">(download)</span>
+        </a>
+      </td>
+      <td>1.2 KB</td>
+      <td>2024-03-11</td>
+    </tr>
+  
+    <tr>
+      <td><a href="SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a class="download" href="/files/scientisst-move-biosignals/1.0.1/SHA256SUMS.txt?download"
+           title="Download SHA256SUMS.txt">
+          <span class="visually-hidden">(download)</span>
+        </a>
+      </td>
+      <td>4.5 KB</td>
+      <td>2024-03-26</td>
+    </tr>
+  
+    <tr>
+      <td><a href="subject-info.csv">subject-info.csv</a>
+        <a class="download" href="/files/scientisst-move-biosignals/1.0.1/subject-info.csv?download"
+           title="Download subject-info.csv">
+          <span class="visually-hidden">(download)</span>
+        </a>
+      </td>
+      <td>1.4 KB</td>
+      <td>2023-10-23</td>
+    </tr>
+  
+  </tbody>
+</table>
+
+
+        </div>
+      
+
+      
+    
+    <br>
+    
+</div>
+
+
+
+</main>
+
+    
+<link rel="stylesheet" type="text/css" href="/static/custom/css/footer.css"/>
+
+<div class="modern-ui">
+  <footer class="footer w-100 secondary-bg py-5">
+    <div class="container my-0 py-0 py-md-5">
+      
+        <img src="/static/images/physionet-logo-white.svg" width="180px" alt="PhysioNet" class="pb-2" />
+      
+      <div class="footer__columns light-text">
+        <div>
+          
+            <p class="dark-light-text mb-2">Maintained by the MIT Laboratory for Computational Physiology</p>
+          
+          
+            <p class="dark-light-text mb-2">Supported by the National Institute of Biomedical Imaging and Bioengineering (NIBIB), National Heart Lung and Blood Institute (NHLBI), and NIH Office of the Director under NIH grant numbers U24EB037545 and R01EB030362</p>
+          
+        </div>
+        <div class="d-flex flex-column pl-0 pl-md-5 pt-4 pt-md-0">
+          <h2 class="text-white font-weight-bold">Navigation</h2>
+          <a href="/content" class="pb-3 dark-light-text">Discover Data</a>
+          <a href="/about/publish" class="pb-3 dark-light-text">Share Data</a>
+          <a href="/about" class="pb-3 dark-light-text">About</a>
+          <a href="/news" class="pb-3 dark-light-text">News</a>
+        </div>
+        <div class="d-flex flex-column pt-4 pt-md-0">
+          <h2 class="text-white font-weight-bold">Explore</h2>
+          
+            <a href="/about/database/" class="pb-3 dark-light-text">Data</a>
+          
+            <a href="/about/software/" class="pb-3 dark-light-text">Software</a>
+          
+            <a href="/about/challenge/" class="pb-3 dark-light-text">Challenges</a>
+          
+            <a href="/about/tutorial/" class="pb-3 dark-light-text">Tutorials</a>
+          
+        </div>
+        <!-- <div class="d-flex flex-column flex-grow">
+          <h2 class="text-white font-weight-bold">Subscribe to our Newsletter</h2>
+          <input type="email" class="form-control mb-2" placeholder="Your email">
+          <button type="button" class="primary-button">Subscribe Now</button>
+        </div> -->
+      </div>
+      <hr >
+      <div class="d-flex flex-column align-items-center justify-content-between flex-md-row">
+        <div class="d-flex pt-2 pt-md-0">
+          
+            <a class="mr-3" href="https://github.com/MIT-LCP/physionet-build/"><img src="/static/images/icons/github.png" height="18px"></a>
+          
+          
+          
+            <a class="mr-3" href="http://linkedin.com/company/physionet"><img src="/static/images/icons/linkedin.png" height="18px"></a>
+          
+          
+        </div>
+        <div class="pt-4 pt-md-0">
+          
+          
+          
+             <a class="dark-light-text" href="https://accessibility.mit.edu/">Accessibility</a>
+          
+        </div>
+      </div>
+      
+      <p class="footer__software-credit dark-light-text text-center mt-4 mb-0">
+        Built with <a class="dark-light-text" href="https://github.com/MIT-LCP/physionet-build">PhysioNet software</a>
+        from the MIT Laboratory for Computational Physiology, supported by NIH grant U24EB037545.
+      </p>
+    </div>
+  </footer>
+</div>
+
+
+    
+<script src="/static/bootstrap/js/bootstrap.min.js"></script>
+<script src="/static/bootstrap/js/ie10-viewport-bug-workaround.js"></script>
+<script src="/static/custom/js/navbar.js"></script>
+
+    
+  <script src="/static/project/js/dynamic-files-panel.js"></script>
+  <script src="/static/custom/js/enable-popover.js?v=3"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+
+    
+  <!-- https://schema.org/ metadata for discovery -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments",
+  "description": "Existing datasets containing physiological data are mostly acquired at rest or in controlled scenarios. As a result, algorithms developed using such data may not perform as well as with biosignals acquired in dynamic and uncontrolled environments. ScientiSST MOVE is a multimodal dataset recording natural everyday activities, including lifting a chair, greeting, gesticulating, walking and running. Data was collected using three wearable devices, namely: a chestband, an armband, and the Empatica E4 wristband. This setup enabled recording of multi\u002Dchannel Electrodermal Activity (EDA), Photoplethysmography (PPG) and Electrocardiography (ECG). Additionally, recordings were also made for bicep Electromyography (EMG), wrist temperature and chest and wrist actigraphy. A total of 17 healthy volunteers participated in the experimental data acquisition sessions, resulting in an average of 37 useful minutes of synchronised data from all sensors. ScientISST MOVE has been primarily designed to study the effect of daily activities on physiological data acquisition. Having been acquired with multiple wearable devices, some of which measuring the same modalities, it can also be useful in signal quality comparison studies.",
+  "version": "1.0.1",
+  "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "datePublished" : "March 25, 2024",
+  "url": "https://physionet.org/content/scientisst-move-biosignals/1.0.1/",
+  
+  "identifier": "https://doi.org/10.13026/hyxq\u002Dr919",
+  
+  
+  
+  "citation": [{"@type": "CreativeWork", "name": "Hunter, S. K., Critchlow, A. \u0026 Enoka, R. M. Influence of aging on sex differences in muscle fatigability. J. Appl. Physiol. 97, 1723\u20131732, 10.1152/japplphysiol.00460.2004 (2004)."}, {"@type": "CreativeWork", "name": "Macfarlane, P. W. The influence of age and sex on the electrocardiogram. In Kerkhof, P. L. M. \u0026 Miller, V. M. (eds.) Sex-Specific Analysis of Cardiovascular Function, Advances in Experimental Medicine and Biology, 93\u2013106, 10.1007/978-3-319-77932-4_6 (Springer International Publishing, Cham, 2018)."}, {"@type": "CreativeWork", "name": "Cramer, M. N., Gagnon, D., Laitano, O. \u0026 Crandall, C. G. Human temperature regulation under heat stress in health, disease, and injury. Physiol. Rev. 102, 1907\u20131989, 10.1152/physrev.00047.2021 (2022)."}, {"@type": "CreativeWork", "name": "Cook, G., Burton, L., Hoogenboom, B. J. \u0026 Voight, M. Functional movement screening: The use of fundamental movements as an assessment of function - Part 1. Int J Sports Phys Ther 9, 396\u2013409 (2014)."}, {"@type": "CreativeWork", "name": "Seshadri, D. R. et al. Wearable sensors for monitoring the physiological and biochemical profile of the athlete. NPJ Digit. Med. 2, 1\u201316, 10.1038/s41746-019-0150-9 (2019)."}, {"@type": "CreativeWork", "name": "Posada-Quintero, H. F. \u0026 Bolkhovsky, J. B. Machine learning models for the identification of cognitive tasks using autonomic reactions from heart rate variability and electrodermal activity. Behav. Sci. 9, 45, 10.3390/bs9040045 (2019)."}, {"@type": "CreativeWork", "name": "McArdle, W. D., Katch, F. I. \u0026 Katch, V. L. Exercise physiology: nutrition, energy, and human performance (Wolters Kluwer Health/Lippincott Williams \u0026 Wilkins, Philadelphia, 2015)."}, {"@type": "CreativeWork", "name": "Ladakis, I. \u0026 Chouvarda, I. Overview of biosignal analysis methods for the assessment of stress. Emerg. Sci. J. 5, 233\u2013244, 10.28991/esj-2021-01267 (2021)."}, {"@type": "CreativeWork", "name": "Majumder, R., Mohamed Nazer, A. N., Panfilov, A. V., Bodenschatz, E. \u0026 Wang, Y. Electrophysiological characterization of human atria: The understated role of temperature. Front. Physiol. 12 (2021)."}, {"@type": "CreativeWork", "name": "Black, N. et al. Circadian rhythm of cardiac electrophysiology, arrhythmogenesis, and the underlying mechanisms. Hear. Rhythm. 16, 298\u2013307, 10.1016/j.hrthm.2018.08.026 (2019)."}, {"@type": "CreativeWork", "name": "Miklo\u0161\u00edkov\u00e1, M., Tomaszek, L. \u0026 Malc\u02c7\u00edk, M. Circadian rhythm and skin conductivity, their measurement and use of obtained data to plan daily activities. In Proc. of the 20th Int\u2019l Conf. on Emerging eLearning Technologies and Applications (ICETA), 422\u2013427, 10.1109/ICETA57911.2022.9974888 (2022)."}, {"@type": "CreativeWork", "name": "Penzel, T., Kesper, K. \u0026 Becker, H. F. Biosignal monitoring and recording. In Zielinski, K., Duplaga, M. \u0026 Ingram, D. (eds.) Information Technology Solutions for Healthcare, Health Informatics, 288\u2013301, 10.1007/1-84628-141-5_13 (Springer, London, 2006)."}, {"@type": "CreativeWork", "name": "Mukhopadhyay, S. C. Wearable sensors for human activity monitoring: A review. IEEE Sensors J. 15, 1321\u20131330, 10.1109/JSEN.2014.2370945 (2015)."}, {"@type": "CreativeWork", "name": "Prieto-Avalos, G. et al. Wearable devices for physical monitoring of heart: A review. Biosensors 12, 292, 10.3390/ bios12050292 (2022)."}, {"@type": "CreativeWork", "name": "Ates, H. C. et al. End-to-end design of wearable sensors. Nat Rev Mater 7, 887\u2013907, 10.1038/s41578-022-00460-x (2022)."}, {"@type": "CreativeWork", "name": "Kim, M. et al. Emerging bio-interfacing wearable devices for signal monitoring: Overview of the mechanisms and diverse sensor designs to target distinct physiological bio-parameters. Adv. Sens. Res. n/a, 2200049, 10.1002/adsr.202200049 (2023)."}, {"@type": "CreativeWork", "name": "Stuart, T., Hanna, J. \u0026 Gutruf, P. Wearable devices for continuous monitoring of biosignals: Challenges and opportunities. APL Bioeng 6, 021502, 10.1063/5.0086935 (2022)."}, {"@type": "CreativeWork", "name": "Yoon, D., Jang, J.-H., Choi, B. J., Kim, T. Y. \u0026 Han, C. H. Discovering hidden information in biosignals from patients using artificial intelligence. Korean J Anesth. 73, 275\u2013284, 10.4097/kja.19475 (2020)."}, {"@type": "CreativeWork", "name": "ScientISST Sense: https://scientisst.com/sense [Accessed 20/09/2023]", "url": "https://scientisst.com/sense"}, {"@type": "CreativeWork", "name": "Empatica E4: https://empatica.com/research/e4 [Accessed 20/09/2023]", "url": "https://empatica.com/research/e4"}, {"@type": "CreativeWork", "name": "LTBio: https://pypi.org/project/LongTermBiosignals/ [Accessed 20/09/2023]", "url": "https://pypi.org/project/LongTermBiosignals/"}, {"@type": "CreativeWork", "name": "ScientISST MOVE Repository: https://github.com/jomy-kk/ScientISST-MOVE/tree/main/usage [Accessed 20/09/2023]", "url": "https://github.com/jomy-kk/ScientISST-MOVE/tree/main/usage"}, {"@type": "CreativeWork", "name": "MNE Library: https://mne.tools [Accessed 20/09/2023]", "url": "https://mne.tools"}],
+  
+  "creator": [
+  
+    {
+      "@type": "Person",
+      "givenName": "João",
+      "familyName": "Areias Saraiva",
+      "name": "João Areias Saraiva"
+    },
+  
+    {
+      "@type": "Person",
+      "givenName": "Mariana",
+      "familyName": "Abreu",
+      "name": "Mariana Abreu"
+    },
+  
+    {
+      "@type": "Person",
+      "givenName": "Ana Sofia",
+      "familyName": "Carmo",
+      "name": "Ana Sofia Carmo"
+    },
+  
+    {
+      "@type": "Person",
+      "givenName": "Hugo",
+      "familyName": "Plácido da Silva",
+      "name": "Hugo Plácido da Silva"
+    },
+  
+    {
+      "@type": "Person",
+      "givenName": "Ana",
+      "familyName": "Fred",
+      "name": "Ana Fred"
+    }
+  
+    ],
+  "includedInDataCatalog":{
+     "@type": "DataCatalog",
+     "name": "physionet.org"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://physionet.org/content/scientisst-move-biosignals/1.0.1/#files"
+    }
+  ]
+}
+</script>
+
+  </body>
+  
+</html>

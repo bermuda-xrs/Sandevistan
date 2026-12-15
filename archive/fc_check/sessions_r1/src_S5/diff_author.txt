@@ -1,0 +1,21 @@
+noise b0000.npz identical arrays: (True, [])
+noise b0001.npz identical arrays: (True, [])
+noise b0401.npz identical arrays: (True, [])
+noise b0719.npz identical arrays: (True, [])
+trials fc10_snr15.npz identical arrays: (True, [])
+trials fc10_snr3.npz identical arrays: (True, [])
+trials fc10_snr5.npz identical arrays: (True, [])
+trials fc150_snr15.npz identical arrays: (True, [])
+trials fc150_snr3.npz identical arrays: (True, [])
+trials fc150_snr5.npz identical arrays: (True, [])
+trials repo40_snr15.npz identical arrays: (True, [])
+trials repo40_snr3.npz identical arrays: (True, [])
+trials repo40_snr5.npz identical arrays: (True, [])
+artefact amp10.npz identical arrays: (True, [])
+artefact amp30.npz identical arrays: (True, [])
+artefact amp5.npz identical arrays: (True, [])
+equiv.txt identical to committed: True
+digest.md byte-identical to committed: True
+tables.md byte-identical to committed: True
+report.json byte-identical to committed: True
+

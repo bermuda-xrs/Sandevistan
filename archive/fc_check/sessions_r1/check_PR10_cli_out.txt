@@ -1,0 +1,23 @@
+base vs head [default]: trials.csv 9a763dc3519467b4 vs 9a763dc3519467b4 identical=True; summary (minus fs keys) identical=True; new keys base={} head={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+base vs head [triggered]: trials.csv e034675e1ee422b7 vs e034675e1ee422b7 identical=True; summary (minus fs keys) identical=True; new keys base={} head={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+base vs head [seeds3]: trials.csv 2b08ee17779add20 vs 2b08ee17779add20 identical=True; summary (minus fs keys) identical=True; new keys base={} head={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+base vs head [lead62]: trials.csv b407565521e9aa21 vs b407565521e9aa21 identical=True; summary (minus fs keys) identical=True; new keys base={} head={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+main vs main+10 [default]: trials.csv 262e0ca75603d108 vs 262e0ca75603d108 identical=True; summary (minus fs keys) identical=True; new keys main={} main+10={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+main vs main+10 [triggered]: trials.csv 5fea417055c8e7c4 vs 5fea417055c8e7c4 identical=True; summary (minus fs keys) identical=True; new keys main={} main+10={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+main vs main+10 [seeds3]: trials.csv e7d3ba03ea6659b6 vs e7d3ba03ea6659b6 identical=True; summary (minus fs keys) identical=True; new keys main={} main+10={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+main vs main+10 [lead62]: trials.csv 91606a39a8d77896 vs 91606a39a8d77896 identical=True; summary (minus fs keys) identical=True; new keys main={} main+10={'fs_emg_hz': 2000.0, 'fs_imu_hz': 150.0}
+head explicit 2000/150 trials.csv identical to head default: True
+--fs-emg 1000 --fs-imu 125   rc=0  rows 6 missing-onset rows 0 pooled {'n_subjects': 2, 'n_sessions': 2, 'n_trials': 6, 'n_missed': 0, 'n_total': 6, 'miss_fraction': 0.0, 'method': 't_on_subject_means', 'bootstrap_lower_bound_ms': 66.97911424577481, 'mean_lead_ms': 68.69154479537028, 'lower_bound_ms': 57.87968381908605, 'required_ms': 68.67, 'margin_ms': -10.790316180913955, 'pass': False, 'true_l
+--fs-emg 2048 --fs-imu 125   rc=0  rows 6 missing-onset rows 0 pooled {'n_subjects': 2, 'n_sessions': 2, 'n_trials': 6, 'n_missed': 0, 'n_total': 6, 'miss_fraction': 0.0, 'method': 't_on_subject_means', 'bootstrap_lower_bound_ms': 69.8976728811953, 'mean_lead_ms': 71.29632748725771, 'lower_bound_ms': 62.46556984972401, 'required_ms': 68.67, 'margin_ms': -6.204430150275989, 'pass': False, 'true_lea
+--fs-emg 100                 rc=0  rows 6 missing-onset rows 0 pooled {'n_subjects': 2, 'n_sessions': 2, 'n_trials': 6, 'n_missed': 0, 'n_total': 6, 'miss_fraction': 0.0, 'method': 't_on_subject_means', 'bootstrap_lower_bound_ms': 86.15396974485618, 'mean_lead_ms': 90.44456142569825, 'lower_bound_ms': 63.35483170192948, 'required_ms': 68.67, 'margin_ms': -5.315168298070525, 'pass': False, 'true_le
+--fs-emg 50                  rc=0  rows 6 missing-onset rows 0 pooled {'n_subjects': 2, 'n_sessions': 2, 'n_trials': 6, 'n_missed': 0, 'n_total': 6, 'miss_fraction': 0.0, 'method': 't_on_subject_means', 'bootstrap_lower_bound_ms': 261.44021374288405, 'mean_lead_ms': 411.23843113611724, 'lower_bound_ms': -534.550290826029, 'required_ms': 68.67, 'margin_ms': -603.220290826029, 'pass': False, 'true_l
+--fs-emg 45                  rc=0  rows 6 missing-onset rows 2 pooled {'n_subjects': 2, 'n_sessions': 2, 'n_trials': 4, 'n_missed': 2, 'n_total': 6, 'miss_fraction': 0.3333333333333333, 'method': 't_on_subject_means', 'bootstrap_lower_bound_ms': 392.81753008852615, 'mean_lead_ms': 645.9092173382679, 'lower_bound_ms': -952.0488063864499, 'required_ms': 68.67, 'margin_ms': -1020.7188063864498, 'pass
+--fs-emg 44                  rc=1 ValueError: EMG band (20.0, 450.0) Hz does not fit fs = 44 Hz (upper edge capped at 0.45 * fs = 19.8 Hz) 
+--fs-emg 0                   rc=2 emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got 0.0 
+--fs-emg -5                  rc=2 emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got -5.0 
+--fs-emg nan                 rc=2 emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got nan 
+--fs-emg inf                 rc=2 emg_onset_lead: error: --fs-emg must be a finite sample rate > 0 Hz, got inf 
+--fs-imu 20                  rc=1 ValueError: IMU smooth_hz 10 Hz must be below Nyquist (10 Hz) 
+--fs-imu 10                  rc=1 ValueError: IMU smooth_hz 10 Hz must be below Nyquist (5 Hz) 
+--fs-imu 5                   rc=1 ValueError: IMU smooth_hz 10 Hz must be below Nyquist (2.5 Hz) 
+--fs-imu 0                   rc=2 emg_onset_lead: error: --fs-imu must be a finite sample rate > 0 Hz, got 0.0 

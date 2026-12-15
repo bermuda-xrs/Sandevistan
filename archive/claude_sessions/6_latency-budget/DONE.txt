@@ -1,0 +1,6 @@
+DONE
+(a) 100 ms is sourced only as Farrell & Weir 2007's prosthesis "optimal controller delay" (100 fast / 125 slow prehensor, half-window convention D=Ta/2+Tinc/2+Td via Smith 2011); no primary exoskeleton tolerance study found; RevC itself flags it unvalidated.
+(b) 50 ms term is exact (window centroid); the 18.67 ms (5+2 unsourced + 0.35/30 Hz) is optimistic: measured comparable hardware (Beck 2023 cmd->current 27+-5 ms; Chen 2019 elbow SEA 9.6/3.7 Hz) gives post-window 32-44 ms (~102 at 3.7 Hz), totals 82-93 ms RevC-convention / 74-88 ms t50 (SYNTHETIC model).
+(c) Recommend T10 "assist arrived" = ensemble-mean (>=10-20 steps) torque crossing 50% of the step change after an injected EMG-amplitude step; t50 = sum of centroids (62.26 ms, SYNTHETIC), matches the budget/Farrell convention, is burst-shape invariant (63.06-63.13 ms) and most repeatable (SD 1.36-1.93 ms ensemble).
+Key flag: with RevC's own assumptions t90 = 102-103 ms (fails T10 <=100) while t50 = 62-63 ms, so T10 must fix its definition; also onset-vs-midpoint reference and MAV-vs-RMS/update-rate are open for Charlie.
+No protected values changed; nothing pushed; figshare untouched; scripts latency_chain.py, t10_protocol.py, budget_variants.py, derived.py -> out/; sources cached in src_cache/.

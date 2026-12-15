@@ -1,0 +1,973 @@
+diff --git a/docs/angle_detector_risk.md b/docs/angle_detector_risk.md
+index 7fd462d..2e6ed5d 100644
+--- a/docs/angle_detector_risk.md
++++ b/docs/angle_detector_risk.md
+@@ -2,7 +2,7 @@
+ 
+ **Status: draft for Fact Checker, fix round 3 (FC round 1 = PARTIAL, round 2 = PASS with minors; this round fixes the minors). Every number here is SYNTHETIC: model and Monte Carlo output, not bench or human data. No trial was run and no recorded data was read.**
+ 
+-**Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop-at-200 ms error reaches -0.02630° against the 0.02627° guard (over by 3.1e-05°, at every k ≠ 1). The crossing error reaches 0.16094 ms against U_t 0.15999 ms (over by 9.6e-04 ms), and this crossing failure is **not specific to one k**: 4 of 41 k values across the 46.3 mm range fail (worst k 1.2257), and the lattice-aware bound for two 17-bit channels is 0.16135 ms. The thresholds are not loosened here; options are in section 10.1 and none is chosen.
++**Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop-at-200 ms error reaches -0.02630° against the 0.02627° guard (over by 3.1e-05°, at every k ≠ 1). The crossing error reaches 0.16121 ms against U_t 0.15999 ms (over by 1.2e-03 ms), and this crossing failure is **not specific to one k**: at least 5 of 41 k values across the 46.3 mm range fail (fine grid, 4001 phases x 512 x 512 mounts; worst k 1.2257; the coarse grid, 401 phases x 64 x 64 mounts, counted 4; a grid maximum is a lower bound of the supremum), and the lattice-aware bound for two 17-bit channels is 0.16135 ms. The thresholds are not loosened here; options are in section 10.1 and none is chosen.
+ 
+ - Every number comes from `scripts/angle_detector_risk.py` (output `results/angle_detector_risk.json`). This file is rendered from `scripts/angle_detector_risk.template.md`; do not edit it by hand. `python scripts/angle_detector_risk.py --check` recomputes everything and compares.
+ - **ASSUMPTION** marks anything without a source; the list is in section 9. Inputs quoted from PR #9 (`docs/ba15-testplan.md`, `scripts/ba15_numcheck.py`, `docs/ba15_numbers.json`; merged to main at `335d4e5` on 2026-11-26 10:49 KST, merge commit `a7b41e0` (GitHub API `merged_at` 01:49:42Z); every quoted input is identical to `58cce8d`, which round 1 cited) and from the Rev C package (`exo/EMG_Exo_Package_RevC.md` §3.7 and BOM, not in this repo) are marked as quoted.
+@@ -175,7 +175,7 @@ True peak 10.01° (a real drop), T_h 30 N·m, 400 trials. Checks (ASSUMPTION): *
+ 
+ ## 8. Requirements that follow (by requirement, no parts; SYNTHETIC basis)
+ 
+-1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FAILS PR #9's thresholds** (drop-at-200 -0.02630° vs 0.02627°; crossing up to 0.16094 ms vs 0.15999 ms, failing at 4 of 41 k across the 46.3 mm range). Something in section 10.1 has to change; Charlie decides which.
++1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FAILS PR #9's thresholds** (drop-at-200 -0.02630° vs 0.02627°; crossing at least 0.16121 ms vs 0.15999 ms, failing at no fewer than 5 of 41 k across the 46.3 mm range). Something in section 10.1 has to change; Charlie decides which.
+ 2. Keep PR #9's chain (≥ 15 kHz, ≤ 0.0031° step, ≤ 0.019 ms latency, skews) and add to the angle budget: **gain/linearity error over the 0–15° span** and **zero-reference error**. Alone, each uses the whole guard at -0.264% and -0.0266°. Calibrate the angle scale on the dummy against a reference.
+ 3. **Angle noise ≤ 1 count RMS** at the scoring rate, or a stated filter (3-sample median at least) whose upward bias is added to the false-trip analysis.
+ 4. **Do not score the catch time from speed zero of the angle.** Either drop the time rule (the angle rule is the B9 quantity), or redefine it as a quantity the angle can measure at speed (for example the 10° crossing time) and recompute its window. FC and Charlie decide (PR #9 A9 is already open).
+@@ -216,10 +216,10 @@ Two independent 17-bit channels, PR #9's chain otherwise unchanged (15 kHz, late
+ | joint − pivot, k 1.5862 (100 mm high end) | 0.16079 | **FAIL** | -0.02630 | **FAIL** | 0.15034 |
+ | one channel (forearm read directly) | 0.14457 | pass | -0.02355 | pass | 0.14455 |
+ 
+-- **Round 3 correction.** Round 2 marked the k 1.5862 crossing row "pass" at 0.15034 ms; that was an MC maximum. The grid brute force gives 0.16079 ms, a FAIL. The crossing failure is not specific to the high end of k. Over 41 k values across the 46.3 mm range (coarser grid, 401 phases x 64 x 64 mounts) the worst crossing error is 0.16094 ms at k 1.2257; 4 of 41 k fail (k = 0.7743, 1.0398, 1.2257, 1.2655). The lattice-aware bound for two 17-bit channels (every timing term at its edge, plus the time the arm needs at the 10° crossing speed to cover n+1 counts above 10°) is 0.16135 ms, above U_t; one channel: 0.14471 ms.
++- **Round 3 correction.** Round 2 marked the k 1.5862 crossing row "pass" at 0.15034 ms; that was an MC maximum. The grid brute force gives 0.16079 ms, a FAIL. The crossing failure is not specific to the high end of k. Over 41 k values across the 46.3 mm range the coarse grid (401 phases x 64 x 64 mounts) gives a worst crossing error of 0.16094 ms at k 1.2257 and 4 of 41 failing k (k = 0.7743, 1.0398, 1.2257, 1.2655). **That is a lower bound, and it undercounts**: on the fine grid (4001 phases x 512 x 512 mounts, same 41 k) the worst crossing error is 0.16121 ms at k 1.2257 and **at least 5 of 41 k fail** (k = 0.7743, 0.8141, 1.0398, 1.2257, 1.2655; 0 k fail on the coarse grid but not on the fine one). The fine-grid maximum is still below the lattice bound, and a finer grid can only raise a maximum, so "at least" is the honest count. The lattice-aware bound for two 17-bit channels (every timing term at its edge, plus the time the arm needs at the 10° crossing speed to cover n+1 counts above 10°) is 0.16135 ms, above U_t; one channel: 0.14471 ms.
+ - The one-channel exact value here (0.14457 ms) uses 128 mount phases; section 3 quotes 0.14467 ms from 1001 mount phases.
+ - The drop-at-200 error is -0.02630° at every k ≠ 1: the measured drop is a multiple of q that is more than 2q below the true drop at the last sample before 200 ms, whatever k is. One channel: -0.02355°.
+-- The overrun is small (drop-at-200 by 3.1e-05°, crossing by 9.6e-04 ms). But the thresholds are hard per-trial pass lines, and the second channel's step is not in PR #9's budget. **This is a failing result.** PR #9's thresholds are not loosened here.
++- The overrun is small (drop-at-200 by 3.1e-05°, crossing by 1.2e-03 ms). But the thresholds are hard per-trial pass lines, and the second channel's step is not in PR #9's budget. **This is a failing result.** PR #9's thresholds are not loosened here.
+ - **Why FC's round-1 run read 0.16004 ms at k_lo while round 2's run read 0.15662 ms there (and why the rows differ).** It is not random draws alone. The crossing supremum depends on where k·d and (k−1)·d fall on the count grid, so a change of k of 3·10⁻⁵ can flip a row. FC's round-1 run used the rounded k 0.7345, where the grid supremum is 0.16006 ms (FAIL; my MC at 0.7345: 0.15979 ms). Round 2 used the exact k_lo = 0.7344681, where the supremum is 0.15713 ms (pass; round-2 MC 0.15662 ms). The 0.16025 ms of round 2 is a different row, k_hi = 1.2655319 (grid supremum 0.16036 ms). All MC values here are lower bounds of their suprema. The k-sensitivity of the supremum near k_lo (grid 2001 sampling phases x 128 joint mounts x 128 pivot mounts):
+ 
+ | k | Exact worst crossing error (ms) | Result |
+diff --git a/docs/sd_stress.md b/docs/sd_stress.md
+index 988a91b..415dc40 100644
+--- a/docs/sd_stress.md
++++ b/docs/sd_stress.md
+@@ -164,11 +164,11 @@ The protected margin is 6 ms (true lead 74.67 ms against the 68.67 ms gate). `py
+ | 8/6/10 | no detector | 704/1000 = 0.704 (0.675–0.732) | 775/1000 = 0.775 (0.748–0.801) | 839/1000 = 0.839 (0.815–0.861) | 886/1000 = 0.886 (0.865–0.905) | 923/1000 = 0.923 (0.905–0.939) | 953/1000 = 0.953 (0.938–0.965) | 967/1000 = 0.967 (0.954–0.977) | 985/1000 = 0.985 (0.975–0.992) |
+ 
+ - **The design value is close to 0.8.** At 8/6/10, 10 ms rise, with bias, power is 0.807 (0.781-0.831) at the 6 ms margin; its interval includes values below 0.8, and at a 5.5 ms margin it is 0.738 (0.710-0.765). This PR does not claim the design reaches 0.8.
+-- **At 12/4/10 the conclusion "16 subjects do not reach 0.8" depends on the 6 ms margin.** With bias, 10 ms rise, power is 0.796 (0.770-0.821) at an 8 ms margin and 0.871 at 9 ms; with no detector 0.811 at 8 ms. The point estimate crosses 0.8 between 8 and 9 ms in this grid (margins 6.5, 7, 7.5, 8 and 9 ms were run).
++- **At 12/4/10 the conclusion "16 subjects do not reach 0.8" depends on the 6 ms margin, and the margin at which it flips depends on the row.** With bias and a 10 ms rise, power is 0.796 (0.770-0.821) at an 8 ms margin and 0.871 at 9 ms: the point estimate crosses 0.8 between 8 and 9 ms, the only with-bias row that reaches 0.8 by 9 ms. With no detector it crosses earlier, between 7.5 and 8 ms (0.780 at 7.5 ms, 0.811 at 8 ms). With a 20 ms rise it is still 0.789 at 9 ms (below 0.8), and the 30, 40 and 80 ms rows are lower (`sensitivity.md`; the margins 5, 5.5, 6, 6.5, 7, 7.5, 8 and 9 ms were run, all in the table above and the file).
+ 
+ ## Reading the results
+ - **The 8/6/10 design reproduces the row-12 doc.** At 8/6/10 here, power at 16 subjects is 807/1000 (10 ms rise) against 209/250 in the row-12 doc, and no cell of the five-row table differs (two-sided Fisher p >= 0.11 over the 10 comparisons above). Subjects for 0.8 power at 10 ms rise: 16.4 (15.6-17.5), against 14.7 (12.4-16.8) there and 17 analytically.
+-- **At 12/4/10 the planned 16 subjects do not reach 0.8 at any rise time.** With bias, power is 0.569 (10 ms rise), 0.418, 0.223, 0.127 and 0.010 (80 ms). Even with no detector at all (the gate on the true leads) it is 0.610 (0.579-0.640). Subjects for 0.8: 28.8 (27.4-32.1) at 10 ms, 43.9 (40.5-49.1) at 20 ms, 97.6 (88.6-117.6) at 30 ms, 203.1 (171.9-257.1) at 40 ms; not reachable at 80 ms, where the mean detected lead is 1.87 ms below the gate. With bias removed it is 26.6 (25.3-29.6), close to the 28 of the session-4 analytic value and to the noncentral-t 28 here.
++- **At 12/4/10 and the 6 ms margin, the planned 16 subjects do not reach 0.8 at any rise time.** With bias, power is 0.569 (10 ms rise), 0.418, 0.223, 0.127 and 0.010 (80 ms). Even with no detector at all (the gate on the true leads) it is 0.610 (0.579-0.640). Subjects for 0.8: 28.8 (27.4-32.1) at 10 ms, 43.9 (40.5-49.1) at 20 ms, 97.6 (88.6-117.6) at 30 ms, 203.1 (171.9-257.1) at 40 ms; not reachable at 80 ms, where the mean detected lead is 1.87 ms below the gate. With bias removed it is 26.6 (25.3-29.6), close to the 28 of the session-4 analytic value and to the noncentral-t 28 here.
+ - **Subject-SD sweep (session and trial at 6/10).** Power at 16 subjects, bias removed: 0.832, 0.703, 0.582, 0.473, 0.406 at subject SD 8, 10, 12, 14, 16 ms. Subjects for 0.8, bias removed (10 ms rise): 15.1, 20.8, 27.7, 36.5, 46.5. With bias at 10 ms rise: 16.4, 22.6, 30.6, 39.4, 50.3. The count grows about with the variance of a subject mean (realised 8.93 to 16.53 ms), not with the subject SD alone.
+ - **Detector bias is what makes rise time matter.** The mean error is -0.26, -1.39, -3.01, -3.95 and -7.95 ms at 10, 20, 30, 40 and 80 ms rise, the same in every config. With the bias removed (an oracle reference, see Method), power and subject counts are the same at every rise time, to within 0.01 in power and 0.5 subjects (largest at 46 subjects), and within 0.013 of the no-detector power (largest gap 12/4/10, 40 ms rise; see Claim checks). So for any SD the rise-time loss is the detector bias, and the SD sets the baseline.
+ - **False pass: shown below 0.05 with bias; only consistent with 0.05 once the bias is removed.** With bias it is 0.000-0.036 and the Clopper-Pearson upper bound is 0.0495 or less in all 30 cells, so a rate at or below 0.05 is shown (reading short is conservative at the 68.67 ms boundary). With the bias removed it is 0.038-0.048, but the upper bound is 0.0518-0.0631 in **all 30 cells** (no detector: 0.0529-0.0598 in all 6), at every SD including 8/6/10. So those results are consistent with the nominal 0.05 at every SD, and do not show a rate at or below 0.05. Source: Claim checks in `tables.md`. The session-4 argument that the t-gate holds about 5% for any SD is analytic and is only supported, not proved, here.
+diff --git a/docs/t10-assist-arrived.md b/docs/t10-assist-arrived.md
+index 28f333c..3a6c45a 100644
+--- a/docs/t10-assist-arrived.md
++++ b/docs/t10-assist-arrived.md
+@@ -17,8 +17,8 @@ T10's pass criterion: **assist arrived = torque t50 on the ensemble mean** (at l
+ | Step above an absolute floor | step > `MIN_STEP` = 0.5, in the torque's own units (N·m at the joint on the bench) | 0.5 N·m is RevC's T5 felt-torque limit for transparency (line 198). A step smaller than the residual the user may already feel is not an assist. **ASSUMPTION** (using T5 for this is our choice). The synthetic chain's units are arbitrary. Its smallest step is 10.45, far above the floor |
+ | Crossing after T0 | t50 > 0 ms | A causal chain cannot reach the threshold on the T0 sample itself |
+ | Settled by T0 + 350 ms | the two halves of the plateau window (T0 + 350–450 and 450–550 ms) differ by at most `SETTLE_TOL` = 15 % of the step | The plateau is the mean over T0 + 350–550 ms and the record ends at T0 + 600 ms, so a trace still moving there reads early (FC item #9: a ramp with 300 ms delay and 400 ms rise, true t50 500 ms, reads 375 ms; its drift is 0.668 of the step). **ASSUMPTION**: 15 % sits above the drift that MAV ripple alone gives on the synthetic chain (largest 0.0810 of 4000 runs; mean 0.0132–0.0193, SD 0.0103–0.0146 per row) |
+-| Quiet at T0 | the ensemble mean on the T0 sample is within `QUIET_TOL` = 10 % of the step of the baseline mean (both directions) | A causal chain has not moved at T0. This rejects torque that is not causal from T0: a ramp that starts 30 ms before T0 reaches half of its final value about 20 ms after T0, so "t50 from T0" is not its response time (FC round 2 #13). It is not a correction of an early reading. Random-walk baseline drift can also sit off its baseline at T0 (#11). Clean ramps starting up to 10 ms before T0 stay valid (offset 0.098 of the step); 11 ms and more are INVALID (`results/fix2_probes.txt`). On the 4000 committed synthetic runs the offset is at most 0.0485 of the step (`results/fix2_margins_4000.txt`). The tolerance is not scaled by the noise: see "False rejects" below. ASSUMPTION: engineering choice |
+-| Unchanged after T0 + 550 ms | the mean of the last 50 ms of the record (T0 + 550–600 ms) differs from the plateau mean by at most `SETTLE_TOL` = 15 % of the step, in either direction | The plateau window ends at T0 + 550 ms but the record runs to T0 + 600 ms. A 60 % step at 560 ms was invisible: t50 read 20.5 ms, true t50 560 ms (FC round 2 #10). On the 4000 committed synthetic runs the record end is at most 0.0908 of the step from the plateau, 1.65× headroom to 0.15 (`results/fix2_margins_4000.txt`). A 60 % step in the last 5 ms of the record is not seen: INVALID at 594 ms, PASS from 595 ms (`results/fix2_probes.txt`); anything after T0 + 600 ms is not recorded |
++| Quiet at T0 | the ensemble mean on the T0 sample is within `QUIET_TOL` = 10 % of the step of the baseline mean (both directions) | A causal chain has not moved at T0. This rejects torque that is not causal from T0: a ramp that starts 30 ms before T0 reaches half of its final value about 20 ms after T0, so "t50 from T0" is not its response time (FC round 2 #13). It is not a correction of an early reading. Random-walk baseline drift can also sit off its baseline at T0 (#11). For a 100 ms rise, clean ramps starting up to 10 ms before T0 stay valid (offset 0.098 of the step) and 10.5 ms or more are INVALID; the boundary scales with the rise time (rise 50 ms: already INVALID at 9.5 ms, valid at 5 ms; rise 200 ms: still valid at 12 ms) (`results/final_cleanup/t10_probes.txt`, SYNTHETIC). On the 4000 committed synthetic runs the offset is at most 0.0485 of the step (`results/fix2_margins_4000.txt`). The tolerance is not scaled by the noise: see "False rejects" below. ASSUMPTION: engineering choice |
++| Unchanged after T0 + 550 ms | the mean of the last 50 ms of the record (T0 + 550–600 ms) differs from the plateau mean by at most `SETTLE_TOL` = 15 % of the step, in either direction | The plateau window ends at T0 + 550 ms but the record runs to T0 + 600 ms. A 60 % step at 560 ms was invisible: t50 read 20.5 ms, true t50 560 ms (FC round 2 #10). On the 4000 committed synthetic runs the record end is at most 0.0908 of the step from the plateau, 1.65× headroom to 0.15 (`results/fix2_margins_4000.txt`). A late change is not seen if it arrives in the last 7.5 × P/L ms of the record (P = plateau step, L = size of the late change): 5 ms for a 60 % step (L/P = 1.5; INVALID at 594 ms, PASS from 595 ms), 7.5 ms for a change as large as the plateau (PASS from 592.5 ms), 12.5 ms for L = 0.6 P (`results/final_cleanup/t10_probes.txt`, SYNTHETIC); anything after T0 + 600 ms is not recorded |
+ | Crossing holds | the median of the 10 ms after the first t50 crossing is at least 75 % of the threshold level (base + 0.75 × 0.5 × step) | One spike of 8× the step in 1 sample of 1 of 10 repeats gives 0.8 of the step in the mean, and the first crossing was 10.0 ms on a run whose true t50 is 225 ms (FC round 2 #12). The median of the next 10 ms is at the baseline, so it is not a crossing. 75 % rather than 100 %, so that noise touching the threshold early is not rejected |
+ 
+ On the 4000 synthetic runs behind `docs/t10/t10_criterion.*`, the guard flags 0 runs, and all 4 output files are byte-identical to before the guard. The smallest step / baseline SD is 55.7, against the 10 required (stdout of `t10_protocol.py`, saved as session 14 `results/t10_protocol_stdout.txt`). SYNTHETIC.
+@@ -38,9 +38,11 @@ On the 4000 synthetic runs behind `docs/t10/t10_criterion.*`, the guard flags 0
+   | 10 or 20, before | 0 | 0 | 0 | 0 | 8.5 % (10 repeats), 0 (20) |
+ 
+   So the region starts near 15 % noise, not 20 %. It is not limited to a step of 10–20 baseline SDs: INVALID runs were seen at step/SD up to 32 (10 repeats, 10 % noise) and 30.8 (20 repeats, 15 %). For the T0 check alone a Gaussian model gives P(INVALID) = 2Φ(−0.1 × step/SD): 4.6 % at 20, 1.2 % at 25, 0.27 % at 30 (`results/fix2_gauss_t0_rate.txt`). Two checks cause it: the T0 sample is the reason in 175 of the 187 INVALID runs at 20 % (10 repeats); the crossing-holds check adds 13 of 187 there and 119 of 406 at 25 % (some runs have both reasons). INVALID is not FAIL: repeat the run, preferably with 20 repeats. A single-sample glitch above 1.0 × the step in 1 of 10 repeats on the T0 sample alone also makes a valid assist INVALID; the sample before or after does not (`results/fix2_probes.txt`).
+-- **Not caught:** a 60 % step in the last 5 ms of the record (PASS from 595 ms) or after T0 + 600 ms; a spike burst of 5 ms or longer in one repeat (4 ms is caught); a spike on a trace that is already above about 37.5 % of the step, which can turn a FAIL into a PASS (ramp 40/140, true t50 110 ms, FAIL; one spike at 90 ms or later reads PASS at the spike time, `results/fix2_probes.txt`); the slow first-order tail above. Random-walk noise: 0 of 3000 and 1 of 5000 passes remain (see above).
++- **Not caught:** a late change in the last 7.5 × P/L ms of the record (5 ms for a 60 % step, PASS from 595 ms; 7.5 ms for L = P; see the tail row above) or after T0 + 600 ms; a spike burst of 5 ms or longer in one repeat (4 ms is caught); a spike on a trace that is already above about 37.5 % of the step, which can turn a FAIL into a PASS (ramp 40/140, true t50 110 ms, FAIL; one spike at 87.5 to 100 ms reads PASS at the spike time: INVALID at 85 ms and earlier, FAIL from 100.5 ms, `results/final_cleanup/t10_probes.txt`, SYNTHETIC); the slow first-order tail above. Random-walk noise: 0 of 3000 and 1 of 5000 passes remain (see above).
+ - Per-trial t50 logging is not added (Charlie's decision is pending); the masking of late trials by the ensemble mean (6 × 20 ms + 4 × 300 ms reads 20.5 ms, `results/pr13_limits.txt`) is unchanged.
+ 
+-Tests: `tests/test_t10_guard.py` (zero, noise only, reversed, below the floor, buried in noise, crossing at T0, FC slow ramp, two-stage late response, normal steps, unchanged outputs; round 2: late change, late pulse, pre-T0 rise and dip, spike, random-walk draws; fix round 2: every threshold pinned from both sides on noise-free traces: floor, T0 offset, tail tolerance and direction, tail window start, tail reference, crossing-hold level (0.30 / 0.375 / 0.40), burst length (4 / 5 / 6 ms), huge spike, sub-threshold blip).
++Tests: `tests/test_t10_guard.py` (zero, noise only, reversed, below the floor, buried in noise, crossing at T0, FC slow ramp, two-stage late response, normal steps, unchanged outputs; round 2: late change, late pulse, pre-T0 rise and dip, spike, random-walk draws; fix round 2: noise-free traces that bracket the floor, T0 offset, tail tolerance and direction, tail window start, tail reference, crossing-hold level (0.30 / 0.375 / 0.40), burst length (4 / 5 / 6 ms), huge spike, sub-threshold blip; final cleanup: three tests on a non-zero baseline). The brackets are wide, not exact values: QUIET_TOL is bracketed to [0.079, 0.118), the tail tolerance to [0.129, 0.162), CONFIRM_LEVEL to (0.6, 0.75], and the floor is pinned from below only (0.5 is INVALID, 0.6 would still survive); these brackets are FC's reading of its mutant run, `PR15_r2_verdict.md` row 5.
+ 
+-**Mutation check, stated exactly.** FC's 40 mutants of `guard()` and `crossing_confirmed()` (the 14 round-2 ones and 26 of the round-2 code, `check_PR15_t10_mut.py`) against the fast tests: 38 killed, 2 survive, and both are equivalent: removing `abs()` from the settle check (a non-positive step is already INVALID through the noise and floor checks), and a never-crossing row counted as held (a never-crossing row is already INVALID through the t50 check). On 4000 random traces (57 PASS, 251 FAIL, 3692 INVALID) neither mutant changed one status (`results/fix2_equivalent_mutants.txt`). Before this round 16 of the 26 mutants of the round-2 code survived; the earlier claim that the new code was mutation-checked rested on the 14 mutants listed in `results/pr13_mutation_out.txt`. Output: `fc_reruns/out/check_PR15_t10_mut_fix2_out.txt`. The fast tests do not run the 30 s regeneration test; that test also passes. This says the thresholds are pinned by the tests, not that the guard is correct for every input.
++**Mutation check, stated exactly.** FC's 40 mutants of `guard()` and `crossing_confirmed()` (the 14 round-2 ones and 26 of the round-2 code, `check_PR15_t10_mut.py`) against the fast tests: 38 killed, 2 survive. Both are equivalent **for the returned status and times only, not for the returned `reasons` list**: removing `abs()` from the settle check (a non-positive step is already INVALID through the noise and floor checks, but the mutant adds a spurious "not settled" reason on reversed steps), and a never-crossing row counted as held (already INVALID through the t50 check, but the mutant drops the "does not hold" reason). On 4000 random traces (57 PASS, 251 FAIL, 3692 INVALID) neither mutant changed one status (`results/fix2_equivalent_mutants.txt`); FC's 20 000 random traces gave 0 status or t differences but a different `reasons` list in 6580 and 2913 traces (FC `PR15_r2_verdict.md` row 4). Before this round 16 of the 26 mutants of the round-2 code survived; the earlier claim that the new code was mutation-checked rested on the 14 mutants listed in `results/pr13_mutation_out.txt`. Output: `fc_reruns/out/check_PR15_t10_mut_fix2_out.txt`. The fast tests do not run the 30 s regeneration test; that test also passes.
++
++**What the tests do not pin (FC's second mutant set).** FC then wrote 34 new mutants: 11 killed by the fast tests, 1 more by the regeneration test only, 22 survive every test (2 of them equivalent), and 20 of those flip a status on a plausible noise-free input (FC `PR15_r2_verdict.md` row 5). Examples: QUIET_TOL 0.09 / 0.11, tail tolerance 0.13, CONFIRM_LEVEL 0.65 / 0.70, K_NOISE 8 / 12, MIN_STEP 0.6, the tail window dropping its last 10 samples, a hold check that counts crossings before T0. Final cleanup kills the two baseline-offset mutants of the 22 (quiet tolerance scaled by the plateau level; hold level without the baseline) with the non-zero-baseline tests; the other survivors are not addressed. So the thresholds are bracketed by the tests, not pinned to their values, and the guard is not shown correct for every input.
+diff --git a/results/angle_detector_risk.json b/results/angle_detector_risk.json
+index 231f106..bed8294 100644
+--- a/results/angle_detector_risk.json
++++ b/results/angle_detector_risk.json
+@@ -3624,8 +3624,230 @@
+    "t10_max_ms": 0.16094211014197612,
+    "t10_min_ms": 0.14431700623507293
+   },
+-  "t10_over_ms": 0.0009552609057610073,
+-  "t10_worst_ms": 0.16094211014197612,
++  "sweep_fine": {
++   "fail_ks": [
++    0.7742979016725317,
++    0.8141276837303202,
++    1.0398297820577884,
++    1.2257020983274685,
++    1.2655318803852569
++   ],
++   "grid": "4001 phases x 512 x 512 mounts",
++   "n": 41,
++   "n_coarse_only_fail": 0,
++   "n_t10_fail": 5,
++   "rows": [
++    {
++     "k": 0.7344681196147431,
++     "t10_err_max_ms": 0.15712918141239096,
++     "t10_ok": true
++    },
++    {
++     "k": 0.747744713634006,
++     "t10_err_max_ms": 0.1549297312749276,
++     "t10_ok": true
++    },
++    {
++     "k": 0.7610213076532688,
++     "t10_err_max_ms": 0.14731496829900603,
++     "t10_ok": true
++    },
++    {
++     "k": 0.7742979016725317,
++     "t10_err_max_ms": 0.16082825664356926,
++     "t10_ok": false
++    },
++    {
++     "k": 0.7875744956917945,
++     "t10_err_max_ms": 0.15397996871555075,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8008510897110573,
++     "t10_err_max_ms": 0.1467651057646402,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8141276837303202,
++     "t10_err_max_ms": 0.1602117441050488,
++     "t10_ok": false
++    },
++    {
++     "k": 0.827404277749583,
++     "t10_err_max_ms": 0.15313018116244748,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8406808717688459,
++     "t10_err_max_ms": 0.14626523073338338,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8539574657881087,
++     "t10_err_max_ms": 0.15909535653527151,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8672340598073716,
++     "t10_err_max_ms": 0.15234704361349882,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8805106538266344,
++     "t10_err_max_ms": 0.14581534320526335,
++     "t10_ok": true
++    },
++    {
++     "k": 0.8937872478458972,
++     "t10_err_max_ms": 0.15807894397174005,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9070638418651601,
++     "t10_err_max_ms": 0.15164721856977814,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9203404358844229,
++     "t10_err_max_ms": 0.1453987806792345,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9336170299036858,
++     "t10_err_max_ms": 0.15714584391343656,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9468936239229486,
++     "t10_err_max_ms": 0.1509973810291665,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9601702179422115,
++     "t10_err_max_ms": 0.14501554315529686,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9734468119614743,
++     "t10_err_max_ms": 0.15629605636030552,
++     "t10_ok": true
++    },
++    {
++     "k": 0.9867234059807372,
++     "t10_err_max_ms": 0.15039753099166386,
++     "t10_ok": true
++    },
++    {
++     "k": 1.0,
++     "t10_err_max_ms": 0.14466563063342264,
++     "t10_ok": true
++    },
++    {
++     "k": 1.013276594019263,
++     "t10_err_max_ms": 0.15551291881135687,
++     "t10_ok": true
++    },
++    {
++     "k": 1.0265531880385257,
++     "t10_err_max_ms": 0.14984766845729802,
++     "t10_ok": true
++    },
++    {
++     "k": 1.0398297820577884,
++     "t10_err_max_ms": 0.16034504411335804,
++     "t10_ok": false
++    },
++    {
++     "k": 1.0531063760770514,
++     "t10_err_max_ms": 0.154779768765545,
++     "t10_ok": true
++    },
++    {
++     "k": 1.0663829700963143,
++     "t10_err_max_ms": 0.1493477934260412,
++     "t10_ok": true
++    },
++    {
++     "k": 1.079659564115577,
++     "t10_err_max_ms": 0.15946193155816357,
++     "t10_ok": true
++    },
++    {
++     "k": 1.0929361581348398,
++     "t10_err_max_ms": 0.15409660622284216,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1062127521541028,
++     "t10_err_max_ms": 0.14888124339690334,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1194893461733657,
++     "t10_err_max_ms": 0.1586288065061059,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1327659401926284,
++     "t10_err_max_ms": 0.1534800936843217,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1460425342118912,
++     "t10_err_max_ms": 0.1484313558687833,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1593191282311541,
++     "t10_err_max_ms": 0.15786233145820283,
++     "t10_ok": true
++    },
++    {
++     "k": 1.172595722250417,
++     "t10_err_max_ms": 0.15289690614786466,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1858723162696798,
++     "t10_err_max_ms": 0.1480314558437723,
++     "t10_ok": true
++    },
++    {
++     "k": 1.1991489102889425,
++     "t10_err_max_ms": 0.15714584391343656,
++     "t10_ok": true
++    },
++    {
++     "k": 1.2124255043082055,
++     "t10_err_max_ms": 0.15234704361349882,
++     "t10_ok": true
++    },
++    {
++     "k": 1.2257020983274685,
++     "t10_err_max_ms": 0.16121149416753466,
++     "t10_ok": false
++    },
++    {
++     "k": 1.2389786923467312,
++     "t10_err_max_ms": 0.1564793438717793,
++     "t10_ok": true
++    },
++    {
++     "k": 1.252255286365994,
++     "t10_err_max_ms": 0.15183050608122417,
++     "t10_ok": true
++    },
++    {
++     "k": 1.2655318803852569,
++     "t10_err_max_ms": 0.160428356618586,
++     "t10_ok": false
++    }
++   ],
++   "t10_max_k": 1.2257020983274685,
++   "t10_max_ms": 0.16121149416753466
++  },
++  "t10_over_ms": 0.0012246449313195462,
++  "t10_worst_ms": 0.16121149416753466,
+   "w10_min_pr9": 160.37267871298388
+  }
+ }
+diff --git a/results/final_cleanup/angle_check.log b/results/final_cleanup/angle_check.log
+new file mode 100644
+index 0000000..e601a2b
+--- /dev/null
++++ b/results/final_cleanup/angle_check.log
+@@ -0,0 +1,6 @@
++[01:56:17] round 3: sweep over k across the 46.3 mm range (c
++[01:56:25] final cleanup: fine sweep 4001 x 512 x 512 at 41 k (3 processes)
++[02:42:54] round 3: options on the same footing
++[02:43:07] round 3: clean pools for the deceleration limits
++[02:43:33] round 3: random-draw maxima at the rounded k
++OK: results and doc reproduce
+diff --git a/results/final_cleanup/angle_regen.log b/results/final_cleanup/angle_regen.log
+new file mode 100644
+index 0000000..c130ec0
+--- /dev/null
++++ b/results/final_cleanup/angle_regen.log
+@@ -0,0 +1,6 @@
++[22:45:07] round 3: sweep over k across the 46.3 mm range (c
++[22:45:13] final cleanup: fine sweep 4001 x 512 x 512 at 41 k (3 processes)
++[09:54:47] round 3: options on the same footing
++[09:54:59] round 3: clean pools for the deceleration limits
++[09:55:22] round 3: random-draw maxima at the rounded k
++wrote results/angle_detector_risk.json and docs/angle_detector_risk.md
+diff --git a/results/final_cleanup/mutants.txt b/results/final_cleanup/mutants.txt
+new file mode 100644
+index 0000000..9b36ffe
+--- /dev/null
++++ b/results/final_cleanup/mutants.txt
+@@ -0,0 +1,6 @@
++KILLED   t10 FC#5 quiet tol scaled by plateau level  (1 failing tests)
++KILLED   t10 FC#5 hold level without the baseline  (1 failing tests)
++KILLED   sd_stress sensitivity: all rises read the 10 ms EMG  (1 failing tests)
++KILLED   sd_stress sensitivity: no-detector row at 68.67 ms  (1 failing tests)
++KILLED   sd_stress sensitivity: no-detector row on config-0 offsets  (1 failing tests)
++KILLED   sd_stress SENS_MARGINS 9 -> 10  (3 failing tests)
+diff --git a/results/final_cleanup/pytest_full.log b/results/final_cleanup/pytest_full.log
+new file mode 100644
+index 0000000..0e8126d
+--- /dev/null
++++ b/results/final_cleanup/pytest_full.log
+@@ -0,0 +1,6 @@
++........................................................................ [ 22%]
++..................................................................xx.... [ 45%]
++..........................x......................................xxxx... [ 67%]
++........................................................................ [ 90%]
++..............................                                           [100%]
++311 passed, 7 xfailed in 133.67s (0:02:13)
+diff --git a/results/final_cleanup/t10_probes.txt b/results/final_cleanup/t10_probes.txt
+new file mode 100644
+index 0000000..e8bd9d0
+--- /dev/null
++++ b/results/final_cleanup/t10_probes.txt
+@@ -0,0 +1,36 @@
++# nit 11: ramp starting D ms before T0 (clean, noise-free), by rise time
++rise  50 ms  D  5.0 ms  status PASS     T0 offset 0.0992 of the step
++rise  50 ms  D  9.5 ms  status INVALID  T0 offset 0.1872 of the step
++rise  50 ms  D 10.0 ms  status INVALID  T0 offset 0.1969 of the step
++rise  50 ms  D 10.5 ms  status INVALID  T0 offset 0.2067 of the step
++rise  50 ms  D 11.0 ms  status INVALID  T0 offset 0.2164 of the step
++rise  50 ms  D 12.0 ms  status INVALID  T0 offset 0.2358 of the step
++rise 100 ms  D  5.0 ms  status PASS     T0 offset 0.0496 of the step
++rise 100 ms  D  9.5 ms  status PASS     T0 offset 0.0934 of the step
++rise 100 ms  D 10.0 ms  status PASS     T0 offset 0.0983 of the step
++rise 100 ms  D 10.5 ms  status INVALID  T0 offset 0.1031 of the step
++rise 100 ms  D 11.0 ms  status INVALID  T0 offset 0.1079 of the step
++rise 100 ms  D 12.0 ms  status INVALID  T0 offset 0.1176 of the step
++rise 200 ms  D  5.0 ms  status PASS     T0 offset 0.0248 of the step
++rise 200 ms  D  9.5 ms  status PASS     T0 offset 0.0467 of the step
++rise 200 ms  D 10.0 ms  status PASS     T0 offset 0.0491 of the step
++rise 200 ms  D 10.5 ms  status PASS     T0 offset 0.0515 of the step
++rise 200 ms  D 11.0 ms  status PASS     T0 offset 0.0539 of the step
++rise 200 ms  D 12.0 ms  status PASS     T0 offset 0.0587 of the step
++
++# nit 12: late change of size L (x the plateau P = 1) added at time t (ms after T0); first PASS time
++L/P 0.5: INVALID before, PASS from 585.0 ms  (blind span 15.0 ms; 7.5 P/L = 15.00 ms)
++L/P 0.6: INVALID before, PASS from 587.5 ms  (blind span 12.5 ms; 7.5 P/L = 12.50 ms)
++L/P 1.0: INVALID before, PASS from 592.5 ms  (blind span 7.5 ms; 7.5 P/L = 7.50 ms)
++L/P 1.5: INVALID before, PASS from 595.0 ms  (blind span 5.0 ms; 7.5 P/L = 5.00 ms)
++
++# nit 13: ramp 40/140 (true t50 110 ms) plus one spike (8 x step, 1 sample, 1 of 10 repeats) at s ms
++no spike: FAIL  t50 110.49999999999993
++spike times reading PASS: 87.5 to 100.0 ms (26 grid points)
++  spike at  85.0 ms: INVALID  t50 84.99999999999997
++  spike at  87.0 ms: INVALID  t50 86.99999999999997
++  spike at  87.5 ms: PASS  t50 87.49999999999997
++  spike at  90.0 ms: PASS  t50 89.99999999999997
++  spike at 100.0 ms: PASS  t50 99.99999999999997
++  spike at 100.5 ms: FAIL  t50 100.49999999999993
++  spike at 110.0 ms: FAIL  t50 109.99999999999999
+diff --git a/scripts/angle_detector_risk.py b/scripts/angle_detector_risk.py
+index f35b794..d009ac0 100644
+--- a/scripts/angle_detector_risk.py
++++ b/scripts/angle_detector_risk.py
+@@ -25,6 +25,7 @@ import math
+ import re
+ import sys
+ import time
++from concurrent.futures import ProcessPoolExecutor
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+@@ -1273,6 +1274,13 @@ def _log(msg):
+     print(f"[{time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
+ 
+ 
++FINE_NPH, FINE_NM = 4001, 512  # fine sweep grid (final cleanup)
++
++
++def _fine_one(kk):
++    return dict(k=kk, **exact_worst(kk, nph=FINE_NPH, nm=FINE_NM))
++
++
+ def round3(rng, trajs) -> dict:
+     out: dict = dict(
+         pr9_merge="335d4e586dd51cf818e0153672a31d0e37d90ea0",
+@@ -1309,6 +1317,23 @@ def round3(rng, trajs) -> dict:
+         d200_max_deg=max(r["d200_err_min_deg"] for r in sw),
+         rows=sw,
+     )
++    # 2b. the same 41 k on a much finer grid: the coarse grid maximum is only a lower bound of the supremum
++    # and undercounts the failing k (final cleanup, FC PR #14 round 3 item 4). The drop-at-200 ms value is
++    # NOT taken from this grid: its worst case sits on a narrow phase set that a 4001-point grid can miss.
++    _log(f"final cleanup: fine sweep {FINE_NPH} x {FINE_NM} x {FINE_NM} at {len(ks)} k (3 processes)")
++    with ProcessPoolExecutor(max_workers=3) as ex_pool:
++        fine = list(ex_pool.map(_fine_one, [float(kk) for kk in ks]))
++    fworst = max(fine, key=lambda r: r["t10_err_max_ms"])
++    out["sweep_fine"] = dict(
++        n=len(fine),
++        grid=f"{FINE_NPH} phases x {FINE_NM} x {FINE_NM} mounts",
++        t10_max_ms=fworst["t10_err_max_ms"],
++        t10_max_k=fworst["k"],
++        n_t10_fail=sum(not r["t10_ok"] for r in fine),
++        fail_ks=[r["k"] for r in fine if not r["t10_ok"]],
++        n_coarse_only_fail=sum(1 for a, b in zip(sw, fine) if not a["t10_ok"] and b["t10_ok"]),
++        rows=[dict(k=r["k"], t10_err_max_ms=r["t10_err_max_ms"], t10_ok=r["t10_ok"]) for r in fine],
++    )
+     out["lattice_bound_ms"] = dict(two_channel=lattice_bound(), one_channel=lattice_bound(pivot=False))
+     # 3. k rounding: the crossing sup depends on where k*d and (k-1)*d fall on the count grid
+     dks = (0.0, 1e-6, 1e-5, K_ROUNDED[0] - K_LO_CAP, 1e-4)  # the 4-digit rounding of k_lo is +3.2e-5
+@@ -1433,7 +1458,8 @@ def derive(R) -> None:
+     ex = r3["exact"]
+     key = [ex[k] for k in ("k_lo", "k_lo_rounded", "k_1", "k_hi", "k_hi_rounded", "k_hi_100mm")]
+     sw = r3["sweep"]
+-    r3["t10_worst_ms"] = max(sw["t10_max_ms"], max(r["t10_err_max_ms"] for r in key))
++    swf = r3["sweep_fine"]
++    r3["t10_worst_ms"] = max(sw["t10_max_ms"], swf["t10_max_ms"], max(r["t10_err_max_ms"] for r in key))
+     r3["t10_over_ms"] = r3["t10_worst_ms"] - U_T_S * 1e3
+     r3["d200_worst_deg"] = min(sw["d200_min_deg"], min(r["d200_err_min_deg"] for r in key))
+     r3["d200_over_deg"] = -r3["d200_worst_deg"] - GUARD_DEG
+@@ -1661,6 +1687,7 @@ def r3_tables(r3, r2) -> dict:
+             f"{'passes' if o['passes_all'] else '**fails**'} | {lbs} |"
+         )
+     ks = ", ".join(f"{x:.4f}" for x in r3["sweep"]["fail_ks"])
++    ks_fine = ", ".join(f"{x:.4f}" for x in r3["sweep_fine"]["fail_ks"])
+     ksens = []
+     for v in r3["k_sens"]:
+         ksens.append(
+@@ -1687,6 +1714,7 @@ def r3_tables(r3, r2) -> dict:
+         r3_budget_table="\n".join(rows),
+         r3_options_table="\n".join(opt),
+         r3_fail_ks=ks,
++        r3_fail_ks_fine=ks_fine,
+         r3_ksens_table="\n".join(ksens),
+         r3_pool_two=pool(r3["clean_two"], 58000.0),
+         r3_pool_one=pool(r3["clean_one"], 38500.0),
+diff --git a/scripts/angle_detector_risk.template.md b/scripts/angle_detector_risk.template.md
+index 88dbc3f..473d0f2 100644
+--- a/scripts/angle_detector_risk.template.md
++++ b/scripts/angle_detector_risk.template.md
+@@ -2,7 +2,7 @@
+ 
+ **Status: draft for Fact Checker, fix round 3 (FC round 1 = PARTIAL, round 2 = PASS with minors; this round fixes the minors). Every number here is SYNTHETIC: model and Monte Carlo output, not bench or human data. No trial was run and no recorded data was read.**
+ 
+-**Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop-at-200 ms error reaches {{r3.d200_worst_deg|.5f}}° against the {{inputs.guard|.5f}}° guard (over by {{r3.d200_over_deg|.1e}}°, at every k ≠ 1). The crossing error reaches {{r3.t10_worst_ms|.5f}} ms against U_t {{inputs.u_t_ms|.5f}} ms (over by {{r3.t10_over_ms|.1e}} ms), and this crossing failure is **not specific to one k**: {{r3.sweep.n_t10_fail}} of {{r3.sweep.n}} k values across the 46.3 mm range fail (worst k {{r3.sweep.t10_max_k|.4f}}), and the lattice-aware bound for two 17-bit channels is {{r3.lattice_bound_ms.two_channel|.5f}} ms. The thresholds are not loosened here; options are in section 10.1 and none is chosen.
++**Headline (rounds 2 and 3): the forearm-angle requirement (joint − pivot, section 8 item 1) FAILS PR #9's per-trial thresholds when scored with PR #9's chain.** The drop-at-200 ms error reaches {{r3.d200_worst_deg|.5f}}° against the {{inputs.guard|.5f}}° guard (over by {{r3.d200_over_deg|.1e}}°, at every k ≠ 1). The crossing error reaches {{r3.t10_worst_ms|.5f}} ms against U_t {{inputs.u_t_ms|.5f}} ms (over by {{r3.t10_over_ms|.1e}} ms), and this crossing failure is **not specific to one k**: at least {{r3.sweep_fine.n_t10_fail}} of {{r3.sweep_fine.n}} k values across the 46.3 mm range fail (fine grid, {{r3.sweep_fine.grid}}; worst k {{r3.sweep_fine.t10_max_k|.4f}}; the coarse grid, {{r3.sweep.grid}}, counted {{r3.sweep.n_t10_fail}}; a grid maximum is a lower bound of the supremum), and the lattice-aware bound for two 17-bit channels is {{r3.lattice_bound_ms.two_channel|.5f}} ms. The thresholds are not loosened here; options are in section 10.1 and none is chosen.
+ 
+ - Every number comes from `scripts/angle_detector_risk.py` (output `results/angle_detector_risk.json`). This file is rendered from `scripts/angle_detector_risk.template.md`; do not edit it by hand. `python scripts/angle_detector_risk.py --check` recomputes everything and compares.
+ - **ASSUMPTION** marks anything without a source; the list is in section 9. Inputs quoted from PR #9 (`docs/ba15-testplan.md`, `scripts/ba15_numcheck.py`, `docs/ba15_numbers.json`; merged to main at `335d4e5` on 2026-11-26 10:49 KST, merge commit `a7b41e0` (GitHub API `merged_at` 01:49:42Z); every quoted input is identical to `58cce8d`, which round 1 cited) and from the Rev C package (`exo/EMG_Exo_Package_RevC.md` §3.7 and BOM, not in this repo) are marked as quoted.
+@@ -145,7 +145,7 @@ True peak 10.01° (a real drop), T_h 30 N·m, {{inputs.n_mc}} trials. Checks (AS
+ 
+ ## 8. Requirements that follow (by requirement, no parts; SYNTHETIC basis)
+ 
+-1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FAILS PR #9's thresholds** (drop-at-200 {{r3.d200_worst_deg|.5f}}° vs {{inputs.guard|.5f}}°; crossing up to {{r3.t10_worst_ms|.5f}} ms vs {{inputs.u_t_ms|.5f}} ms, failing at {{r3.sweep.n_t10_fail}} of {{r3.sweep.n}} k across the 46.3 mm range). Something in section 10.1 has to change; Charlie decides which.
++1. Score the **forearm** angle (device joint angle combined with the pivot angle), never the device joint angle alone. Log both raw channels. **With PR #9's chain this FAILS PR #9's thresholds** (drop-at-200 {{r3.d200_worst_deg|.5f}}° vs {{inputs.guard|.5f}}°; crossing at least {{r3.t10_worst_ms|.5f}} ms vs {{inputs.u_t_ms|.5f}} ms, failing at no fewer than {{r3.sweep_fine.n_t10_fail}} of {{r3.sweep_fine.n}} k across the 46.3 mm range). Something in section 10.1 has to change; Charlie decides which.
+ 2. Keep PR #9's chain (≥ 15 kHz, ≤ 0.0031° step, ≤ 0.019 ms latency, skews) and add to the angle budget: **gain/linearity error over the 0–15° span** and **zero-reference error**. Alone, each uses the whole guard at {{miss_limits.gain|.3%}} and {{miss_limits.zero|.4f}}°. Calibrate the angle scale on the dummy against a reference.
+ 3. **Angle noise ≤ 1 count RMS** at the scoring rate, or a stated filter (3-sample median at least) whose upward bias is added to the false-trip analysis.
+ 4. **Do not score the catch time from speed zero of the angle.** Either drop the time rule (the angle rule is the B9 quantity), or redefine it as a quantity the angle can measure at speed (for example the 10° crossing time) and recompute its window. FC and Charlie decide (PR #9 A9 is already open).
+@@ -180,7 +180,7 @@ Two independent 17-bit channels, PR #9's chain otherwise unchanged (15 kHz, late
+ |---|---|---|---|---|---|
+ {{r3_budget_table}}
+ 
+-- **Round 3 correction.** Round 2 marked the k 1.5862 crossing row "pass" at 0.15034 ms; that was an MC maximum. The grid brute force gives {{r3.exact.k_hi_100mm.t10_err_max_ms|.5f}} ms, a FAIL. The crossing failure is not specific to the high end of k. Over {{r3.sweep.n}} k values across the 46.3 mm range (coarser grid, {{r3.sweep.grid}}) the worst crossing error is {{r3.sweep.t10_max_ms|.5f}} ms at k {{r3.sweep.t10_max_k|.4f}}; {{r3.sweep.n_t10_fail}} of {{r3.sweep.n}} k fail (k = {{r3_fail_ks}}). The lattice-aware bound for two 17-bit channels (every timing term at its edge, plus the time the arm needs at the 10° crossing speed to cover n+1 counts above 10°) is {{r3.lattice_bound_ms.two_channel|.5f}} ms, above U_t; one channel: {{r3.lattice_bound_ms.one_channel|.5f}} ms.
++- **Round 3 correction.** Round 2 marked the k 1.5862 crossing row "pass" at 0.15034 ms; that was an MC maximum. The grid brute force gives {{r3.exact.k_hi_100mm.t10_err_max_ms|.5f}} ms, a FAIL. The crossing failure is not specific to the high end of k. Over {{r3.sweep.n}} k values across the 46.3 mm range the coarse grid ({{r3.sweep.grid}}) gives a worst crossing error of {{r3.sweep.t10_max_ms|.5f}} ms at k {{r3.sweep.t10_max_k|.4f}} and {{r3.sweep.n_t10_fail}} of {{r3.sweep.n}} failing k (k = {{r3_fail_ks}}). **That is a lower bound, and it undercounts**: on the fine grid ({{r3.sweep_fine.grid}}, same 41 k) the worst crossing error is {{r3.sweep_fine.t10_max_ms|.5f}} ms at k {{r3.sweep_fine.t10_max_k|.4f}} and **at least {{r3.sweep_fine.n_t10_fail}} of {{r3.sweep.n}} k fail** (k = {{r3_fail_ks_fine}}; {{r3.sweep_fine.n_coarse_only_fail}} k fail on the coarse grid but not on the fine one). The fine-grid maximum is still below the lattice bound, and a finer grid can only raise a maximum, so "at least" is the honest count. The lattice-aware bound for two 17-bit channels (every timing term at its edge, plus the time the arm needs at the 10° crossing speed to cover n+1 counts above 10°) is {{r3.lattice_bound_ms.two_channel|.5f}} ms, above U_t; one channel: {{r3.lattice_bound_ms.one_channel|.5f}} ms.
+ - The one-channel exact value here ({{r3.exact.one_channel.t10_err_max_ms|.5f}} ms) uses 128 mount phases; section 3 quotes {{r2.exact.t10_abs_max_ms|.5f}} ms from 1001 mount phases.
+ - The drop-at-200 error is {{r3.exact.k_lo.d200_err_min_deg|.5f}}° at every k ≠ 1: the measured drop is a multiple of q that is more than 2q below the true drop at the last sample before 200 ms, whatever k is. One channel: {{r3.exact.one_channel.d200_err_min_deg|.5f}}°.
+ - The overrun is small (drop-at-200 by {{r3.d200_over_deg|.1e}}°, crossing by {{r3.t10_over_ms|.1e}} ms). But the thresholds are hard per-trial pass lines, and the second channel's step is not in PR #9's budget. **This is a failing result.** PR #9's thresholds are not loosened here.
+diff --git a/scripts/final_cleanup_mutants.py b/scripts/final_cleanup_mutants.py
+new file mode 100644
+index 0000000..8513f12
+--- /dev/null
++++ b/scripts/final_cleanup_mutants.py
+@@ -0,0 +1,101 @@
++"""Re-run the mutants this PR's new tests are meant to kill (final cleanup). Output: results/final_cleanup/mutants.txt.
++
++Each mutant is a one-line edit of a script, copied into a scratch tree (symlinks to results/ docs/ and the other
++scripts) with the committed tests copied beside it. A mutant is KILLED if a test fails.
++Usage: PYTHONPATH=src python scripts/final_cleanup_mutants.py <scratch-dir>   (scratch dir must not exist)
++"""
++# ruff: noqa: E501
++
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++MUTANTS = [
++    # (name, script, old, new, test file, -k)
++    (
++        "t10 FC#5 quiet tol scaled by plateau level",
++        "t10_protocol.py",
++        "abs(start[i]) <= QUIET_TOL * abs(step[i])",
++        "abs(start[i]) <= QUIET_TOL * abs(y[i, PLAT].mean())",
++        "test_t10_guard.py",
++        "baseline",
++    ),
++    (
++        "t10 FC#5 hold level without the baseline",
++        "t10_protocol.py",
++        "level = base + CONFIRM_LEVEL * (thr - base)",
++        "level = CONFIRM_LEVEL * (thr - base)",
++        "test_t10_guard.py",
++        "baseline",
++    ),
++    (
++        "sd_stress sensitivity: all rises read the 10 ms EMG",
++        "sd_stress.py",
++        '(_D["imu"][:, ci, 0] - _D["emg"][:, ri]) * 1000.0',
++        '(_D["imu"][:, ci, 0] - _D["emg"][:, 0]) * 1000.0',
++        "test_sd_stress.py",
++        "sensitivity",
++    ),
++    (
++        "sd_stress sensitivity: no-detector row at 68.67 ms",
++        "sd_stress.py",
++        'LEADS[0] + _D["off"][:, ci]',
++        '(LEADS[0] - 6.0) + _D["off"][:, ci]',
++        "test_sd_stress.py",
++        "sensitivity",
++    ),
++    (
++        "sd_stress sensitivity: no-detector row on config-0 offsets",
++        "sd_stress.py",
++        'LEADS[0] + _D["off"][:, ci]',
++        'LEADS[0] + _D["off"][:, 0]',
++        "test_sd_stress.py",
++        "sensitivity",
++    ),
++    (
++        "sd_stress SENS_MARGINS 9 -> 10",
++        "sd_stress.py",
++        "8.0, 9.0)  # ms",
++        "8.0, 10.0)  # ms",
++        "test_sd_stress.py",
++        "sensitivity",
++    ),
++]
++
++
++def main(scratch):
++    scratch = Path(scratch)
++    (scratch / "tests").mkdir(parents=True)
++    (scratch / "scripts").mkdir()
++    for d in ("results", "docs"):
++        os.symlink(ROOT / d, scratch / d)
++    env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
++    for name, script, old, new, tfile, k in MUTANTS:
++        for f in (ROOT / "scripts").glob("*.py"):
++            dst = scratch / "scripts" / f.name
++            if dst.is_symlink() or dst.exists():
++                dst.unlink()
++            os.symlink(f, dst)
++        src = (ROOT / "scripts" / script).read_text()
++        assert src.count(old) == 1, (name, old)
++        dst = scratch / "scripts" / script
++        dst.unlink()
++        dst.write_text(src.replace(old, new))
++        (scratch / "tests" / tfile).write_text((ROOT / "tests" / tfile).read_text())
++        r = subprocess.run(
++            [sys.executable, "-m", "pytest", f"tests/{tfile}", "-q", "-k", k, "-p", "no:cacheprovider"],
++            cwd=scratch,
++            env=env,
++            capture_output=True,
++            text=True,
++        )
++        failed = [ln for ln in r.stdout.splitlines() if ln.startswith("FAILED")]
++        print(
++            f"{'KILLED  ' if r.returncode == 1 and failed else 'SURVIVES'} {name}  ({len(failed)} failing tests)"
++        )
++
++
++if __name__ == "__main__":
++    main(sys.argv[1])
+diff --git a/scripts/final_cleanup_t10_probes.py b/scripts/final_cleanup_t10_probes.py
+new file mode 100644
+index 0000000..8c94e91
+--- /dev/null
++++ b/scripts/final_cleanup_t10_probes.py
+@@ -0,0 +1,78 @@
++"""Probes behind the PR #15 round-2 wording nits (final cleanup). ALL SYNTHETIC noise-free torque traces.
++
++Runs the committed guard (scripts/t10_protocol.py) on hand-made traces and prints the boundaries that
++docs/t10-assist-arrived.md and the comments in t10_protocol.py quote:
++  nit 11: pre-T0 ramp boundary, for rise 50 / 100 / 200 ms
++  nit 12: blind span at the end of the record, for late changes of 0.5 / 0.6 / 1.0 / 1.5 x the plateau
++  nit 13: spike FAIL -> PASS window on ramp 40/140 (true t50 110 ms)
++Output: results/final_cleanup/t10_probes.txt (`python scripts/final_cleanup_t10_probes.py`).
++"""
++# ruff: noqa: E501
++
++import importlib.util
++from pathlib import Path
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[1]
++_spec = importlib.util.spec_from_file_location("t10_protocol", ROOT / "scripts" / "t10_protocol.py")
++t10 = importlib.util.module_from_spec(_spec)
++_spec.loader.exec_module(t10)
++tm, T0, REPS = t10.tm, t10.T0, 10
++
++
++def ramp(delay_ms, rise_ms, size=1.0):
++    return size * np.clip((tm - T0 - delay_ms / 1e3) / (rise_ms / 1e3), 0, 1)
++
++
++def clean(trace):
++    return np.tile(trace, (REPS, 1))
++
++
++def step_at(ms, size=1.0):
++    return size * (tm >= T0 + ms / 1e3)
++
++
++def main():
++    print("# nit 11: ramp starting D ms before T0 (clean, noise-free), by rise time")
++    for rise in (50, 100, 200):
++        for d in (5, 9.5, 10, 10.5, 11, 12):
++            r = t10.assist_arrived(clean(ramp(-d, rise)))
++            print(
++                f"rise {rise:3d} ms  D {d:4.1f} ms  status {r['status']:7s}  "
++                f"T0 offset {r['start_offset'] / r['step']:.4f} of the step"
++            )
++    print(
++        "\n# nit 12: late change of size L (x the plateau P = 1) added at time t (ms after T0); first PASS time"
++    )
++    for L in (0.5, 0.6, 1.0, 1.5):
++        first = None
++        for t in np.arange(540.0, 600.0, 0.5):
++            r = t10.assist_arrived(clean(step_at(20) + step_at(t, L)))
++            if r["status"] == "PASS":
++                first = t
++                break
++        span = None if first is None else 600.0 - first
++        print(
++            f"L/P {L:3.1f}: INVALID before, PASS from {first} ms  (blind span {span} ms; 7.5 P/L = {7.5 / L:.2f} ms)"
++        )
++    print(
++        "\n# nit 13: ramp 40/140 (true t50 110 ms) plus one spike (8 x step, 1 sample, 1 of 10 repeats) at s ms"
++    )
++    base = t10.assist_arrived(clean(ramp(40, 140)))
++    print(f"no spike: {base['status']}  t50 {base['t50']}")
++    rows = []
++    for s in np.arange(70.0, 115.0, 0.5):
++        x = clean(ramp(40, 140))
++        x[0, int(round((T0 + s / 1e3) * t10.FS))] = 8.0
++        r = t10.assist_arrived(x)
++        rows.append((s, r["status"], r["t50"]))
++    passes = [s for s, st, _ in rows if st == "PASS"]
++    print(f"spike times reading PASS: {min(passes)} to {max(passes)} ms ({len(passes)} grid points)")
++    for s, st, t50 in rows:
++        if s in (85.0, 87.0, 87.5, 90.0, 100.0, 100.5, 110.0):
++            print(f"  spike at {s:5.1f} ms: {st}  t50 {t50}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/scripts/t10_protocol.py b/scripts/t10_protocol.py
+index 023e99f..78774df 100644
+--- a/scripts/t10_protocol.py
++++ b/scripts/t10_protocol.py
+@@ -78,13 +78,14 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
+ #   not moved yet at T0, so a larger offset means the torque started before T0 (a ramp that starts 30 ms
+ #   before T0 reaches half of its final value about 20 ms after T0), or the baseline is drifting or has a
+ #   spike on that sample (random-walk noise, FC #11). The check rejects timing that is not causal from T0;
+-#   it is not a correction of an early reading. Clean ramps starting up to 10 ms before T0 stay valid (the
+-#   offset is 0.098 of the step), 11 ms and more are INVALID. On the 4000 committed synthetic runs the offset
++#   it is not a correction of an early reading. For a 100 ms rise, clean ramps starting up to 10 ms before T0
++#   stay valid (the offset is 0.098 of the step) and 10.5 ms or more are INVALID; the boundary scales with the
++#   rise time (scripts/final_cleanup_t10_probes.py). On the 4000 committed synthetic runs the offset
+ #   is at most 0.0485 of the step, so 10 % keeps 2x headroom (work/margins4000.py).
+ #   COST: the tolerance is not scaled by the noise, and nor is the crossing-holds check below. Valid runs
+ #   with white per-trial sensor noise are INVALID from about 15 % noise (10 repeats: 3.6 % at 15 %, 12.5 % at
+ #   20 %, 27.1 % at 25 %; 20 repeats: 0.2 %, 2.6 %, 8.1 %; 0 of 1500 on the guard before, up to 25 %) and
+-#   the effect is not confined to step/SD of 10-20: INVALID runs were seen at step/SD up to 31 (SYNTHETIC,
++#   the effect is not confined to step/SD of 10-20: INVALID runs were seen at step/SD up to 32 (SYNTHETIC,
+ #   work/fr_sweep.py, 5 seeds x 300 runs per cell; spec table for the full numbers). INVALID is not FAIL:
+ #   repeat the run, preferably with 20 repeats. A single-sample glitch above 1.0 x the step in 1 of 10
+ #   repeats on the T0 sample alone makes a valid assist INVALID (the sample before or after does not).
+@@ -92,9 +93,9 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
+ # TAIL: the 50 ms after the plateau window (T0 + 550 .. 600 ms, the end of the record). Its mean may differ
+ #   from the plateau mean by at most SETTLE_TOL of the step, in both directions (FC #10: a 60 % step at
+ #   551 ms was invisible). On the 4000 committed synthetic runs it is at most 0.0908 of the step (ripple, as
+-#   for the plateau halves; 1.65x headroom). A change that arrives in the last 5 ms of the record is
+-#   invisible (60 % of the step at 594 ms is INVALID, at 595 ms or later PASS), and anything after
+-#   T0 + 600 ms is not recorded.
++#   for the plateau halves; 1.65x headroom). A late change that arrives in the last 7.5 x P/L ms of the
++#   record is invisible (P = plateau step, L = size of the change): 5 ms for a 60 % step (INVALID at 594 ms,
++#   PASS from 595 ms), 7.5 ms for L = P, 12.5 ms for L = 0.6 P. Anything after T0 + 600 ms is not recorded.
+ # CONFIRM_MS, CONFIRM_LEVEL (FC #12): the first sample at or above the t50 threshold counts only if the
+ #   median of the next 10 ms is at or above 75 % of the threshold level (base + 0.75 x 0.5 x step). A
+ #   one-sample spike in one repeat (8x the step in 1 of 10 repeats gives 0.8 of the step in the mean) has
+@@ -102,7 +103,7 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
+ #   touches the threshold early is not rejected (at 100 % about 16 % of runs with 10 % per-trial sensor
+ #   noise were INVALID, measured, SYNTHETIC). A spike that sits on a trace already above 37.5 % of the step
+ #   can still move t50 earlier, by up to the time the trace needs to climb from 37.5 % to 50 %: a ramp 40/140
+-#   (t50 110 ms, FAIL) with one spike at 90 ms or later reads PASS (work/fix2_probes.py). A burst
++#   (t50 110 ms, FAIL) with one spike at 87.5 to 100 ms reads PASS (final_cleanup_t10_probes.py). A burst
+ #   of half of CONFIRM_MS (5 ms) or longer is not caught (4 ms is).
+ #   Not applied to t10/t90, which never decide pass/fail.
+ K_NOISE = 10.0
+diff --git a/tests/test_angle_detector_risk.py b/tests/test_angle_detector_risk.py
+index ae9f5ff..25148c2 100644
+--- a/tests/test_angle_detector_risk.py
++++ b/tests/test_angle_detector_risk.py
+@@ -1,7 +1,7 @@
+ """Fast checks for scripts/angle_detector_risk.py (SYNTHETIC model; no recorded data).
+ 
+-The full Monte Carlo (about 100 s) is not run here; ``python scripts/angle_detector_risk.py --check``
+-reruns it and compares with the committed results and doc.
++The full Monte Carlo and the fine k sweep (several minutes on 3 processes) are not run here;
++``python scripts/angle_detector_risk.py --check`` reruns it and compares with the committed results and doc.
+ """
+ 
+ import importlib.util
+@@ -327,6 +327,26 @@ def test_r3_deceleration_grid_unit():
+     assert unit == pytest.approx(2746.58, abs=0.01)
+ 
+ 
++def test_r3_fine_sweep_counts_at_least_the_coarse_failures():
++    """Final cleanup (FC PR #14 round 3 item 4): the 401 x 64^2 grid maximum is a lower bound and undercounts.
++
++    Nothing here pins the exact count: a finer grid can only raise a maximum, so the committed fine-grid
++    result must fail at least as many k as the coarse one (4 of 41) and stay under the bound.
++    """
++    R = json.loads((ROOT / "results" / "angle_detector_risk.json").read_text())
++    r3 = R["r3"]
++    coarse, fine = r3["sweep"], r3["sweep_fine"]
++    assert fine["n"] == coarse["n"] == 41 and len(fine["rows"]) == 41
++    assert fine["n_t10_fail"] >= coarse["n_t10_fail"] >= 1
++    assert fine["n_coarse_only_fail"] == 0  # a k that fails on the coarse grid also fails on the fine one
++    assert set(coarse["fail_ks"]) <= set(fine["fail_ks"])
++    assert fine["t10_max_ms"] >= coarse["t10_max_ms"]
++    assert fine["t10_max_ms"] <= r3["lattice_bound_ms"]["two_channel"]
++    assert r3["t10_worst_ms"] >= fine["t10_max_ms"] - 1e-12
++    for a, b in zip(coarse["rows"], fine["rows"]):
++        assert a["k"] == b["k"] and b["t10_err_max_ms"] >= a["t10_err_max_ms"] - 1e-12
++
++
+ def test_r3_loosening_bases():
+     w10 = adr.free_fall_points()["w10_dps"]
+     assert adr.U_T_S * 1e3 + adr.Q_REQ / adr.W10_MIN_PR9 * 1e3 == pytest.approx(0.17711, abs=2e-5)
+diff --git a/tests/test_sd_stress.py b/tests/test_sd_stress.py
+index 036144f..6a972b6 100644
+--- a/tests/test_sd_stress.py
++++ b/tests/test_sd_stress.py
+@@ -125,12 +125,12 @@ def test_subjects_needed_on_normal_subject_means(monkeypatch):
+ 
+ 
+ # ------------------------------------------------ round 2: tests aimed at the mutants FC found alive
+-def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0):
++def _fake_data(n_sub=64, shift=-3.0, noise=0.0, seed=0, miss_frac=0.0, rise_step=0.0, off_sd=(8, 6)):
+     """Small stand-in for the raw chunks: EMG onset 2 s; IMU onset = EMG + (true lead + shift + noise)."""
+     rng = np.random.default_rng(seed)
+     nc, nr = len(ss.CONFIGS), len(ss.RISES)
+-    off = rng.normal(0, 8, (n_sub, nc, 3, 10)) + rng.normal(0, 6, (n_sub, nc, 3, 1))
+-    emg = np.full((n_sub, nr, 3, 10), 2.0)
++    off = rng.normal(0, off_sd[0], (n_sub, nc, 3, 10)) + rng.normal(0, off_sd[1], (n_sub, nc, 3, 1))
++    emg = np.full((n_sub, nr, 3, 10), 2.0) + rise_step * np.arange(nr)[None, :, None, None]
+     imu = np.empty((n_sub, nc, 2, 3, 10))
+     for li, lead in enumerate(ss.LEADS):
+         imu[:, :, li] = 2.0 + (lead + off + shift + rng.normal(0, noise, off.shape)) / 1000.0
+@@ -330,3 +330,98 @@ def test_sensitivity_matches_the_main_gate_at_the_protected_margin(tmp_path, mon
+         m, q = ss.subject_stats(lead + (margin - 6.0))
+         p = ss.gate_blocks(m, q, ss.N_SUB)
+         assert cell.strip().startswith(f"{int(p.sum())}/{p.size} =")
++
++
++def _write_fake_raw(tmp_path, d, n_studies):
++    raw = tmp_path / "raw"
++    raw.mkdir()
++    by_study = {k: v.reshape((n_studies, 16) + v.shape[1:]) for k, v in d.items()}
++    np.savez(raw / "raw_000000.npz", studies=np.arange(n_studies), head="h", numpy="x", **by_study)
++    return raw
++
++
++def _cells(line):
++    return [c.strip().split(" =")[0] for c in line.split("|")[3:-1]]
++
++
++def test_sensitivity_rows_use_each_rise_each_config_and_the_74_67_ms_lead(tmp_path):
++    """Every row of the sensitivity table against an independent recomputation (FC PR #16 round 2, item 7).
++
++    The fake data has a different EMG onset per rise (+0.4 ms each) and different offsets per config, so a
++    row that reads the wrong rise, the wrong config's offsets, or the 68.67 ms lead instead of 74.67 ms
++    gives other pass counts.
++    """
++    ns = 6
++    d = _fake_data(n_sub=16 * ns, shift=-3.0, noise=2.0, seed=11, rise_step=0.0004, off_sd=(30, 22))
++    raw = _write_fake_raw(tmp_path, d, ns)
++    out = tmp_path / "s.md"
++    ss.main(["sensitivity", "--raw", str(raw), "--out", str(out), "--studies", str(ns), "--first", "0"])
++    lines = [ln for ln in out.read_text().splitlines() if "ms rise, with bias" in ln or "no detector" in ln]
++    assert len(lines) == len(ss.CONFIGS) * (len(ss.RISES) + 1)
++    seen = set()
++    for ci, c in enumerate(ss.CONFIGS):
++        want = [
++            (f"{r} ms rise, with bias", (d["imu"][:, ci, 0] - d["emg"][:, ri]) * 1000.0)
++            for ri, r in enumerate(ss.RISES)
++        ] + [("no detector", ss.LEADS[0] + d["off"][:, ci])]
++        for name, lead in want:
++            (line,) = [ln for ln in lines if ln.startswith(f"| {ss.cfg_name(c)} | {name} |")]
++            exp = []
++            for m in ss.SENS_MARGINS:
++                mean, miss = ss.subject_stats(lead + (m - 6.0))
++                p = ss.gate_blocks(mean, miss, ss.N_SUB)
++                exp.append(f"{int(p.sum())}/{p.size}")
++            assert _cells(line) == exp, (ss.cfg_name(c), name)
++            seen.add(tuple(exp))
++    # the rows are not all the same: the check above can tell the rises, configs and leads apart
++    assert len(seen) > 20
++
++
++def test_sensitivity_margin_grid_is_the_documented_one():
++    assert ss.SENS_MARGINS == (5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 9.0)
++    assert ss.LEADS[0] == 74.67  # the lead the no-detector row uses, 6 ms above the 68.67 ms gate
++    assert ss.LEADS[0] - sim.GATE_MS == pytest.approx(6.0)
++
++
++def _committed_sensitivity():
++    root = Path(__file__).resolve().parents[1] / "results" / "sd_stress"
++    text = (root / "sensitivity.md").read_text()
++    rows = {}
++    for ln in text.splitlines():
++        if ln.startswith("| ") and "ms rise" in ln or ln.startswith("| ") and "no detector" in ln:
++            parts = [x.strip() for x in ln.split("|")[1:-1]]
++            rows[(parts[0], parts[1])] = [tuple(map(int, c.split(" =")[0].split("/"))) for c in parts[2:]]
++    return root, text, rows
++
++
++def test_committed_sensitivity_table_matches_the_main_tables_at_6_ms():
++    """At the protected 6 ms margin the committed sensitivity table is the main scored result."""
++    import json
++
++    root, text, rows = _committed_sensitivity()
++    head = [ln for ln in text.splitlines() if ln.startswith("| SD |")][0]
++    assert [x.strip() for x in head.split("|")[3:-1]] == [f"{m:g} ms" for m in ss.SENS_MARGINS]
++    assert "1000 studies per cell" in text
++    assert len(rows) == len(ss.CONFIGS) * (len(ss.RISES) + 1)
++    D = json.loads((root / "scored.json").read_text())
++    i6 = ss.SENS_MARGINS.index(6.0)
++    for c in D["cells"]:
++        if c["lead"] == ss.LEADS[0]:
++            key = (ss.cfg_name(tuple(D["configs"][c["cfg"]])), f"{c['rise']} ms rise, with bias")
++            assert rows[key][i6] == (c["raw"]["k"], c["raw"]["m"]), key
++    for t in D["true"]:
++        if t["lead"] == ss.LEADS[0]:
++            key = (ss.cfg_name(tuple(D["configs"][t["cfg"]])), "no detector")
++            assert rows[key][i6] == (t["k"], t["m"]), key
++
++
++def test_committed_sensitivity_values_quoted_in_the_docs():
++    """The counts docs/sd_stress.md quotes: 0.8 is reached at different margins in the two 12/4/10 rows."""
++    _, _, rows = _committed_sensitivity()
++    mi = {m: i for i, m in enumerate(ss.SENS_MARGINS)}
++    wd = rows[("12/4/10", "10 ms rise, with bias")]
++    nd = rows[("12/4/10", "no detector")]
++    assert wd[mi[8.0]] == (796, 1000) and wd[mi[9.0]][0] == 871  # with bias: 0.796 at 8 ms, 0.871 at 9 ms
++    assert nd[mi[7.5]] == (780, 1000) and nd[mi[8.0]] == (811, 1000)  # no detector: 0.780 -> 0.811
++    b = rows[("8/6/10", "10 ms rise, with bias")]
++    assert b[mi[6.0]] == (807, 1000) and b[mi[5.5]] == (738, 1000)
+diff --git a/tests/test_t10_guard.py b/tests/test_t10_guard.py
+index 92b46a2..23a3d9e 100644
+--- a/tests/test_t10_guard.py
++++ b/tests/test_t10_guard.py
+@@ -176,7 +176,8 @@ def test_random_walk_noise_not_passed(kind, seed):
+     check_invalid(r, "T0 sample")
+ 
+ 
+-# ---- fix round 2: pin every threshold from both sides (noise-free traces, exact margins) -----------------
++# ---- fix round 2: bracket the thresholds (noise-free traces). These are brackets, not exact values: see the
++# mutation paragraph in docs/t10-assist-arrived.md for the mutants that still survive -----------------
+ def clean(trace):
+     """The same noise-free trace in every repeat."""
+     return np.tile(trace, (REPS, 1))
+@@ -192,7 +193,7 @@ def test_floor_is_strict():
+     check_invalid(r, "floor")
+ 
+ 
+-def test_rise_before_T0_pinned_both_sides():
++def test_rise_before_T0_bracketed():
+     # offset on the T0 sample: 0.079 of the step is valid, 0.118 is not (QUIET_TOL = 0.10)
+     ok = t10.assist_arrived(ramp_before_T0(8))
+     assert ok["status"] == "PASS" and 0.07 < ok["start_offset"] / ok["step"] < 0.09
+@@ -213,7 +214,7 @@ def test_glitch_only_counts_on_the_T0_sample(offset_samples, status):
+ 
+ 
+ @pytest.mark.parametrize("late, status", [(0.14, "PASS"), (0.17, "INVALID")])
+-def test_late_change_pinned_both_sides(late, status):
++def test_late_change_bracketed(late, status):
+     # tail 0.129 of the step is valid, 0.162 is not (SETTLE_TOL = 0.15)
+     r = t10.assist_arrived(clean(step_at(20, 1 - late) + step_at(560, late)))
+     assert r["status"] == status
+@@ -289,6 +290,28 @@ def test_huge_spike_is_not_a_crossing():
+     check_invalid(r, "does not hold")
+ 
+ 
++# ---- non-zero baseline (final cleanup; FC PR #15 round 2 item 5: no test used one) ----------------------
++BASELINE = 5.0  # a constant offset on every sample: thresholds are fractions of the step, not of the level
++
++
++def test_baseline_offset_normal_step_still_passes():
++    r = t10.assist_arrived(clean(BASELINE + ramp(20, 100)))
++    assert r["status"] == "PASS" and r["t50"] == pytest.approx(70.5) and r["reasons"] == []
++
++
++def test_baseline_offset_quiet_check_is_relative_to_the_step():
++    # ramp starting 30 ms before T0: 0.28 of the step on the T0 sample, INVALID at baseline 0 (FC #13).
++    # A quiet tolerance scaled by the plateau level (5 + 1) instead of the step would let it through.
++    r = t10.assist_arrived(clean(BASELINE + ramp(-30, 100)))
++    check_invalid(r, "T0 sample")
++
++
++def test_baseline_offset_spike_does_not_hold():
++    # the crossing-hold level is base + 0.75 x 0.5 x step; without the baseline it would be 0.375
++    r = t10.assist_arrived(BASELINE + burst(4))
++    check_invalid(r, "does not hold")
++
++
+ # ---- normal behaviour unchanged ----------------------------------------------------------------------------
+ @pytest.mark.parametrize(
+     "delay, rise, t50, status",

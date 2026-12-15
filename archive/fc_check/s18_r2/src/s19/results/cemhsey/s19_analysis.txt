@@ -1,0 +1,65 @@
+== 1. pooled rms_dlog / mmd2 (median [min-max])
+  vs Day 1 (n=60): rms_dlog 0.144 [0.057-0.678]  mmd2 1.202 [0.209-1.407]
+  floor A within-trial halves (n=6): rms_dlog 0.058 [0.038-0.144]  mmd2 0.089 [0.028-0.266]
+  reference B Trial1 vs Trial2 (n=6): rms_dlog 0.104 [0.039-0.184]  mmd2 0.229 [0.129-0.583]
+  ratio vs-Day1 / floor A: rms_dlog 2.50  mmd2 13.47
+  ratio vs-Day1 / reference B: rms_dlog 1.39  mmd2 5.25
+  per-subject floor A rms_dlog {1: 0.049, 2: 0.0711, 3: 0.0541, 4: 0.1436, 5: 0.0614, 6: 0.0383}
+  per-subject reference B rms_dlog {1: 0.0721, 2: 0.0717, 3: 0.0386, 4: 0.1356, 5: 0.1839, 6: 0.1404}
+  per-subject floor A mmd2 {1: 0.06, 2: 0.103, 3: 0.266, 4: 0.209, 5: 0.075, 6: 0.028}
+  per-subject reference B mmd2 {1: 0.157, 2: 0.215, 3: 0.129, 4: 0.243, 5: 0.453, 6: 0.583}
+  subject-days (of 60) with rms_dlog <= pooled floor-A median 0.0578: 1; <= floor-A max 0.1436: 30
+  subject-days <= OWN subject's floor A: 8 [(2, 2, 0.0657), (2, 4, 0.0686), (4, 2, 0.0838), (4, 3, 0.0624), (4, 4, 0.1294), (4, 6, 0.0941), (4, 7, 0.0568), (4, 11, 0.088)]
+  subject-days <= OWN subject's reference B: 9 [(2, 2, 0.0657), (2, 4, 0.0686), (4, 2, 0.0838), (4, 3, 0.0624), (4, 4, 0.1294), (4, 6, 0.0941), (4, 7, 0.0568), (4, 11, 0.088), (5, 5, 0.1773)]
+  subject-days <= pooled reference-B median 0.1039: 16; <= max of B 0.1839: 37
+  subject-days with mmd2 <= max floor-A mmd2: 4; <= max reference-B mmd2: 9
+== 2. subject level (pooled n=60 is 6 subjects x 10 days)
+  per-subject median rms_dlog {1: 0.105, 2: 0.115, 3: 0.122, 4: 0.112, 5: 0.259, 6: 0.397}
+  per-subject median mmd2 {1: 0.318, 2: 1.224, 3: 1.198, 4: 1.222, 5: 1.194, 6: 1.266}
+  subject-level median of the 6 per-subject medians: 0.118  (ratio to pooled floor-A median 2.05, to reference-B median 1.14)
+  S1: median vs Day 1 0.105; own floor A 0.049 (x2.14); own ref B 0.072 (x1.45)
+  S2: median vs Day 1 0.115; own floor A 0.071 (x1.61); own ref B 0.072 (x1.60)
+  S3: median vs Day 1 0.122; own floor A 0.054 (x2.25); own ref B 0.039 (x3.16)
+  S4: median vs Day 1 0.112; own floor A 0.144 (x0.78); own ref B 0.136 (x0.82)
+  S5: median vs Day 1 0.259; own floor A 0.061 (x4.22); own ref B 0.184 (x1.41)
+  S6: median vs Day 1 0.397; own floor A 0.038 (x10.36); own ref B 0.140 (x2.83)
+== 3. trend tests, 12 per aggregation (6 subjects x {rms_dlog, mmd2}), Spearman(day, metric), n=10 days, scipy asymptotic p
+  -- task-mean aggregation per subject-day
+    S1_rms_dlog  rho +0.115 p 0.7514  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.067 p 0.8618 | median 0.105
+    S2_rms_dlog  rho +0.697 p 0.0251  Holm12 0.2510  Bonf12 0.3012  | Kendall tau +0.511 p 0.0466 | median 0.115
+    S3_rms_dlog  rho +0.273 p 0.4458  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.200 p 0.4843 | median 0.122
+    S4_rms_dlog  rho +0.418 p 0.2291  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.289 p 0.2912 | median 0.112
+    S5_rms_dlog  rho +0.527 p 0.1173  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.422 p 0.1083 | median 0.259
+    S6_rms_dlog  rho +0.818 p 0.0038  Holm12 0.0458  Bonf12 0.0458  | Kendall tau +0.644 p 0.0091 | median 0.397
+    S1_mmd2      rho +0.188 p 0.6032  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.111 p 0.7275 | median 0.318
+    S2_mmd2      rho +0.115 p 0.7514  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.067 p 0.8618 | median 1.224
+    S3_mmd2      rho +0.042 p 0.9074  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.022 p 1.0000 | median 1.198
+    S4_mmd2      rho -0.164 p 0.6515  Holm12 1.0000  Bonf12 1.0000  | Kendall tau -0.111 p 0.7275 | median 1.222
+    S5_mmd2      rho +0.442 p 0.2004  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.333 p 0.2164 | median 1.194
+    S6_mmd2      rho +0.818 p 0.0038  Holm12 0.0458  Bonf12 0.0458  | Kendall tau +0.644 p 0.0091 | median 1.266
+    smallest Holm12 = 0.0458 (S6_rms_dlog); n Holm12<0.05: 2
+  -- task-median aggregation per subject-day
+    S1_rms_dlog  rho +0.079 p 0.8287  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.067 p 0.8618 | median 0.110
+    S2_rms_dlog  rho +0.600 p 0.0667  Holm12 0.6002  Bonf12 0.8003  | Kendall tau +0.422 p 0.1083 | median 0.109
+    S3_rms_dlog  rho +0.600 p 0.0667  Holm12 0.6002  Bonf12 0.8003  | Kendall tau +0.467 p 0.0726 | median 0.107
+    S4_rms_dlog  rho +0.418 p 0.2291  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.289 p 0.2912 | median 0.112
+    S5_rms_dlog  rho +0.709 p 0.0217  Holm12 0.2167  Bonf12 0.2600  | Kendall tau +0.556 p 0.0286 | median 0.227
+    S6_rms_dlog  rho +0.794 p 0.0061  Holm12 0.0732  Bonf12 0.0732  | Kendall tau +0.644 p 0.0091 | median 0.269
+    S1_mmd2      rho +0.358 p 0.3104  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.244 p 0.3807 | median 0.325
+    S2_mmd2      rho +0.067 p 0.8548  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.022 p 1.0000 | median 1.223
+    S3_mmd2      rho +0.176 p 0.6272  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.067 p 0.8618 | median 1.199
+    S4_mmd2      rho -0.164 p 0.6515  Holm12 1.0000  Bonf12 1.0000  | Kendall tau -0.111 p 0.7275 | median 1.222
+    S5_mmd2      rho +0.370 p 0.2931  Holm12 1.0000  Bonf12 1.0000  | Kendall tau +0.289 p 0.2912 | median 1.197
+    S6_mmd2      rho +0.733 p 0.0158  Holm12 0.1738  Bonf12 0.1896  | Kendall tau +0.511 p 0.0466 | median 1.290
+    smallest Holm12 = 0.0732 (S6_rms_dlog); n Holm12<0.05: 0
+== 4. S6 exact series (vs Day 1, days 2..11)
+  rms_dlog task-mean: [0.239, 0.203, 0.362, 0.181, 0.339, 0.465, 0.49, 0.564, 0.432, 0.678]
+  mmd2     task-mean: [1.072, 1.118, 1.234, 0.98, 1.234, 1.358, 1.297, 1.407, 1.349, 1.395]
+  rms_dlog task-median: [0.113, 0.201, 0.242, 0.115, 0.279, 0.377, 0.596, 0.501, 0.26, 0.564]
+  mmd2     task-median: [1.072, 1.274, 1.184, 0.975, 1.22, 1.335, 1.464, 1.461, 1.305, 1.383]
+  day-to-day steps (task-mean rms_dlog): [-0.036, 0.159, -0.181, 0.159, 0.126, 0.024, 0.074, -0.132, 0.246] ; n decreases: 3 of 9
+  S6 first 3 days median 0.239, last 3 days median 0.564
+  S6 gain_log by day (subject-day = mean over tasks of per-task median_ch ln(RMS_d/RMS_ref)): {2: -0.225, 3: -0.043, 4: 0.344, 5: 0.142, 6: 0.323, 7: 0.449, 8: 0.463, 9: 0.559, 10: 0.424, 11: 0.677}
+  S6 Day 11 per-task gain_log: {1: 0.4441, 2: 1.0229, 3: 0.563} force ratio {1: 1.282, 2: 1.107, 3: 1.065}
+  max single task row gain_log: S6 day 11 task 2 = 1.0229 -> exp = 2.781x (force ratio 1.107)
+  subject-day S6 Day 11 gain_log = mean of [0.4441, 1.0229, 0.563] = 0.6767 -> exp = 1.967x

@@ -1,0 +1,13 @@
+10.3389/fnhum.2015.00131 | Factors influencing the latency of simple reaction time | ['Woods', 'Wyma', 'Yund'] | [[2015, 3, 26]] | Frontiers in Human Neuroscience
+10.1523/jneurosci.0892-09.2009 | The Differential Role of Motor Cortex in Stretch Reflex Modulation Induced by Changes in Environmental Mechani | ['Shemmell', 'An', 'Perreault'] | [[2009, 10, 21]] | The Journal of Neuroscience
+10.1155/2009/829219 | Influence of Attachment Pressure and Kinematic Configuration on pHRI with Wearable Robots | ['Schiele', 'van der Helm'] | [[2009]] | Applied Bionics and Biomechanics
+10.3389/frobt.2021.667818 | A Statistical Model to Determine Biomechanical Limits for Physically Safe Interactions With Collaborative Robo | ['Behrens', 'Pliske', 'Umbreit'] | [[2022, 2, 3]] | Frontiers in Robotics and AI
+10.1177/1758573217748643 | Normative values of isometric elbow strength in healthy adults: a systematic review | ['Kotte', 'Viveen', 'Koenraadt'] | [[2018, 1, 23]] | Shoulder &amp; Elbow
+10.1038/s41598-021-91702-5 | Soft pneumatic elbow exoskeleton reduces the muscle activity, metabolic cost and fatigue during holding and ca | ['Nassour', 'Zhao', 'Grimmer'] | [[2021, 6, 15]] | Scientific Reports
+10.1152/jn.1976.39.5.925 | Regulatory actions of human stretch reflex | ['Crago', 'Houk', 'Hasan'] | [[1976, 9, 1]] | Journal of Neurophysiology
+10.1016/j.neulet.2006.10.058 | Anticipation of elbow joint perturbation shortens the onset time of the reflex EMG response in biceps brachii  | ['Koike', 'Yamada'] | [[2007, 1]] | Neuroscience Letters
+10.1089/soro.2017.0046 | Computerized Cuff Pressure Algometry as Guidance for Circumferential Tissue Compression for Wearable Soft Robo | ['Kermavnar', 'Power', 'de Eyto'] | [[2017, 10, 13]] | Soft Robotics
+10.1089/soro.2017.0088 | Cuff Pressure Algometry in Patients with Chronic Pain as Guidance for Circumferential Tissue Compression for W | ['Kermavnar', 'Power', 'de Eyto'] | [[2018, 10, 1]] | Soft Robotics
+10.1016/j.apergo.2022.103706 | Industrial exoskeletons for overhead work: Circumferential pressures on the upper arm caused by the physical h | ['Linnenberg', 'Weidner'] | [[2022, 5]] | Applied Ergonomics
+10.1080/01691864.2017.1318716 | Safety verification method for preventing friction blisters during utilization of physical assistant robots | ['Mao', 'Yamada', 'Akiyama'] | [[2017, 5, 9]] | Advanced Robotics
+10.4271/2004-22-0007 | Upper Extremity Interaction With a Helicopter Side Airbag:  Injury Criteria for Dynamic Hyperextension of the  | ['Duma', 'Hansen', 'Kennedy'] | [[2004, 11, 1]] | SAE Technical Paper Series

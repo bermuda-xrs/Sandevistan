@@ -1,0 +1,4 @@
+AG2 at +150 ms: n=40 miss=0 median err -0.6 ms, frac onset >50 ms late 0.00, max +4.6
+AG2 at +200 ms: n=40 miss=0 median err -0.2 ms, frac onset >50 ms late 0.00, max +3.5
+AG2 at +250 ms: n=40 miss=0 median err -1.1 ms, frac onset >50 ms late 0.00, max +2.7
+AG2 at +300 ms: n=40 miss=0 median err -0.7 ms, frac onset >50 ms late 0.00, max +3.6

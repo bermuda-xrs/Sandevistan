@@ -1,0 +1,6 @@
+DONE
+1. A_outline/OUTLINE_r2.md: restructured into Stage 1 single-session lead go/no-go (sized: n=16 power 0.700, n=24 0.853, n=32 0.937; SYNTHETIC) and a separate later Stage 2 drift study; both lead-timestamp definitions written out (back-dated 68.67 vs hold-confirmed 98.67/126.91 ms), left as Charlie's decision.
+2. H1 replaced by per-session (H1-S) and pooled (H1-P) estimate tests (n=16/32: 0.708/0.935 and 0.854/0.986; r1 all-sessions rule 0.404/0.801); H2 units fixed (drift over the 14-d span, population level; E stays Charlie's).
+3. Added slow-onset/self-paced condition, false-alarm-rate metric with matched-FAR comparison, sized catch trials (>=8 per half-session, pooled), counterbalanced block order with the fatigue limit stated; calibration rule, gap list, Bhat, Suguru55 and Zenodo wording corrected.
+4. B_opinion/OPINION_r2.md: envelope-delay claim tied to trigger_s vs back-dated RampOnset; 20 N*m/s withdrawn; adaptive-baseline claim tagged UNVERIFIED and corrected; Idea 1 parked as one question; comparison folded in as part 2.
+5. CHANGES.md maps all 14 flags; numbers from scripts/r2_check.py -> results/r2_out.txt (fixed seeds, ALL SYNTHETIC, matches FC within MC noise); protected values unchanged; no testing/downloads/torque/git; nothing left running.

@@ -1,0 +1,460 @@
+"""Bench Rev C rule check (Seren 2026-11-15): Rule A shoulder-load budget, Rule B 70 N x cuff distance torque cap.
+All numbers here come from this script. Imports calc_revC (geometry, mass items) and calc_SN5 (torque chain)."""
+import copy, json, math
+import pint
+import calc_revC as C, calc_SN5 as S
+u = C.u; Q = C.Q; g = C.g
+CP = C.P
+# ---------------- PARAMETER BLOCK ----------------
+m_ref = Q(1.5, "kg")                    # Rule A reference mass
+com_frac = 0.43                         # Rule A: forearm COM at 0.43 L from elbow
+L_fa = CP["L_fa"]                       # package forearm length (A3) 0.27 m
+L_ua = Q(0.326, "m")                    # NEW B-A1 assumption: upper-arm length, Researchy reference (not in package before)
+L_ua_sweep = [Q(0.30, "m"), Q(0.326, "m"), Q(0.344, "m")]   # 0.344 = 0.326 scaled by package/ref forearm 0.27/0.256
+x_act = Q(0.10, "m")                    # NEW B-A2: actuator (motor+gearbox) CG, proximal of elbow on upper-arm frame (assumed)
+x_act_sweep = [Q(0.0, "m"), Q(0.05, "m"), Q(0.10, "m"), Q(0.15, "m"), Q(0.20, "m")]
+F_pinch = Q(70, "N")                    # Rule B: Behrens 2022 proposed humerus blunt-pinch limit
+T_hard = CP["T_cap"]                    # existing 10 N*m hard limit (upper bound)
+r_cuff = CP["r_cuff"]; rail_lo = CP["rail_lo"]; rail_hi = CP["rail_hi"]
+act_cases = {"RevC alloc 0.27 kg": Q(0.27, "kg"), "ref actuator 0.485 kg": Q(0.485, "kg"), "ref actuator 0.621 kg": Q(0.621, "kg")}
+lim_cases = {  # name: (mass lo, mass hi, position) ; position: 'act' = with actuator upstream, 'joint' = at elbow axis
+    "magnet upstream": (Q(0.32, "kg"), Q(0.48, "kg"), "act"),
+    "magnet at joint": (Q(1.0, "kg"), Q(2.5, "kg"), "joint"),
+    "spring-wrap pair at joint": (Q(2.136, "kg"), Q(2.136, "kg"), "joint"),
+}
+# ---------------- Rule A ----------------
+def budget(Lua, cf=None):
+    cf = com_frac if cf is None else cf
+    M_sh = (m_ref*g*(Lua + cf*L_fa)).to("N*m"); M_el = (m_ref*g*cf*L_fa).to("N*m")
+    return M_sh, M_el
+mb = dict(C.R["mass_items"])
+A_fc = CP["cuff_w"]*CP["cuff_l"]; A_uc = CP["uc_w"]*CP["uc_l"]
+f_fc = (A_fc/(A_fc+A_uc)).to("").m
+uc_ctr = CP["uc_dist"] + CP["uc_l"]/2
+Ll = C.R["L_link"]
+def base_items(xact):
+    """(name, kg, side, distance from elbow). side 'ua' = proximal along upper arm, 'fa' = distal along forearm. Excludes actuator and limiter (old clutch dropped)."""
+    return [("capstan_joint", mb["capstan_joint"], "ua", Q(0, "m")),
+            ("encoder_ft", mb["encoder_ft"], "ua", Q(0, "m")),
+            ("link_upper", mb["link_upper"], "ua", Ll/2),
+            ("upper cuff", mb["cuffs"]*(1-f_fc), "ua", uc_ctr),
+            ("drive_emg_amp", mb["drive_emg_amp"], "ua", uc_ctr),
+            ("cabling", mb["cabling"], "ua", xact),
+            ("link_fore", mb["link_fore"], "fa", Ll/2),
+            ("forearm cuff", mb["cuffs"]*f_fc, "fa", r_cuff),
+            ("rail_carriage_pivot", mb["rail_carriage_pivot"], "fa", r_cuff)]
+def moments(items, Lua):
+    Msh = Q(0, "N*m"); Mel = Q(0, "N*m"); m = Q(0, "kg")
+    for n, kg, side, d in items:
+        kg = Q(kg, "kg") if not hasattr(kg, "units") else kg
+        lever = (Lua - d) if side == "ua" else (Lua + d)
+        Msh += (kg*g*lever).to("N*m"); m += kg
+        if side == "fa": Mel += (kg*g*d).to("N*m")
+    return m.to("kg"), Msh, Mel
+def case(act_m, lim_m, lim_pos, xact, Lua):
+    it = base_items(xact) + [("actuator", act_m, "ua", xact),
+                             ("limiter", lim_m, "ua", xact if lim_pos == "act" else Q(0, "m"))]
+    return moments(it, Lua)
+O = {}
+M_sh_lim, M_el_lim = budget(L_ua)
+O["M_sh_lim"] = M_sh_lim.m; O["M_el_lim"] = M_el_lim.m
+O["M_sh_lim_ref_check"] = (m_ref*g*(Q(0.326, "m") + com_frac*Q(0.256, "m"))).to("N*m").m   # Researchy 6.41
+O["M_el_lim_ref_check"] = (m_ref*g*com_frac*Q(0.256, "m")).to("N*m").m                    # Researchy 1.62
+m0, Msh0, Mel0 = moments(base_items(x_act), L_ua)
+O["base_mass"] = m0.m; O["base_Msh"] = Msh0.m; O["base_Mel"] = Mel0.m
+O["base_items"] = [(n, round(Q(k,'kg').m if not hasattr(k,'units') else k.m, 4), s, round(d.m_as('mm'), 1)) for n, k, s, d in base_items(x_act)]
+rows = []
+for an, am in act_cases.items():
+    for ln, (lo, hi, pos) in lim_cases.items():
+        for lm in sorted({lo.m, hi.m}):
+            m, Msh, Mel = case(am, Q(lm, "kg"), pos, x_act, L_ua)
+            rows.append(dict(act=an, lim=ln, lim_kg=lm, pos=pos, mass=round(m.m, 3), Msh=round(Msh.m, 3), Mel=round(Mel.m, 3),
+                             sh_pass=bool(Msh <= M_sh_lim), sh_margin=round((M_sh_lim - Msh).m, 3)))
+# Rev C alloc with old clutch (0.06 kg at actuator) for reference
+m, Msh, Mel = case(Q(0.27, "kg"), Q(0.06, "kg"), "act", x_act, L_ua)
+rows.append(dict(act="RevC alloc 0.27 kg", lim="RevC clutch 0.06 kg (old)", lim_kg=0.06, pos="act", mass=round(m.m, 3), Msh=round(Msh.m, 3), Mel=round(Mel.m, 3), sh_pass=bool(Msh <= M_sh_lim), sh_margin=round((M_sh_lim - Msh).m, 3)))
+O["rows"] = rows
+# max limiter mass allowed per position and actuator
+def max_lim(act_m, pos, xact, Lua, cf=None):
+    Mlim, _ = budget(Lua, cf); _, Msh_nolim, _ = case(act_m, Q(0, "kg"), pos, xact, Lua)
+    lever = (Lua - xact) if pos == "act" else Lua
+    return ((Mlim - Msh_nolim)/(g*lever)).to("kg").m
+O["max_lim"] = {an: {"upstream": round(max_lim(am, "act", x_act, L_ua), 3), "joint": round(max_lim(am, "joint", x_act, L_ua), 3)} for an, am in act_cases.items()}
+# sensitivity: L_ua and x_act on pass/fail count
+sens = []
+for Lua in L_ua_sweep:
+    for xa in x_act_sweep:
+        Ml, _ = budget(Lua); res = {}
+        for an, am in act_cases.items():
+            for ln, (lo, hi, pos) in lim_cases.items():
+                _, Msh_lo, _ = case(am, lo, pos, xa, Lua)
+                res[f"{an}|{ln}"] = bool(Msh_lo <= Ml)
+        sens.append(dict(L_ua=Lua.m, x_act=xa.m, M_sh_lim=round(Ml.m, 3), passes=[k for k, v in res.items() if v]))
+O["sens"] = sens
+# ---------------- Rule B ----------------
+T_B_nom = (F_pinch*r_cuff).to("N*m"); T_B_lo = (F_pinch*rail_lo).to("N*m"); T_B_hi = (F_pinch*rail_hi).to("N*m")
+O.update(T_B_nom=T_B_nom.m, T_B_rail_lo=T_B_lo.m, T_B_rail_hi=T_B_hi.m,
+         T_arm_cap_nom=min(T_B_nom, T_hard).m, T_arm_cap_worst=min(T_B_lo, T_hard).m)
+def chain(T_arm):
+    P2 = dict(S.P); P2["T_arm_op"] = Q(T_arm, "N*m"); P2["T_arm_hard"] = Q(T_arm, "N*m")
+    R2 = S.compute(P2)
+    keys = ["cap", "T_cl_lim", "T_arm_cap", "Ts_max", "Ts_min", "need"]
+    out = {k: (R2[k].m if hasattr(R2.get(k), "m") else R2.get(k)) for k in keys if k in R2}
+    return out, R2
+R0 = S.compute(S.P)
+O["k_ratio"] = S.P["k_ratio"] if not hasattr(S.P["k_ratio"], "m") else S.P["k_ratio"].m
+for nm in ("nom", "worst"):
+    T = O[f"T_arm_cap_{nm}"]; out, R2 = chain(T)
+    O[f"chain_{nm}"] = out
+    k100 = (R2["cl_bd_max_arm100"]/R2["cl_bd_max_j"]) if R2.get("cl_bd_max_j") else None
+    O[f"k100"] = float(k100.m if hasattr(k100, "m") else k100) if k100 is not None else None
+# seized limiter: drive alone (no slip) joint ceiling, converted to arm torque at k_ratio and at k100
+def fl(x): return float(x.m if hasattr(x, "m") else x)
+for k in ("Tj_bd_max", "T_drive_only", "cap_drive"):
+    if k in R0: O["R0_" + k] = fl(R0[k])
+O["T_cap_m"] = S.P["T_cap_m"].m_as("N*m")
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print(json.dumps({k: v for k, v in O.items() if k not in ("rows", "sens", "base_items")}, indent=1, default=str))
+for r in rows: print(r)
+for s in sens: print(s)
+print(O["base_items"])
+# ---------------- seized-limiter check ----------------
+k100 = O["k100"]; I_lim = fl(R0["I_lim"]); Tbd = fl(R0["Tj_bd_max"]); Tfwd = fl(R0["Tj_fwd_min"]); need = fl(R0["As_need"]) if "As_need" in R0 else None
+SZ = dict(I_lim=I_lim, Tj_bd_max=Tbd, Tj_fwd_min=Tfwd, need=need,
+          Tarm_bd_k100=Tbd*k100, Tarm_bd_knom=Tbd*O["k_ratio"])
+for nm in ("nom", "worst"):
+    Tj_bound = O[f"chain_{nm}"]["T_cl_lim"]
+    I_need = I_lim*Tj_bound/Tbd                      # drive-only current limit so back-driven joint <= bound (Tj_bd scales with I)
+    SZ[f"{nm}_Tj_bound"] = Tj_bound
+    SZ[f"{nm}_drive_exceeds"] = bool(Tbd > Tj_bound)
+    SZ[f"{nm}_I_max"] = I_need
+    SZ[f"{nm}_Tfwd_at_Imax"] = Tfwd*I_need/I_lim      # forward min torque scales with I
+    SZ[f"{nm}_fwd_meets_need"] = bool(Tfwd*I_need/I_lim >= need) if need else None
+O["seize"] = SZ
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("SEIZE", json.dumps(SZ, indent=1))
+# ---------------- separate forward drive limit for a seized limiter (drive pushes arm) ----------------
+tl = S.P["i_tol"]; KNe = fl(R0["cap"])/fl(R0["I_lim_fwd"])      # Kt*N*eta, N*m/A
+need = fl(R0["As_need"]); FW = dict(KNe=KNe, i_tol=tl, need=need, tol_ratio=(1+tl)/(1-tl))
+for nm in ("nom", "worst"):
+    B = O[f"chain_{nm}"]["T_cl_lim"]
+    FW[f"{nm}_If_max"] = B/(KNe*(1+tl)); FW[f"{nm}_If_min_need"] = need/(KNe*(1-tl))
+    FW[f"{nm}_ratio"] = B/need; FW[f"{nm}_feasible"] = bool(FW[f"{nm}_If_min_need"] <= FW[f"{nm}_If_max"])
+    FW[f"{nm}_limiter_bound_ge_need"] = bool(B >= need)
+FW["s_min_for_need_k100"] = need*k100/70.0      # m: shortest force-point distance at which 70 N still covers need (k at 100 mm used)
+FW["s_min_for_need_tol"] = need*FW["tol_ratio"]*k100/70.0
+O["fwd"] = FW
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("FWD", json.dumps(FW, indent=1))
+# =====================================================================================================
+# REV B additions (FC round 1, 2026-11-15). Parameter block for Rev B:
+import numpy as np
+cf_cases = {"COM 0.43 L_fa": 0.43, "midpoint 0.5 L_fa": 0.5}      # FC #2 / Seren item 4: compute both, Charlie picks
+L_ua_sweepB = [0.283, 0.30, 0.326, 0.344]                          # 0.283 = ANSUR II female P5 (FC report)
+x_act_sweepB = [0.0, 0.05, 0.10, 0.15, 0.20]
+tc = S.P["cl_tol"]; brk = S.P["cl_brk"]; Ncap = C.P["N_cap"]; ec = C.P["eta_cap"]; ecb = S.P["eta_cap_bd"]
+eta = fl(C.R["eta"]); ebd = S.P["eta_bd"]
+sens_tol = 0.05                                                    # backup torque-monitor sensor tolerance (assumed B-A5)
+RB = {}
+capB = O["chain_nom"]["cap"]                                     # Rule B op cap at the joint (10 N*m / k_ratio, T_cap_m) = 7.899
+# ---- Rule A both readings, all mass ends, item positions ----
+RB["items_mm"] = O["base_items"] + [("actuator", "0.27/0.485/0.621", "ua", x_act.m_as("mm")),
+                                    ("limiter upstream (planetary output)", "per case", "ua", x_act.m_as("mm")),
+                                    ("limiter at joint", "per case", "ua", 0.0)]
+for cn, cf in cf_cases.items():
+    Ml, Mel_l = budget(L_ua, cf); rws = []
+    for an, am in act_cases.items():
+        for ln, (lo, hi, pos) in lim_cases.items():
+            for lm in sorted({lo.m, hi.m}):
+                m, Msh, Mel = case(am, Q(lm, "kg"), pos, x_act, L_ua)
+                rws.append(dict(act=an, lim=ln, kg=lm, mass=round(m.m, 3), Msh=round(Msh.m, 3), margin=round((Ml-Msh).m, 3),
+                                PASS=bool(Msh <= Ml), Mel=round(Mel.m, 3), el_PASS=bool(Mel <= Mel_l)))
+    RB[cn] = dict(M_sh_lim=Ml.m, M_el_lim=Mel_l.m, rows=rws,
+                  max_lim={an: {"upstream": round(max_lim(am, "act", x_act, L_ua, cf), 3), "joint": round(max_lim(am, "joint", x_act, L_ua, cf), 3)} for an, am in act_cases.items()})
+    # sweep over L_ua, x_act, both mass ends; list every case whose verdict differs from base (L_ua 0.326, x_act 0.10)
+    base = {(r["act"], r["lim"], r["kg"]): r["PASS"] for r in rws}; flips = []
+    for Lua in L_ua_sweepB:
+        for xa in x_act_sweepB:
+            Mlx, _ = budget(Q(Lua, "m"), cf)
+            for an, am in act_cases.items():
+                for ln, (lo, hi, pos) in lim_cases.items():
+                    for lm in sorted({lo.m, hi.m}):
+                        _, Msh, _ = case(am, Q(lm, "kg"), pos, Q(xa, "m"), Q(Lua, "m"))
+                        p = bool(Msh <= Mlx)
+                        if p != base[(an, ln, lm)]: flips.append(dict(L_ua=Lua, x_act=xa, act=an, lim=ln, kg=lm, PASS=p, margin=round((Mlx-Msh).m, 3)))
+    RB[cn]["flips"] = flips
+    # x_act at which each base case flips (moment is linear in x_act), at L_ua 0.326
+    thr = {}
+    for an, am in act_cases.items():
+        for ln, (lo, hi, pos) in lim_cases.items():
+            for lm in sorted({lo.m, hi.m}):
+                M0 = case(am, Q(lm, "kg"), pos, Q(0, "m"), L_ua)[1].m; M1 = case(am, Q(lm, "kg"), pos, Q(0.1, "m"), L_ua)[1].m
+                sl = (M1-M0)/0.1; thr[f"{an}|{ln}|{lm}"] = round((Ml.m-M0)/sl, 4) if sl != 0 else None
+    RB[cn]["x_act_flip_m"] = thr      # case PASSes for x_act >= this (moment falls as x_act rises)
+# ---- Rule B with k(s) from the interface geometry (calc_revC.iface grid), clipped to rail window ----
+e_src = C.P["e_src"].m_as("mm"); Lmm = C.R["L_link"].m_as("mm"); hBmm = C.R["hB"].m_as("mm")
+def grid(e_mm, L_mm, hB_mm):
+    r = np.linspace(0, e_mm, 41)[:, None]; ph = np.linspace(0, 2*np.pi, 721)[None, :]
+    ex, ey = r*np.cos(ph), r*np.sin(ph); d = np.sqrt(L_mm**2 - (hB_mm-ey)**2); sB = ex + d
+    return sB.ravel(), d.ravel()
+sB, dd = grid(e_src, Lmm, hBmm); kk = sB/dd
+reach = (sB >= rail_lo.m_as("mm")) & (sB <= rail_hi.m_as("mm"))
+assert np.isclose(kk.max(), k100), "grid must reproduce calc_revC k_hi"
+RB["k_hi"] = float(kk.max()); RB["k_hi_sB_mm"] = float(sB[np.argmax(kk)]); RB["k_hi_d_mm"] = float(dd[np.argmax(kk)])
+RB["k_hi_reach"] = float(kk[reach].max()); RB["d_min_reach_mm"] = float(dd[reach].min())
+ks = []
+for s0 in [100, 110, 120, 134.3, 150, 175, 200, 225, 250]:
+    m_ = reach & (np.abs(sB - s0) <= 2.5)
+    if m_.any(): ks.append(dict(s_mm=s0, k_max=round(float(kk[m_].max()), 4), d_min_mm=round(float(dd[m_].min()), 2),
+                                Tj_bound_RuleB=round(70*float(dd[m_].min())/1000, 4)))
+RB["k_of_s"] = ks
+# Identity: pinch force at force point F = T_arm/s = T_j*k/s = T_j/d -> Rule B joint bound = 70 N * d
+T_cl = O["chain_nom"]["T_cl_lim"]                                   # 6.304 = 10 N*m / k_hi (hard limit governs)
+RB["Tj_RuleB_bound"] = 70*RB["d_min_reach_mm"]/1000
+RB["T_cl_lim"] = T_cl; RB["T_cl_basis"] = "min(cap 7.899, 10 N*m / k_hi, 70 N * d_min)"
+RB["T_cl_lim_k"] = min(capB, 10/k100, RB["Tj_RuleB_bound"])
+RB["F_pinch_max_N"] = RB["T_cl_lim_k"]/(RB["d_min_reach_mm"]/1000)
+fs = []                                                              # geometry sensitivity of F_pinch_max (+-5 % L_link, hB; e_src 50..100)
+for fL in (0.95, 1.0, 1.05):
+    for fh in (0.95, 1.0, 1.05):
+        sb_, d_ = grid(e_src, Lmm*fL, hBmm*fh); rc = (sb_ >= rail_lo.m_as("mm")) & (sb_ <= rail_hi.m_as("mm"))
+        kh = float((sb_/d_).max()); Tc = min(capB, 10/kh, 70*float(d_[rc].min())/1000)
+        fs.append(dict(fL=fL, fh=fh, k_hi=round(kh, 4), d_min_mm=round(float(d_[rc].min()), 2), T_cl=round(Tc, 4), fwd_min=round(Tc*ec*ecb*(1-tc)/((1+tc)*brk), 4), fwd_PASS=bool(Tc*ec*ecb*(1-tc)/((1+tc)*brk) >= need), F_max=round(Tc/(float(d_[rc].min())/1000), 2)))
+RB["geom_sens"] = fs; RB["capB"] = capB
+# conservative model (FC): k_hi applied at every force point s, arm cap = 70*s
+def lim_fwd_planet(Tcl): return Tcl*ec*ecb*(1-tc)/((1+tc)*brk)
+spread_pl = (1+tc)*brk/((1-tc)*ec*ecb)
+RB["cons_s_min_mm"] = need*spread_pl*k100/70*1000
+RB["cons_s_min_postol_mm"] = RB["cons_s_min_mm"]/0.95
+RB["cons_s100_fwd_min"] = lim_fwd_planet(min(capB, 7.0/k100)); RB["cons_s100_pct"] = (RB["cons_s100_fwd_min"]/need-1)*100
+RB["cons_s122_fwd_min"] = lim_fwd_planet(min(capB, 70*0.122/k100))
+# ---- limiter placement: torque window at T_cl_lim ----
+PL = {}
+PL["motor shaft (before planetary)"] = dict(fwd_min=T_cl*eta*ebd*(1-tc)/((1+tc)*brk), T_cl_needed=need*(1+tc)*brk/((1-tc)*eta*ebd))
+PL["planetary output (before capstan), at actuator x_act"] = dict(fwd_min=lim_fwd_planet(T_cl), T_cl_needed=need*spread_pl)
+PL["elbow joint (after capstan)"] = dict(fwd_min=T_cl*(1-tc)/((1+tc)*brk), T_cl_needed=need*(1+tc)*brk/(1-tc))
+for k_, v in PL.items(): v["torque_PASS"] = bool(v["fwd_min"] >= need); v["T_cl_needed_le_bound"] = bool(v["T_cl_needed"] <= 10/k100)
+RB["placement"] = PL
+# ---- current limit resized to the Rule B cap; split-limit stall ----
+Kt = C.P["Kt"].m_as("N*m/A"); N = C.R["N"]; il = S.P["i_tol"]
+K_bd = Kt*(1+il)*N/ebd; K_f = Kt*N*eta
+RB["K_bd"] = K_bd; RB["K_f"] = K_f; RB["L_link_mm"] = Lmm; RB["revA_s100_pct"] = (O["chain_worst"]["T_cl_lim"]/need-1)*100
+RB["fwd_margin_pct"] = (lim_fwd_planet(T_cl)/need-1)*100
+RB["I_lim_ruleB"] = capB/K_bd; RB["Tj_bd_ruleB"] = K_bd*RB["I_lim_ruleB"]
+RB["split_If_hi"] = T_cl/(K_f*(1+il)); RB["split_stall_j"] = K_bd*RB["split_If_hi"]
+RB["split_stall_arm_kratio"] = RB["split_stall_j"]*O["k_ratio"]; RB["split_stall_arm_khi"] = RB["split_stall_j"]*k100
+# ---- seized-limiter backup required spec ----
+BK = dict(Tj_max=T_cl, Tarm_max=10.0, F_max=70.0, hold_min=need)
+BK["mech_Ts_window"] = (O["chain_nom"]["Ts_min"], O["chain_nom"]["Ts_max"])
+BK["mon_trip_lo"] = need/(1-sens_tol); BK["mon_trip_hi"] = T_cl/(1+sens_tol); BK["mon_window_ok"] = bool(BK["mon_trip_lo"] <= BK["mon_trip_hi"])
+for cn, cf in cf_cases.items():
+    BK[f"mass_left_{cn}"] = {an: {f"primary {p}": round(RB[cn]["max_lim"][an]["upstream"] - p, 3) for p in (0.32, 0.48)} for an in act_cases}
+RB["backup"] = BK
+O["revB"] = RB
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVB", json.dumps({k: v for k, v in RB.items() if k not in ("items_mm",)}, indent=1, default=str))
+# =====================================================================================================
+# REV C additions (FC round 2, 2026-11-15). Parameter block:
+rates = [150.0, 1500.0]                       # N*m/s joint torque-rise rates: SYNTHETIC (FC r2), real rate unknown, must be measured
+w_bd = [700.0, C.P.get("w_bd_max", Q(1066, "deg/s")).m_as("deg/s") if hasattr(C.P.get("w_bd_max", None), "m") else 1066.0]
+eta_cap_bd_low = 0.90                         # FC r2 sensitivity for option M
+RC = {}
+Tb = T_cl                                     # 6.304 bound (10 N*m / k_hi, unclipped k_hi, see note)
+# --- Option E trip window, sensor gain error: reading = actual*(1 +- t) -> actual trip = set/(1 -+ t) ---
+RC["E_set_lo"] = need*(1+sens_tol)            # set >= this: at reading low (actual*(1+t)... ) never trips below need
+RC["E_set_hi"] = Tb*(1-sens_tol)              # set <= this: actual trip = set/(1-t) <= bound
+RC["E_set_mid"] = (RC["E_set_lo"]+RC["E_set_hi"])/2
+RC["E_trip_actual_max_mid"] = RC["E_set_mid"]/(1-sens_tol); RC["E_trip_actual_min_mid"] = RC["E_set_mid"]/(1+sens_tol)
+RC["E_headroom_mid"] = Tb - RC["E_trip_actual_max_mid"]
+RC["E_headroom_top"] = Tb - RC["E_set_hi"]/(1-sens_tol)
+for r in rates: RC[f"E_t_resp_ms_mid_{int(r)}"] = RC["E_headroom_mid"]/r*1000; RC[f"E_t_resp_ms_top_{int(r)}"] = RC["E_headroom_top"]/r*1000
+# --- Option E disconnect: open motor phases outside the drive. With phases open, phase current i = 0, so T_em = Kt*N*i/eta_bd = 0 ---
+Ke = Kt                                        # V*s/rad == N*m/A (SI)
+for w in w_bd:
+    RC[f"V_bemf_{int(w)}"] = Ke*N*math.radians(w)  # line voltage the open switch must block (motor-side back-EMF at joint speed w)
+RC["I_at_bound_bd"] = Tb*ebd/(Kt*N)            # phase current when back-driven joint torque = bound (switch must break this, plus rise during t_resp)
+RC["I_at_bound_fwd"] = Tb/(Kt*N*eta)          # phase current when driving joint torque = bound
+RC["T_em_after_open"] = Kt*N*0.0/ebd
+RC["T_drag_req_arm"] = S.P["T_resid"].m_as("N*m")   # open-phase drag must be <= Rev C transparency target (must verify)
+# --- Option M: series slip element back-drive max at eta_cap_bd 0.90 ---
+RC["M_bd_max_090"] = O["chain_nom"]["Ts_max"]*Ncap/eta_cap_bd_low; RC["M_bd_090_FAIL"] = bool(RC["M_bd_max_090"] > Tb)
+# --- Rule B governing spec (Seren assumption): conservative model ---
+RC["s_gov_nom_mm"] = RB["cons_s_min_mm"]; RC["s_gov_postol_mm"] = RB["cons_s_min_postol_mm"]
+RC["k_hi_unclipped"] = RB["k_hi"]; RC["k_hi_clipped"] = RB["k_hi_reach"]
+RC["Tcl_clipped"] = min(capB, 10/RB["k_hi_reach"]); RC["Tcl_delta"] = RC["Tcl_clipped"] - Tb
+# --- minor: L_ua 0.344 flip for 0.621 act + 0.48 upstream; exact L_link min (k(s) model, e 100, hB nominal) ---
+M0 = case(act_cases["ref actuator 0.621 kg"], Q(0.48, "kg"), "act", Q(0, "m"), Q(0.344, "m"))[1].m
+M1 = case(act_cases["ref actuator 0.621 kg"], Q(0.48, "kg"), "act", Q(0.1, "m"), Q(0.344, "m"))[1].m
+RC["xflip_Lua0344_0621_048"] = (budget(Q(0.344, "m"))[0].m - M0)/((M1-M0)/0.1)
+def fwd_at(fL):
+    sb_, d_ = grid(e_src, Lmm*fL, hBmm); rc = (sb_ >= rail_lo.m_as("mm")) & (sb_ <= rail_hi.m_as("mm"))
+    return lim_fwd_planet(min(capB, 10/float((sb_/d_).max()), 70*float(d_[rc].min())/1000)) - need
+lo, hi = 0.90, 1.0
+for _ in range(40):
+    mid = (lo+hi)/2
+    if fwd_at(mid) >= 0: hi = mid
+    else: lo = mid
+RC["L_link_min_mm"] = hi*Lmm
+O["revC"] = RC
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVC", json.dumps(RC, indent=1, default=str))
+RC["E_headroom_mid_nominal_reading"] = Tb - RC["E_set_mid"]
+for r in rates: RC[f"E_t_resp_ms_mid_nomread_{int(r)}"] = RC["E_headroom_mid_nominal_reading"]/r*1000
+O["revC"] = RC
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVC2", {k: RC[k] for k in RC if "nomread" in k or k.endswith("nominal_reading")})
+RC["spread_planet"] = spread_pl; RC["s_gov_nom_m"] = RC["s_gov_nom_mm"]/1000; RC["s_gov_postol_m"] = RC["s_gov_postol_mm"]/1000
+O["revC"] = RC
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVC3", RC["spread_planet"], RC["s_gov_nom_m"], RC["s_gov_postol_m"])
+# =====================================================================================================
+# REV D additions (FC round 3, 2026-11-15). Parameter block (all Rev D inputs here):
+import itertools
+RD = {}
+t_s_req = 0.02                                 # E torque-sensor gain tolerance REQUIRED in Rev D (was assumed 0.05 in Rev C)
+t_s_sweep = [0.01, 0.02, 0.03, 0.04, 0.05]
+L_sweep_mH = [0.1, 0.5, 1.0, 2.0]              # line-line inductance range to cover (datasheet value not known)
+R_ll = C.P["R_ll"].m_as("ohm")                 # 0.6 ohm line-line
+V_bus_list = [18.0, 21.6, C.R["V_max"].m_as("V") if hasattr(C.R["V_max"], "m") else float(C.R["V_max"])]
+V_bus_max = max(V_bus_list)
+w_max = 1066.0                                 # deg/s, max back-drive joint speed (w_bd_max)
+DC_cat_ms = {"DC-1": 1.0, "DC-3": 2.0, "DC-5": 7.5}   # L/R limits as cited by FC (IEC 60947-4-1, ABB catalogue) - must verify
+Ts_max = O["chain_nom"]["Ts_max"]; Ts_min = O["chain_nom"]["Ts_min"]
+Tb = T_cl
+RD["t_s_req"] = t_s_req
+# ---- item 2+5: primary slip band (driving, at joint), seize test current, E set point ----
+RD["prim_fwd_slip_lo"] = Ts_min*Ncap*ec        # 5.148
+RD["prim_fwd_slip_hi"] = Ts_max*Ncap*ec        # 5.690
+RD["I_test_min"] = RD["prim_fwd_slip_hi"]/(K_f*(1-il))            # always slips a healthy primary
+RD["I_test"] = RD["I_test_min"]                                    # test set point
+RD["seize_fwd_lo"] = K_f*RD["I_test"]*(1-il); RD["seize_fwd_hi"] = K_f*RD["I_test"]*(1+il)   # joint torque if primary seized
+RD["seize_hi_le_bound"] = bool(RD["seize_fwd_hi"] <= Tb); RD["seize_hi_margin"] = Tb - RD["seize_fwd_hi"]
+RD["I_abort_B5"] = Tb/(K_f*(1+il))                                 # drive-side current ceiling: fwd joint torque <= bound at +tol
+RD["I_test_vs_abort_margin_A"] = RD["I_abort_B5"] - RD["I_test"]
+RD["I_RuleB"] = capB/K_bd
+RD["fwd_at_IRuleB_lo"] = K_f*RD["I_RuleB"]*(1-il); RD["fwd_at_IRuleB_hi"] = K_f*RD["I_RuleB"]*(1+il)
+def Ewin(t):
+    lo = RD["prim_fwd_slip_hi"]*(1+t); hi = Tb*(1-t); mid = (lo+hi)/2
+    amin, amax = mid/(1+t), mid/(1-t); hr = Tb-amax
+    return dict(t_s=t, set_lo=lo, set_hi=hi, feasible=bool(lo < hi), set=mid, act_min=amin, act_max=amax,
+                margin_above_slip=amin-RD["prim_fwd_slip_hi"], margin_above_need=amin-need, headroom=hr,
+                t_resp_150_ms=hr/150*1000, t_resp_1500_ms=hr/1500*1000,
+                bd_healthy_nuisance=bool(amin < Tb))
+RD["E_sweep"] = [Ewin(t) for t in t_s_sweep]
+RD["E"] = Ewin(t_s_req)
+RD["E_max_t_s_feasible"] = (Tb - RD["prim_fwd_slip_hi"])/(Tb + RD["prim_fwd_slip_hi"])   # lo<hi  <=>  t < (Tb-S)/(Tb+S)
+RD["E_overlap_healthy"] = bool(RD["E"]["act_min"] <= RD["prim_fwd_slip_hi"])
+RD["RevC_set_in_slip_band"] = bool(RC["E_trip_actual_min_mid"] < RD["prim_fwd_slip_hi"])
+# ---- item 1: 3-of-3 pole switching, weld enumeration ----
+def loop(closed): return len(closed) >= 2        # a current loop through the motor needs >= 2 connected terminals
+W = {}
+for cfg, sw in (("2of3", ("A", "B")), ("3of3", ("A", "B", "C"))):
+    fixed = {"A", "B", "C"} - set(sw); rows = []
+    for nw in range(0, len(sw)+1):
+        for weld in itertools.combinations(sw, nw):
+            cl = fixed | set(weld)
+            rows.append(dict(weld="".join(weld) or "none", connected=len(cl), loop=loop(cl),
+                             detected_per_pole_feedback=bool(len(weld) > 0)))
+    W[cfg] = rows
+RD["weld"] = W
+RD["3of3_single_weld_loop"] = any(r["loop"] for r in W["3of3"] if len(r["weld"]) == 1 and r["weld"] != "none" and r["weld"] != "")
+RD["2of3_single_weld_loop"] = any(r["loop"] for r in W["2of3"] if len(r["weld"]) == 1 and r["weld"] != "none")
+RD["w_rect_onset_degps"] = {str(v): math.degrees(v/(Kt*N)) for v in V_bus_list}   # double weld: bridge diodes conduct above this
+# ---- item 3: blocking voltage ----
+RD["V_emf_ll_peak_1066"] = Kt*N*math.radians(w_max)              # Ke (V*s/rad) = Kt (SI), Kt basis = line-line peak
+RD["V_emf_1066_alt"] = RD["V_emf_ll_peak_1066"]*2/math.sqrt(3)    # if Kt is per peak phase amp (sinusoidal)
+RD["V_block_ll"] = RD["V_emf_ll_peak_1066"] + V_bus_max
+RD["V_block_alt"] = RD["V_emf_1066_alt"] + V_bus_max
+RD["V_block_req"] = max(RD["V_block_ll"], RD["V_block_alt"])
+# ---- item 4: break current, turn-off energy, L/R ----
+RD["I_break"] = max(RC["I_at_bound_fwd"], RD["seize_fwd_hi"]/K_f)   # max phase current the switch may have to break
+for Lm in L_sweep_mH:
+    RD[f"E_off_mJ_L{Lm}"] = 0.5*(Lm/1000)*RD["I_break"]**2*1000
+    RD[f"tau_ms_L{Lm}"] = (Lm/1000)/R_ll*1000
+    RD[f"DC_cat_L{Lm}"] = next((k for k, v in DC_cat_ms.items() if RD[f"tau_ms_L{Lm}"] <= v), "beyond DC-5")
+RD["tau_req_ms"] = max(RD[f"tau_ms_L{Lm}"] for Lm in L_sweep_mH)
+RD["E_off_req_mJ"] = max(RD[f"E_off_mJ_L{Lm}"] for Lm in L_sweep_mH)
+RD["TVS_standoff_min_V"] = RD["V_block_req"]
+w_m_rpm = w_max*N/360*60                                          # motor speed at w_max
+RD["motor_rpm_at_wmax"] = w_m_rpm
+RD["f_e_Hz"] = {pp: pp*w_m_rpm/60 for pp in (2, 4, 7)}            # electrical frequency vs pole pairs (reference only)
+# ---- item 7: 141.3 mm stop ----
+lo_stop = RC["s_gov_postol_mm"]; hi_r = rail_hi.m_as("mm")
+sbg, ddg = grid(e_src, Lmm, hBmm)
+RD["stop_mm"] = lo_stop; RD["rail_hi_mm"] = hi_r
+RD["frac_on_stop_pct"] = 100*float(np.mean((sbg < lo_stop) | (sbg > hi_r)))
+RD["frac_on_lo_stop_pct"] = 100*float(np.mean(sbg < lo_stop))
+a_, b_ = 1.0, e_src
+for _ in range(40):
+    m_ = (a_+b_)/2; s_, _d = grid(m_, Lmm, hBmm)
+    if s_.min() >= lo_stop and s_.max() <= hi_r: a_ = m_
+    else: b_ = m_
+RD["e_cap_no_stop_mm"] = a_
+RD["F_link_at_stop_N"] = Tb/(float(ddg.min())/1000)                # link force bound T_j/d_min (pinch identity), must verify at stop
+RD["d_min_all_mm"] = float(ddg.min())
+# ---- B8 / T09 at worst-case real arm k; B9 arm drop ----
+kk_all = sbg/ddg
+RD["k_lo"] = float(kk_all.min()); RD["k_hi"] = float(kk_all.max())
+rd = S.P["rate_dn"].m_as("N*m/s"); t_det = S.P["t_emg_det"].m_as("s"); Tres = S.P["T_resid"].m_as("N*m"); t_lim = S.P["t_off_lim"].m_as("s")
+T9 = []
+for k in sorted({1.0, RD["k_lo"], S.P["k_ratio"], RD["k_hi"]}):
+    c = min(capB, 10/k); t = t_det + (c - Tres/k)/rd
+    T9.append(dict(k=k, cap=c, t_off_ms=t*1000, margin_ms=(t_lim-t)*1000, PASS=bool(t <= t_lim),
+                   rate_dn_needed=(c - Tres/k)/(t_lim - t_det)))
+RD["T09"] = T9
+D9 = []
+for k in sorted({1.0, RD["k_lo"], S.P["k_ratio"], RD["k_hi"]}):
+    P_ = dict(S.P); P_["k_ratio"] = k; P_["T_arm_op"] = Q(10, "N*m"); P_["T_cap_m"] = Q(capB, "N*m")
+    row = dict(k=k)
+    for kd in ("comm", "emg", "estop"):
+        f = S.fault(P_, kd); row[f"{kd}_drop_deg"] = f["drop"]; row[f"{kd}_T0"] = f["T0"]
+    row["PASS"] = bool(max(row[f"{kd}_drop_deg"] for kd in ("comm", "emg", "estop")) <= S.P["drop_lim"].m_as("deg"))
+    D9.append(row)
+RD["B9_drop"] = D9
+O["revD"] = RD
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVD", json.dumps(RD, indent=1, default=str))
+# Rev D-2: T09 simulated t_off (fault model, start from assist share) and B9 drop sensitivity to a faster rate_dn
+for row in RD["T09"]:
+    P_ = dict(S.P); P_["k_ratio"] = row["k"]; P_["T_arm_op"] = Q(10, "N*m"); P_["T_cap_m"] = Q(capB, "N*m")
+    f = S.fault(P_, "emg"); row["sim_t_off_ms"] = (f["t_off"] or float("nan"))*1000; row["sim_PASS"] = bool(f["t_off"] is not None and f["t_off"] <= t_lim)
+rd_fix = max(r["rate_dn_needed"] for r in RD["T09"])
+RD["rate_dn_fix"] = rd_fix
+P_ = dict(S.P); P_["rate_dn"] = Q(rd_fix, "N*m/s"); P_["T_arm_op"] = Q(10, "N*m"); P_["T_cap_m"] = Q(capB, "N*m")
+RD["B9_drop_at_rate_fix"] = {kd: S.fault(P_, kd)["drop"] for kd in ("comm", "emg", "estop")}
+RD["B9_drop_at_rate_fix_PASS"] = bool(max(RD["B9_drop_at_rate_fix"].values()) <= S.P["drop_lim"].m_as("deg"))
+RD["healthy_bd_slip_max"] = Tb
+RD["E_nuisance_bd_band"] = [RD["E"]["act_min"], Tb]
+O["revD"] = RD
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVD2", json.dumps({k: RD[k] for k in ("T09", "rate_dn_fix", "B9_drop_at_rate_fix", "B9_drop_at_rate_fix_PASS")}, indent=1, default=str))
+# Rev D-3: seize-test current set at the middle of its window (always slips healthy primary, seized max <= bound)
+RD["I_test"] = (RD["I_test_min"] + RD["I_abort_B5"])/2
+RD["seize_fwd_lo"] = K_f*RD["I_test"]*(1-il); RD["seize_fwd_hi"] = K_f*RD["I_test"]*(1+il)
+RD["test_margin_slip_Nm"] = RD["seize_fwd_lo"] - RD["prim_fwd_slip_hi"]
+RD["seize_hi_margin"] = Tb - RD["seize_fwd_hi"]; RD["seize_hi_le_bound"] = bool(RD["seize_hi_margin"] >= 0)
+RD["I_test_window_A"] = [RD["I_test_min"], RD["I_abort_B5"]]
+RD["i_tol_max_feasible"] = (Tb - RD["prim_fwd_slip_hi"])/(Tb + RD["prim_fwd_slip_hi"])
+RD["I_test_margin_each_A"] = (RD["I_abort_B5"] - RD["I_test_min"])/2
+RD["seize_E_trips"] = bool(RD["seize_fwd_hi"] > RD["E"]["act_min"])
+O["revD"] = RD
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVD3", {k: RD[k] for k in ("I_test", "seize_fwd_lo", "seize_fwd_hi", "test_margin_slip_Nm", "seize_hi_margin", "i_tol_max_feasible", "I_test_margin_each_A", "seize_E_trips")})
+# Rev D-4: seize-test current accuracy (test mode) sweep; Rev D requires i_test_tol = 0.02
+i_test_tol_req = 0.02
+def Iwin(i):
+    lo = RD["prim_fwd_slip_hi"]/(K_f*(1-i)); hi = Tb/(K_f*(1+i)); I = (lo+hi)/2
+    return dict(i_tol=i, I_lo=lo, I_hi=hi, I_set=I, feasible=bool(lo < hi), T_lo=K_f*I*(1-i), T_hi=K_f*I*(1+i),
+                margin_slip=K_f*I*(1-i)-RD["prim_fwd_slip_hi"], margin_bound=Tb-K_f*I*(1+i))
+RD["I_test_sweep"] = [Iwin(i) for i in t_s_sweep]
+RD["I_test_req"] = Iwin(i_test_tol_req)
+O["revD"] = RD
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVD4", json.dumps(RD["I_test_sweep"], default=str))
+# Rev D-5: reference numbers quoted in the .md
+RD["stop_window_mm"] = RD["rail_hi_mm"] - RD["stop_mm"]
+RD["sB_span_e100_mm"] = [float(sbg.min()), float(sbg.max()), float(sbg.max() - sbg.min())]
+RD["w_max_rad_s"] = math.radians(w_max)
+O["revD"] = RD
+json.dump(O, open("benchC_rules_out.json", "w"), indent=1, default=str)
+print("REVD5", RD["stop_window_mm"], RD["sB_span_e100_mm"], RD["w_max_rad_s"])

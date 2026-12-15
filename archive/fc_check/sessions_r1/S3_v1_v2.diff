@@ -1,0 +1,46 @@
+2a3,4
+> **Revision 2 (2026-11-22, session 8), after Fact Checker's S3 verdict (PASS, `/workspace/fc_check/sessions_r1/S3_verdict.md`). `REPORT.md` is the unchanged original.** Wording only: no number in the original was changed or recomputed. Numbers marked FC come from Fact Checker's scripts; numbers marked s8 from session 8's scripts in `/workspace/claude_sessions/8_seedfix-prs/`. Changes are listed at the end.
+> 
+20c22
+< The rest of this report is the committed docs file, word for word.
+---
+> In the original, the rest of this report is the committed docs file word for word. In v2 it carries the edits listed at the end; the committed docs file is unchanged.
+27a30,31
+> **Scope of the KILL:** this implementation (AR(10) whitener, band-pass, delay subtraction, arg-max linear-ramp fit, P = 0.10) on this seed set (root 20261122, studies 0-999) and this grid (SNR 3 and 5, synthetic white noise). It is not a verdict on ML ramp-onset methods in general. The KILL itself is robust on this seed set: a study bootstrap gives 11-13 cells over the limit (median 12) and at least one cell every time. The count is not: with FC's control variate it is 13, and smoothstep 10 ms SNR 5 would trip in a replicate with probability about 0.79 (FC, `check_S3_out.txt` section 5). A fit written by FC from scratch, without band-pass or whitener, implies a false pass of 0.131 / 0.084 at exponential 80 ms, 0.057 / 0.051 at exponential 10 ms and 0.038 / 0.039 at smoothstep 10 ms (SNR 3 / 5; FC, section 8).
+> 
+177c181
+< - The model is a straight ramp. On an exponential burst the fit starts early (mean start error −1.5 to −3.4 ms) and its 10% crossing is 0.8–1.5 ms early, so the lead reads 0.7–1.4 ms high. At 10 ms smoothstep the crossing is 0.5–0.7 ms early.
+---
+> - The model is a straight ramp. In this implementation, on an exponential burst the fit starts early (mean start error −1.5 to −3.4 ms) and its 10% crossing is 0.8–1.5 ms early, so the lead reads 0.7–1.4 ms high. At 10 ms smoothstep the crossing is 0.5–0.7 ms early.
+181c185,197
+< - On a linear ramp, where the model is right, the 10% crossing is +0.1 to +1.0 ms late (`prechecks.txt`). The early reading comes from the burst shape.
+---
+> - **Cause of the early reading (corrected).** The original concluded, from a linear ramp reading +0.1 to +1.0 ms late (`prechecks.txt`), that the early reading comes from the burst shape. That control fed white noise straight into `MlRamp` and skipped the band-pass, the whitener and the delay subtraction, so it does not support the conclusion. FC ran the author's full pipeline and the unfiltered fit on the same bursts (`/workspace/fc_check/sessions_r1/check_S3_diag.py` -> `check_S3_diag_out.txt`, 400 trials per cell, SYNTHETIC; 10% crossing error, mean ± SE, SNR 3 / SNR 5):
+> 
+>   | Burst | Full pipeline (ms) | Unfiltered `MlRamp` (ms) |
+>   |---|---|---|
+>   | linear 10 ms | -0.26 ± 0.18 / -0.23 ± 0.09 | +0.29 ± 0.16 / +0.37 ± 0.08 |
+>   | smoothstep 10 ms | -0.34 ± 0.16 / -0.60 ± 0.09 | +0.28 ± 0.14 / +0.08 ± 0.09 |
+>   | exponential 10 ms | -1.51 ± 0.19 / -1.07 ± 0.08 | -0.50 ± 0.14 / -0.44 ± 0.07 |
+>   | exponential 40 ms | -1.39 ± 0.24 / -0.65 ± 0.13 | -0.67 ± 0.21 / -0.07 ± 0.11 |
+>   | exponential 80 ms | -2.07 ± 0.30 / -1.13 ± 0.16 | -1.31 ± 0.26 / -0.51 ± 0.15 |
+> 
+>   - The pipeline reads earlier than the unfiltered fit in all 18 cells FC ran, by 0.09 to 1.01 ms (median 0.605; `s3_pipeline_shift.py` -> `out/s3_pipeline_shift.txt`, s8).
+>   - **The two smoothstep 10 ms kills come from the filter/delay step** (band-pass + whitener + energy-delay subtraction): without it the same bursts read late, in the author's `MlRamp` and in FC's own fit. FC's diagnostic does not separate the three parts, and it also replaces the trigger-based window with a fixed one.
+>   - **Only exponential 80 ms is shown to be shape-driven**: it stays early without the pipeline in both the author's `MlRamp` and FC's own fit (-1.23 ± 0.24 / -0.62 ± 0.12 ms). Exponential 10 and 40 ms are mixed: `MlRamp` unfiltered still reads early at 10 ms and at 40 ms SNR 3, but FC's own fit reads -0.16 ± 0.12 / -0.02 ± 0.06 ms at 10 ms and was not run at 40 ms for SNR 3 and 5. Exponential 20 and 30 ms were not in the diagnostic, so their cause is not established.
+201,202c217,218
+< - Staude G, Flachenecker C, Daumer M, Wolf W. "Onset Detection in Surface Electromyographic Signals: A Systematic Comparison of Methods." *EURASIP J Adv Signal Process* 2001. https://doi.org/10.1155/S1110865701000191. **Abstract read on the Springer page; full text not obtained (sign-in page).** It reports that detection depends on onset rise time, SNR and background activity, and uses a maximum-likelihood estimator as its reference.
+< - **Not found:** I could not verify in either paper a page or equation for a ramp amplitude profile. The ramp model is this repo's (`RampOnset`) with the whitening and arg-max changes above. Do not cite it as Staude's published equation, and do not read this kill as a verdict on Staude's own methods.
+---
+> - Staude G, Flachenecker C, Daumer M, Wolf W. "Onset Detection in Surface Electromyographic Signals: A Systematic Comparison of Methods." *EURASIP Journal on Advances in Signal Processing* 2001, volume 2001, issue 2, article 867853. https://doi.org/10.1155/S1110865701000191. (Volume, issue and article number checked in Crossref and on the Springer page: `8_seedfix-prs/src_cache/crossref_staude_eurasip.json`, `eurasip_springer.html`.) **Abstract read on the Springer page; full text not obtained (sign-in page; FC's PDF fetch was also blocked).** It reports that detection depends on onset rise time, SNR and background activity, and uses a maximum-likelihood estimator as its reference.
+> - **Not found:** I could not verify in either paper a page or equation for a ramp amplitude profile. The ramp model is this repo's (`RampOnset`) with the whitening and arg-max changes above. Do not cite it as Staude's published equation, and do not read this kill as a verdict on Staude's own methods or on other ML ramp-fit implementations.
+214a231,239
+> 
+> ## What changed in v2
+> | FC S3 item | Change |
+> |---|---|
+> | #9 (MISLEADING, major) | "The early reading comes from the burst shape" withdrawn. Smoothstep 10 ms kills attributed to the filter/delay step; only exponential 80 ms shown to be shape-driven |
+> | #3, #10 | KILL scoped to this implementation and seed set |
+> | #18 | EURASIP citation completed: volume 2001, issue 2, article 867853 |
+> 
+> Not addressed (outside the addendum, FC minor): #7 (the 0.044 oracle is Monte-Carlo noise around an exact 0.050, so it is not a floor to read 0.05 against), #19 (the exponential kill weakens at SNR 10-20). The committed docs file, `PR_BODY.md` and `DONE.txt` still carry the old wording.

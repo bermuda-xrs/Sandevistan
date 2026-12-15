@@ -1,0 +1,27 @@
+== A. inputs (PR #9 58cce8d, Rev C) vs PR #14 constants ==
+  ENC_LAT_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  TRIG_SKEW_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  REL_SKEW_S: PR9 3.809696802309475e-05  PR14 3.809696802309475e-05  equal=True
+  U_T_S: PR9 0.0001599868492362151  PR14 0.0001599868492362151  equal=True
+  GUARD_DEG: PR9 0.026270778655533122  PR14 0.026270778655533122  equal=True
+  FS_REQ: PR9 15000.0  PR14 15000.0  equal=True
+  k_hi 1.5862286754583168 T0 6.304261267443454; J 0.333137270208 G 10.2970609532 (PR14 PR9_REF J 0.33313727020800005, G 10.297060953199999)
+  PR9 U_t = period+trig+rel+lat+ang_time = 0.1599868492 ms (json 0.1599868492); q = 0.00274658 deg; guard 0.026271 = U_t*w200_max 0.026344
+  h_B 54.000 mm (r_fa+shell+rail_h), s_mid 175.0 mm, L 0.183142 m, e_src 100 mm, e_cap/1.5 = 46.3333 mm (PR14 uses 46.3 mm exactly)
+
+== B. drop model, governing cell (b) e-stop 21 N*m/s, STO 148 ms, hold 0 ==
+  t10 201.904848 ms (PR14 201.904848, PR9 verdict 201.9048), drop200 9.688777 deg (9.688777), w10 165.046 deg/s (165.046), drop100 1.2102 (1.210), w200 161.723
+== stuck during, one channel, 1 count noise, n 4000: after motion + decel limit (FC % (CP 95%) vs PR %) ==
+  T_h 30           | 38500: 13.4% (12.4-14.5) PR 13.1 in CI | 41500: 15.8% (14.7-17.0) PR 15.4 in CI | 50000: 23.2% (21.9-24.5) PR 22.0 in CI
+  T_h 15           | 38500: 21.1% (19.9-22.4) PR 21.2 in CI | 41500: 24.0% (22.7-25.3) PR 23.9 in CI | 50000: 32.5% (31.1-34.0) PR 32.4 in CI
+  T_h 50           | 38500: 13.4% (12.3-14.5) PR 12.8 in CI | 41500: 15.5% (14.4-16.7) PR 15.4 in CI | 50000: 22.6% (21.3-23.9) PR 21.7 in CI
+  window to T_END  | 38500: 8.5% (7.6-9.4) PR 7.5 OUT of FC CI | 41500: 9.9% (9.0-10.8) PR 9.1 in CI | 50000: 14.2% (13.2-15.4) PR 12.4 OUT of FC CI
+  range at 38500: 8.5-21.1%
+  range at 41500: 9.9-24.0%
+  range at 50000: 14.2-32.5%
+== larger clean pools (1 count/channel, four arrest torques) ==
+  one channel 16000: max 41198.7 = 15.00 units; 38500 = 14.02 units; over 38500: 1 (CP upper 0.035%); units hist {np.int64(8): np.int64(655), np.int64(9): np.int64(6521), np.int64(10): np.int64(6266), np.int64(11): np.int64(2026), np.int64(12): np.int64(437), np.int64(13): np.int64(83), np.int64(14): np.int64(11), np.int64(15): np.int64(1)}
+  two channel 24000: max 54931.6 = 20.00 units; 58000 = 21.12 units; over 58000: 0 (CP upper 0.015%)
+  PR 2/16000 vs FC one-channel pool: Fisher p = 1.000
+  CP check: 2/16000 upper 0.0451%; 0/24000 upper 0.0154%
+[elapsed 54 s, exit 0]

@@ -1,0 +1,58 @@
+human-only need              FC 7.757199       HE 7.757199       rel 0.0e+00 OK
+human-only m10               FC 2.242801       HE 2.242801       rel 0.0e+00 OK
+human-only SF10              FC 1.289125       HE 1.289125       rel 0.0e+00 OK
+human-only m8                FC 0.242801       HE 0.242801       rel 0.0e+00 OK
+human-only prof              FC 7.677946       HE 7.677946       rel 0.0e+00 OK
+human-only perk_hi           FC 9.002434       HE 9.002434       rel 5.6e-08 OK
+human-only perk_bd           FC 9.974996       HE 9.974996       rel 1.6e-08 OK
+human-only J                 FC 0.323092       HE 0.323092       rel 0.0e+00 OK
+human-only Mr                FC 1.007008       HE 1.007008       rel 0.0e+00 OK
+without rotor need           FC 8.016432       HE 8.016432       rel 0.0e+00 OK
+without rotor m10            FC 1.983568       HE 1.983568       rel 0.0e+00 OK
+without rotor SF10           FC 1.247438       HE 1.247438       rel 0.0e+00 OK
+without rotor m8             FC -0.016432      HE -0.016432      rel 0.0e+00 OK
+without rotor prof           FC 7.933857       HE 7.933857       rel 0.0e+00 OK
+without rotor perk_hi        FC 9.303279       HE 9.303280       rel 5.6e-08 OK
+without rotor perk_bd        FC 10.308343      HE 10.308343      rel 1.6e-08 OK
+without rotor J              FC 0.328637       HE 0.328637       rel 0.0e+00 OK
+without rotor Mr             FC 1.050008       HE 1.050008       rel 0.0e+00 OK
+device + rotor need          FC 8.055702       HE 8.055702       rel 0.0e+00 OK
+device + rotor m10           FC 1.944298       HE 1.944298       rel 0.0e+00 OK
+device + rotor SF10          FC 1.241357       HE 1.241357       rel 0.0e+00 OK
+device + rotor m8            FC -0.055702      HE -0.055702      rel 0.0e+00 OK
+device + rotor prof          FC 7.973093       HE 7.973093       rel 0.0e+00 OK
+device + rotor perk_hi       FC 9.348853       HE 9.348854       rel 5.6e-08 OK
+device + rotor perk_bd       FC 10.358840      HE 10.358841      rel 1.6e-08 OK
+device + rotor J             FC 0.333137       HE 0.333137       rel 0.0e+00 OK
+device + rotor Mr            FC 1.050008       HE 1.050008       rel 0.0e+00 OK
+deLeva HE-def DR             FC 8.142344       HE 8.142344       rel 2.2e-16 OK
+human-only spread lo         FC 7.136892       HE 7.136892       rel 0.0e+00 OK
+human-only spread hi         FC 8.397293       HE 8.397293       rel 0.0e+00 OK
+human-only worst m10         FC 1.602707       HE 1.602707       rel 0.0e+00 OK
+without rotor spread lo      FC 7.396125       HE 7.396125       rel 0.0e+00 OK
+without rotor spread hi      FC 8.656525       HE 8.656525       rel 0.0e+00 OK
+without rotor worst m10      FC 1.343475       HE 1.343475       rel 0.0e+00 OK
+device + rotor spread lo     FC 7.435395       HE 7.435395       rel 0.0e+00 OK
+device + rotor spread hi     FC 8.695795       HE 8.695795       rel 0.0e+00 OK
+device + rotor worst m10     FC 1.304205       HE 1.304205       rel 0.0e+00 OK
+span hi 10                   FC 1.069650       HE 1.069650       rel 5.6e-08 OK
+span bd 10                   FC 0.965359       HE 0.965359       rel 1.6e-08 OK
+span hi 8                    FC 0.855720       HE 0.855720       rel 5.6e-08 OK
+span bd 8                    FC 0.772287       HE 0.772287       rel 1.6e-08 OK
+dk rel                       FC 0.069650       HE 0.069650       rel 8.5e-07 OK
+dk khi                       FC 0.110481       HE 0.110481       rel 8.7e-07 OK
+felt dk .0706                FC 10.008882      HE 10.008883      rel 5.6e-08 OK
+T shaft                      FC 10.358840      HE 10.358841      rel 1.6e-08 OK
+steel dreq                   FC 12.994879      HE 12.994879      rel 5.2e-09 OK
+steel SF13                   FC 3.003548       HE 3.003548       rel 1.6e-08 OK
+Al241 dreq                   FC 13.154668      HE 13.154668      rel 5.2e-09 OK
+Al241 SF13                   FC 2.895421       HE 2.895421       rel 1.6e-08 OK
+Al276 SF13                   FC 3.315917       HE 3.315917       rel 1.6e-08 OK
+steel Sy break-even          FC 249.704653     HE 249.704657     rel 1.6e-08 OK
+speed SF                     FC 1.023611       HE 1.023611       rel 1.6e-08 OK
+motor pk SF                  FC 3.142528       HE 3.142528       rel 2.0e-10 OK
+prof P                       FC 19.146675      HE 19.146675      rel 0.0e+00 OK
+P coinc                      FC 25.307733      HE 25.307733      rel 0.0e+00 OK
+n_pass                       FC 12.000000      HE 12.000000      rel 0.0e+00 OK
+n_chk                        FC 20.000000      HE 20.000000      rel 0.0e+00 OK
+57 values, 0 differ > 1e-4 rel

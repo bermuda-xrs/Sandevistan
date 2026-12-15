@@ -1,0 +1,135 @@
+== 1. Shape constants (own) ==
+smoothstep 10-90% span = 0.60840 R (claim 0.6084); exp 10-90% = tau ln9 -> tau = 0.27689 R
+  R=10 ms: tau = 2.77 millisecond
+  R=20 ms: tau = 5.54 millisecond
+  R=30 ms: tau = 8.31 millisecond
+  R=40 ms: tau = 11.08 millisecond
+  R=80 ms: tau = 22.15 millisecond
+  P=0.0: smooth crossing 0.0000 R, exp crossing -0.0000 R
+  P=0.05: smooth crossing 0.1354 R, exp crossing 0.0142 R
+  P=0.1: smooth crossing 0.1958 R, exp crossing 0.0292 R
+  P=0.25: smooth crossing 0.3264 R, exp crossing 0.0797 R
+  P=0.5: smooth crossing 0.5000 R, exp crossing 0.1919 R
+design subject-mean SD = 8.9069 ms (claim 8.907)
+
+== 2. Seed tree (own re-implementation) and zero-padding check ==
+control: default_rng([5,2]) == default_rng([5,2,0]): True  (the legacy bug form)
+spawn-key form: (7,3,0) vs (7,3) equal: False; (7,3,0) vs (7,3,1,0) equal: False
+seed streams (studies 0-999, all design/EMG/IMU nodes): 1504000, distinct states: 1504000  [22 s]
+raw: 40 files, studies 1000, unique 1000, range 0-999
+own redraw vs stored off: max |diff| = 0.00e+00 ms; gain max |diff| = 0.00e+00  [11 s]
+realised SD subject 7.961 session 5.994 trial 9.985 subject-mean 8.832 (design 8.907)
+corr(subject, session j): +0.0012, -0.0126, -0.0065
+corr(subject, session-0) under the LEGACY bug would be ~0.6 (session0 = 0.75*subject draw); here it is ~0 -> S3 not affected
+
+== 3. Own gate on stored estimates: false pass / power per cell ==
+cell | power k | FP k | FP (2-s CP) | 1-s LB (beta / binom-root) | lead bias ± MCSE | spread | EMG bias | match report
+smooth 10 3 | 892 | 79 | 0.079 (0.063-0.097) | 0.0654 / 0.0654 | +0.647 ± 0.010 | 0.31 | -0.71 | OK
+smooth 10 5 | 875 | 69 | 0.069 (0.054-0.087) | 0.0563 / 0.0563 | +0.419 ± 0.008 | 0.27 | -0.48 | OK
+smooth 20 3 | 823 | 44 | 0.044 (0.032-0.059) | 0.0338 / 0.0338 | -0.020 ± 0.011 | 0.33 | -0.04 | OK
+smooth 20 5 | 842 | 51 | 0.051 (0.038-0.067) | 0.0401 / 0.0401 | +0.109 ± 0.009 | 0.28 | -0.17 | OK
+smooth 30 3 | 789 | 34 | 0.034 (0.024-0.047) | 0.0251 / 0.0251 | -0.362 ± 0.011 | 0.36 | +0.30 | OK
+smooth 30 5 | 827 | 46 | 0.046 (0.034-0.061) | 0.0356 / 0.0356 | -0.003 ± 0.009 | 0.29 | -0.06 | OK
+smooth 40 3 | 764 | 28 | 0.028 (0.019-0.040) | 0.0200 / 0.0200 | -0.545 ± 0.012 | 0.39 | +0.48 | OK
+smooth 40 5 | 823 | 45 | 0.045 (0.033-0.060) | 0.0347 / 0.0347 | -0.026 ± 0.009 | 0.30 | -0.04 | OK
+smooth 80 3 | 733 | 26 | 0.026 (0.017-0.038) | 0.0183 / 0.0183 | -0.743 ± 0.015 | 0.46 | +0.68 | OK
+smooth 80 5 | 832 | 43 | 0.043 (0.031-0.057) | 0.0330 / 0.0330 | +0.083 ± 0.010 | 0.33 | -0.15 | OK
+exp    10 3 | 939 | 135 | 0.135 (0.114-0.158) | 0.1175 / 0.1175 | +1.324 ± 0.010 | 0.31 | -1.39 | OK
+exp    10 5 | 921 | 101 | 0.101 (0.083-0.121) | 0.0857 / 0.0857 | +0.930 ± 0.008 | 0.27 | -0.99 | OK
+exp    20 3 | 923 | 109 | 0.109 (0.090-0.130) | 0.0932 / 0.0932 | +1.052 ± 0.010 | 0.32 | -1.12 | OK
+exp    20 5 | 902 | 88 | 0.088 (0.071-0.107) | 0.0737 / 0.0737 | +0.747 ± 0.009 | 0.27 | -0.81 | OK
+exp    30 3 | 920 | 100 | 0.100 (0.082-0.120) | 0.0848 / 0.0848 | +0.978 ± 0.011 | 0.34 | -1.04 | OK
+exp    30 5 | 901 | 83 | 0.083 (0.067-0.102) | 0.0691 / 0.0691 | +0.705 ± 0.009 | 0.27 | -0.77 | OK
+exp    40 3 | 918 | 103 | 0.103 (0.085-0.124) | 0.0876 / 0.0876 | +0.995 ± 0.011 | 0.36 | -1.06 | OK
+exp    40 5 | 902 | 84 | 0.084 (0.068-0.103) | 0.0700 / 0.0700 | +0.725 ± 0.009 | 0.28 | -0.79 | OK
+exp    80 3 | 944 | 145 | 0.145 (0.124-0.168) | 0.1270 / 0.1270 | +1.393 ± 0.013 | 0.41 | -1.46 | OK
+exp    80 5 | 920 | 101 | 0.101 (0.083-0.121) | 0.0857 / 0.0857 | +0.968 ± 0.009 | 0.30 | -1.03 | OK
+cells over limit: 12/20; worst ('exp', 80, 3) 145/1000; report mismatches: 0
+smallest count tripping LB>0.05 at n=1000: 63
+Holm p<0.05: 12; smooth10 SNR5 p=0.0051 Holm=0.046; exp80 SNR3 p=6.1e-30
+
+== 4. Oracle floor (own) ==
+no EMG/IMU error: false pass 44/1000 = 0.044 (CP 0.032-0.059); theory for no-error t-test = 0.050
+IMU error only: false pass 43/1000 = 0.043 (CP 0.031-0.057); theory for no-error t-test = 0.050
+IMU error, >100 ms dropped: 43/1000
+no EMG/IMU error, no miss mask: 44/1000
+IMU error only, no miss mask: 42/1000
+IMU >100 dropped, no miss mask: 42/1000
+IMU |err|>100 ms: 32 of 960000, all early: True; EMG missed trials per cell: 96; max per-study miss 0.0042
+
+== 5. MC robustness ==
+study bootstrap (B=4000): cells over limit median 12, 95% range 11-13, P(count>=1) = 1.0000, P(count==12) = 0.721
+  worst-cell FP: 95% range 0.124-0.167
+expected count over limit in an independent 1000-study replicate (plug-in p): 11.82
+  fragile: ('smooth', 10, 5) k=69: Jeffreys P(fp<=0.05) = 0.004; P(replicate trips) = 0.79
+  fragile: ('smooth', 20, 3) k=44: Jeffreys P(fp<=0.05) = 0.807; P(replicate trips) = 0.00
+  fragile: ('smooth', 20, 5) k=51: Jeffreys P(fp<=0.05) = 0.434; P(replicate trips) = 0.05
+  fragile: ('smooth', 30, 5) k=46: Jeffreys P(fp<=0.05) = 0.714; P(replicate trips) = 0.01
+  fragile: ('smooth', 40, 5) k=45: Jeffreys P(fp<=0.05) = 0.763; P(replicate trips) = 0.01
+  fragile: ('smooth', 80, 5) k=43: Jeffreys P(fp<=0.05) = 0.845; P(replicate trips) = 0.00
+control variate (paired with the no-error oracle, E=0.05 exactly for an iid-normal t-test):
+  smooth 10 3: raw 0.079  CV 0.0850 ± 0.0058  1-s LB 0.0754 OVER
+  smooth 10 5: raw 0.069  CV 0.0750 ± 0.0049  1-s LB 0.0669 OVER
+  smooth 20 3: raw 0.044  CV 0.0500 ± 0.0037  1-s LB 0.0438 
+  smooth 20 5: raw 0.051  CV 0.0570 ± 0.0026  1-s LB 0.0527 OVER
+  smooth 30 3: raw 0.034  CV 0.0400 ± 0.0042  1-s LB 0.0330 
+  smooth 30 5: raw 0.046  CV 0.0520 ± 0.0024  1-s LB 0.0480 
+  smooth 40 3: raw 0.028  CV 0.0340 ± 0.0044  1-s LB 0.0267 
+  smooth 40 5: raw 0.045  CV 0.0510 ± 0.0026  1-s LB 0.0466 
+  smooth 80 3: raw 0.026  CV 0.0320 ± 0.0047  1-s LB 0.0243 
+  smooth 80 5: raw 0.043  CV 0.0490 ± 0.0033  1-s LB 0.0435 
+  exp    10 3: raw 0.135  CV 0.1410 ± 0.0091  1-s LB 0.1260 OVER
+  exp    10 5: raw 0.101  CV 0.1070 ± 0.0073  1-s LB 0.0949 OVER
+  exp    20 3: raw 0.109  CV 0.1150 ± 0.0078  1-s LB 0.1022 OVER
+  exp    20 5: raw 0.088  CV 0.0940 ± 0.0065  1-s LB 0.0833 OVER
+  exp    30 3: raw 0.100  CV 0.1060 ± 0.0073  1-s LB 0.0940 OVER
+  exp    30 5: raw 0.083  CV 0.0890 ± 0.0061  1-s LB 0.0789 OVER
+  exp    40 3: raw 0.103  CV 0.1090 ± 0.0075  1-s LB 0.0967 OVER
+  exp    40 5: raw 0.084  CV 0.0900 ± 0.0062  1-s LB 0.0798 OVER
+  exp    80 3: raw 0.145  CV 0.1510 ± 0.0095  1-s LB 0.1353 OVER
+  exp    80 5: raw 0.101  CV 0.1070 ± 0.0073  1-s LB 0.0949 OVER
+cells over limit with control variate: 13/20
+
+== 6. Analytic check: noncentral t at constant bias ==
+  bias +0.00: fp = 0.050
+  bias +0.42: fp = 0.072
+  bias +0.65: fp = 0.086
+  bias +0.70: fp = 0.089
+  bias +1.00: fp = 0.112
+  bias +1.39: fp = 0.147
+bias at which expected FP = 0.063 (the trip count/1000): 0.267 ms; at FP=0.0565 (median trip): 0.140 ms
+
+== 7. Onset-definition sweep (own) and other sensitivity on stored trials ==
+P=0.00: over 10/20, max FP 0.428, bias -10.37..+3.38, power 0.000..0.988, power>=0.8 11
+P=0.05: over 11/20, max FP 0.267, bias -2.56..+2.35, power 0.434..0.967, power>=0.8 12
+P=0.10: over 12/20, max FP 0.145, bias -0.74..+1.39, power 0.733..0.944, power>=0.8 17
+P=0.25: over 5/20, max FP 0.125, bias -1.05..+1.21, power 0.698..0.934, power>=0.8 14
+P=0.50: over 0/20, max FP 0.037, bias -2.86..-0.20, power 0.393..0.801, power>=0.8 1
+IMU error zeroed: over 12/20, worst 150/1000, KILL=yes
+IMU |err|>100 dropped: over 12/20, worst 146/1000, KILL=yes
+variance 12/4/10 (S4 recommended) (errors reused): over 11/20, worst 105/1000, KILL=yes
+variance 20/6/20 (errors reused): over 2/20, worst 74/1000, KILL=yes
+variance 8/2.5/5 (errors reused): over 12/20, worst 151/1000, KILL=yes
+rule at one-sided 0.99: trip count 68, cells over 12/20
+rule at one-sided 0.999: trip count 74, cells over 11/20
+EMG bias shrunk to 0.25x per cell (study-mean shift): over 0/20
+EMG bias shrunk to 0.50x per cell (study-mean shift): over 8/20
+EMG bias shrunk to 1.00x per cell (study-mean shift): over 12/20
+
+== 8. Independent mini-simulation: linear-ramp ML fit written from scratch ==
+[175 s] 600 fits per cell; white noise, fixed gain, window 0.5 s, true 10% crossing at 0.35 s
+cell | own crossing error mean ± SE (ms) | SD | lead bias | implied FP (nct, 8/6/10) | author EMG bias (band-passed sim)
+exp    10 SNR  3 | -0.16 ± 0.12 (1% trim -0.10) | 2.82 | +0.16 | 0.057 | -1.39
+exp    10 SNR  5 | -0.02 ± 0.06 (1% trim +0.01) | 1.47 | +0.02 | 0.051 | -0.99
+exp    80 SNR  3 | -1.23 ± 0.24 (1% trim -1.16) | 5.91 | +1.23 | 0.131 | -1.46
+exp    80 SNR  5 | -0.62 ± 0.12 (1% trim -0.62) | 2.90 | +0.62 | 0.084 | -1.03
+smooth 10 SNR  3 | +0.31 ± 0.13 (1% trim +0.39) | 3.16 | -0.31 | 0.038 | -0.71
+smooth 10 SNR  5 | +0.26 ± 0.07 (1% trim +0.28) | 1.67 | -0.26 | 0.039 | -0.48
+smooth 40 SNR  3 | +0.43 ± 0.22 (1% trim +0.50) | 5.35 | -0.43 | 0.034 | 0.48
+smooth 40 SNR  5 | +0.22 ± 0.13 (1% trim +0.22) | 3.06 | -0.22 | 0.041 | -0.04
+exp    40 SNR 10 | +0.07 ± 0.05 (1% trim +0.08) | 1.22 | -0.07 | 0.047 | n/a
+exp    80 SNR 10 | -0.13 ± 0.06 (1% trim -0.13) | 1.45 | +0.13 | 0.056 | n/a
+exp    80 SNR 20 | +0.29 ± 0.03 (1% trim +0.29) | 0.81 | -0.29 | 0.038 | n/a
+lin    10 SNR  3 | +0.04 ± 0.14 (1% trim +0.12) | 3.44 | -0.04 | 0.048 | n/a
+lin    10 SNR  5 | +0.30 ± 0.08 (1% trim +0.32) | 1.84 | -0.30 | 0.038 | n/a
+lin    40 SNR  3 | +0.82 ± 0.21 (1% trim +0.79) | 5.06 | -0.82 | 0.023 | n/a

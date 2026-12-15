@@ -1,0 +1,1 @@
+re-simulated studies [np.int64(100), np.int64(101), np.int64(102), np.int64(103)] with committed de14849 script in FC scratch worktree; arrays compared 28 ; non-identical: []

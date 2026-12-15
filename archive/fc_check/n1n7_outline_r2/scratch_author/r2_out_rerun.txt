@@ -1,0 +1,59 @@
+
+=== 0 realised variance components (one big draw, n=16 K=5 T=10)
+subject SD 7.976 (8) | session SD 5.990 (6) | session-mean residual SD 3.170 (3.162)
+corr(subject, session0) +0.0031 (0)
+
+=== 1 lead timestamp definitions (arithmetic + filter group delay from detect.py defaults)
+EMG 8 Hz 2nd-order Butterworth envelope group delay @0.5 Hz = 28.24 ms
+Def A back-dated onset_s: gate 68.67; true lead for 6 ms margin 74.67
+Def B hold-confirmed (+30 ms hold): true lead to clear gate 98.67; with margin 104.67
+Def B' hold-confirmed + envelope delay: true lead to clear gate 126.91; with margin 132.91
+at true lead 74.67: usable lead B 44.67, B' 16.43
+
+=== 2 H1 alternatives, K=5 sessions, T=10 trials/session (shared subject effects, MC)
+n=16 A, true 74.67                             : per-session power 0.708 | P(all 5 pass) 0.404 | pooled-5 power 0.854
+n=16 B measured at true 74.67 (usable 44.67)   : per-session power 0.000 | P(all 5 pass) 0.000 | pooled-5 power 0.000
+n=16 B' measured at true 74.67 (usable 16.43)  : per-session power 0.000 | P(all 5 pass) 0.000 | pooled-5 power 0.000
+n=16 B at true 104.67 (=98.67+6)               : per-session power 0.706 | P(all 5 pass) 0.401 | pooled-5 power 0.846
+n=16 B' at true 132.91 (=126.91+6)             : per-session power 0.708 | P(all 5 pass) 0.401 | pooled-5 power 0.850
+n=16 boundary A, true 68.67                    : per-session power 0.051 | P(all 5 pass) 0.002 | pooled-5 power 0.052
+n=32 A, true 74.67                             : per-session power 0.935 | P(all 5 pass) 0.801 | pooled-5 power 0.986
+n=32 B measured at true 74.67 (usable 44.67)   : per-session power 0.000 | P(all 5 pass) 0.000 | pooled-5 power 0.000
+n=32 B' measured at true 74.67 (usable 16.43)  : per-session power 0.000 | P(all 5 pass) 0.000 | pooled-5 power 0.000
+n=32 B at true 104.67 (=98.67+6)               : per-session power 0.933 | P(all 5 pass) 0.804 | pooled-5 power 0.985
+n=32 B' at true 132.91 (=126.91+6)             : per-session power 0.933 | P(all 5 pass) 0.803 | pooled-5 power 0.985
+n=32 boundary A, true 68.67                    : per-session power 0.052 | P(all 5 pass) 0.004 | pooled-5 power 0.052
+
+=== 3 single-session go/no-go (per-session t lower bound on subject means > 68.67)
+n=16 T=10: power(go | 74.67) 0.700 | false stop 0.300 | false go at 68.67 0.053
+n=16 T=20: power(go | 74.67) 0.721 | false stop 0.279 | false go at 68.67 0.044
+n=16 T=40: power(go | 74.67) 0.731 | false stop 0.269 | false go at 68.67 0.053
+n=24 T=10: power(go | 74.67) 0.853 | false stop 0.147 | false go at 68.67 0.046
+n=24 T=20: power(go | 74.67) 0.871 | false stop 0.129 | false go at 68.67 0.053
+n=24 T=40: power(go | 74.67) 0.882 | false stop 0.118 | false go at 68.67 0.049
+n=32 T=10: power(go | 74.67) 0.937 | false stop 0.063 | false go at 68.67 0.049
+n=32 T=20: power(go | 74.67) 0.949 | false stop 0.051 | false go at 68.67 0.044
+n=32 T=40: power(go | 74.67) 0.949 | false stop 0.051 | false go at 68.67 0.048
+
+=== 3b futility-only stop after one session: stop if one-sided 95% UPPER bound < 68.67 (option, not a protected rule)
+n=16 T=10 true lead 74.67: P(stop) 0.0000
+n=16 T=10 true lead 68.67: P(stop) 0.0480
+n=16 T=10 true lead 64.00: P(stop) 0.5162
+n=16 T=10 true lead 60.00: P(stop) 0.9377
+
+=== 4 H2 drift (TOST via 90% CI), K=5 at days 1,3,5,8,15, span 14 d, placeholder E=6 ms (E is Charlie's)
+n=16 drift 0.00 ms/day (0.0 ms/14 d): P(pop slope*span CI in +-6) 0.679 | P(all 4 changes CI in +-6) 0.140 | P(both) 0.131 | per-subject |slope*span|<6 fraction 0.512
+n=16 drift 0.25 ms/day (3.5 ms/14 d): P(pop slope*span CI in +-6) 0.272 | P(all 4 changes CI in +-6) 0.060 | P(both) 0.051 | per-subject |slope*span|<6 fraction 0.472
+n=16 drift 0.50 ms/day (7.0 ms/14 d): P(pop slope*span CI in +-6) 0.021 | P(all 4 changes CI in +-6) 0.005 | P(both) 0.004 | per-subject |slope*span|<6 fraction 0.387
+n=32 drift 0.00 ms/day (0.0 ms/14 d): P(pop slope*span CI in +-6) 0.973 | P(all 4 changes CI in +-6) 0.786 | P(both) 0.783 | per-subject |slope*span|<6 fraction 0.512
+n=32 drift 0.25 ms/day (3.5 ms/14 d): P(pop slope*span CI in +-6) 0.472 | P(all 4 changes CI in +-6) 0.355 | P(both) 0.316 | per-subject |slope*span|<6 fraction 0.477
+n=32 drift 0.50 ms/day (7.0 ms/14 d): P(pop slope*span CI in +-6) 0.010 | P(all 4 changes CI in +-6) 0.011 | P(both) 0.005 | per-subject |slope*span|<6 fraction 0.387
+equivalent per-day bound: E/span = 0.429 ms/day
+
+=== 5 catch-trial early-vs-late minimum detectable difference (80% power, two-sided a=0.05, trial SD 10 ms)
+ 1 catch trials per half per subject: MDD per subject 39.6 ms | pooled n=16 9.9 | n=32 7.0 (trial noise only; ignores subject x half variance)
+ 2 catch trials per half per subject: MDD per subject 28.0 ms | pooled n=16 7.0 | n=32 5.0 (trial noise only; ignores subject x half variance)
+ 4 catch trials per half per subject: MDD per subject 19.8 ms | pooled n=16 5.0 | n=32 3.5 (trial noise only; ignores subject x half variance)
+ 8 catch trials per half per subject: MDD per subject 14.0 ms | pooled n=16 3.5 | n=32 2.5 (trial noise only; ignores subject x half variance)
+16 catch trials per half per subject: MDD per subject 9.9 ms | pooled n=16 2.5 | n=32 1.8 (trial noise only; ignores subject x half variance)
+24 catch trials per half per subject: MDD per subject 8.1 ms | pooled n=16 2.0 | n=32 1.4 (trial noise only; ignores subject x half variance)

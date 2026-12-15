@@ -1,0 +1,95 @@
+
+=== 0 realised variance components (n=16 K=5 T=10, 2000 studies)
+subject 8.048 (8) | session 5.989 (6) | don 3.006 (3) | trial-mean 3.168 (3.162)
+corr(subject,session0) +0.0038 | corr(session,don) -0.0006
+
+=== 1 Stage-1 single-session go/no-go, Def A (true 74.67), T=10: analytic nct and MC; don SD 0 vs 3
+  don 0 n=16: analytic 0.705 | MC 0.708 | false stop 0.292 | false GO @68.67 0.051
+  don 0 n=20: analytic 0.794 | MC 0.793 | false stop 0.207 | false GO @68.67 0.051
+  don 0 n=21: analytic 0.812 | MC 0.810 | false stop 0.190 | false GO @68.67 0.049
+  don 0 n=22: analytic 0.829 | MC 0.830 | false stop 0.170 | false GO @68.67 0.051
+  don 0 n=24: analytic 0.859 | MC 0.855 | false stop 0.145 | false GO @68.67 0.050
+  don 0 n=26: analytic 0.883 | MC 0.879 | false stop 0.121 | false GO @68.67 0.050
+  don 0 n=32: analytic 0.936 | MC 0.936 | false stop 0.064 | false GO @68.67 0.052
+  don 0: smallest n with analytic power >= 0.80: 21
+  don 3 n=16: analytic 0.675 | MC 0.677 | false stop 0.323 | false GO @68.67 0.050
+  don 3 n=20: analytic 0.766 | MC 0.770 | false stop 0.230 | false GO @68.67 0.048
+  don 3 n=21: analytic 0.785 | MC 0.784 | false stop 0.216 | false GO @68.67 0.049
+  don 3 n=22: analytic 0.802 | MC 0.804 | false stop 0.196 | false GO @68.67 0.049
+  don 3 n=24: analytic 0.834 | MC 0.831 | false stop 0.169 | false GO @68.67 0.050
+  don 3 n=26: analytic 0.860 | MC 0.859 | false stop 0.141 | false GO @68.67 0.046
+  don 3 n=32: analytic 0.919 | MC 0.918 | false stop 0.082 | false GO @68.67 0.051
+  don 3: smallest n with analytic power >= 0.80: 22
+Stage-1 under Def B (hold-confirmed): measured lead = true - loss; don 3, T=10
+  n=16 true 74.67, -hold (usable 44.67)      : analytic 0.000
+  n=16 true 74.67, -hold-env (usable 16.43)  : analytic 0.000
+  n=16 true 104.67, -hold                    : analytic 0.675
+  n=16 true 132.91, -hold-env                : analytic 0.675
+  n=24 true 74.67, -hold (usable 44.67)      : analytic 0.000
+  n=24 true 74.67, -hold-env (usable 16.43)  : analytic 0.000
+  n=24 true 104.67, -hold                    : analytic 0.834
+  n=24 true 132.91, -hold-env                : analytic 0.834
+  n=32 true 74.67, -hold (usable 44.67)      : analytic 0.000
+  n=32 true 74.67, -hold-env (usable 16.43)  : analytic 0.000
+  n=32 true 104.67, -hold                    : analytic 0.919
+  n=32 true 132.91, -hold-env                : analytic 0.919
+
+=== 2 Stage-1 options (i) and (ii) vs the protected-shape 16x3x10 gate (Gaussian t on subject means), joint MC
+  don 0 true 74.67: P(gate alone) 0.819 | (i) P(screen GO) 0.704, overall P(GO) 0.678, gate-passers screened out 0.172 | (ii) P(stop) 0.0000, overall P(GO) 0.819, gate-passers stopped 0.0000
+  don 0 true 68.67: P(gate alone) 0.051 | (i) P(screen GO) 0.051, overall P(GO) 0.027, gate-passers screened out 0.471 | (ii) P(stop) 0.0476, overall P(GO) 0.051, gate-passers stopped 0.0000
+  don 3 true 74.67: P(gate alone) 0.808 | (i) P(screen GO) 0.676, overall P(GO) 0.649, gate-passers screened out 0.197 | (ii) P(stop) 0.0001, overall P(GO) 0.808, gate-passers stopped 0.0000
+  don 3 true 68.67: P(gate alone) 0.050 | (i) P(screen GO) 0.048, overall P(GO) 0.025, gate-passers screened out 0.498 | (ii) P(stop) 0.0507, overall P(GO) 0.050, gate-passers stopped 0.0000
+
+=== 3 H1 over K=5 sessions, T=10, Def A, don 0 vs 3: H1-S single-session power and readings; H1-P pooled
+  don 0 n=16: single-session power 0.706 (analytic 0.705), single-session FP 0.050 | 'all 5' power 0.396 FP 0.0020 | 'any of 5' power 0.935 FP 0.159 | H1-P power 0.849 (analytic 0.849) FP 0.049
+  don 0 n=32: single-session power 0.938 (analytic 0.936), single-session FP 0.049 | 'all 5' power 0.810 FP 0.0023 | 'any of 5' power 0.997 FP 0.157 | H1-P power 0.988 (analytic 0.987) FP 0.048
+  don 3 n=16: single-session power 0.674 (analytic 0.675), single-session FP 0.048 | 'all 5' power 0.339 FP 0.0015 | 'any of 5' power 0.932 FP 0.159 | H1-P power 0.842 (analytic 0.841) FP 0.047
+  don 3 n=32: single-session power 0.918 (analytic 0.919), single-session FP 0.051 | 'all 5' power 0.759 FP 0.0021 | 'any of 5' power 0.995 FP 0.165 | H1-P power 0.984 (analytic 0.986) FP 0.052
+
+=== 4 H2 (TOST via 90% CI, E=6 placeholder; E is Charlie's): span CI, all-4-changes, both; days 1,3,5,8,15
+  don 0 n=16 drift 0.00 ms/day: span 0.680 | changes 0.134 | both 0.126
+  don 0 n=16 drift 0.25 ms/day: span 0.292 | changes 0.056 | both 0.051
+  don 0 n=16 drift 0.50 ms/day: span 0.015 | changes 0.003 | both 0.002
+  don 0 n=32 drift 0.00 ms/day: span 0.967 | changes 0.787 | both 0.783
+  don 0 n=32 drift 0.25 ms/day: span 0.480 | changes 0.353 | both 0.318
+  don 0 n=32 drift 0.50 ms/day: span 0.010 | changes 0.009 | both 0.005
+  don 0 n=40 drift 0.00 ms/day: span 0.992 | changes 0.915 | both 0.914
+  don 0 n=48 drift 0.00 ms/day: span 0.999 | changes 0.971 | both 0.971
+  don 0 n=56 drift 0.00 ms/day: span 1.000 | changes 0.990 | both 0.990
+  don 0 n=64 drift 0.00 ms/day: span 1.000 | changes 0.996 | both 0.996
+  don 3 n=16 drift 0.00 ms/day: span 0.552 | changes 0.056 | both 0.052
+  don 3 n=16 drift 0.25 ms/day: span 0.249 | changes 0.026 | both 0.023
+  don 3 n=16 drift 0.50 ms/day: span 0.019 | changes 0.002 | both 0.002
+  don 3 n=32 drift 0.00 ms/day: span 0.935 | changes 0.635 | both 0.628
+  don 3 n=32 drift 0.25 ms/day: span 0.419 | changes 0.265 | both 0.241
+  don 3 n=32 drift 0.50 ms/day: span 0.013 | changes 0.009 | both 0.006
+  don 3 n=40 drift 0.00 ms/day: span 0.979 | changes 0.826 | both 0.823
+  don 3 n=48 drift 0.00 ms/day: span 0.993 | changes 0.919 | both 0.917
+  don 3 n=56 drift 0.00 ms/day: span 0.997 | changes 0.964 | both 0.964
+  don 3 n=64 drift 0.00 ms/day: span 1.000 | changes 0.987 | both 0.987
+  boundary check don 3 n=32 drift E/14=0.4286: span 0.048 (TOST false pass, nominal <=0.05)
+
+=== 5 sensitivity (don SD 3 base; one or two SDs changed). Stage-1 = analytic, H2 both = MC 8000
+  base 8/6/3              : Stage-1 n16 0.675 n21 0.785 n24 0.834 n32 0.919 | n for 0.8 22 | H1-P n16 0.841 n32 0.986 | H2 both n32 0.639
+  subject SD 10           : Stage-1 n16 0.577 n21 0.687 n24 0.741 n32 0.846 | n for 0.8 29 | H1-P n16 0.701 n32 0.934 | H2 both n32 0.637
+  session SD 9            : Stage-1 n16 0.557 n21 0.666 n24 0.720 n32 0.828 | n for 0.8 30 | H1-P n16 0.803 n32 0.976 | H2 both n32 0.113
+  subject 10 + session 9  : Stage-1 n16 0.490 n21 0.592 n24 0.645 n32 0.759 | n for 0.8 36 | H1-P n16 0.672 n32 0.917 | H2 both n32 0.106
+  don 0 (r2 sims)         : Stage-1 n16 0.705 n21 0.812 n24 0.859 n32 0.936 | n for 0.8 21 | H1-P n16 0.849 n32 0.987 | H2 both n32 0.787
+Where Stage-1 n=24 drops below 0.80 (analytic root, don 3, others at base):
+  subject SD > 8.75 ms (session 6, don 3) | session SD > 6.97 ms (subject 8, don 3) | don SD > 4.64 ms (subject 8, session 6)
+  with don 0: subject SD > 9.25 | session SD > 7.58
+
+=== 6 block order: cyclic 3x3 Latin square vs 6-sequence Williams design (core blocks T/A/R), first-order carryover
+  Latin 3x3 cyclic n= 6 K=1: ordered pairs present 3/6, counts min 4 max 4 | rank(block+position+carryover) 7/7
+  Latin 3x3 cyclic n=16 K=1: ordered pairs present 3/6, counts min 10 max 11 | rank(block+position+carryover) 7/7
+  Latin 3x3 cyclic n=16 K=5: ordered pairs present 3/6, counts min 53 max 54 | rank(block+position+carryover) 7/7
+  Latin 3x3 cyclic n=32 K=5: ordered pairs present 3/6, counts min 106 max 107 | rank(block+position+carryover) 7/7
+  Williams 6-seq   n= 6 K=1: ordered pairs present 6/6, counts min 2 max 2 | rank(block+position+carryover) 7/7
+  Williams 6-seq   n=16 K=1: ordered pairs present 6/6, counts min 4 max 6 | rank(block+position+carryover) 7/7
+  Williams 6-seq   n=16 K=5: ordered pairs present 6/6, counts min 26 max 28 | rank(block+position+carryover) 7/7
+  Williams 6-seq   n=32 K=5: ordered pairs present 6/6, counts min 52 max 54 | rank(block+position+carryover) 7/7
+Carryover precision (rank alone does not separate the designs): SE multiplier of the 'previous block = A' (assist->next) coefficient,
+sqrt(diag((X'X)^-1)) x sqrt(N), per unit residual SD, model = block + position + carryover(prev A, prev R; prev T reference). Lower = better.
+  n=16 K=1: Latin 5.29 | Williams 3.37
+  n=16 K=5: Latin 5.21 | Williams 3.28
+  n=32 K=5: Latin 5.20 | Williams 3.29

@@ -1,0 +1,37 @@
+FC diff: SN5_5c_compare_b_vs_iv.md (HE Rev A, 2026-11-17) + HE room post  vs  FC check_5c_compare.py (2026-11-18 KST)
+Numeric match: 286/286 within tolerance, 0 misses. No WRONG values. Items below are every non-VERIFIED or qualified item.
+
+#23 §6/post  "±40 ms B-A15 spread is 21.1x the (iv) gain"
+  HE : 40/1.9 = 21.1 -> gain negligible
+  FC : arithmetic OK (21.05; converged 40/1.85 = 21.6). MISLEADING: B-A15 is common-mode; (iv)-(b) crossing gain
+       = +1.833..+2.106 ms at T_h x0.8/1.0/1.2 (DOP853). Gain is independent of B-A15.
+
+#29 §1  "No motion after catch, drop at t_c is the peak"
+  HE : assumption, not flagged
+  FC : UNVERIFIED, Major for (iv). |w| at 210 ms catch = 165.5-171.6 deg/s -> 0.083-0.086 deg per ms of arrest.
+       (iv) comm margin 0.0279 deg consumed by 0.33 ms arrest; (iv) e-stop 0.0747 deg by 0.90 ms.
+
+#28 §6/post  "STO steps rise 3.60-4.54 % under (iv)"
+  HE : 3.60-4.54 %
+  FC : direction VERIFIED (step = k*(T0 - r*(t_STO - t_d)); slower ramp -> more torque left at STO).
+       Four quoted values exact. All corners: 3.60-5.71 %; P10-governing max step: 3.60 % comm / 4.03 % e-stop.
+
+#26 post  P10 row placed under "all figures at worst corner (fast rate +5 %)"
+  HE : implied fast corner
+  FC : values exact (5.540/5.811 -> 5.763/6.020), but it is the slow edge (-5 %) at early STO.
+
+#17 §4/§6  "(iv) can lose 2.2-6.4 % of T_h before failing at 210 ms"
+  HE : 2.2-6.4 % (0.1 ms Euler)
+  FC : VERIFIED on basis; converged 2.49 % comm / 6.67 % e-stop.
+
+#19 §4  one-at-a-time sweep, no joint corners
+  FC joint (DOP853, worst path): 240&0.8 (b)16.481 (iv)16.086 FAIL; 240&1.2 15.899/15.503 FAIL;
+       160&0.8 4.101/3.909 PASS; 210&0.8 10.511/10.196 both FAIL; 210&1.2 10.063 FAIL/9.748 PASS. No conclusion changes.
+
+#21/#22 1.9 ms and 0.303 deg: VERIFIED (converged 1.85 ms comm / 2.08 ms e-stop; 0.3031 deg).
+#18 b_h = 0: VERIFIED as conservative (b_h 0.1 N*m*s/rad lowers (iv) comm 210 ms drop 9.972 -> 9.835).
+
+Converged 210 ms margins (DOP853, 10 - drop, deg):
+  (b)  e-stop@148 -0.2729  e-stop@150 -0.1675  comm@142 -0.2870  comm@150 +0.1734
+  (iv) e-stop@148 +0.0747  e-stop@150 +0.1854  comm@142 +0.0279  comm@150 +0.5093
+  EMG 52.5 +0.3859 (both)

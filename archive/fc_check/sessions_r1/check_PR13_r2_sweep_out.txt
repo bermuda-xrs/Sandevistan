@@ -1,0 +1,10 @@
+tol 0.05 ramp: accepted 3072, false passes 0
+tol 0.05 exp : accepted 3003, false passes 30
+tol 0.15 ramp: accepted 3607, false passes 0
+tol 0.15 exp : accepted 6173, false passes 30
+tol 0.30 ramp: accepted 5963, false passes 0
+tol 0.30 exp : accepted 8388, false passes 30
+exp false passes @0.15: n 30, true 100.11..108.13, read 94.50..100.00, max early 8.63 ms, tau 80..156, delay 0..45, max drift 0.0395
+exp accepted, true t50 <= 200: worst |read-true| 55.63 ms
+exp accepted (any): max early 81.44 ms (true 302.94 read 221.50)
+fc for tau 80/156 ms: [1.9894367886486917 1.0202239941788163] hertz

@@ -1,0 +1,19 @@
+drop K_NOISE check                     KILLED | 4 failed, 9 passed, 1 deselected in 2.21s | ['test_noise_only_not_passed', 'test_reversed_step_not_passed', 'test_step_buried_in_noise_not_passed', 'test_zero_torque_not_passed']
+drop floor check                       KILLED | 1 failed, 12 passed, 1 deselected in 1.67s | ['test_step_below_floor_not_passed']
+drop t50>0 check                       KILLED | 1 failed, 12 passed, 1 deselected in 1.85s | ['test_crossing_at_T0_not_passed']
+drop settle check                      KILLED | 2 failed, 11 passed, 1 deselected in 1.77s | ['test_fc_slow_ramp_invalid', 'test_two_stage_late_response_not_passed']
+K_NOISE 10 -> 3                        KILLED | 1 failed, 12 passed, 1 deselected in 2.04s | ['test_step_buried_in_noise_not_passed']
+K_NOISE 10 -> 40                       SURVIVED | 13 passed, 1 deselected in 2.05s | []
+SETTLE_TOL 0.15 -> 0.5                 KILLED | 1 failed, 12 passed, 1 deselected in 2.46s | ['test_two_stage_late_response_not_passed']
+SETTLE_TOL 0.15 -> 0.05                SURVIVED | 13 passed, 1 deselected in 1.59s | []
+floor > -> >=                          SURVIVED | 13 passed, 1 deselected in 2.23s | []
+passed ignores valid (round-1 bug)     KILLED | 7 failed, 6 passed, 1 deselected in 1.81s | ['test_crossing_at_T0_not_passed', 'test_noise_only_not_passed', 'test_reversed_step_not_passed', 'test_step_below_floor_not_passed', 'test_step_buried_in_noise_not_passed', 'test_two_stage_late_response_not_passed', 'test_zero_torque_not_passed']
+abs(step) removed in settle            SURVIVED | 13 passed, 1 deselected in 1.77s | []
+t50 > 0 -> t50 >= 0                    KILLED | 1 failed, 12 passed, 1 deselected in 1.32s | ['test_crossing_at_T0_not_passed']
+isfinite check removed                 KILLED | 1 failed, 12 passed, 1 deselected in 1.61s | ['test_input_checks']
+MIN_REPEATS 10 -> 9                    KILLED | 1 failed, 12 passed, 1 deselected in 1.20s | ['test_input_checks']
+K_NOISE_10_-gt_40: .                                                                        [100%]
+K_NOISE_10_-gt_40: 1 passed, 13 deselected in 22.76s
+SETTLE_TOL_0.15_-gt_0.05: =========================== short test summary info ============================
+SETTLE_TOL_0.15_-gt_0.05: FAILED tests/test_t10_guard.py::test_committed_outputs_unchanged - AssertionE...
+SETTLE_TOL_0.15_-gt_0.05: 1 failed, 13 deselected in 20.28s

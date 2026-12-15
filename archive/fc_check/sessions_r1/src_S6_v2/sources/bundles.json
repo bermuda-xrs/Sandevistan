@@ -1,0 +1,72 @@
+{
+  "_embedded" : {
+    "bundles" : [ {
+      "uuid" : "e456a64a-0d28-4cd7-8671-2c870cc735d3",
+      "name" : "THUMBNAIL",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "THUMBNAIL",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 0
+        } ]
+      },
+      "type" : "bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/e456a64a-0d28-4cd7-8671-2c870cc735d3/item"
+        },
+        "bitstreams" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/e456a64a-0d28-4cd7-8671-2c870cc735d3/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/e456a64a-0d28-4cd7-8671-2c870cc735d3/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/e456a64a-0d28-4cd7-8671-2c870cc735d3"
+        }
+      }
+    }, {
+      "uuid" : "f8827c03-14a0-4e62-8d3e-9765d135d84b",
+      "name" : "ORIGINAL",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "ORIGINAL",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 0
+        } ]
+      },
+      "type" : "bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/f8827c03-14a0-4e62-8d3e-9765d135d84b/item"
+        },
+        "bitstreams" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/f8827c03-14a0-4e62-8d3e-9765d135d84b/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/f8827c03-14a0-4e62-8d3e-9765d135d84b/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://dukespace.lib.duke.edu/server/api/core/bundles/f8827c03-14a0-4e62-8d3e-9765d135d84b"
+        }
+      }
+    } ]
+  },
+  "page" : {
+    "number" : 0,
+    "size" : 20,
+    "totalPages" : 1,
+    "totalElements" : 2
+  },
+  "_links" : {
+    "self" : {
+      "href" : "https://dukespace.lib.duke.edu/server/api/core/items/7835f8e1-65bd-482c-9c1b-42cfe844bcd3/bundles"
+    }
+  }
+}

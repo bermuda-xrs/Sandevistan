@@ -1,0 +1,13 @@
+r3b head vs r2 head (10/40/80/150): 160 compared, identical: True
+rise    10 ms head 014a70c: 68.67: 26/40=0.65 (CP 0.48-0.79); k=1: 24/40=0.60; k=2: 24/40=0.60; k=3: 23/40=0.57 | harness 'passed' 26/40; mean lead err -0.38 ms
+rise    10 ms base 608a151: 68.67: 40/40=1.00 (CP 0.91-1.00); k=1: 40/40=1.00; k=2: 40/40=1.00; k=3: 40/40=1.00 | harness 'passed' 40/40; mean lead err +9.91 ms
+rise    20 ms head 014a70c: 68.67: 19/40=0.47 (CP 0.32-0.64); k=1: 18/40=0.45; k=2: 16/40=0.40; k=3: 16/40=0.40 | harness 'passed' 19/40; mean lead err -1.48 ms
+rise    20 ms base 608a151: 68.67: 39/40=0.97 (CP 0.87-1.00); k=1: 39/40=0.97; k=2: 39/40=0.97; k=3: 38/40=0.95 | harness 'passed' 39/40; mean lead err +6.07 ms
+rise    30 ms head 014a70c: 68.67: 6/40=0.15 (CP 0.06-0.30); k=1: 5/40=0.12; k=2: 5/40=0.12; k=3: 4/40=0.10 | harness 'passed' 6/40; mean lead err -3.11 ms
+rise    30 ms base 608a151: 68.67: 35/40=0.88 (CP 0.73-0.96); k=1: 35/40=0.88; k=2: 35/40=0.88; k=3: 35/40=0.88 | harness 'passed' 35/40; mean lead err +2.93 ms
+rise    40 ms head 014a70c: 68.67: 4/40=0.10 (CP 0.03-0.24); k=1: 4/40=0.10; k=2: 3/40=0.07; k=3: 3/40=0.07 | harness 'passed' 4/40; mean lead err -4.04 ms
+rise    40 ms base 608a151: 68.67: 32/40=0.80 (CP 0.64-0.91); k=1: 30/40=0.75; k=2: 29/40=0.72; k=3: 29/40=0.72 | harness 'passed' 32/40; mean lead err +0.28 ms
+rise    80 ms head 014a70c: 68.67: 0/40=0.00 (CP 0.00-0.09); k=1: 0/40=0.00; k=2: 0/40=0.00; k=3: 0/40=0.00 | harness 'passed' 0/40; mean lead err -8.04 ms
+rise    80 ms base 608a151: 68.67: 0/40=0.00 (CP 0.00-0.09); k=1: 0/40=0.00; k=2: 0/40=0.00; k=3: 0/40=0.00 | harness 'passed' 0/40; mean lead err -7.72 ms
+rise   150 ms head 014a70c: 68.67: 0/40=0.00 (CP 0.00-0.09); k=1: 0/40=0.00; k=2: 0/40=0.00; k=3: 0/40=0.00 | harness 'passed' 0/40; mean lead err -14.58 ms
+rise   150 ms base 608a151: 68.67: 0/40=0.00 (CP 0.00-0.09); k=1: 0/40=0.00; k=2: 0/40=0.00; k=3: 0/40=0.00 | harness 'passed' 0/40; mean lead err -17.96 ms

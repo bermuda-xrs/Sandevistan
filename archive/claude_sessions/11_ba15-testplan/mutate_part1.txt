@@ -1,0 +1,7 @@
+KILLED  binom.cdf(c, n, p) > alpha -> binom.cdf(c, n, p) >= 1.2*alpha
+KILLED  return 1 + (m - 1) * Fr(icc) -> return 1 + m * Fr(icc)
+KILLED  G * math.cos(x[0]) -> G
+KILLED  if t < td else -> if t <= -1 else
+KILLED  q = p + (1 - p) * float(icc) -> q = p + float(icc)
+KILLED  f = (1 - icc) / icc -> f = 1 / icc
+KILLED  STOP_DEG = 10.0, 200.0, 15.0 -> STOP_DEG = 10.1, 200.0, 15.0

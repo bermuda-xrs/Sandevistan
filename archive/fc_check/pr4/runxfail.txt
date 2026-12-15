@@ -1,0 +1,37 @@
+>       assert -MARGIN_MS < lo and hi < MARGIN_MS, f"mean {m:.2f} ms, 95% CI [{lo:.2f}, {hi:.2f}]"
+E       AssertionError: mean 8.55 ms, 95% CI [7.86, 9.25]
+E       assert (-6.0 < 7.860744594602112 and 9.246898734442167 < 6.0)
+>       assert -MARGIN_MS < lo and hi < MARGIN_MS, f"mean {m:.2f} ms, 95% CI [{lo:.2f}, {hi:.2f}]"
+E       AssertionError: mean 14.30 ms, 95% CI [13.44, 15.16]
+E       assert (-6.0 < 13.435263562686085 and 15.164217093631184 < 6.0)
+>       assert abs(pooled.mean()) < 3.0
+E       assert np.float64(3.8790539974498617) < 3.0
+E        +  where np.float64(3.8790539974498617) = abs(np.float64(-3.8790539974498617))
+E        +    where np.float64(-3.8790539974498617) = <built-in method mean of numpy.ndarray object at 0x7fe715d8a6d0>()
+E        +      where <built-in method mean of numpy.ndarray object at 0x7fe715d8a6d0> = array([-1.96032852e+00, -7.71209829e+00, -2.25363702e+00, -3.22492352e+00,\n       -6.72087644e+00, -6.87813684e+00, -1...3524e+00, -9.92486570e-01, -2.90599772e+00,\n       -4.75993176e+00, -7.98725999e+00, -5.33979020e+00,  1.76099698e+00]).mean
+        assert errs.size >= 0.9 * N_TRIALS
+>       assert abs(errs.mean()) < MARGIN_MS
+E       assert np.float64(142.801235985609) < 6.0
+E        +  where np.float64(142.801235985609) = abs(np.float64(142.801235985609))
+E        +    where np.float64(142.801235985609) = <built-in method mean of numpy.ndarray object at 0x7fe715d8b9f0>()
+E        +      where <built-in method mean of numpy.ndarray object at 0x7fe715d8b9f0> = array([142.97018722, 139.13904905, 145.37091404, 141.46339965,\n       139.45743945, 145.19673959, 141.13941403, 142.25...144.28029729, 142.81735028, 145.46138436, 142.72370129,\n       144.46422994, 141.41411594, 146.89558375, 138.87300906]).mean
+        assert errs.size >= 0.9 * N_TRIALS
+>       assert abs(errs.mean()) < MARGIN_MS
+E       assert np.float64(271.30448068846215) < 6.0
+E        +  where np.float64(271.30448068846215) = abs(np.float64(271.30448068846215))
+E        +    where np.float64(271.30448068846215) = <built-in method mean of numpy.ndarray object at 0x7fe7160dc810>()
+E        +      where <built-in method mean of numpy.ndarray object at 0x7fe7160dc810> = array([269.87450611, 271.95015898, 271.51829834, 267.8662549 ,\n       272.35902867, 272.59322828, 269.17634781, 274.08...271.3428025 , 269.43232689, 271.47797156, 270.29793112,\n       270.21319004, 268.06974292, 273.70001445, 272.27621364]).mean
+        assert errs.size >= 0.9 * N_TRIALS
+>       assert abs(errs.mean()) < MARGIN_MS
+E       assert np.float64(42.25229957321888) < 6.0
+E        +  where np.float64(42.25229957321888) = abs(np.float64(-42.25229957321888))
+E        +    where np.float64(-42.25229957321888) = <built-in method mean of numpy.ndarray object at 0x7fe74596fc90>()
+E        +      where <built-in method mean of numpy.ndarray object at 0x7fe74596fc90> = array([-43.04682522, -40.9986909 , -41.82086574, -39.10767737,\n       -41.00155971, -41.16430837, -44.98637904, -44.79...-41.91306132, -43.20020405, -41.99138313, -43.33259506,\n       -42.83124695, -39.68816421, -40.17848155, -41.4119151 ]).mean
+        assert errs.size >= 0.9 * N_TRIALS
+>       assert abs(errs.mean()) < MARGIN_MS
+E       assert np.float64(49.34201995965973) < 6.0
+E        +  where np.float64(49.34201995965973) = abs(np.float64(-49.34201995965973))
+E        +    where np.float64(-49.34201995965973) = <built-in method mean of numpy.ndarray object at 0x7fe715e05fb0>()
+E        +      where <built-in method mean of numpy.ndarray object at 0x7fe715e05fb0> = array([-50.11429624, -48.22568934, -48.06768654, -52.05134028,\n       -47.19874329, -53.27367584, -50.91642678, -51.73...-48.45636574, -50.42739296, -48.58263766, -49.3692187 ,\n       -49.02880892, -46.14665452, -46.08224805, -53.33935223]).mean
+FAILED tests/test_harness.py::test_no_sign_bias_on_smoothstep_burst - assert ...
+7 failed in 14.18s

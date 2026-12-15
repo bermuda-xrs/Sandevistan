@@ -1,0 +1,38 @@
+8c8
+< B = "/workspace/fc_check/sessions_r1/src_PR13"
+---
+> B = "/workspace/claude_sessions/14_t10-fix/fc_rerun"  # session-14 copy (FC folder untouched)
+18c18
+< src = {h: git("show", f"{h}:scripts/t10_protocol.py") for h in ("20d5645", "14648ba")}
+---
+> src = {h: git("show", f"{h}:scripts/t10_protocol.py") for h in ("20d5645", "14648ba", "88e46e3")}
+41c41
+< for h in ("20d5645", "14648ba"):
+---
+> for h in ("20d5645", "14648ba", "88e46e3"):
+45c45
+< committed = {f: sha(f"{R}/docs/t10/{f}") for f in sorted(os.listdir(f"{R}/docs/t10"))}
+---
+> committed = {f: sha(f"{R}/docs/t10/{f}") for f in sorted(os.listdir(f"{R}/docs/t10"))}  # checkout at 88e46e3
+47c47
+< for k, v in [*outs.items(), ("committed docs/t10 @14648ba", committed), ("/tmp/t10chk (Engineer)", eng)]:
+---
+> for k, v in [*outs.items(), ("committed docs/t10 @88e46e3", committed), ("/tmp/t10chk (Engineer)", eng)]:
+53,54c53,54
+< same = all(outs[l] == committed for l in ("20d5645", "14648ba", "session6"))
+< print("20d5645 == 14648ba == session6 == committed:", same)
+---
+> same = all(outs[l] == committed for l in ("20d5645", "14648ba", "88e46e3", "session6"))
+> print("20d5645 == 14648ba == 88e46e3 == session6 == committed:", same)
+128c128
+< print("\n== E. decision-A probes on author assist_arrived() @14648ba ==")
+---
+> print("\n== E. decision-A probes on author assist_arrived() @88e46e3 ==")
+131c131
+<     ns = runpy.run_path(f"{RUNS}/t10_protocol_14648ba.py", run_name="fc", init_globals=None) if not sys.argv.__setitem__(slice(1, None), [f"{RUNS}/probe"]) else None
+---
+>     ns = runpy.run_path(f"{RUNS}/t10_protocol_88e46e3.py", run_name="fc", init_globals=None) if not sys.argv.__setitem__(slice(1, None), [f"{RUNS}/probe"]) else None
+136c136
+<     try: r = AA(tr); print(f"{label:58s} t10 {r['t10']:7.2f} t50 {r['t50']:7.2f} t90 {r['t90']:7.2f} passed {r['passed']}")
+---
+>     try: r = AA(tr); print(f"{label:58s} t10 {r['t10']:7.2f} t50 {r['t50']:7.2f} t90 {r['t90']:7.2f} passed {r['passed']} status {r.get('status')} {r.get('reasons')}")

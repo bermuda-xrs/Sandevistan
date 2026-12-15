@@ -1,0 +1,9 @@
+trials repo40_snr3 960
+trials repo40_snr5 960
+trials repo40_snr15 960
+trials fc10_snr3 300
+trials fc10_snr5 300
+trials fc10_snr15 300
+trials fc150_snr3 300
+trials fc150_snr5 300
+trials fc150_snr15 300

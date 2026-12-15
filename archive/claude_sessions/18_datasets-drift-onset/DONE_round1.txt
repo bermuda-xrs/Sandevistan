@@ -1,0 +1,6 @@
+DONE /workspace/claude_sessions/18_datasets-drift-onset/REPORT.md
+1. CEMHSEY drift (scripts/cemhsey_drift.py): RMS/MAV, MMD², LDA-AUC vs Day 1 and day-to-day, results/cemhsey/. Median rms_dlog 0.108 vs Day 1 against a 0.054 within-trial floor. AUC saturates at 1.0.
+2. Downloaded CEMHSEY subset: 85/108 files (3.5 GB; GRASP S1-S3, Days 1-11, Session 1, Tasks 1-3, Trial 1, plus Day 1 Session 2). 23 missing after Zenodo stalls. Everything else skipped (330 GB total).
+3. ULTRA-MoCap BLOCKED: figshare API 403 (awselb) on one honest attempt per endpoint. Nothing downloaded. See BLOCKED_ultra-mocap.md.
+4. Onset script (scripts/ultra_mocap_onset.py, repo detectors unchanged, 68.67 ms gate) checked on SYNTHETIC data only. No real latency number yet.
+5. No PR, no push, no protected values changed. Open: Charlie's browser download plus a converter, finishing the S3 fetch, Trial 2 files for a within-day reference.

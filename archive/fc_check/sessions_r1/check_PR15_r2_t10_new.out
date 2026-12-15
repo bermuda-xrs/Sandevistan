@@ -1,0 +1,75 @@
+guard/crossing code 2d78cbd == 8210348 (from def crossing on): True
+
+== N1. FC fresh sweep (seeds 300-304, 5 x 300 runs per cell), head guard vs 0700330 guard
+  M=10 5%: head 0/1500 = 0.0 % [0.0, 0.2] reasons {'T0': 0, 'hold': 0, 'other': 0} max step/SD(INVALID) 0.0 | before 0/1500 = 0.0 % [0.0, 0.2] | author 0/1500, Fisher p 1.000 | FC r1 0/1500
+  M=10 10%: head 2/1500 = 0.1 % [0.0, 0.5] reasons {'T0': 2, 'hold': 0, 'other': 0} max step/SD(INVALID) 30.3 | before 0/1500 = 0.0 % [0.0, 0.2] | author 1/1500, Fisher p 1.000 | FC r1 1/1500
+  M=10 15%: head 45/1500 = 3.0 % [2.2, 4.0] reasons {'T0': 44, 'hold': 1, 'other': 0} max step/SD(INVALID) 23.0 | before 0/1500 = 0.0 % [0.0, 0.2] | author 54/1500, Fisher p 0.414 | FC r1 65/1500
+  M=10 20%: head 169/1500 = 11.3 % [9.7, 13.0] reasons {'T0': 151, 'hold': 18, 'other': 0} max step/SD(INVALID) 17.3 | before 0/1500 = 0.0 % [0.0, 0.2] | author 187/1500, Fisher p 0.337 | FC r1 198/1500
+  M=10 25%: head 389/1500 = 25.9 % [23.7, 28.2] reasons {'T0': 286, 'hold': 121, 'other': 0} max step/SD(INVALID) 14.5 | before 0/1500 = 0.0 % [0.0, 0.2] | author 406/1500, Fisher p 0.508 | FC r1 402/1500
+  M=10 30%: head 719/1500 = 47.9 % [45.4, 50.5] reasons {'T0': 410, 'hold': 323, 'other': 128} max step/SD(INVALID) 12.0 | before 128/1500 = 8.5 % [7.2, 10.1] | author 746/1500, Fisher p 0.342 | FC r1 703/1500
+  M=20 5%: head 0/1500 = 0.0 % [0.0, 0.2] reasons {'T0': 0, 'hold': 0, 'other': 0} max step/SD(INVALID) 0.0 | before 0/1500 = 0.0 % [0.0, 0.2] | author 0/1500, Fisher p 1.000 | FC r1 0/1500
+  M=20 10%: head 0/1500 = 0.0 % [0.0, 0.2] reasons {'T0': 0, 'hold': 0, 'other': 0} max step/SD(INVALID) 0.0 | before 0/1500 = 0.0 % [0.0, 0.2] | author 0/1500, Fisher p 1.000 | FC r1 0/1500
+  M=20 15%: head 4/1500 = 0.3 % [0.1, 0.7] reasons {'T0': 4, 'hold': 0, 'other': 0} max step/SD(INVALID) 29.9 | before 0/1500 = 0.0 % [0.0, 0.2] | author 3/1500, Fisher p 1.000 | FC r1 6/1500
+  M=20 20%: head 31/1500 = 2.1 % [1.4, 2.9] reasons {'T0': 31, 'hold': 0, 'other': 0} max step/SD(INVALID) 23.7 | before 0/1500 = 0.0 % [0.0, 0.2] | author 39/1500, Fisher p 0.397 | FC r1 34/1500
+  M=20 25%: head 118/1500 = 7.9 % [6.6, 9.3] reasons {'T0': 111, 'hold': 8, 'other': 0} max step/SD(INVALID) 19.3 | before 0/1500 = 0.0 % [0.0, 0.2] | author 122/1500, Fisher p 0.840 | FC r1 125/1500
+  M=20 30%: head 220/1500 = 14.7 % [12.9, 16.6] reasons {'T0': 190, 'hold': 35, 'other': 0} max step/SD(INVALID) 16.9 | before 0/1500 = 0.0 % [0.0, 0.2] | author 222/1500, Fisher p 0.959 | FC r1 246/1500
+
+== N2. CP 95 % on the author's counts vs the spec table
+  | 10, now | 0.1 % (1/1500) | 3.6 % (2.7–4.7) | 12.5 % (10.8–14.2) | 27.1 % (24.8–29.4) | 49.7 % (47.2–52.3) |
+  | 20, now | 0 of 1500 | 0.2 % (0.0–0.6) | 2.6 % (1.9–3.5) | 8.1 % (6.8–9.6) | 14.8 % (13.0–16.7) |
+  M=10: 10% 1/1500 = 0.1 % (0.0-0.4); 15% 54/1500 = 3.6 % (2.7-4.7); 20% 187/1500 = 12.5 % (10.8-14.2); 25% 406/1500 = 27.1 % (24.8-29.4); 30% 746/1500 = 49.7 % (47.2-52.3)
+  M=20: 10% 0/1500 = 0.0 % (0.0-0.2); 15% 3/1500 = 0.2 % (0.0-0.6); 20% 39/1500 = 2.6 % (1.9-3.5); 25% 122/1500 = 8.1 % (6.8-9.6); 30% 222/1500 = 14.8 % (13.0-16.7)
+  pooled 4500 per cell (author + FC r1 + FC r2): {'M10 10%': '0.1 %', 'M10 15%': '3.6 %', 'M10 20%': '12.3 %', 'M10 25%': '26.6 %', 'M10 30%': '48.2 %', 'M20 15%': '0.3 %', 'M20 20%': '2.3 %', 'M20 25%': '8.1 %', 'M20 30%': '15.3 %'}
+  Gaussian T0-only 2*Phi(-0.1*20) = 0.0455
+  Gaussian T0-only 2*Phi(-0.1*25) = 0.0124
+  Gaussian T0-only 2*Phi(-0.1*30) = 0.0027
+  Gaussian T0-only 2*Phi(-0.1*32.1) = 0.0013
+  'step/SD up to 32' present: True
+  'up to 31' present: True
+  'up to 32' present: False
+  '175 of the 187' present: True
+  '119 of 406' present: True
+
+== N3. probes of the new doc statements (head assist_arrived, noise-free unless stated)
+-- ramp starting D ms before T0 (rise 100 ms): status; offset/step; time the ramp reaches half its final value
+  D=   5: PASS    offset/step 0.0496  t50 read 45.50  half-final 45.50 ms (continuous 45.00)
+  D=   8: PASS    offset/step 0.0789  t50 read 42.50  half-final 42.50 ms (continuous 42.00)
+  D=   9: PASS    offset/step 0.0886  t50 read 41.50  half-final 41.50 ms (continuous 41.00)
+  D=  10: PASS    offset/step 0.0983  t50 read 40.50  half-final 40.50 ms (continuous 40.00)
+  D=10.5: INVALID offset/step 0.1031  t50 read 40.00  half-final 40.00 ms (continuous 39.50)
+  D=  11: INVALID offset/step 0.1079  t50 read 39.50  half-final 39.50 ms (continuous 39.00)
+  D=  12: INVALID offset/step 0.1176  t50 read 38.50  half-final 38.50 ms (continuous 38.00)
+  D=  15: INVALID offset/step 0.1463  t50 read 35.50  half-final 35.50 ms (continuous 35.00)
+  D=  20: INVALID offset/step 0.1937  t50 read 30.50  half-final 30.50 ms (continuous 30.00)
+  D=  30: INVALID offset/step 0.2874  t50 read 21.00  half-final 20.50 ms (continuous 20.00)
+  D=10 rise 50: INVALID offset/step 0.1969
+  D=10 rise 200: PASS offset/step 0.0491
+  D=5 rise 50: PASS offset/step 0.0992
+  D=20 rise 300: FAIL offset/step 0.0642
+-- late part L at X ms on a plateau step P (40/60 split = L/P 1.5): first X that PASSES; analytic edge 600 - 0.15*50*P/L
+  P 0.8 L 1.2 (L/F 0.60): PASS from 595.0 ms (analytic 595.00); moves t50: True
+  P 1.0 L 1.0 (L/F 0.50): PASS from 592.5 ms (analytic 592.50); moves t50: False
+  P 1.0 L 0.6 (L/F 0.37): PASS from 587.5 ms (analytic 587.50); moves t50: False
+  P 1.0 L 2.0 (L/F 0.67): PASS from 596.5 ms (analytic 596.25); moves t50: True
+-- spike x8 in 1 of 10 repeats on ramp 40/140 (true t50 110 ms, FAIL)
+  no spike: FAIL 110.5
+  PASS for spike at 87.5-100.0 ms; statuses at 85/87.5/90/100/100.5/105: [(np.float64(85.0), 'INVALID', 85.0), (np.float64(87.5), 'PASS', 87.5), (np.float64(90.0), 'PASS', 90.0), (np.float64(100.0), 'PASS', 100.0), (np.float64(100.5), 'FAIL', 100.5), (np.float64(105.0), 'FAIL', 105.0)]
+-- glitch in 1 of 10 repeats at T0 offset o on valid ramp 20/100
+  amp 0.9: T0-1/T0/T0+1 -> ['PASS', 'PASS', 'PASS']
+  amp 0.99: T0-1/T0/T0+1 -> ['PASS', 'PASS', 'PASS']
+  amp 1.0: T0-1/T0/T0+1 -> ['PASS', 'PASS', 'PASS']
+  amp 1.01: T0-1/T0/T0+1 -> ['PASS', 'INVALID', 'PASS']
+  amp 1.05: T0-1/T0/T0+1 -> ['PASS', 'INVALID', 'PASS']
+  amp 1.5: T0-1/T0/T0+1 -> ['PASS', 'INVALID', 'PASS']
+
+== N4. equivalence of the 2 surviving mutants (status, t-values, reasons)
+  crossing() and crossing_confirmed() use the same thr/hit expressions: True
+  20000 random traces, head statuses: {'FAIL': 432, 'INVALID': 19423, 'PASS': 145}
+  abs(step) removed in settle: status/passed diffs 0, t-value diffs 0, reasons diffs 6580
+  never-crossing -> held: status/passed diffs 0, t-value diffs 0, reasons diffs 2913
+   example abs(step) removed in settle: status INVALID; head reasons ['step -0.4206 not > 10 x baseline SD 0.05786', 'step -0.4206 not > floor 0.5', 't50 crossing nan ms is not after T0', 'not at baseline on the T0 sample: offset -0.4', 't50 crossing does not hold (spike): median of'] | mutant ['step -0.4206 not > 10 x baseline SD 0.05786', 'step -0.4206 not > floor 0.5', 't50 crossing nan ms is not after T0', 'not settled by T0+350 ms: drift -0.003347 > 0', 'not at baseline on the T0 sample: offset -0.4', 't50 crossing does not hold (spike): median of']
+   example never-crossing -> held: status INVALID; head reasons ['step -0.4206 not > 10 x baseline SD 0.05786', 'step -0.4206 not > floor 0.5', 't50 crossing nan ms is not after T0', 'not at baseline on the T0 sample: offset -0.4', 't50 crossing does not hold (spike): median of'] | mutant ['step -0.4206 not > 10 x baseline SD 0.05786', 'step -0.4206 not > floor 0.5', 't50 crossing nan ms is not after T0', 'not at baseline on the T0 sample: offset -0.4']
+  guard() rows [never-crossing, reversed ramp, zeros, NaN], min_step 0.5: valid equal True, passed equal True, reasons equal per row [False, False, True, True]
+  guard() rows [never-crossing, reversed ramp, zeros, NaN], min_step -100.0: valid equal True, passed equal True, reasons equal per row [False, False, True, True]
+  guard() rows [never-crossing, reversed ramp, zeros, NaN], min_step 0.5: valid equal True, passed equal True, reasons equal per row [False, True, True, True]
+  guard() rows [never-crossing, reversed ramp, zeros, NaN], min_step -100.0: valid equal True, passed equal True, reasons equal per row [False, True, True, True]

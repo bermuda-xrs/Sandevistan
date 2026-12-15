@@ -1,0 +1,6 @@
+DONE
+PR #13 (draft, not merged) pushed 14648ba -> 88e46e3 (normal push); CI 4/4 success (test 3.11/3.12 x push/pull_request); local suite 124 passed, 7 xfailed.
+#8 fixed: assist_arrived() returns PASS/FAIL/INVALID; zero, noise-only, reversed step now INVALID (FC probes rerun at 88e46e3). Guard: step > 10x baseline SD and > 0.5, t50 > 0, settled (drift <= 15 % of step). All constants ASSUMPTION.
+#9: late-settling traces INVALID (FC slow ramp); remaining first-order bias (<= 8.63 ms near limit, SYNTHETIC sweep) stated in spec. #11 FW caveat line added with precise S6 REPORT_v2 cites. PR body updated via REST. #14 per-line noqa on exactly 3 lines.
+docs/t10 regenerated: all 4 files byte-identical; 0/4000 synthetic runs flagged. 14 new tests; all 8 guard tests fail with the guard removed (mutation table in REPORT.md).
+Behaviour note: FC #10 mixed-step probes (late trials at 400 ms) are now INVALID (unsettled plateau); late trials at <= 340 ms are still masked. No per-trial logging added.

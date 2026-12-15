@@ -1,0 +1,6 @@
+DONE
+Draft PR https://github.com/bermuda-xrs/Sandevistan/pull/15, head 2d78cbd1b782d8aa618bf0cc62e1b9198431a84b; #8-#13 were all merged first; CI 4/4 success; nothing merged.
+#8 docstring example fixed, count test untouched; #9 sham schedule and INVALID re-run rule written (docs only, no number changed, numcheck OK), schedule choice flagged as open item 9.
+#10 low-IMU-rate caveat in README, numbers from new part 4 of dataset_rates_check.py; #13 guard now flags late change, pre-T0 rise and spikes (8 new tests fail on main, 14 mutants killed).
+FC scripts rerun at head: PR8 mutation, PR9 (+HE), PR10 and PR13 (probes, mutation, sweep) all as at FC round 2; PR8 fixed-rev script not rerun (no src change).
+Open: sham schedule decision, per-trial t50 logging (pending), new false-reject region at 20 % sensor noise; see REPORT.md.

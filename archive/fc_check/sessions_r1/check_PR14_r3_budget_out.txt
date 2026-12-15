@@ -1,0 +1,37 @@
+PR #9 @335d4e58: budget 0.19048 ms, U_t 0.1599868 ms, guard 0.0262708 deg, fs 15 kHz, bits 17
+model t10 201.904848 ms, d200 9.688777, w10 165.046; timing part 0.14286 ms
+lattice-free two-channel bound: crossing 0.16135 ms (dm in q*Z, dm > d-2q); one channel 0.14471
+drop at 200 ms: d(200 ms - 0.14286 ms) = 9.665691; two-channel min multiple of q above d-2q -> err -0.02630; one channel -0.02355
+  k_lo 0.7344681: exact crossing 0.15713 ms (pass vs 0.15999); drop-at-200 -0.02630 (FAIL vs 0.02627)
+  k 1.0001: exact crossing 0.15513 ms (pass vs 0.15999); drop-at-200 -0.02630 (FAIL vs 0.02627)
+  k_hi 1.2655319: exact crossing 0.16036 ms (FAIL vs 0.15999); drop-at-200 -0.02630 (FAIL vs 0.02627)
+  k 1.5862287: exact crossing 0.16079 ms (FAIL vs 0.15999); drop-at-200 -0.02630 (FAIL vs 0.02627)
+  one channel: exact crossing 0.14457 ms; drop-at-200 -0.02355
+k sweep (coarser grid 401 phases x 64 mounts):
+   k 0.7345: 0.15712 ms, -0.02630 deg
+   k 0.8009: 0.14648 ms, -0.02630 deg
+   k 0.8672: 0.15196 ms, -0.02630 deg
+   k 0.9336: 0.15679 ms, -0.02630 deg
+   k 1.0000: 0.14432 ms, -0.02355 deg
+   k 1.0664: 0.14914 ms, -0.02630 deg
+   k 1.1328: 0.15313 ms, -0.02630 deg
+   k 1.1991: 0.15695 ms, -0.02630 deg
+   k 1.2655: 0.16011 ms, -0.02630 deg
+  over 41 k in [k_lo, k_hi]: crossing max 0.16094 ms at k 1.2257; min 0.14432; fail count 4/41; drop-at-200 min -0.02630, max -0.02355
+options (exact, k_lo / 1.0001 / k_hi):
+  pivot 18 bit  : crossing max 0.16029 ms, drop-at-200 min -0.02630 -> fails   rows [(0.15709, -0.0263), (0.15509, -0.02493), (0.16029, -0.0263)]
+  both 18 bit   : crossing max 0.15136 ms, drop-at-200 min -0.02493 -> passes   rows [(0.15136, -0.02493), (0.14684, -0.02355), (0.14724, -0.02493)]
+  20 kHz        : crossing max 0.14366 ms, drop-at-200 min -0.02355 -> passes   rows [(0.14046, -0.02355), (0.13841, -0.02355), (0.14366, -0.02355)]
+  latency 0     : crossing max 0.14124 ms, drop-at-200 min -0.02355 -> passes   rows [(0.13804, -0.02355), (0.13605, -0.02355), (0.14124, -0.02081)]
+  interp        : crossing max 0.10750 ms, drop-at-200 min -0.01741 -> passes   rows [(0.10479, -0.01741), (0.10323, -0.01679), (0.1075, -0.01727)]
+loosen: U_t + q/w10(gov 165.046) = 0.17663 ms; U_t + q/w10_min(PR9 160.373) = 0.17711 ms; guard + q = 0.02902
+why 0.16004 (FC r1) vs 0.16025 (PR r2): k value and MC
+  exact at k 0.7345: crossing 0.16006 ms, drop-at-200 -0.02630
+  exact at k 0.7344681196147431: crossing 0.15713 ms, drop-at-200 -0.02630
+lattice-free bounds for the options (two channels; dm on the q_min lattice; errors > -(q_j + q_p)):
+  17/17 bit 15 kHz  : crossing <= 0.17614 ms (over), drop-at-200 >= -0.02860 (over)
+  pivot 18 bit      : crossing <= 0.16782 ms (over), drop-at-200 >= -0.02722 (over)
+  both 18 bit       : crossing <= 0.15950 ms (ok), drop-at-200 >= -0.02585 (ok)
+  20 kHz            : crossing <= 0.15948 ms (ok), drop-at-200 >= -0.02590 (ok)
+  latency 0         : crossing <= 0.15709 ms (ok), drop-at-200 >= -0.02552 (ok)
+[elapsed 20 s, exit 0]

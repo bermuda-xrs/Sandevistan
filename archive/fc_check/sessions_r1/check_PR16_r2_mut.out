@@ -1,0 +1,44 @@
+baseline: 0 27 passed in 15.31s
+KILLED  | t quantile 0.95->0.975 | 1 failed, 6 passed in 7.07s
+KILLED  | bound > gate -> >= | 1 failed, 15 passed in 12.70s
+KILLED  | miss cap <= -> < | 1 failed, 6 passed in 7.34s
+KILLED  | SD ddof c-1 -> c | 1 failed, 6 passed in 7.50s
+KILLED  | miss cap dropped | 1 failed, 6 passed in 7.17s
+KILLED  | MAX_MISSED 0.10 -> 0.20 | 1 failed, 6 passed in 7.29s
+SURVIVED | c>=2 check dropped | 27 passed in 15.88s
+KILLED  | subject mean = mean of all trials (not of session means) | 1 failed, 14 passed, 1 warning in 13.47s
+KILLED  | subject SD scaled by session ratio | 1 failed, 2 passed in 2.06s
+KILLED  | trial SD not rescaled | 1 failed, 12 passed in 12.48s
+KILLED  | every config uses design offsets | 1 failed, 11 passed in 12.94s
+KILLED  | baseline_rest_ok ignored | 1 failed, 13 passed in 12.86s
+KILLED  | bias removed with wrong sign | 1 failed, 17 passed in 13.11s
+KILLED  | detector error sign flipped | 1 failed, 17 passed in 12.51s
+KILLED  | POWER_TARGET 0.8 -> 0.85 | 1 failed, 8 passed in 8.76s
+KILLED  | effect off by 1 ms | 1 failed, 17 passed in 13.20s
+KILLED  | bootstrap percentiles 2.5/97.5 -> 5/95 | 1 failed, 20 passed in 14.25s
+KILLED  | bootstrap resample size halved | 1 failed, 20 passed in 13.75s
+KILLED  | nct alpha 0.05 -> 0.10 | 1 failed, 10 passed in 9.47s
+KILLED  | crossing in n not sqrt(n) | 1 failed, 8 passed in 8.96s
+KILLED  | probit fit stops after 1 Fisher-scoring iteration | 1 failed, 8 passed in 9.41s
+KILLED  | load: duplicate/missing chunk check dropped | 1 failed, 22 passed in 15.21s
+KILLED  | realised session var: no trial correction | 1 failed, 21 passed in 15.83s
+KILLED  | Fisher two-sided -> greater | 1 failed, 25 passed in 16.04s
+KILLED  | ROW12_DOC 10 ms power 209 -> 199 | 1 failed, 24 passed in 16.09s
+KILLED  | N_GRID drops 512 | 1 failed, 23 passed in 15.33s
+KILLED  | CHUNK 25 -> 24 (overlap-free still?) | 1 failed, 23 passed in 15.33s
+KILLED  | STUDY0 1000 -> 0 (reuses row-12 ids) | 1 failed, 1 passed in 0.67s
+KILLED  | A: sensitivity shift sign flipped | 1 failed, 26 passed in 16.52s
+KILLED  | A: report claims: CP bound uses lower | 1 failed, 25 passed in 15.24s
+KILLED  | N: sensitivity detected rows use the 68.67 ms lead | 1 failed, 26 passed in 15.78s
+SURVIVED | N: sensitivity rows all use the 10 ms rise EMG | 27 passed in 16.10s
+SURVIVED | N: sensitivity no-detector row at 68.67 ms | 27 passed in 15.84s
+SURVIVED | N: sensitivity no-detector row uses config 0 offsets | 27 passed in 15.86s
+SURVIVED | N: SENS_MARGINS 9.0 -> 10.0 (committed sensitivity.md goes stale) | 27 passed in 15.40s
+KILLED  | N: bias = median error, not mean | 1 failed, 17 passed in 13.32s
+SURVIVED | N: gate df from planned n, not valid subjects | 27 passed in 15.36s
+KILLED  | N: score_true uses config 0 offsets | 1 failed, 19 passed in 13.38s
+KILLED  | N: EMG onset ignores rise (always 10 ms) | 1 failed, 5 passed in 7.24s
+KILLED  | N: miss count over sessions not trials | 1 failed, 6 passed in 7.17s
+SURVIVED | N: reachable when effect >= 0 (not > 0) | 27 passed in 15.08s
+KILLED  | N: claims gap = min, not max | 1 failed, 25 passed in 15.72s
+killed 35 of 42

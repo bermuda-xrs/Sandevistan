@@ -1,0 +1,4 @@
+test (3.12) completed success https://github.com/bermuda-xrs/Sandevistan/actions/runs/45679558405/job/139436151098
+test (3.11) completed success https://github.com/bermuda-xrs/Sandevistan/actions/runs/45679558405/job/139436150574
+test (3.11) completed success https://github.com/bermuda-xrs/Sandevistan/actions/runs/45679550210/job/139436115985
+test (3.12) completed success https://github.com/bermuda-xrs/Sandevistan/actions/runs/45679550210/job/139436115435

@@ -1,0 +1,771 @@
+diff --git a/README.md b/README.md
+index 6fe2722..53a4aa2 100644
+--- a/README.md
++++ b/README.md
+@@ -252,10 +252,16 @@ only (synthetic; `scripts/dataset_rates_check.py`, part 1, with the current `See
+ `tests/test_dataset_rates.py` guards 1000/125 and 2048/125. The detectors take `fs` from each `Trial`.
+ The EMG band's upper edge is capped at 0.45 * fs, so it stays 20-450 Hz down to 1000 Hz. Below that
+ the band narrows and the leads can be badly wrong, with no error: on a 2x1x3 run (seed 0, mean true
+-lead 91.6 ms) the mean measured lead is 88.3 ms at 2000 Hz, 111.7 ms at 100 Hz, 213.1 ms at 50 Hz
++lead 91.6 ms) the pooled mean lead (the mean of the subject means, as in `summary.json`) is 88.3 ms at 2000 Hz, 111.7 ms at 100 Hz, 213.1 ms at 50 Hz
+ (1 of 6 trials missed) and 328.2 ms at 45 Hz (synthetic; same script, part 2). Nothing below 1000 Hz
+-is tested for accuracy. A rate too low for the default EMG band (below about 44.4 Hz) or the IMU smoothing
+-(20 Hz or less) raises a `ValueError`; in the CLI it is an argparse error (exit 2).
++is tested for accuracy. The IMU rate has the same gap: only 125 and 150 Hz are tested, but any `--fs-imu`
++above 20 Hz runs with exit 0. On the same 2x1x3 run the pooled mean lead is 88.3 ms at 150 Hz, 86.9 ms
++at 50 Hz, 81.1 ms at 25 Hz, 82.6 ms at 20.5 Hz and 75.2 ms at 20.001 Hz (mean true lead 91.6 ms; no trial missed; synthetic;
++`scripts/dataset_rates_check.py`, part 4). The error against the true lead is -3.3 ms at 150 Hz, -10.5 ms
++at 25 Hz, -9.0 ms at 20.5 Hz and -16.4 ms at 20.001 Hz, just above the 20 Hz limit. This is six trials, so it shows that the lead can shift, not by how much.
++IMU rates below 125 Hz are untested for accuracy. A rate too low for the default EMG band (at or below 400/9, about 44.44 Hz) or the IMU smoothing
++(20 Hz or less) raises a `ValueError`; in the CLI it is an argparse error (exit 2). In the Python API the
++`ValueError` comes when `Harness.run` builds the detectors, not when `SyntheticSource` is constructed.
+ 
+ ## Output
+ `trials.csv`: `subject_id, session_id, trial_id, emg_onset_s, imu_onset_s, lead_ms, margin_ms,
+diff --git a/docs/ba15-testplan.md b/docs/ba15-testplan.md
+index 4eddc93..06504a6 100644
+--- a/docs/ba15-testplan.md
++++ b/docs/ba15-testplan.md
+@@ -63,7 +63,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+   - The absorber above is sized for the rig, not for a person.
+   - In Phase B an uncaught arm reaches the stop at 211 °/s in the test cell (SYNTHETIC). In the runaway case it is 342 °/s, with 84.4 N·m and 422 N at the contact (SYNTHETIC).
+   - With the S7 catch model (normal, SD 16 ms), the share of Phase B trials whose catch comes after the test cell's stop contact is 4.34 % (nominal-hold mean) to 6.69 % (zero-hold mean) (SYNTHETIC). FC's 4.53 %–6.96 % uses the earliest contact of any cell (SYNTHETIC).
+-  - The stop rules halt at the first DROP, so at most one person hits the stop. But that person still takes it: the chance that the study ends on a stop contact is 9.05 % to 11.86 % (SYNTHETIC).
++  - The stop rules halt at the first DROP, so at most one person hits the stop. But that person still takes it: the chance that the study ends on a stop contact is 9.05 % to 11.86 % when a drop is a catch time later than the window edge, and 8.97 % to 11.77 % when the edge is lowered by U_t, as the DROP rule in section 3 does (SYNTHETIC). Both assume exactly 59 released fault trials: every released INVALID fault trial that step 8 of Phase B replaces with a new subject adds one more exposure that can end on a stop contact.
+   - **No sourced limit exists in this plan.** FC notes that ISO/TS 15066 has body-region limits but holds no clause text (`PR9_verdict.md` row 12); the S7 search could not read it either. No other source was found. **No limit is invented here.**
+   - **Phase B is blocked until** a sourced human tolerance for this contact (speed, force or energy at the forearm) is in the plan, and the stop is shown on the dummy to stay within it.
+ 
+@@ -160,10 +160,11 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 1. One test cell only: e-stop fault, ramp 21.00 N·m/s, STO 148 ms, relaxed hold. It has the earliest model crossing, so a given catch time is hardest to pass there (ASSUMPTION: a subject's catch time does not depend on which path failed). **A pass covers only the cell tested.** To claim each path separately, each needs its own full sample.
+ 2. Seat the subject, elbow at 90°, payload in hand, forearm resting on the start latch. A relaxed arm would sag before the fault, because the device carries slightly less than the arm's weight, so the latch must hold it and release at fault onset (ASSUMPTION: release adds no usable cue).
+ 3. Tell the subject to relax and to stop the arm only if it falls. Use no countdown and mask sound.
+-4. Random wait of 1 to 4 s before onset, as in [PRU09]. Mix in sham releases (latch opens, no fault) at random, one sham per fault trial (ASSUMPTION). A relaxed arm still sags slowly in a sham, so shams are never scored.
++4. Random wait of 1 to 4 s before onset, as in [PRU09]. A sham is a release where the latch opens and no fault follows. Sham scheduling is fixed before trial 1 (ASSUMPTION, a design choice, not a computed number): before the session each subject is randomised, with equal chance, to one of two schedules, **fault only** (the fault is the subject's first release) or **one sham, then the fault**. A sham is always before the fault, never after it. The subject is not told how many releases to expect or in which order. A relaxed arm still sags slowly in a sham, so shams are never scored.
+ 5. Fault onset is time zero. The catch time is from onset to arrest complete (arm speed zero), as in Rev U row 14.
+-6. **One fault trial per subject** (Charlie's design), with the shams mixed in before and after it. Then the subject's session ends.
++6. **One fault trial per subject** (Charlie's design). The session ends right after the fault trial and the check on the subject, so nothing is released after it: no sham follows the fault trial.
+ 7. No practice with the real fault. The unprepared user is the hazard, and [PRU09] subjects were practised. With one fault trial per subject, every fault is a first exposure.
++8. **Re-running an INVALID trial** (this keeps the one-fault rule and the first-exposure basis). A trial found INVALID **before** the release, when nothing was released, may be restarted on the same subject, who is still unexposed. An INVALID **fault** trial where the latch was released is **not repeated on that subject**: a second fault would not be a first exposure and would make that subject two trials, which the ICC-free basis of section 4 does not cover. The subject is closed, the trial is not counted, and a new subject is enrolled in their place, so that the plan ends with 59 valid first-exposure fault trials. An INVALID sham is not repeated and the subject goes on to the fault. Every INVALID trial and every replacement is reported. The replacement is not chosen after seeing the angle trace, because INVALID is decided without it (see the score rules). A drop in an INVALID trial is not removed: the stop rules and the zero-drop failure rule still apply.
+ 
+ **Trial score (fixed before trial 1).** Let t_c be the measured catch time and U_t the measured timing uncertainty.
+ 
+@@ -175,7 +176,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 
+ - Using both time and angle makes the score stricter than either alone, so a pass holds for both readings of "drop past 10°" (ASSUMPTION: this is how 1a and 2b combine; for FC and Charlie to confirm).
+ - Not relaxed means the repo EMG onset detector, at its unchanged defaults, fires during the wait (ASSUMPTION).
+-- INVALID is decided from pre-onset and rig channels only, by someone who has not seen the angle trace after onset. Invalid trials are repeated and all are reported. **A drop in an invalid trial still triggers the stop rules.**
++- INVALID is decided from pre-onset and rig channels only, by someone who has not seen the angle trace after onset. An INVALID trial is not counted. It is re-run or replaced as in Phase B step 8, never repeated as a second fault on the same subject, and all are reported. **A drop in an invalid trial still triggers the stop rules.**
+ - The rig may not be easier than the cell. Going past it by one percent in ramp rate moves the crossing -0.39 ms, and STO one ms early moves it -0.29 ms (SYNTHETIC). The allowed overshoot is open.
+ 
+ ## 4. Sample size
+@@ -200,7 +201,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly 20
+ 
+ ## 4b. Rejected alternatives
+ 
+-**33 subjects × 10 fault trials (the earlier planning default, DE 5.5, 330 fault trials). Rejected by Charlie, 2026-11-26.** Reasons:
++**33 subjects × 10 fault trials (the earlier planning default, DE 5.5, 330 fault trials). Not chosen: Charlie chose 59 × one (2026-11-26 01:25 KST, relayed by Seren; the rejection of this default is read from that choice, not a separate statement).** Reasons:
+ 1. **It is only valid if the drop ICC is at most 0.5, and that ICC must be fixed before trial 1.** A passing data set cannot tell you its ICC: with zero drops there is no variation to estimate it from. A pilot could measure the ICC of catch time. If catch times are normal (ASSUMPTION), a catch-time ICC of 0.25, 0.5, 0.75 or 0.9 gives a drop ICC of 0.08, 0.20, 0.41 or 0.62 at 5 %.
+ 2. **Above an ICC of 0.5104, its 330 trials are worth fewer than 59 independent ones, and the false-pass chance at a true 5 % goes over 5 %:**
+ 
+@@ -289,11 +290,11 @@ Chosen design and the allowed-drop sizes (independent trials, one per subject):
+ |---|---|---|---|---|
+ | 20 % (FC low) | 1.9e-06 | 2.4e-08 | 4.9e-10 | 5.0 |
+ | 33 % (FC high) | 5.5e-11 | 3.1e-15 | 5.2e-19 | 3.0 |
+-| 48 % (window (b) edge) | 1.8e-17 | 3.6e-25 | 4.5e-32 | 2.1 |
++| 47.95 % (window (b) edge) | 1.8e-17 | 3.6e-25 | 4.5e-32 | 2.1 |
+ 
+ Rejected clustered designs, subjects inflated for the ICC (m = 10). "Best case" is the mix of subjects most favourable to passing:
+ 
+-| SYNTHETIC: ICC | Subjects (trials) | 20 %: beta-binomial / best case | 33 %: beta-binomial / best case | 48 %: beta-binomial / best case |
++| SYNTHETIC: ICC | Subjects (trials) | 20 %: beta-binomial / best case | 33 %: beta-binomial / best case | 47.95 %: beta-binomial / best case |
+ |---|---|---|---|---|
+ | 0 | 6 (60) | 1.5e-06 / 1.5e-06 | 3.7e-11 / 3.7e-11 | 9.6e-18 / 9.6e-18 |
+ | 0.05 | 9 (90) | 9.5e-08 / 1.2e-06 | 4.1e-13 / 1.2e-09 | 2.1e-20 / 2.9e-12 |
+@@ -337,7 +338,7 @@ Rejected clustered designs, subjects inflated for the ICC (m = 10). "Best case"
+ 
+ | Group | Channels |
+ |---|---|
+-| Identity | coded subject, session, trial number, fault or sham, random wait, test cell, operator, firmware commit, plan version |
++| Identity | coded subject, session, trial number, fault or sham, assigned sham schedule, random wait, test cell, operator, firmware commit, plan version |
+ | Commands | ramp rate and STO time commanded **and measured as delivered** (firmware test mode), fault-onset trigger, latch-release time |
+ | Torque | commanded and measured joint torque (device side), arm-side torque at the cuff, k used, torque-trip state |
+ | Hold | latch load before release (arm side), payload mass, subject arm mass estimate |
+@@ -348,7 +349,7 @@ Rejected clustered designs, subjects inflated for the ICC (m = 10). "Best case"
+ | Dummy | **mass, inertia and gravity-moment calibration records** (before and after each day), the matrix cell and the model crossing it is compared with |
+ | Outcome | DROP / NO DROP / INVALID, reason, who decided and when, blinding flag, adverse event, comfort report |
+ 
+-All rig channels are logged at 15 kHz or faster (the budget in section 3; one sample every 0.0667 ms, SYNTHETIC). The 150 Hz IMU has one sample every 6.7 ms and cannot score the criterion; it is logged only as a cross-check at the repo defaults. Raw data are kept. Nothing is deleted.
++All rig channels are logged at 15 kHz or faster (the budget in section 3; one sample every 0.0667 ms, SYNTHETIC). The 150 Hz IMU has one sample every 6.7 ms and cannot score the criterion; it is logged only as a cross-check at the repo defaults. Raw data are kept. Nothing is deleted. Logged data rate (SYNTHETIC; ASSUMPTION A21): 14 rig channels at 15 kHz with 4-byte samples is 0.84 MB/s, or 8.4 MB for a 10 s trial record.
+ 
+ ## 8. Assumptions (unsourced unless stated)
+ 
+@@ -364,7 +365,7 @@ All rig channels are logged at 15 kHz or faster (the budget in section 3; one sa
+ | A8 | Testing only the governing cell is enough; catch time does not depend on the path |
+ | A9 | Score combines catch time and angle, with uncertainty added against a pass |
+ | A10 | Subject gravity moment known to ±5 % (HE scoping) |
+-| A11 | Latch release and shams give no usable cue; one sham per fault trial |
++| A11 | Latch release and shams give no usable cue. Weaker under 59 × one: with the sham-then-fault schedule a subject who works out that the second release is real is prepared, which (ASSUMPTION) makes a drop less likely and so favours a false pass. Not tested; open item 9 |
+ | A12 | "Relaxed" means the EMG onset detector at unchanged defaults stays silent |
+ | A13 | (SYNTHETIC) FC's 20 %–33 %: linear extrapolation of [PRU09], normal catch times, SD 16 ms, ± read as SD |
+ | A14 | [PRU09] transfers to this task (step torque, horizontal plane, practised subjects there; ramp, vertical, unprepared here) |
+@@ -374,6 +375,7 @@ All rig channels are logged at 15 kHz or faster (the budget in section 3; one sa
+ | A18 | Rig: stop at 15° with a 10° stroke, upper stop at +15°, contact radius 0.20 m, clearance 25 mm, absorber peak 1.5 × the ideal force, torque trip 10 % over k·T0, device-at-cap runaway case (HE) |
+ | A19 | **Firmware test mode** that sets ramp 21.00 N·m/s and STO 148 ms without changing the fault path. Open risk: **must be verified** |
+ | A20 | Encoder bandwidth from the first-order rise-time rule, bandwidth = 0.35 / rise time, with the encoder-latency share as the rise time (HE's method) |
++| A21 | (SYNTHETIC) Data rate: 14 rig channels (FC's count of the channels named in section 7), 4 bytes per sample, a 10 s record. Not HE's figure |
+ 
+ ## 9. Open items
+ 
+@@ -384,7 +386,8 @@ All rig channels are logged at 15 kHz or faster (the budget in section 3; one sa
+ 5. HE: allowed ramp and STO overshoot on the rig; latch design and whether the release skew can be met; absorber proof on the dummy; bandwidth for the torque and force channels. Rev U row 14 still says the window is recomputed per hold torque and asks for 10 trials per subject; both differ from Charlie's decisions.
+ 6. HE / firmware: **the test mode (A19) must be verified**: ramp 21.00 N·m/s and STO 148 ms delivered as set, fault path unchanged.
+ 7. Before Phase B: name the stop holder (IRB protocol) and fit the subject stop button.
+-8. IRB: criteria, consent, adverse events, rest times, sham ratio.
++8. IRB: criteria, consent (what the subject is told about releases), adverse events, rest times. The sham schedule is set in Phase B step 4 (ASSUMPTION) and left open in item 9.
++9. Charlie / FC: sham schedule (Phase B step 4) and its cue risk (A11). Zero shams (every subject fault-only) is the other option: it removes the sham cue. Outcomes by schedule are reported descriptively; they do not change the pass rule. Not decided here.
+ 
+ ## References
+ 
+diff --git a/docs/ba15_numbers.json b/docs/ba15_numbers.json
+index e9fb847..835d96c 100644
+--- a/docs/ba15_numbers.json
++++ b/docs/ba15_numbers.json
+@@ -951,14 +951,16 @@
+      "p_contact_gov": 0.043388094884506546,
+      "p_contact_first15": 0.04526919268662099,
+      "p_drop": 0.47953702464245723,
+-     "p_study_contact": 0.0904791343626839
++     "p_study_contact": 0.0904791343626839,
++     "p_study_contact_ut": 0.08973347736333359
+     },
+     "zero hold": {
+      "mean": 204.5,
+      "p_contact_gov": 0.0669184555116223,
+      "p_contact_first15": 0.0695632113620425,
+      "p_drop": 0.5644246290418442,
+-     "p_study_contact": 0.11856048100739636
++     "p_study_contact": 0.11856048100739636,
++     "p_study_contact_ut": 0.11773990268035571
+     }
+    },
+    "first_drop": {
+@@ -1010,6 +1012,11 @@
+     "ok": true,
+     "ang_unc_deg": 0.026270778655533122,
+     "t10_min_pass_ms": 200.15998684923622,
++    "data_channels": 14,
++    "data_bytes": 4,
++    "data_trial_s": 10,
++    "data_mb_s": 0.84,
++    "data_mb_trial": 8.4,
+     "drop200_max_pass_deg": 9.973729221344467,
+     "worst_drop200_deg": 9.688776970044117
+    },
+diff --git a/docs/t10-assist-arrived.md b/docs/t10-assist-arrived.md
+index 41f7bad..28f333c 100644
+--- a/docs/t10-assist-arrived.md
++++ b/docs/t10-assist-arrived.md
+@@ -17,9 +17,30 @@ T10's pass criterion: **assist arrived = torque t50 on the ensemble mean** (at l
+ | Step above an absolute floor | step > `MIN_STEP` = 0.5, in the torque's own units (N·m at the joint on the bench) | 0.5 N·m is RevC's T5 felt-torque limit for transparency (line 198). A step smaller than the residual the user may already feel is not an assist. **ASSUMPTION** (using T5 for this is our choice). The synthetic chain's units are arbitrary. Its smallest step is 10.45, far above the floor |
+ | Crossing after T0 | t50 > 0 ms | A causal chain cannot reach the threshold on the T0 sample itself |
+ | Settled by T0 + 350 ms | the two halves of the plateau window (T0 + 350–450 and 450–550 ms) differ by at most `SETTLE_TOL` = 15 % of the step | The plateau is the mean over T0 + 350–550 ms and the record ends at T0 + 600 ms, so a trace still moving there reads early (FC item #9: a ramp with 300 ms delay and 400 ms rise, true t50 500 ms, reads 375 ms; its drift is 0.668 of the step). **ASSUMPTION**: 15 % sits above the drift that MAV ripple alone gives on the synthetic chain (largest 0.0810 of 4000 runs; mean 0.0132–0.0193, SD 0.0103–0.0146 per row) |
++| Quiet at T0 | the ensemble mean on the T0 sample is within `QUIET_TOL` = 10 % of the step of the baseline mean (both directions) | A causal chain has not moved at T0. This rejects torque that is not causal from T0: a ramp that starts 30 ms before T0 reaches half of its final value about 20 ms after T0, so "t50 from T0" is not its response time (FC round 2 #13). It is not a correction of an early reading. Random-walk baseline drift can also sit off its baseline at T0 (#11). Clean ramps starting up to 10 ms before T0 stay valid (offset 0.098 of the step); 11 ms and more are INVALID (`results/fix2_probes.txt`). On the 4000 committed synthetic runs the offset is at most 0.0485 of the step (`results/fix2_margins_4000.txt`). The tolerance is not scaled by the noise: see "False rejects" below. ASSUMPTION: engineering choice |
++| Unchanged after T0 + 550 ms | the mean of the last 50 ms of the record (T0 + 550–600 ms) differs from the plateau mean by at most `SETTLE_TOL` = 15 % of the step, in either direction | The plateau window ends at T0 + 550 ms but the record runs to T0 + 600 ms. A 60 % step at 560 ms was invisible: t50 read 20.5 ms, true t50 560 ms (FC round 2 #10). On the 4000 committed synthetic runs the record end is at most 0.0908 of the step from the plateau, 1.65× headroom to 0.15 (`results/fix2_margins_4000.txt`). A 60 % step in the last 5 ms of the record is not seen: INVALID at 594 ms, PASS from 595 ms (`results/fix2_probes.txt`); anything after T0 + 600 ms is not recorded |
++| Crossing holds | the median of the 10 ms after the first t50 crossing is at least 75 % of the threshold level (base + 0.75 × 0.5 × step) | One spike of 8× the step in 1 sample of 1 of 10 repeats gives 0.8 of the step in the mean, and the first crossing was 10.0 ms on a run whose true t50 is 225 ms (FC round 2 #12). The median of the next 10 ms is at the baseline, so it is not a crossing. 75 % rather than 100 %, so that noise touching the threshold early is not rejected |
+ 
+ On the 4000 synthetic runs behind `docs/t10/t10_criterion.*`, the guard flags 0 runs, and all 4 output files are byte-identical to before the guard. The smallest step / baseline SD is 55.7, against the 10 required (stdout of `t10_protocol.py`, saved as session 14 `results/t10_protocol_stdout.txt`). SYNTHETIC.
+ 
+ **Limit that remains (stated, not fixed).** t50 is taken against the plateau over T0 + 350–550 ms, not against the final value. A slow first-order (exponential) torque response is nearly flat in that window but still below its final value, so the drift check cannot see it. The sweep covered linear ramps (delay 0–500 ms, rise 5–800 ms) and first-order responses (delay 0–500 ms, τ 2–300 ms), with true t50 taken against the final value. Linear ramps gave no false pass at any tolerance from 5 % to 30 %. First-order responses gave 30 false passes at every tolerance in that range: true t50 100.11–108.13 ms read as 94.50–100.00 ms, at most 8.63 ms early, with τ 80–156 ms and drift at most 0.0395 of the step. That drift is below the synthetic chain's own ripple, so no tolerance that keeps normal runs valid can catch these. They are torque loops of roughly 1–2 Hz, far below RevC T7 (−3 dB ≥ 30 Hz). Treat a bench t50 within about 9 ms of the limit as marginal when the torque response looks first-order and slow. Source: session 14 `work/settle_sweep.py` → `results/settle_sweep_out.txt`. SYNTHETIC.
+ 
+-Tests: `tests/test_t10_guard.py` (zero, noise only, reversed, below the floor, buried in noise, crossing at T0, FC slow ramp, two-stage late response, normal steps, unchanged outputs).
++**Round 2 (FC PR #13 round-2 items #10–#13): what the three new checks change, and what stays open.** All numbers SYNTHETIC; scripts and outputs in session 16 `work/` and `results/`.
++- Still all 4 output files byte-identical and 0 of 4000 synthetic runs INVALID (`test_committed_outputs_unchanged`). Largest offsets on the 4000 committed synthetic runs: T0 sample 0.0485 of the step, record end 0.0908, plateau halves 0.0810 (`results/fix2_margins_4000.txt`, from `work/margins4000.py`; an earlier draft quoted 0.082 from a separate fresh draw).
++- Before the fix these passed and now are INVALID: 60 % of the step arriving at 551, 560 or 590 ms; a ramp starting 30 ms before T0; one spike on a slow ramp (`results/pr13_edgecases_main.txt` against `pr13_edgecases_head.txt`). Valid-assist sweeps are unchanged: 0 of 49 second-order and 0 of 38 linear-ramp runs rejected (`results/pr13_false_reject_head.txt`).
++- Random-walk noise with no assist (outside the Gaussian assumption): PASS 5 of 3000 (independent walks) and 7 of 5000 (common-mode drift) before, 0 of 3000 and 1 of 5000 now (`results/pr13_randomwalk_main_vs_head.txt`). **A small residual stays:** the check is on one sample, so a drifting baseline that happens to be near its mean at T0 still gets through.
++- **False rejects (new cost).** Neither the T0 check nor the crossing-holds check is scaled by the noise. Valid synthetic assists with white per-trial sensor noise (fraction of the step; 5 seeds × 300 runs per cell, Clopper-Pearson 95 %, `results/fix2_false_reject_head.txt`; the guard before round 2 in `..._main.txt`):
++
++  | Repeats | 10 % | 15 % | 20 % | 25 % | 30 % |
++  |---|---|---|---|---|---|
++  | 10, now | 0.1 % (1/1500) | 3.6 % (2.7–4.7) | 12.5 % (10.8–14.2) | 27.1 % (24.8–29.4) | 49.7 % (47.2–52.3) |
++  | 20, now | 0 of 1500 | 0.2 % (0.0–0.6) | 2.6 % (1.9–3.5) | 8.1 % (6.8–9.6) | 14.8 % (13.0–16.7) |
++  | 10 or 20, before | 0 | 0 | 0 | 0 | 8.5 % (10 repeats), 0 (20) |
++
++  So the region starts near 15 % noise, not 20 %. It is not limited to a step of 10–20 baseline SDs: INVALID runs were seen at step/SD up to 32 (10 repeats, 10 % noise) and 30.8 (20 repeats, 15 %). For the T0 check alone a Gaussian model gives P(INVALID) = 2Φ(−0.1 × step/SD): 4.6 % at 20, 1.2 % at 25, 0.27 % at 30 (`results/fix2_gauss_t0_rate.txt`). Two checks cause it: the T0 sample is the reason in 175 of the 187 INVALID runs at 20 % (10 repeats); the crossing-holds check adds 13 of 187 there and 119 of 406 at 25 % (some runs have both reasons). INVALID is not FAIL: repeat the run, preferably with 20 repeats. A single-sample glitch above 1.0 × the step in 1 of 10 repeats on the T0 sample alone also makes a valid assist INVALID; the sample before or after does not (`results/fix2_probes.txt`).
++- **Not caught:** a 60 % step in the last 5 ms of the record (PASS from 595 ms) or after T0 + 600 ms; a spike burst of 5 ms or longer in one repeat (4 ms is caught); a spike on a trace that is already above about 37.5 % of the step, which can turn a FAIL into a PASS (ramp 40/140, true t50 110 ms, FAIL; one spike at 90 ms or later reads PASS at the spike time, `results/fix2_probes.txt`); the slow first-order tail above. Random-walk noise: 0 of 3000 and 1 of 5000 passes remain (see above).
++- Per-trial t50 logging is not added (Charlie's decision is pending); the masking of late trials by the ensemble mean (6 × 20 ms + 4 × 300 ms reads 20.5 ms, `results/pr13_limits.txt`) is unchanged.
++
++Tests: `tests/test_t10_guard.py` (zero, noise only, reversed, below the floor, buried in noise, crossing at T0, FC slow ramp, two-stage late response, normal steps, unchanged outputs; round 2: late change, late pulse, pre-T0 rise and dip, spike, random-walk draws; fix round 2: every threshold pinned from both sides on noise-free traces: floor, T0 offset, tail tolerance and direction, tail window start, tail reference, crossing-hold level (0.30 / 0.375 / 0.40), burst length (4 / 5 / 6 ms), huge spike, sub-threshold blip).
++
++**Mutation check, stated exactly.** FC's 40 mutants of `guard()` and `crossing_confirmed()` (the 14 round-2 ones and 26 of the round-2 code, `check_PR15_t10_mut.py`) against the fast tests: 38 killed, 2 survive, and both are equivalent: removing `abs()` from the settle check (a non-positive step is already INVALID through the noise and floor checks), and a never-crossing row counted as held (a never-crossing row is already INVALID through the t50 check). On 4000 random traces (57 PASS, 251 FAIL, 3692 INVALID) neither mutant changed one status (`results/fix2_equivalent_mutants.txt`). Before this round 16 of the 26 mutants of the round-2 code survived; the earlier claim that the new code was mutation-checked rested on the 14 mutants listed in `results/pr13_mutation_out.txt`. Output: `fc_reruns/out/check_PR15_t10_mut_fix2_out.txt`. The fast tests do not run the 30 s regeneration test; that test also passes. This says the thresholds are pinned by the tests, not that the guard is correct for every input.
+diff --git a/scripts/ba15_numcheck.py b/scripts/ba15_numcheck.py
+index 8ae8318..a280bac 100644
+--- a/scripts/ba15_numcheck.py
++++ b/scripts/ba15_numcheck.py
+@@ -43,6 +43,9 @@ K_HI, T0_DEV = 1.5862286754583168, 6.304261267443454  # exo/benchC_rules_out.jso
+ DROP_LIM, CATCH_MS, STOP_DEG = 10.0, 200.0, 15.0
+ T_DET = {"estop": 0.0, "comm": 3.0, "emg": 50.0}  # ms
+ STO = {"estop": (148.0, 150.0, 160.0), "comm": (142.0, 150.0, 160.0), "emg": (None,)}
++# Logged data rate (ASSUMPTION, not HE's): 14 rig channels (FC's count from section 7), 4-byte
++# samples, 10 s record.
++DATA_CHANNELS, DATA_BYTES, DATA_TRIAL_S = 14, 4, 10
+ RATE = {"b": {"estop": 20.0, "comm": 20.0, "emg": 50.0}, "iv": {"estop": 19.0, "comm": 19.0}}
+ TOL = 0.05
+ G_UNC = 0.05  # subject gravity moment known to +-5 % (ASSUMPTION, HE)
+@@ -249,6 +252,10 @@ def hardware(grid, mod) -> dict:
+     bud["ok"] = bool(bud["u_t_ms"] <= B)
+     bud["ang_unc_deg"] = enc_res + w200_max * (bud["u_t_ms"] - ang_t) / 1e3
+     bud["t10_min_pass_ms"] = CATCH_MS + bud["u_t_ms"]
++    # logged data rate (ASSUMPTION: channel count and sample size; FC's count of the channels in section 7)
++    bud["data_channels"], bud["data_bytes"], bud["data_trial_s"] = DATA_CHANNELS, DATA_BYTES, DATA_TRIAL_S
++    bud["data_mb_s"] = DATA_CHANNELS * fs * 1e3 * DATA_BYTES / 1e6
++    bud["data_mb_trial"] = bud["data_mb_s"] * DATA_TRIAL_S
+     bud["drop200_max_pass_deg"] = DROP_LIM - bud["ang_unc_deg"]
+     bud["worst_drop200_deg"] = max(v["drop200"] for v in grid.values())
+     # dummy matrix
+@@ -518,6 +525,12 @@ def stats() -> dict:
+     return out
+ 
+ 
++def _plab(name, p) -> str:
++    """Row label for a true drop probability: whole percent, but two decimals for the window-edge row
++    (47.95 %, not 48 %; FC PR #9 round-2 nit)."""
++    return f"{100 * p:.2f}" if name.startswith("window") else f"{100 * p:.0f}"
++
++
+ # ---------------------------------------------------------------- feasibility (SYNTHETIC)
+ def feasibility(mod, hw) -> dict:
+     ps = {"FC low": FC_P[0], "FC high": FC_P[1], "window (b) edge": mod["p_lo_same_mean"]}
+@@ -564,8 +577,10 @@ def feasibility(mod, hw) -> dict:
+         pc_gov = float(norm.sf(rg["t_stop_gov"], mu, sd))
+         pc_first = float(norm.sf(rg["t_stop_min"], mu, sd))
+         pd = float(norm.sf(mod["lo"], mu, sd))  # any DROP (catch after the (b) edge) halts the study
++        pd_ut = float(norm.sf(mod["lo"] - hw["budget"]["u_t_ms"], mu, sd))  # DROP rule: t_c + U_t > edge
+         out["contact"][lab] = dict(mean=mu, p_contact_gov=pc_gov, p_contact_first15=pc_first, p_drop=pd,
+-                                   p_study_contact=pc_gov / pd * (1 - (1 - pd) ** N0))
++                                   p_study_contact=pc_gov / pd * (1 - (1 - pd) ** N0),
++                                   p_study_contact_ut=pc_gov / pd_ut * (1 - (1 - pd_ut) ** N0))
+     out["first_drop"] = {k: 1 / p for k, p in ps.items()}
+     out["drop_in_10"] = {k: 1 - (1 - p) ** 10 for k, p in ps.items()}
+     out["drop_in_10_icc"] = {k: 1 - float(pmf_bb(p, ICC_ALT, 10, 0)[0]) for k, p in ps.items()}
+@@ -641,10 +656,10 @@ def tables(R) -> dict:
+     t["oc"] += [f"| {100 * r['p']:g} % | " + " | ".join(_pct(x) for x in r["P"]) + " |" for r in st["oc"]]
+     t["feas"] = ["| SYNTHETIC true drop probability | c = 0, n = %d (chosen) | c = 1, n = %d | c = 2, n = %d "
+                  "| Mean subjects to first drop |" % (st["n0"], st["n1"], st["n2"]), "|---" * 5 + "|"]
+-    t["feas"] += [f"| {100 * p:.0f} % ({k}) | " + " | ".join(f"{x:.1e}" for x in f["indep"][k])
++    t["feas"] += [f"| {_plab(k, p)} % ({k}) | " + " | ".join(f"{x:.1e}" for x in f["indep"][k])
+                   + f" | {f['first_drop'][k]:.1f} |" for k, p in f["ps"].items()]
+     t["feas_icc"] = ["| SYNTHETIC: ICC | Subjects (trials) | " + " | ".join(
+-        f"{100 * p:.0f} %: beta-binomial / best case" for p in f["ps"].values()) + " |",
++        f"{_plab(k, p)} %: beta-binomial / best case" for k, p in f["ps"].items()) + " |",
+         "|---" * (2 + len(f["ps"])) + "|"]
+     t["feas_icc"] += [f"| {r} | {v0['subjects']} ({v0['subjects'] * M_ALT}) | " + " | ".join(
+         f"{f['clustered'][f'{k}|{r}']['bb']:.1e} / {f['clustered'][f'{k}|{r}']['two']:.1e}"
+diff --git a/scripts/ba15_testplan.template.md b/scripts/ba15_testplan.template.md
+index dc2bd39..ca6d84e 100644
+--- a/scripts/ba15_testplan.template.md
++++ b/scripts/ba15_testplan.template.md
+@@ -57,7 +57,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+   - The absorber above is sized for the rig, not for a person.
+   - In Phase B an uncaught arm reaches the stop at {{syn.hw.rig.w_stop_gov|.0f}} °/s in the test cell (SYNTHETIC). In the runaway case it is {{syn.hw.rig.w_cap_stop|.0f}} °/s, with {{syn.hw.rig.T_abs_peak|.1f}} N·m and {{syn.hw.rig.F_abs_peak|.0f}} N at the contact (SYNTHETIC).
+   - With the S7 catch model (normal, SD {{syn.fc_sd|.0f}} ms), the share of Phase B trials whose catch comes after the test cell's stop contact is {{syn.feas.contact.nominal hold.p_contact_gov|pct}} (nominal-hold mean) to {{syn.feas.contact.zero hold.p_contact_gov|pct}} (zero-hold mean) (SYNTHETIC). FC's {{syn.feas.contact.nominal hold.p_contact_first15|pct}}–{{syn.feas.contact.zero hold.p_contact_first15|pct}} uses the earliest contact of any cell (SYNTHETIC).
+-  - The stop rules halt at the first DROP, so at most one person hits the stop. But that person still takes it: the chance that the study ends on a stop contact is {{syn.feas.contact.nominal hold.p_study_contact|pct}} to {{syn.feas.contact.zero hold.p_study_contact|pct}} (SYNTHETIC).
++  - The stop rules halt at the first DROP, so at most one person hits the stop. But that person still takes it: the chance that the study ends on a stop contact is {{syn.feas.contact.nominal hold.p_study_contact|pct}} to {{syn.feas.contact.zero hold.p_study_contact|pct}} when a drop is a catch time later than the window edge, and {{syn.feas.contact.nominal hold.p_study_contact_ut|pct}} to {{syn.feas.contact.zero hold.p_study_contact_ut|pct}} when the edge is lowered by U_t, as the DROP rule in section 3 does (SYNTHETIC). Both assume exactly {{in.n0}} released fault trials: every released INVALID fault trial that step 8 of Phase B replaces with a new subject adds one more exposure that can end on a stop contact.
+   - **No sourced limit exists in this plan.** FC notes that ISO/TS 15066 has body-region limits but holds no clause text (`PR9_verdict.md` row 12); the S7 search could not read it either. No other source was found. **No limit is invented here.**
+   - **Phase B is blocked until** a sourced human tolerance for this contact (speed, force or energy at the forearm) is in the plan, and the stop is shown on the dummy to stay within it.
+ 
+@@ -93,10 +93,11 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 1. One test cell only: e-stop fault, ramp {{in.rate|.2f}} N·m/s, STO {{in.sto|.0f}} ms, relaxed hold. It has the earliest model crossing, so a given catch time is hardest to pass there (ASSUMPTION: a subject's catch time does not depend on which path failed). **A pass covers only the cell tested.** To claim each path separately, each needs its own full sample.
+ 2. Seat the subject, elbow at 90°, payload in hand, forearm resting on the start latch. A relaxed arm would sag before the fault, because the device carries slightly less than the arm's weight, so the latch must hold it and release at fault onset (ASSUMPTION: release adds no usable cue).
+ 3. Tell the subject to relax and to stop the arm only if it falls. Use no countdown and mask sound.
+-4. Random wait of 1 to 4 s before onset, as in [PRU09]. Mix in sham releases (latch opens, no fault) at random, one sham per fault trial (ASSUMPTION). A relaxed arm still sags slowly in a sham, so shams are never scored.
++4. Random wait of 1 to 4 s before onset, as in [PRU09]. A sham is a release where the latch opens and no fault follows. Sham scheduling is fixed before trial 1 (ASSUMPTION, a design choice, not a computed number): before the session each subject is randomised, with equal chance, to one of two schedules, **fault only** (the fault is the subject's first release) or **one sham, then the fault**. A sham is always before the fault, never after it. The subject is not told how many releases to expect or in which order. A relaxed arm still sags slowly in a sham, so shams are never scored.
+ 5. Fault onset is time zero. The catch time is from onset to arrest complete (arm speed zero), as in Rev U row 14.
+-6. **One fault trial per subject** (Charlie's design), with the shams mixed in before and after it. Then the subject's session ends.
++6. **One fault trial per subject** (Charlie's design). The session ends right after the fault trial and the check on the subject, so nothing is released after it: no sham follows the fault trial.
+ 7. No practice with the real fault. The unprepared user is the hazard, and [PRU09] subjects were practised. With one fault trial per subject, every fault is a first exposure.
++8. **Re-running an INVALID trial** (this keeps the one-fault rule and the first-exposure basis). A trial found INVALID **before** the release, when nothing was released, may be restarted on the same subject, who is still unexposed. An INVALID **fault** trial where the latch was released is **not repeated on that subject**: a second fault would not be a first exposure and would make that subject two trials, which the ICC-free basis of section 4 does not cover. The subject is closed, the trial is not counted, and a new subject is enrolled in their place, so that the plan ends with {{in.n0}} valid first-exposure fault trials. An INVALID sham is not repeated and the subject goes on to the fault. Every INVALID trial and every replacement is reported. The replacement is not chosen after seeing the angle trace, because INVALID is decided without it (see the score rules). A drop in an INVALID trial is not removed: the stop rules and the zero-drop failure rule still apply.
+ 
+ **Trial score (fixed before trial 1).** Let t_c be the measured catch time and U_t the measured timing uncertainty.
+ 
+@@ -108,7 +109,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 
+ - Using both time and angle makes the score stricter than either alone, so a pass holds for both readings of "drop past {{in.drop|.0f}}°" (ASSUMPTION: this is how 1a and 2b combine; for FC and Charlie to confirm).
+ - Not relaxed means the repo EMG onset detector, at its unchanged defaults, fires during the wait (ASSUMPTION).
+-- INVALID is decided from pre-onset and rig channels only, by someone who has not seen the angle trace after onset. Invalid trials are repeated and all are reported. **A drop in an invalid trial still triggers the stop rules.**
++- INVALID is decided from pre-onset and rig channels only, by someone who has not seen the angle trace after onset. An INVALID trial is not counted. It is re-run or replaced as in Phase B step 8, never repeated as a second fault on the same subject, and all are reported. **A drop in an invalid trial still triggers the stop rules.**
+ - The rig may not be easier than the cell. Going past it by one percent in ramp rate moves the crossing {{syn.drate_1pct|+.2f}} ms, and STO one ms early moves it {{syn.dsto_1ms|+.2f}} ms (SYNTHETIC). The allowed overshoot is open.
+ 
+ ## 4. Sample size
+@@ -127,7 +128,7 @@ B-A15 is the project's human catch model: the user arrests the arm at exactly {{
+ 
+ ## 4b. Rejected alternatives
+ 
+-**{{stat.plan.subjects}} subjects × {{in.m_alt}} fault trials (the earlier planning default, DE {{stat.plan.deff|g}}, {{stat.plan.trials}} fault trials). Rejected by Charlie, 2026-11-26.** Reasons:
++**{{stat.plan.subjects}} subjects × {{in.m_alt}} fault trials (the earlier planning default, DE {{stat.plan.deff|g}}, {{stat.plan.trials}} fault trials). Not chosen: Charlie chose {{in.n0}} × one (2026-11-26 01:25 KST, relayed by Seren; the rejection of this default is read from that choice, not a separate statement).** Reasons:
+ 1. **It is only valid if the drop ICC is at most {{in.icc_alt|g}}, and that ICC must be fixed before trial 1.** A passing data set cannot tell you its ICC: with zero drops there is no variation to estimate it from. A pilot could measure the ICC of catch time. If catch times are normal (ASSUMPTION), a catch-time ICC of {{stat.latent_icc.0|g}}, {{stat.latent_icc.1|g}}, {{stat.latent_icc.2|g}} or {{stat.latent_icc.3|g}} gives a drop ICC of {{stat.latent.0|.2f}}, {{stat.latent.1|.2f}}, {{stat.latent.2|.2f}} or {{stat.latent.3|.2f}} at {{in.p0|pct}}.
+ 2. **Above an ICC of {{stat.alt_icc_break|.4f}}, its {{stat.plan.trials}} trials are worth fewer than {{in.n0}} independent ones, and the false-pass chance at a true {{in.p0|pct}} goes over {{in.p0|pct}}:**
+ 
+@@ -219,7 +220,7 @@ Rejected clustered designs, subjects inflated for the ICC (m = {{in.m_alt}}). "B
+ 
+ | Group | Channels |
+ |---|---|
+-| Identity | coded subject, session, trial number, fault or sham, random wait, test cell, operator, firmware commit, plan version |
++| Identity | coded subject, session, trial number, fault or sham, assigned sham schedule, random wait, test cell, operator, firmware commit, plan version |
+ | Commands | ramp rate and STO time commanded **and measured as delivered** (firmware test mode), fault-onset trigger, latch-release time |
+ | Torque | commanded and measured joint torque (device side), arm-side torque at the cuff, k used, torque-trip state |
+ | Hold | latch load before release (arm side), payload mass, subject arm mass estimate |
+@@ -230,7 +231,7 @@ Rejected clustered designs, subjects inflated for the ICC (m = {{in.m_alt}}). "B
+ | Dummy | **mass, inertia and gravity-moment calibration records** (before and after each day), the matrix cell and the model crossing it is compared with |
+ | Outcome | DROP / NO DROP / INVALID, reason, who decided and when, blinding flag, adverse event, comfort report |
+ 
+-All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the budget in section 3; one sample every {{syn.hw.budget.period_ms|.4f}} ms, SYNTHETIC). The {{in.imu_hz}} Hz IMU has one sample every {{in.imu_ms|.1f}} ms and cannot score the criterion; it is logged only as a cross-check at the repo defaults. Raw data are kept. Nothing is deleted.
++All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the budget in section 3; one sample every {{syn.hw.budget.period_ms|.4f}} ms, SYNTHETIC). The {{in.imu_hz}} Hz IMU has one sample every {{in.imu_ms|.1f}} ms and cannot score the criterion; it is logged only as a cross-check at the repo defaults. Raw data are kept. Nothing is deleted. Logged data rate (SYNTHETIC; ASSUMPTION A21): {{syn.hw.budget.data_channels}} rig channels at {{syn.hw.budget.fs_khz|.0f}} kHz with {{syn.hw.budget.data_bytes}}-byte samples is {{syn.hw.budget.data_mb_s|.2f}} MB/s, or {{syn.hw.budget.data_mb_trial|.1f}} MB for a {{syn.hw.budget.data_trial_s}} s trial record.
+ 
+ ## 8. Assumptions (unsourced unless stated)
+ 
+@@ -246,7 +247,7 @@ All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the b
+ | A8 | Testing only the governing cell is enough; catch time does not depend on the path |
+ | A9 | Score combines catch time and angle, with uncertainty added against a pass |
+ | A10 | Subject gravity moment known to ±{{in.g_unc|pct}} (HE scoping) |
+-| A11 | Latch release and shams give no usable cue; one sham per fault trial |
++| A11 | Latch release and shams give no usable cue. Weaker under {{in.n0}} × one: with the sham-then-fault schedule a subject who works out that the second release is real is prepared, which (ASSUMPTION) makes a drop less likely and so favours a false pass. Not tested; open item 9 |
+ | A12 | "Relaxed" means the EMG onset detector at unchanged defaults stays silent |
+ | A13 | (SYNTHETIC) FC's {{in.fc_lo|pct}}–{{in.fc_hi|pct}}: linear extrapolation of [PRU09], normal catch times, SD {{in.pru_sd|.0f}} ms, ± read as SD |
+ | A14 | [PRU09] transfers to this task (step torque, horizontal plane, practised subjects there; ramp, vertical, unprepared here) |
+@@ -256,6 +257,7 @@ All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the b
+ | A18 | Rig: stop at {{in.stop|.0f}}° with a {{in.th_stroke|.0f}}° stroke, upper stop at +{{in.th_up|.0f}}°, contact radius {{in.r_stopc|.2f}} m, clearance {{in.clr_mm|.0f}} mm, absorber peak {{in.abs_profile|g}} × the ideal force, torque trip {{in.trip_pct|pct}} over k·T0, device-at-cap runaway case (HE) |
+ | A19 | **Firmware test mode** that sets ramp {{in.rate|.2f}} N·m/s and STO {{in.sto|.0f}} ms without changing the fault path. Open risk: **must be verified** |
+ | A20 | Encoder bandwidth from the first-order rise-time rule, bandwidth = {{in.rise_k|g}} / rise time, with the encoder-latency share as the rise time (HE's method) |
++| A21 | (SYNTHETIC) Data rate: {{syn.hw.budget.data_channels}} rig channels (FC's count of the channels named in section 7), {{syn.hw.budget.data_bytes}} bytes per sample, a {{syn.hw.budget.data_trial_s}} s record. Not HE's figure |
+ 
+ ## 9. Open items
+ 
+@@ -266,7 +268,8 @@ All rig channels are logged at {{syn.hw.budget.fs_khz|.0f}} kHz or faster (the b
+ 5. HE: allowed ramp and STO overshoot on the rig; latch design and whether the release skew can be met; absorber proof on the dummy; bandwidth for the torque and force channels. Rev U row 14 still says the window is recomputed per hold torque and asks for {{in.m_alt}} trials per subject; both differ from Charlie's decisions.
+ 6. HE / firmware: **the test mode (A19) must be verified**: ramp {{in.rate|.2f}} N·m/s and STO {{in.sto|.0f}} ms delivered as set, fault path unchanged.
+ 7. Before Phase B: name the stop holder (IRB protocol) and fit the subject stop button.
+-8. IRB: criteria, consent, adverse events, rest times, sham ratio.
++8. IRB: criteria, consent (what the subject is told about releases), adverse events, rest times. The sham schedule is set in Phase B step 4 (ASSUMPTION) and left open in item 9.
++9. Charlie / FC: sham schedule (Phase B step 4) and its cue risk (A11). Zero shams (every subject fault-only) is the other option: it removes the sham cue. Outcomes by schedule are reported descriptively; they do not change the pass rule. Not decided here.
+ 
+ ## References
+ 
+diff --git a/scripts/dataset_rates_check.py b/scripts/dataset_rates_check.py
+index 364ae01..60015e6 100644
+--- a/scripts/dataset_rates_check.py
++++ b/scripts/dataset_rates_check.py
+@@ -13,6 +13,11 @@ README "Sample rates are parameters". No recorded EMG or motion is read. Three p
+ 3. The draws of ``tests/test_dataset_rates.py::test_lead_accuracy_at_dataset_rates`` (seeds 0 and 1,
+    4x3x6 trials, both sources) at 2000/150, 1000/125 and 2048/125 Hz: mean error, per-trial SD, misses.
+ 
++4. CLI at low IMU rates: the same run (``--subjects 2 --sessions 1 --trials 3``, seed 0, EMG left at
++   2000 Hz) at ``--fs-imu`` 150 / 125 / 100 / 50 / 25 / 20.5 / 20.001. The IMU smoothing needs
++   ``fs_imu`` above 20 Hz, so these all run with exit 0; the pooled mean lead and misses are printed next
++   to the true lead.
++
+ Usage (repo root):  python scripts/dataset_rates_check.py [--procs 2] [--parts 1 2 3] [--out results.md]
+ """
+ 
+@@ -42,6 +47,7 @@ BASE = (2000.0, 150.0)
+ RATES = [(1000.0, 125.0), (2048.0, 125.0), (2000.0, 125.0), (1000.0, 150.0)]
+ SOURCES = {"SyntheticSource": SyntheticSource, "MinJerkSource": MinJerkSource}
+ LOW_EMG = [2000.0, 100.0, 50.0, 45.0]
++LOW_IMU = [150.0, 125.0, 100.0, 50.0, 25.0, 20.5, 20.001]
+ 
+ 
+ def _errors(job):
+@@ -86,14 +92,14 @@ def paired_table(procs: int) -> list[str]:
+     return out
+ 
+ 
+-def low_rate_cli() -> list[str]:
+-    out = ["| --fs-emg (Hz) | exit | pooled mean lead (ms) | mean true lead, all trials (ms) | "
++def low_rate_cli(flag: str = "--fs-emg", rates: list[float] = LOW_EMG) -> list[str]:
++    out = [f"| {flag} (Hz) | exit | pooled mean lead (ms) | mean true lead, all trials (ms) | "
+            "missed / trials |",
+            "|---|---|---|---|---|"]
+-    for fe in LOW_EMG:
++    for fe in rates:
+         with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+             rc = cli_main(["run", "--synthetic", "--subjects", "2", "--sessions", "1", "--trials", "3",
+-                           "--fs-emg", f"{fe:g}", "--out", d])
++                           flag, f"{fe:g}", "--out", d])
+             p = json.loads((Path(d) / "summary.json").read_text())["pooled"]
+             with open(Path(d) / "trials.csv", newline="") as f:
+                 true = np.mean([float(r["true_lead_ms"]) for r in csv.DictReader(f)])
+@@ -118,7 +124,7 @@ def suite_seed_draws() -> list[str]:
+ def main() -> None:
+     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+     ap.add_argument("--procs", type=int, default=1)
+-    ap.add_argument("--parts", type=int, nargs="+", default=[1, 2, 3], choices=[1, 2, 3])
++    ap.add_argument("--parts", type=int, nargs="+", default=[1, 2, 3, 4], choices=[1, 2, 3, 4])
+     ap.add_argument("--out", type=Path, default=None)
+     a = ap.parse_args()
+     lines = ["# Dataset sample rates (SYNTHETIC)", ""]
+@@ -129,6 +135,9 @@ def main() -> None:
+         lines += ["## 2. CLI at low EMG rates, 2x1x3 trials, seed 0", "", *low_rate_cli(), ""]
+     if 3 in a.parts:
+         lines += ["## 3. Test-suite draws, seeds 0-1, 4x3x6 trials", "", *suite_seed_draws(), ""]
++    if 4 in a.parts:
++        lines += ["## 4. CLI at low IMU rates, 2x1x3 trials, seed 0", "",
++                  *low_rate_cli("--fs-imu", LOW_IMU), ""]
+     text = "\n".join(lines)
+     print(text)
+     if a.out:
+diff --git a/scripts/t10_protocol.py b/scripts/t10_protocol.py
+index efb0304..023e99f 100644
+--- a/scripts/t10_protocol.py
++++ b/scripts/t10_protocol.py
+@@ -15,6 +15,11 @@ t10_criterion.md/.json.
+ VALIDITY GUARD (FC PR #13 items #8/#9): a run is INVALID, so not passed, unless the ensemble-mean step is
+ positive, larger than K_NOISE x the baseline SD and larger than MIN_STEP, the t50 crossing is strictly after
+ T0, and the trace has settled by T0 + 350 ms (plateau drift within SETTLE_TOL of the step). See ``guard``.
++VALIDITY GUARD, round 2 (FC PR #13 round-2 items #10-#13): three more INVALID conditions. The trace is
++still at its baseline on the T0 sample (within QUIET_TOL of the step: no rise before T0, no drift, no
++spike); the last 50 ms of the record (after the plateau window) agree with the plateau (within
++SETTLE_TOL of the step: no change after T0 + 550 ms); and the t50 crossing holds (the median of the next
++CONFIRM_MS stays above 75 % of the threshold level: a one-sample spike is not a crossing).
+ The estimator comparison above and its outputs t10_protocol.md/.json are unchanged (same draws, same numbers).
+ Usage: python3 t10_protocol.py <out_dir>
+ """
+@@ -69,9 +74,44 @@ PLAT_B = slice((PLAT.start + PLAT.stop) // 2, PLAT.stop)
+ #   drift 0.67 of the step). 15 % sits above the drift that MAV ripple alone gives on the synthetic chain
+ #   (max 0.081 over 4000 runs), so normal runs stay valid. It cannot catch slow first-order tails (drift
+ #   < 0.04): see the spec (docs/t10-assist-arrived.md) for the measured bias that remains.
++# QUIET_TOL (FC #12/#13): |trace at the T0 sample - baseline mean| <= 10 % of the step. A causal chain has
++#   not moved yet at T0, so a larger offset means the torque started before T0 (a ramp that starts 30 ms
++#   before T0 reaches half of its final value about 20 ms after T0), or the baseline is drifting or has a
++#   spike on that sample (random-walk noise, FC #11). The check rejects timing that is not causal from T0;
++#   it is not a correction of an early reading. Clean ramps starting up to 10 ms before T0 stay valid (the
++#   offset is 0.098 of the step), 11 ms and more are INVALID. On the 4000 committed synthetic runs the offset
++#   is at most 0.0485 of the step, so 10 % keeps 2x headroom (work/margins4000.py).
++#   COST: the tolerance is not scaled by the noise, and nor is the crossing-holds check below. Valid runs
++#   with white per-trial sensor noise are INVALID from about 15 % noise (10 repeats: 3.6 % at 15 %, 12.5 % at
++#   20 %, 27.1 % at 25 %; 20 repeats: 0.2 %, 2.6 %, 8.1 %; 0 of 1500 on the guard before, up to 25 %) and
++#   the effect is not confined to step/SD of 10-20: INVALID runs were seen at step/SD up to 31 (SYNTHETIC,
++#   work/fr_sweep.py, 5 seeds x 300 runs per cell; spec table for the full numbers). INVALID is not FAIL:
++#   repeat the run, preferably with 20 repeats. A single-sample glitch above 1.0 x the step in 1 of 10
++#   repeats on the T0 sample alone makes a valid assist INVALID (the sample before or after does not).
++#   ASSUMPTION: the tolerance is an engineering choice.
++# TAIL: the 50 ms after the plateau window (T0 + 550 .. 600 ms, the end of the record). Its mean may differ
++#   from the plateau mean by at most SETTLE_TOL of the step, in both directions (FC #10: a 60 % step at
++#   551 ms was invisible). On the 4000 committed synthetic runs it is at most 0.0908 of the step (ripple, as
++#   for the plateau halves; 1.65x headroom). A change that arrives in the last 5 ms of the record is
++#   invisible (60 % of the step at 594 ms is INVALID, at 595 ms or later PASS), and anything after
++#   T0 + 600 ms is not recorded.
++# CONFIRM_MS, CONFIRM_LEVEL (FC #12): the first sample at or above the t50 threshold counts only if the
++#   median of the next 10 ms is at or above 75 % of the threshold level (base + 0.75 x 0.5 x step). A
++#   one-sample spike in one repeat (8x the step in 1 of 10 repeats gives 0.8 of the step in the mean) has
++#   a median at the baseline, so it is not a crossing. 75 % and not 100 %: a noisy trace that first
++#   touches the threshold early is not rejected (at 100 % about 16 % of runs with 10 % per-trial sensor
++#   noise were INVALID, measured, SYNTHETIC). A spike that sits on a trace already above 37.5 % of the step
++#   can still move t50 earlier, by up to the time the trace needs to climb from 37.5 % to 50 %: a ramp 40/140
++#   (t50 110 ms, FAIL) with one spike at 90 ms or later reads PASS (work/fix2_probes.py). A burst
++#   of half of CONFIRM_MS (5 ms) or longer is not caught (4 ms is).
++#   Not applied to t10/t90, which never decide pass/fail.
+ K_NOISE = 10.0
+ MIN_STEP = 0.5
+ SETTLE_TOL = 0.15
++QUIET_TOL = 0.10
++TAIL = slice(PLAT.stop, None)
++CONFIRM_MS = 10.0
++CONFIRM_LEVEL = 0.75
+ 
+ 
+ def crossing(y, frac):
+@@ -87,12 +127,27 @@ def t50(y):
+     return crossing(y, 0.5)
+ 
+ 
++def crossing_confirmed(y, frac=0.5):
++    """True per row if the first crossing of base + frac * step holds: the median of the next CONFIRM_MS
++    (from the crossing on) is at or above base + CONFIRM_LEVEL * frac * step. Never crossing: False."""
++    base = y[:, BASE].mean(axis=1)
++    thr = base + frac * (y[:, PLAT].mean(axis=1) - base)
++    level = base + CONFIRM_LEVEL * (thr - base)
++    hit = (y >= thr[:, None]) & (tm >= T0)[None, :]
++    first = hit.argmax(axis=1)
++    w = int(round(CONFIRM_MS / 1e3 * FS))
++    return np.array([hit[i].any() and np.median(y[i, f : f + w]) >= level[i] for i, f in enumerate(first)])
++
++
+ def guard(y, min_step=MIN_STEP):
+     """Validity of each row (an ensemble-mean trace). Returns step, baseline SD, plateau drift and reasons."""
+     base = y[:, BASE].mean(axis=1)
+     step = y[:, PLAT].mean(axis=1) - base
+     base_sd = y[:, BASE].std(axis=1, ddof=1)
+     drift = y[:, PLAT_B].mean(axis=1) - y[:, PLAT_A].mean(axis=1)
++    start = y[:, int(round(T0 * FS))] - base  # offset from the baseline on the T0 sample
++    tail = y[:, TAIL].mean(axis=1) - y[:, PLAT].mean(axis=1)  # record end vs plateau
++    held = crossing_confirmed(y, 0.5)
+     tt = {k: crossing(y, f) for k, f in FRACTIONS.items()}
+     reasons = [[] for _ in range(len(y))]
+     for i in range(len(y)):
+@@ -104,9 +159,33 @@ def guard(y, min_step=MIN_STEP):
+             reasons[i].append(f"t50 crossing {tt['t50'][i]:.2f} ms is not after T0")
+         if not abs(drift[i]) <= SETTLE_TOL * abs(step[i]):
+             reasons[i].append(f"not settled by T0+350 ms: drift {drift[i]:.4g} > {SETTLE_TOL:g} x step")
++        if not abs(start[i]) <= QUIET_TOL * abs(step[i]):
++            reasons[i].append(
++                f"not at baseline on the T0 sample: offset {start[i]:.4g} > {QUIET_TOL:g} x step"
++            )
++        if not abs(tail[i]) <= SETTLE_TOL * abs(step[i]):
++            reasons[i].append(
++                f"changes after T0+550 ms: tail {tail[i]:.4g} off the plateau by > {SETTLE_TOL:g} x step"
++            )
++        if not held[i]:
++            reasons[i].append(
++                "t50 crossing does not hold (spike): median of the next {:g} ms is below it".format(
++                    CONFIRM_MS
++                )
++            )
+     valid = np.array([not r for r in reasons])
+     passed = valid & (tt["t50"] <= T10_PASS_MS)
+-    return dict(tt, step=step, base_sd=base_sd, drift=drift, reasons=reasons, valid=valid, passed=passed)
++    return dict(
++        tt,
++        step=step,
++        base_sd=base_sd,
++        drift=drift,
++        start=start,
++        tail=tail,
++        reasons=reasons,
++        valid=valid,
++        passed=passed,
++    )
+ 
+ 
+ def assist_arrived(torque, min_step=MIN_STEP):
+@@ -130,6 +209,8 @@ def assist_arrived(torque, min_step=MIN_STEP):
+         step=float(g["step"][0]),
+         baseline_sd=float(g["base_sd"][0]),
+         plateau_drift=float(g["drift"][0]),
++        start_offset=float(g["start"][0]),
++        tail_drift=float(g["tail"][0]),
+     )
+ 
+ 
+diff --git a/tests/test_synthetic_source_seeds.py b/tests/test_synthetic_source_seeds.py
+index ea453d8..3a52887 100644
+--- a/tests/test_synthetic_source_seeds.py
++++ b/tests/test_synthetic_source_seeds.py
+@@ -184,8 +184,8 @@ def test_every_draw_comes_from_a_recorded_stream(cls, monkeypatch):
+ 
+     This test is deliberately brittle. It counts only values drawn with ``normal`` or ``uniform`` from
+     generators made by ``np.random.default_rng``, so it also fails for a correct change that
+-    - builds generators another way (``np.random.Generator(np.random.PCG64(seed))``, a spawned
+-      ``SeedSequence`` passed to ``Generator``), or
++    - builds generators another way (``np.random.Generator(np.random.PCG64(seed))``, or
++      ``np.random.Generator(np.random.PCG64(ss))`` with a spawned ``SeedSequence`` ``ss``), or
+     - draws with another method (``standard_normal``, ``random``, ``integers``), or
+     - draws a different number of values (a new noise channel, a new per-trial parameter).
+     That is accepted, because it is the only guard against draws that bypass the recorded
+diff --git a/tests/test_t10_guard.py b/tests/test_t10_guard.py
+index ce1688f..92b46a2 100644
+--- a/tests/test_t10_guard.py
++++ b/tests/test_t10_guard.py
+@@ -91,6 +91,204 @@ def test_two_stage_late_response_not_passed():
+     assert 0 < r["t50"] < 25
+ 
+ 
++# ---- FC round 2 (#10-#13): what still slipped past the first guard -------------------------------------
++def step_at(at_ms, size=1.0):
++    return size * (tm >= T0 + at_ms / 1e3)
++
++
++def test_late_change_after_plateau_window_invalid():
++    # FC #10: 40 % at 20 ms, the other 60 % at 560 ms (after the 350-550 ms plateau window, in the record).
++    # True t50 is 560 ms; the plateau sees only the first 40 %, so t50 read 20.5 ms and PASSED.
++    r = t10.assist_arrived(run(step_at(20, 0.8) + step_at(560, 1.2), noise_sd=0.02))
++    check_invalid(r, "after T0+550")
++    assert 0 < r["t50"] < 25
++
++
++def test_late_change_just_over_tolerance_invalid():
++    # 20 % of the total arriving after the plateau window: tail 0.2 of the step, over SETTLE_TOL 0.15
++    r = t10.assist_arrived(run(step_at(20, 0.8) + step_at(560, 0.2)))
++    check_invalid(r, "after T0+550")
++
++
++def test_late_pulse_inside_tail_window_invalid():
++    # a +0.5 pulse from 560 to 590 ms that is gone again by 590 ms: only the whole 550-600 ms window sees it
++    pulse = 0.5 * ((tm >= T0 + 0.56) & (tm < T0 + 0.59))
++    r = t10.assist_arrived(run(step_at(20) + pulse))
++    check_invalid(r, "after T0+550")
++
++
++def test_dip_before_T0_invalid():
++    # a dip of -0.3 of the step ending on the T0 sample: the offset counts in both directions
++    dip = -0.3 * ((tm >= T0 - 0.03) & (tm < T0 + 0.01))
++    r = t10.assist_arrived(run(step_at(20) + dip, noise_sd=0.005))
++    check_invalid(r, "T0 sample")
++    assert r["start_offset"] < 0
++
++
++def test_small_late_change_still_valid():
++    # 10 % of the total arriving after the plateau window is inside SETTLE_TOL (pins it from above)
++    r = t10.assist_arrived(run(step_at(20, 0.9) + step_at(560, 0.1)))
++    assert r["status"] == "PASS" and r["reasons"] == []
++
++
++def test_rise_before_T0_invalid():
++    # FC #13: torque starts 30 ms before T0 (ramp -30/100). It is 0.28 of the step on the T0 sample.
++    r = t10.assist_arrived(run(ramp(-30, 100), noise_sd=0.01))
++    check_invalid(r, "T0 sample")
++    assert r["t50"] == pytest.approx(21.0, abs=1.0)
++
++
++def test_small_rise_before_T0_still_valid():
++    r = t10.assist_arrived(run(ramp(-5, 100), noise_sd=0.01))  # 0.05 of the step on the T0 sample
++    assert r["status"] == "PASS" and r["reasons"] == []
++
++
++def test_single_sample_spike_invalid():
++    # FC #12: slow ramp (150 ms delay, 150 ms rise, true t50 225 ms) + a spike of 8x the step on 1 sample of
++    # 1 repeat at 10 ms. The mean is 0.8 of the step there, so the first crossing was 10.0 ms and PASSED.
++    x = run(ramp(150, 150), noise_sd=0.01)
++    x[0, int(round((T0 + 0.01) * t10.FS))] = 8.0
++    r = t10.assist_arrived(x)
++    check_invalid(r, "does not hold")
++    assert r["t50"] == pytest.approx(10.0)
++
++
++def test_noisy_valid_step_not_rejected_by_crossing_check():
++    # per-trial sensor noise 0.1 of the step, seed 15: the first crossing is early, noise only (pins
++    # CONFIRM_LEVEL from above: a level of 1.0 makes this run INVALID)
++    r = t10.assist_arrived(run(ramp(20, 100), noise_sd=0.1, seed=15))
++    assert r["status"] == "PASS" and r["reasons"] == []
++
++
++@pytest.mark.parametrize("kind, seed", [("independent", 218), ("common", 760)])
++def test_random_walk_noise_not_passed(kind, seed):
++    # FC #11: no assist, noise is a random walk (outside the Gaussian assumption). These two draws PASSED the
++    # first guard (t50 49.0 and 77.0 ms); both are already off their baseline on the T0 sample.
++    if kind == "independent":  # FC section E: cumulative sum of N(0,1) in every repeat, seed 1000 + i
++        g = np.random.default_rng(1000 + seed)
++        x = np.cumsum(g.standard_normal((REPS, tm.size)), axis=1)
++    else:  # FC: the same random walk (x 0.05) in every repeat plus 0.001 noise, seed 5000 + i
++        g = np.random.default_rng(5000 + seed)
++        w = np.cumsum(g.standard_normal(tm.size)) * 0.05
++        x = np.tile(w, (REPS, 1)) + g.standard_normal((REPS, tm.size)) * 0.001
++    r = t10.assist_arrived(x)
++    assert r["passed"] is False and r["status"] == "INVALID"
++    check_invalid(r, "T0 sample")
++
++
++# ---- fix round 2: pin every threshold from both sides (noise-free traces, exact margins) -----------------
++def clean(trace):
++    """The same noise-free trace in every repeat."""
++    return np.tile(trace, (REPS, 1))
++
++
++def ramp_before_T0(early_ms):
++    return clean(ramp(-early_ms, 100))
++
++
++def test_floor_is_strict():
++    # plateau exactly MIN_STEP: not above the floor (pins `>` against `>=`)
++    r = t10.assist_arrived(clean(0.5 * (tm >= T0 + 0.02)))
++    check_invalid(r, "floor")
++
++
++def test_rise_before_T0_pinned_both_sides():
++    # offset on the T0 sample: 0.079 of the step is valid, 0.118 is not (QUIET_TOL = 0.10)
++    ok = t10.assist_arrived(ramp_before_T0(8))
++    assert ok["status"] == "PASS" and 0.07 < ok["start_offset"] / ok["step"] < 0.09
++    bad = t10.assist_arrived(ramp_before_T0(12))
++    check_invalid(bad, "T0 sample")
++    assert 0.11 < bad["start_offset"] / bad["step"] < 0.13
++
++
++@pytest.mark.parametrize("offset_samples, status", [(0, "INVALID"), (-1, "PASS"), (1, "PASS")])
++def test_glitch_only_counts_on_the_T0_sample(offset_samples, status):
++    # a glitch of 1.5x the step in 1 of 10 repeats is 0.15 of the step in the mean; only the T0 sample is read
++    x = clean(ramp(20, 100))
++    x[0, int(round(T0 * t10.FS)) + offset_samples] = 1.5
++    r = t10.assist_arrived(x)
++    assert r["status"] == status
++    if status == "INVALID":
++        check_invalid(r, "T0 sample")
++
++
++@pytest.mark.parametrize("late, status", [(0.14, "PASS"), (0.17, "INVALID")])
++def test_late_change_pinned_both_sides(late, status):
++    # tail 0.129 of the step is valid, 0.162 is not (SETTLE_TOL = 0.15)
++    r = t10.assist_arrived(clean(step_at(20, 1 - late) + step_at(560, late)))
++    assert r["status"] == status
++    if status == "INVALID":
++        check_invalid(r, "after T0+550")
++
++
++def test_falling_away_after_the_plateau_window_invalid():
++    # the tail check is two-sided: a torque that drops by 0.3 at 560 ms
++    r = t10.assist_arrived(clean(step_at(20) + step_at(560, -0.3)))
++    check_invalid(r, "after T0+550")
++    assert r["tail_drift"] < 0
++
++
++def test_change_in_first_10_ms_after_the_plateau_window_invalid():
++    # a +1.0 pulse from 551 to 560 ms: only a tail window that starts at 550 ms sees it
++    r = t10.assist_arrived(clean(step_at(20) + 1.0 * ((tm >= T0 + 0.551) & (tm < T0 + 0.561))))
++    check_invalid(r, "after T0+550")
++
++
++def test_tail_is_compared_with_the_whole_plateau():
++    # plateau 1.0 for 350-450 ms, 1.12 for 450-550 ms (halves differ by 0.11, valid), 1.23 after 550 ms:
++    # tail - plateau mean is 0.16 of the step (INVALID); tail - second half would be 0.10 (valid)
++    r = t10.assist_arrived(clean(step_at(20) + 0.12 * (tm >= T0 + 0.45) + 0.11 * (tm >= T0 + 0.55)))
++    check_invalid(r, "after T0+550")
++    assert abs(r["plateau_drift"]) < t10.SETTLE_TOL * r["step"]  # the halves alone would not reject it
++
++
++def shelf_then_step(shelf):
++    """Shelf at `shelf` from 10 to 100 ms, one sample of 0.8 on its first sample, then the step to 1.0."""
++    tr = 1.0 * (tm >= T0 + 0.1) + shelf * ((tm >= T0 + 0.01) & (tm < T0 + 0.1))
++    tr = np.asarray(tr, float)
++    tr[int(round((T0 + 0.01) * t10.FS))] = 0.8
++    return clean(tr)
++
++
++@pytest.mark.parametrize("shelf, status", [(0.30, "INVALID"), (0.375, "PASS"), (0.40, "PASS")])
++def test_crossing_hold_level_pinned(shelf, status):
++    # the crossing at 10 ms (0.8) holds if the median of the next 10 ms is at least 0.75 x 0.5 = 0.375
++    # (shelf 0.375 equals it exactly: `>=`); 0.30 is below it, 0.40 above it
++    r = t10.assist_arrived(shelf_then_step(shelf))
++    assert r["status"] == status and r["t50"] == pytest.approx(10.0)
++    if status == "INVALID":
++        check_invalid(r, "does not hold")
++
++
++def test_subthreshold_blip_is_not_a_crossing():
++    # a one-sample 0.45 blip is below the t50 threshold (0.5): the crossing is the ramp, and it holds
++    x = clean(ramp(20, 100))
++    x[:, int(round((T0 + 0.01) * t10.FS))] = 0.45
++    r = t10.assist_arrived(x)
++    assert r["status"] == "PASS" and r["t50"] == pytest.approx(70.5)
++
++
++def burst(ms, amp=8.0):
++    """Slow ramp (true t50 225 ms) plus a burst (`amp` x the step, `ms` ms, at 10 ms) in 1 of 10 repeats."""
++    x = clean(ramp(150, 150))
++    i = int(round((T0 + 0.01) * t10.FS))
++    x[0, i : i + int(round(ms * t10.FS / 1e3))] = amp
++    return x
++
++
++@pytest.mark.parametrize("ms, status", [(4, "INVALID"), (5, "PASS"), (6, "PASS")])
++def test_burst_length_limit_pinned(ms, status):
++    # documented limit: a burst of 5 ms (half of CONFIRM_MS) or longer is not caught; 4 ms is
++    r = t10.assist_arrived(burst(ms))
++    assert r["status"] == status and r["t50"] == pytest.approx(10.0)
++
++
++def test_huge_spike_is_not_a_crossing():
++    # the median, not the mean: 1000x the step on one sample of one repeat
++    r = t10.assist_arrived(burst(0.5, amp=1000.0))
++    check_invalid(r, "does not hold")
++
++
+ # ---- normal behaviour unchanged ----------------------------------------------------------------------------
+ @pytest.mark.parametrize(
+     "delay, rise, t50, status",

@@ -1,0 +1,86 @@
+========================================================================
+A. Inversion and down-only (sympy)
+q(kappa) = 2*kappa/(kappa + 1) ; inverse kappa(q) = -q/(q - 2)
+  a=1.2: q=1.0909 -> kappa_hat=1.2000
+  a=1.4: q=1.1667 -> kappa_hat=1.4000
+  q>=1.05 -> kappa_hat >= 1.1052631578947367 -> new gain g/kappa_hat < g (down-only) for 1.05<=q<2; q>=2 -> kappa_hat undefined/negative (needs guard)
+  baseline-reference assumption: inversion assumes baseline kappa_b=1. If baseline taken at kappa_b=1.2: true kappa 1.2 reads q=1 -> no correction
+========================================================================
+B. Decidability of 3-hold mean (q thresholds 1.05 / 0.85)
+  tau_c 0: baseline holds 1: sd(q3)=0.050  P(q>=1.05|true 1)=0.159 P(q<=0.85|true 1)=0.000  [5%-one-sided at 0.05 margin needs sd<=0.030]
+  tau_c 0: baseline holds 3: sd(q3)=0.035  P(q>=1.05|true 1)=0.086 P(q<=0.85|true 1)=0.000  [5%-one-sided at 0.05 margin needs sd<=0.030]
+  tau_c 0.1: baseline holds 1: sd(q3)=0.072  P(q>=1.05|true 1)=0.245 P(q<=0.85|true 1)=0.008  [5%-one-sided at 0.05 margin needs sd<=0.030]
+  tau_c 0.1: baseline holds 3: sd(q3)=0.052  P(q>=1.05|true 1)=0.168 P(q<=0.85|true 1)=0.001  [5%-one-sided at 0.05 margin needs sd<=0.030]
+  tau_c 0.3: baseline holds 1: sd(q3)=0.109  P(q>=1.05|true 1)=0.326 P(q<=0.85|true 1)=0.053  [5%-one-sided at 0.05 margin needs sd<=0.030]
+  tau_c 0.3: baseline holds 3: sd(q3)=0.076  P(q>=1.05|true 1)=0.258 P(q<=0.85|true 1)=0.014  [5%-one-sided at 0.05 margin needs sd<=0.030]
+========================================================================
+C. Gate simulation: 30 decisions, each = mean q of 3x240 s holds vs a session baseline (1 hold, and 3 holds)
+  tau_c 0 base_holds 1 nominal : final share median 0.474 p05 0.451 max 0.500 min 0.424; flags/30 mean 0.0; P(share>0.5 at end) 0.000
+  tau_c 0 base_holds 1 a=1.2   : final share median 0.480 p05 0.437 max 0.545 min 0.394; flags/30 mean 0.0; P(share>0.5 at end) 0.317
+  tau_c 0 base_holds 1 a=1.4   : final share median 0.480 p05 0.437 max 0.555 min 0.387; flags/30 mean 0.0; P(share>0.5 at end) 0.200
+  tau_c 0 base_holds 1 a=0.6   : final share median 0.375 p05 0.375 max 0.375 min 0.375; flags/30 mean 29.8; P(share>0.5 at end) 0.000
+  tau_c 0 base_holds 1 beta=0.9: final share median 0.500 p05 0.499 max 0.500 min 0.466; flags/30 mean 3.8; P(share>0.5 at end) 0.000
+  tau_c 0 base_holds 3 nominal : final share median 0.474 p05 0.460 max 0.500 min 0.439; flags/30 mean 0.0; P(share>0.5 at end) 0.000
+  tau_c 0 base_holds 3 a=1.2   : final share median 0.480 p05 0.456 max 0.520 min 0.423; flags/30 mean 0.0; P(share>0.5 at end) 0.142
+  tau_c 0 base_holds 3 a=1.4   : final share median 0.485 p05 0.459 max 0.516 min 0.428; flags/30 mean 0.0; P(share>0.5 at end) 0.183
+  tau_c 0 base_holds 3 a=0.6   : final share median 0.375 p05 0.375 max 0.375 min 0.375; flags/30 mean 30.0; P(share>0.5 at end) 0.000
+  tau_c 0 base_holds 3 beta=0.9: final share median 0.500 p05 0.500 max 0.500 min 0.500; flags/30 mean 1.3; P(share>0.5 at end) 0.000
+  tau_c 0.3 base_holds 1 nominal : final share median 0.461 p05 0.364 max 0.500 min 0.316; flags/30 mean 5.1; P(share>0.5 at end) 0.000
+  tau_c 0.3 base_holds 1 a=1.2   : final share median 0.455 p05 0.358 max 0.545 min 0.339; flags/30 mean 3.8; P(share>0.5 at end) 0.217
+  tau_c 0.3 base_holds 1 a=1.4   : final share median 0.455 p05 0.355 max 0.583 min 0.248; flags/30 mean 4.6; P(share>0.5 at end) 0.183
+  tau_c 0.3 base_holds 1 a=0.6   : final share median 0.375 p05 0.375 max 0.375 min 0.304; flags/30 mean 26.0; P(share>0.5 at end) 0.000
+  tau_c 0.3 base_holds 1 beta=0.9: final share median 0.500 p05 0.399 max 0.500 min 0.339; flags/30 mean 11.8; P(share>0.5 at end) 0.000
+  tau_c 0.3 base_holds 3 nominal : final share median 0.458 p05 0.406 max 0.500 min 0.382; flags/30 mean 3.8; P(share>0.5 at end) 0.000
+  tau_c 0.3 base_holds 3 a=1.2   : final share median 0.440 p05 0.390 max 0.516 min 0.338; flags/30 mean 4.9; P(share>0.5 at end) 0.025
+  tau_c 0.3 base_holds 3 a=1.4   : final share median 0.456 p05 0.398 max 0.550 min 0.357; flags/30 mean 3.7; P(share>0.5 at end) 0.133
+  tau_c 0.3 base_holds 3 a=0.6   : final share median 0.375 p05 0.375 max 0.375 min 0.375; flags/30 mean 27.6; P(share>0.5 at end) 0.000
+  tau_c 0.3 base_holds 3 beta=0.9: final share median 0.500 p05 0.451 max 0.500 min 0.370; flags/30 mean 8.9; P(share>0.5 at end) 0.000
+========================================================================
+D. Kill test: N blocks/condition, baseline N blocks; rules: a0.6 mean q<=0.85; a1.4 mean q>=1.05; drift |q_rep-1|<=0.10; half-load flags (per block q<=0.85) >20% -> kill
+  valid gate N=2 tau_c 0: FALSE KILL 0.030 (a0.6 0.007, a1.4 0.004, drift 0.019, half-flags 0.001)
+  valid gate N=4 tau_c 0.1: FALSE KILL 0.079 (a0.6 0.006, a1.4 0.005, drift 0.020, half-flags 0.052)
+  valid gate N=8 tau_c 0.3: FALSE KILL 0.126 (a0.6 0.013, a1.4 0.005, drift 0.032, half-flags 0.083)
+  broken gates (half-load leak true q): survive = 1 - kill;  also old +-0.10 rule pass prob
+   q_half 0.917 N=2 tc 0: survive 0.815 (half-flag rule fires 0.164); old +-0.10 rule pass 0.655
+   q_half 0.917 N=8 tc 0.3: survive 0.395 (half-flag rule fires 0.584); old +-0.10 rule pass 0.646
+   q_half 0.917 N=16 tc 0.3: survive 0.454 (half-flag rule fires 0.542); old +-0.10 rule pass 0.705
+   q_half 0.9 N=2 tc 0: survive 0.714 (half-flag rule fires 0.264); old +-0.10 rule pass 0.505
+   q_half 0.9 N=8 tc 0.3: survive 0.278 (half-flag rule fires 0.705); old +-0.10 rule pass 0.503
+   q_half 0.9 N=16 tc 0.3: survive 0.279 (half-flag rule fires 0.719); old +-0.10 rule pass 0.481
+   q_half 0.858 N=2 tc 0: survive 0.343 (half-flag rule fires 0.645); old +-0.10 rule pass 0.138
+   q_half 0.858 N=8 tc 0.3: survive 0.074 (half-flag rule fires 0.913); old +-0.10 rule pass 0.172
+   q_half 0.858 N=16 tc 0.3: survive 0.038 (half-flag rule fires 0.961); old +-0.10 rule pass 0.071
+========================================================================
+E. Heavier-load direction (not in kill test): q for 2x load
+  offset b=0.10*tau_h     : q_half 0.917; q_2x 1.048 -> no action (kappa_hat 1.100)
+  offset b=0.128*tau_h    : q_half 0.898; q_2x 1.060 -> LOWER gain by 11.3% (kappa_hat 1.128)
+  offset b=0.20*tau_h     : q_half 0.857; q_2x 1.091 -> LOWER gain by 16.7% (kappa_hat 1.200)
+  quadratic c*tau_h=0.25  : q_half 0.926; q_2x 1.111 -> LOWER gain by 20.0% (kappa_hat 1.250)
+  quadratic c*tau_h=0.5   : q_half 0.900; q_2x 1.125 -> LOWER gain by 22.2% (kappa_hat 1.286)
+========================================================================
+F. tau_c estimation from one 240 s block residual (AR(1) lag-1 fit) and N choice (2 if <0.05, 4 if <0.2, 8 if <0.5, else >8)
+  true tau_c 0 slow-drift 0: est median 0.011 [p05 0.007, p95 0.029]  N chosen: 2:1.00, 4:0.00, 8:0.00, 99:0.00
+  true tau_c 0.1 slow-drift 0: est median 0.100 [p05 0.092, p95 0.108]  N chosen: 2:0.00, 4:1.00, 8:0.00, 99:0.00
+  true tau_c 0.3 slow-drift 0: est median 0.298 [p05 0.269, p95 0.329]  N chosen: 2:0.00, 4:0.00, 8:1.00, 99:0.00
+  true tau_c 0.3 slow-drift 0.05: est median 0.320 [p05 0.284, p95 0.383]  N chosen: 2:0.00, 4:0.00, 8:1.00, 99:0.00
+  true tau_c 0.3 slow-drift 0.15: est median 0.466 [p05 0.341, p95 0.960]  N chosen: 2:0.00, 4:0.00, 8:0.58, 99:0.42
+  tau_c .3 + drift 0.05, N=8: sd(q)=0.045 (target <=0.051)
+  tau_c .3 + drift 0.15, N=8: sd(q)=0.046 (target <=0.051)
+========================================================================
+G. Minors
+  offset 10.0% of tau_h: q_half 0.917
+  offset 12.8% of tau_h: q_half 0.898
+  offset 20.0% of tau_h: q_half 0.857
+  P=1.5 kappa_read exact: 3
+  +-10% dither tau_c 0: FA 0.092
+  +-10% dither tau_c 0.3: FA 0.268
+  A=4.03: clipped fraction no-ripple 0.0000; with CV.15 ripple 0.171
+  A=3.8: clipped fraction no-ripple 0.0000; with CV.15 ripple 0.106
+  A=3.5: clipped fraction no-ripple 0.0000; with CV.15 ripple 0.056
+  A=3.2: clipped fraction no-ripple 0.0000; with CV.15 ripple 0.015
+  A=3.0: clipped fraction no-ripple 0.0000; with CV.15 ripple 0.005
+  pure-sine clip A=4.03: clipped 0.0000, slope bias +0.000%
+  pure-sine clip A=4.05: clipped 0.0700, slope bias -0.222%
+  pure-sine clip A=4.07: clipped 0.1100, slope bias -0.666%
+  pure-sine clip A=4.1: clipped 0.1500, slope bias -1.557%
+  arm at k_hi: 4.838*1.5862 = 7.674 m⋅N

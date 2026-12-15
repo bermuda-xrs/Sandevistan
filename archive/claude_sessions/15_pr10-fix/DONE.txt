@@ -1,0 +1,6 @@
+DONE
+PR #10 (draft, not merged) head 46f8b52 -> 90493dc: origin/main merged in (256ca50, normal merge) for #7 seeding; CI 4/4 green (test 3.11/3.12, push + pull_request).
+MAJOR fixed: README + PR body rate numbers regenerated on main seeding by committed scripts/dataset_rates_check.py (SYNTHETIC): max shift 0.170 ms, CIs contain 0, SD -1.0..+6.6%, 0 misses (= FC main+#10).
+Minor fixed: README states <1000 Hz EMG is untested and can be badly wrong with exit 0; on #7 seeding 100/50/45 Hz give 111.7/213.1/328.2 ms vs true 91.6 (FC's 90/411/2-of-6 reproduce only on old seeding at 46f8b52).
+Nit fixed: --fs-imu <=20 Hz and --fs-emg <44.4 Hz now argparse errors (exit 2) + 4-case test; local 133 passed / 7 xfailed on 3.11 and 3.12, ruff clean.
+Merge sim with #11 (126e56d) / #12 (38cc50a): all 6 orders clean, same tree; details and sources in REPORT.md.

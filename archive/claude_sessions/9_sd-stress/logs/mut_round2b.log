@@ -1,0 +1,5 @@
+baseline: 0 27 passed in 18.22s
+KILLED  | bound > gate -> >= | 1 failed, 15 passed in 13.74s
+SURVIVED | c>=2 check dropped | 27 passed in 17.38s
+KILLED  | bootstrap percentiles 2.5/97.5 -> 5/95 | 1 failed, 20 passed in 15.53s
+killed 2 of 3

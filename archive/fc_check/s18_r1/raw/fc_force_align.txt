@@ -1,0 +1,5 @@
+S5/S5_Day1_Session1_Task3_Trial1 n_force 6660 {'200Hz': 0.9207, 'len/30': 0.8686} best fs 201.0 r=0.9260
+S5/S5_Day3_Session1_Task3_Trial1 n_force 6484 {'200Hz': 0.955, 'len/30': 0.9326} best fs 202.5 r=0.9594
+S4/S4_Day1_Session1_Task3_Trial1 n_force 6304 {'200Hz': 0.926, 'len/30': 0.9107} best fs 202.5 r=0.9265
+S4/S4_Day10_Session1_Task3_Trial1 n_force 6068 {'200Hz': 0.9333, 'len/30': 0.9371} best fs 205.5 r=0.9390
+S1/S1_Day1_Session1_Task3_Trial1 n_force 6036 {'200Hz': 0.955, 'len/30': 0.957} best fs 201.5 r=0.9570

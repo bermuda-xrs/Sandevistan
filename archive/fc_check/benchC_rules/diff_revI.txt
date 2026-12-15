@@ -1,0 +1,28 @@
+FC (check_benchC_rules_revI.py, DOP853 rtol 1e-10) vs HE Rev I (calc_SN5_benchC_rules.py O["revI"], vectorised Euler 0.1 ms)
+HE rerun in /tmp/authA7: benchC_rules_out.json byte-identical to shipped; run_revI.txt identical to shipped. JSON revH->revI: only key "revI" added, no other value changed. Script: Rev I block appended (lines 675-785), nothing above changed. Log: Rev H part identical, Rev I part appended.
+FC full rerun: every pre-Rev-I FC value reproduces fc_out_revH.json exactly (0 changes).
+item                                    HE            FC            doc         status
+k=1 e-stop rd40 assist                  8.741527      8.741528      8.742       OK
+e-stop rd40 assist k 1.266 / k_hi       10.2091/11.4641  10.2091/11.4641  10.21/11.46  OK
+e-stop rd40 clamp k 1.266 / k_hi        11.4883/14.3861  11.4881/14.3859  11.49/14.39  OK
+comm rd40 assist / clamp k_hi           11.0479/13.7579  11.0479/13.7579  11.05/13.76  OK
+EMG rd40 assist / clamp k_hi            5.5408/6.1342    5.5408/6.1342    5.541/6.134  OK
+k flip e-stop assist / clamp            1.22240/1.10167  1.22240/1.10168  1.222/1.102  OK
+k flip comm assist / clamp              1.30648/1.15214  1.30648/1.15214  1.306/1.152  OK
+k flip deliv e-stop / comm              (grid 1.1319/1.1808) 1.1311/1.1797  not in doc
+rmax k_hi e-stop assist/deliv/clamp     30.825/26.636/25.629  30.825/26.639/25.634  30.83/26.64/25.63  OK (Euler 0.02 %)
+rmax k_hi comm assist/deliv/clamp       32.946/28.824/28.820  32.946/28.824/28.820  32.95/28.82/28.82  OK
+rmax k_hi EMG assist/deliv/clamp        300(ceiling)/76.687/69.553  inf/76.686/69.552  >=300/76.69/69.55  OK
+rmax k=1 clamp e-stop/comm/EMG          44.879/47.328/220.08  44.879/47.328/220.08  44.88/47.33/220.1  OK
+T09 rd40 e-stop/comm/EMG ms             149.726/152.726/199.726  149.726/152.726/199.726  149.7/152.7/199.73  OK (e-stop ramp reaches 0.5 N.m arm at 149.73 ms, before STO)
+T09 min rate clamp comm/EMG             30.401/39.927  30.401/39.927  30.40/39.93  OK
+T09 min rate deliv comm/EMG             25.826/33.918  25.826/33.918  25.83/33.92  OK (but only if T09 starts at 5.403; see report)
+t_det for single rate (ms)              -33.687       -33.637       -33.69      OK (diff from 25.629 vs 25.634)
+Opt A comm rmax, STO 150 from onset     26.954        26.959        26.95       OK; STO 150 after detection (153 ms): FC 27.267
+Opt A EMG 60 t_off / drop clamp k_hi    149.817/8.9509  149.817/8.9509  149.8/8.951  OK
+EMG t_det +20 % window                  42.779-93.004  42.779-93.004  42.78-93.00  OK
+FC only: hybrid start (cmd from 6.304, actual <=5.403): rmax e-stop 39.91, comm 41.59, EMG 104.7
+FC only: Opt B single fault (drive limit lost -> clamp start) at B max rates: e-stop 10.31 deg, comm 10.00 deg, EMG 10.67 deg
+FC only: STO 150 on all paths -> single rate allowed <= 25.634 (EMG at 25.63 with STO 5.06 deg; T09 met by STO)
+FC only: Option C offset envelope e for k_hi <= 1.102/1.152/1.222/1.306: 17.84/26.57/38.75/53.29 mm; k_hi at e 31.9 mm = 1.1826
+FC only: B8 'simulated 90 deg hold' t_off on Rev I basis 177.4/166.2/141.8/123.3 ms (doc 148.5/166.2/168.8/170.8 = old basis)

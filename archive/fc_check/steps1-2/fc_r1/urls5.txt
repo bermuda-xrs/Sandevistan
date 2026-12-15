@@ -1,0 +1,2 @@
+upc_item.json https://upcommons.upc.edu/server/api/core/items/509082e5-ed6c-45a9-9bfa-f69ec6682754
+upc_page.html https://upcommons.upc.edu/entities/publication/509082e5-ed6c-45a9-9bfa-f69ec6682754

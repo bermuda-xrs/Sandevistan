@@ -1,0 +1,3 @@
+96781c3dfd2b201111f40bf09a299c5eabfd78c1c3ad8fc5dfe74f4dd1e5affd  src_inn/n4_calc.py
+d887964c377dde7b296e158af5aec0df09bc4336252569a05c92d47fc04a14f3  src_inn/n4_out.txt
+f64b50f12c8349eec5e3da5bf41edf07a53fcbcaedad268db35c39ee8792a9af  src_inn/n4_report.md

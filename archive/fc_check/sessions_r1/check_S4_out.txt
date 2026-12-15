@@ -1,0 +1,48 @@
+== 1. Arithmetic on published values (independent) ==
+Dieterich computed: IQR 121 ms -> SD-eq 89.7 ms
+Dieterich visual: IQR 72 ms -> SD-eq 53.4 ms
+Eilfort MAS: SD-eq 31.1 ms
+Eilfort LAS: SD-eq 27.5 ms
+Zhou SD = 5.41 millisecond, CV 0.140
+Hopkins (4-trial means): subj SD 8.17, trial SD 1.39
+Hopkins (single trials): subj SD 8.08, trial SD 1.37
+Vint 0-25    SD 12.90 CI 10.0-18.1 CVx74.67  11.5
+Vint 0-50    SD 10.00 CI  7.8-14.0 CVx74.67  10.6
+Vint 0-75    SD  8.70 CI  6.8-12.2 CVx74.67   9.4
+NK conc      SD 13.00 CI  8.9-23.7 CVx74.67  23.7
+NK ecc slow  SD 13.00 CI  8.9-23.7 CVx74.67  25.5
+NK ecc fast  SD 10.00 CI  6.9-18.3 CVx74.67  26.7
+Hopkins      SD  8.20 CI  6.0-12.9 CVx74.67  26.9
+Zhou         SD  5.41 CI  4.1- 7.8 CVx74.67  10.4
+Chandra 50   SD 12.00 CI  7.9-24.4 CVx74.67  35.8
+Chandra 30   SD  9.00 CI  6.0-18.3 CVx74.67  14.9
+voluntary SD range 5.4-13.0, median 10.00
+elbow-flexion (Vint from rest + N&K biceps) SDs: median 11.45, midrange 10.85
+  + Vint from-baseline 11.5,16.6: median 12.20
+Howatson CV 3.1/6.5% x 74.67 = 2.31/4.85 ms
+
+== 2. Almosnino Table 1, parsed from FC's own PMC fetch ==
+parsed rows: 30
+non-protraction rows: 24
+author table == FC-parsed table: True
+subj SD of 3-trial means median 5.10 range 3.30-6.51; SEM median 3.95 range 2.5-4.8
+SEM/SD ratio median 0.742
+design ratio (3-trial means) 8/6/10: 0.721; recommended 12/4/10: 0.505
+implied session SD if trial SD 3: 3.55
+implied session SD if trial SD 5: 2.70
+max trial SD (sess 0): median SEM 6.84; max SEM 8.31
+
+== 3. Analytic power: FC nct + FC Monte Carlo + repo SampleSize.power ==
+current 8/6/10         SDm   8.92 FC-nct 0.821 repo 0.821 MC 0.820±0.002 | n80 FC 16 repo 16 | report 0.821 / 16 OK
+recommended 12/4/10    SDm  12.37 FC-nct 0.582 repo 0.582 MC 0.580±0.002 | n80 FC 28 repo 28 | report 0.582 / 28 OK
+low 8/2.5/5            SDm   8.20 FC-nct 0.874 repo 0.874 MC 0.875±0.002 | n80 FC 14 repo 14 | report 0.874 / 14 OK
+high 20/6/20           SDm  20.63 FC-nct 0.297 repo 0.297 MC 0.297±0.002 | n80 FC 75 repo 75 | report 0.297 / 75 OK
+sess 4.9               SDm   8.70 FC-nct 0.838 repo 0.838 MC 0.839±0.002 | n80 FC 15 repo 15 | report 0.838 / 15 OK
+trial 1.4              SDm   8.74 FC-nct 0.835 repo 0.835 MC 0.834±0.002 | n80 FC 15 repo 15 | report 0.835 / 15 OK
+trial 20               SDm   9.47 FC-nct 0.780 repo 0.780 MC 0.781±0.002 | n80 FC 17 repo 17 | report 0.78 / 17 OK
+trial 30               SDm  10.31 FC-nct 0.718 repo 0.718 MC 0.715±0.002 | n80 FC 20 repo 20 | report 0.718 / 20 OK
+variance shares 8/6/10: subj 0.804 sess 0.151 trial+det 0.045
+recommended 12/4/10 with detector bias -0.26: power 0.551
+recommended 12/4/10 with detector bias -1.39: power 0.412
+MC false pass at true=gate, 12/4/10, n16: 0.0486
+pure subject SD if one-session SD 12 includes session 4 / 6: 11.31 / 10.39

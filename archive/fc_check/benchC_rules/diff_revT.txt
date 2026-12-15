@@ -1,0 +1,21 @@
+FC diff: SN5_BenchC_rules Rev T (HE, Rev S round 2) vs Rev S / FC outputs  (FC, 2026-11-19 KST)
+Regression: fc_out_revT.json == fc_out_revS.json == fc_out_revR.json; fc_out_5c_compare_revT.json == _revS (286/286);
+HE script /tmp/authA19: run_revT.txt + json byte-identical to shipped, exit 0; json S->T only adds 'revT', 0 keys changed.
+edit_revS.py(Rev R) -> sha256 98bfad2a88f6b7db.. == shipped Rev S (cmp OK); edit_revT.py(Rev S) -> d510faff10d8eb7d.. == shipped Rev T (cmp OK).
+Doc number diff S->T: nothing removed or changed.
+
+Resolved: #12 (direction; 0.29/0.87 ms on 0.1 ms Euler, same 2m/w linear-decel model as FC 0.33/0.90), #11 (measurement,
+statistic labelled assumption, 0.1 ms resolution <= width/10, T_h-dependent window), #20 (tags), #13 (byte-exact), #8 (ack).
+
+Remaining (Minor):
+#8  L454  "recompute both crossings with this script"
+  HE : 0.1 ms Euler crossings
+  FC : Euler crossings are 0.113 ms (lower) / 0.065 ms (upper) below converged 208.313 / 210.165 ms, equal to the 0.1 ms
+       timing resolution. Conservative. Recompute converged (DOP853) or at 0.01 ms Euler.
+#14 L454  no action stated when measured max > recomputed (iv) crossing (both lose late-catch margin; drop > 10 deg).
+#2  L454 + change log 1  "well under 1 ms": e-stop 0.87 (Euler) / 0.90 (conv) ms is not well under. Use "under 1 ms (0.29-0.33 comm, 0.87-0.90 e-stop)".
+#11 L454  crossings are instant-catch (frozen arm); arrest-complete timing is conservative by ~w*t_a/2; no double count. Not stated in doc.
+
+FC values: margins (iv) 210 ms Euler 0.1 ms 0.024668 / 0.071921 deg; DOP853 0.027934 / 0.074748 deg;
+  w DOP853 168.847 / 165.544 deg/s (HE backward diff 168.811 / 165.505); t_a=2m/w: Euler 0.2922 / 0.8689 ms, DOP853 0.3309 / 0.9031 ms;
+  window Euler 208.2-210.1, DOP853 208.313-210.165 (width 1.852); 0.654 / 0.664 ms per 10 % T_h; 0.1 ms = 5.3-5.4 % of width.

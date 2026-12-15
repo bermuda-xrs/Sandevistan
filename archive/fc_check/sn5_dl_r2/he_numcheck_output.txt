@@ -1,0 +1,5 @@
+1 calc rerun -> identical JSON: True c018fb3687fe
+2 re-render == md on disk: True
+3 every number in sections 0-8 traces to the JSON: True (0 untraced)
+4 appendix == full calc script: True
+NUMCHECK PASS

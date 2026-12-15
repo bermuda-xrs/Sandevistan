@@ -1,0 +1,16 @@
+tol 0.05 ramp: accepted  3072, worst early read    -4.50 ms (true 207.5, read 203.0), false passes (true>100, read<=100): 0
+tol 0.05 exp : accepted  3003, worst early read   -13.61 ms (true 125.6, read 112.0), false passes (true>100, read<=100): 30
+tol 0.10 ramp: accepted  3366, worst early read   -10.00 ms (true 220.0, read 210.0), false passes (true>100, read<=100): 0
+tol 0.10 exp : accepted  4696, worst early read   -61.94 ms (true 212.9, read 151.0), false passes (true>100, read<=100): 30
+tol 0.15 ramp: accepted  3607, worst early read   -16.50 ms (true 232.5, read 216.0), false passes (true>100, read<=100): 0
+tol 0.15 exp : accepted  6173, worst early read   -81.44 ms (true 302.9, read 221.5), false passes (true>100, read<=100): 30
+tol 0.20 ramp: accepted  3863, worst early read   -28.00 ms (true 250.0, read 222.0), false passes (true>100, read<=100): 0
+tol 0.20 exp : accepted  7141, worst early read   -95.44 ms (true 357.9, read 262.5), false passes (true>100, read<=100): 30
+tol 0.25 ramp: accepted  4753, worst early read  -197.50 ms (true 445.0, read 247.5), false passes (true>100, read<=100): 0
+tol 0.25 exp : accepted  7847, worst early read  -106.94 ms (true 397.9, read 291.0), false passes (true>100, read<=100): 30
+tol 0.30 ramp: accepted  5963, worst early read  -232.50 ms (true 515.0, read 282.5), false passes (true>100, read<=100): 0
+tol 0.30 exp : accepted  8388, worst early read  -115.94 ms (true 427.9, read 312.0), false passes (true>100, read<=100): 30
+FC slow ramp 300/400: t50 375.00, drift/step 0.6678
+exp false passes (any tol): n 30, true t50 range 100.11..108.13 ms, read 94.50..100.00, max early 8.63 ms, max drift/step 0.0395, tau range 80..156 ms, delay range 0..45
+ramp: true t50 <= 200 ms: worst |read - true| among drift/step <= 0.15: 3.00 ms
+exp: true t50 <= 200 ms: worst |read - true| among drift/step <= 0.15: 55.63 ms

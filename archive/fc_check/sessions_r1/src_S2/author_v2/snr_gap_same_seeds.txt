@@ -1,0 +1,5 @@
+code: /workspace/fc_check/sessions_r1/src_S2/repo_31bf3c4/src/emg_onset_lead/__init__.py
+seeds 100-115 SNR 15: mean err -4.03 SD 3.05 misses 1/1152
+seeds 100-115 SNR 4.7: mean err -4.50 SD 6.28 misses 1/1152
+seeds 500-515 SNR 15: mean err -3.89 SD 3.01 misses 0/1152
+seeds 500-515 SNR 4.7: mean err -4.24 SD 6.23 misses 0/1152

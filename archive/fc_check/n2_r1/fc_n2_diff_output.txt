@@ -1,0 +1,5 @@
+discrete EMA |H|=0.8377 ang=-28.09 deg; assumed continuous |H|=0.8705 ang=-29.49 deg
+true kappa 1.0: corrected slope -0.4810 -> kappa_hat 0.9269 (-7.3%)  [Innovator medians 0.940 / 0.562 at 240 s depth .2]
+true kappa 0.6: corrected slope -0.3608 -> kappa_hat 0.5644 (-5.9%)  [Innovator medians 0.940 / 0.562 at 240 s depth .2]
+=> Innovator's 'reads ~6% low' is a filter-discretisation mismatch in the sim, not a physiological effect.
+Threshold sensitivity on Innovator's own bias: FA rises because median sits at 0.94 vs threshold 0.78; with unbiased estimator FC MC gives FA 0.003 (white noise).

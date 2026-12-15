@@ -1,0 +1,2 @@
+r10 n=16: studies [63, 76, 157, 175]; pass with outlier [False, False, True, True]; pass with median error [True, True, True, True]
+r20 n=16: studies [63, 76, 157, 175]; pass with outlier [False, False, True, True]; pass with median error [False, True, True, True]

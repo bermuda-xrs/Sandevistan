@@ -1,0 +1,4 @@
+DONE
+Ranking 1 > 3 > 2 > 4: the real bottleneck is a lead that stays usable after causal filtering, matched false alarms and the torque ramp limit.
+Assist-induced shift is second, mainly through users adapting to assist, which shrinks the lead; drift and transfer are minor for an onset trigger with an adaptive threshold.
+Ideas: (1) gate on assist impulse gained, not ms; (2) compare detectors at matched false-alarm rate; (3) EMG only arms the trigger, plus assist-withheld catch trials.

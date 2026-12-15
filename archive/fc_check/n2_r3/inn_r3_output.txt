@@ -1,0 +1,23 @@
+A. q>1 rule: invert q -> kappa_now (P stable), lower gain only. exact q at a=1.2/1.4: [1.091, 1.167] -> kappa_from_q: [1.2, 1.4]
+B. closed-loop q gate, 30 decisions, each on the MEAN of n=3 holds of 240 s; anchor g0=1
+   rule: qbar>=1.05 -> g <- g*1/kappa_from_q(qbar) (only if lower, never > anchor);  qbar<=0.85 -> flag recal, no gain change; else nothing
+  tc 0.0 nominal a=1               : share final median 0.469, max over runs 0.500, min 0.433; flags/30 0.2; lowerings 1.0
+  tc 0.0 a=1.2 (amplitude up)      : share final median 0.474, max over runs 0.545, min 0.443; flags/30 0.1; lowerings 1.7
+  tc 0.0 a=1.4                     : share final median 0.466, max over runs 0.538, min 0.435; flags/30 0.1; lowerings 1.8
+  tc 0.0 a=0.6 (attenuation)       : share final median 0.375, max over runs 0.375, min 0.375; flags/30 30.0; lowerings 0.0
+  tc 0.0 beta 0.9                  : share final median 0.500, max over runs 0.500, min 0.500; flags/30 1.6; lowerings 0.0
+  tc 0.0 half load, offset b=0.1   : share final median 0.500, max over runs 0.500, min 0.500; flags/30 13.0; lowerings 0.0
+  tc 0.3 nominal a=1               : share final median 0.411, max over runs 0.500, min 0.318; flags/30 11.9; lowerings 1.7
+  tc 0.3 a=1.2 (amplitude up)      : share final median 0.422, max over runs 0.545, min 0.372; flags/30 11.1; lowerings 2.3
+  tc 0.3 a=1.4                     : share final median 0.424, max over runs 0.583, min 0.368; flags/30 11.4; lowerings 2.2
+  tc 0.3 a=0.6 (attenuation)       : share final median 0.375, max over runs 0.375, min 0.375; flags/30 27.2; lowerings 0.0
+  tc 0.3 beta 0.9                  : share final median 0.470, max over runs 0.500, min 0.404; flags/30 11.1; lowerings 0.6
+  tc 0.3 half load, offset b=0.1   : share final median 0.474, max over runs 0.500, min 0.396; flags/30 15.2; lowerings 0.6
+C. kill test with replicated 240 s blocks, decide on block mean. sd(q) single block, then N needed for sd<=0.051
+  tc 0.0: sd1 0.059, N blocks 2 (8 min per condition); valid-gate false kill 0.040; broken gate (true half-load q~0.90) passes 0.530
+  tc 0.1: sd1 0.089, N blocks 4 (16 min per condition); valid-gate false kill 0.075; broken gate (true half-load q~0.90) passes 0.510
+  tc 0.3: sd1 0.136, N blocks 8 (32 min per condition); valid-gate false kill 0.115; broken gate (true half-load q~0.90) passes 0.565
+   offset b=0.05 (10.0% of baseline tau_h): half-load q 0.917
+   offset b=0.064 (12.8% of baseline tau_h): half-load q 0.898
+   offset b=0.1 (20.0% of baseline tau_h): half-load q 0.858
+   offset b=0.2 (40.0% of baseline tau_h): half-load q 0.778

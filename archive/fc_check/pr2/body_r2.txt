@@ -1,0 +1,96 @@
+67d9feb13aa28998aa9bd9c276c504451af52ec7
+MERGEABLE
+## Summary
+
+The proportional gate stays 68.67 ms. The IMU onset is no longer a short line fit on velocity, which read minimum-jerk elbow motion (Flash and Hogan 1985) late. After the velocity hold the detector waits 0.55 s (past samples only) and least-squares matches a minimum-jerk family and a critically damped family on the raw angle. The study gate also requires the planned **16 subjects × 3 sessions** shape, rejects a miss fraction above 10%, and rejects a trial that moves inside the 1.0 s baseline.
+
+Synthetic data only. The kinematic onset is unverified on a real bench move, and Fact Checker round 2 failed (see the update below).
+
+## Update 2026-11-14
+
+- **16×3 planned shape.** The onset pilot is 16 subjects (decided 2026-11-03). 8×3 was rejected at about 53% power, and the adopted power calculation assumed 3 sessions per subject. The shape lives in one constant, `PLANNED_SHAPE = (16, 3)` in `stats.py`, used by `LeadStats.summarize`, the `SyntheticSource` and CLI defaults, and the messages. New tests show the gate accepts 16×3 and rejects 8×3, 16×2, 16×4, 15×3, 17×3, 8×6, 3×1 and a run where one subject has a missing session. The shape is counted from the input trials, detected or not (Fact Checker round 1, item 2a): a subject or session whose trials all missed still counts. Before this fix, 17×3 with one subject fully missed, 16×3 plus an extra subject whose one session fully missed, and 16×4 with every 4th session missed all passed the shape check. Each now fails, covered by `test_shape_counts_fully_missed_subject`, `test_shape_counts_extra_subject_with_missed_session`, and `test_shape_counts_fully_missed_sessions`. The 10% miss cap is still checked separately. The missed-trial test now uses 268 of 480 (the same 0.56 fraction as 134/240). At synthetic variances (subject/session/trial SD 8/6/10 ms, not pilot data), power is 0.529 at 8×3 and 0.823 at 16×3. Those variances were chosen so 8×3 lands near 50%, so the 16×3 figure is an illustration, not evidence. The 16×3 shape is Charlie's 2026-11-03 decision.
+- **Fact Checker round 2 FAILED (2026-11-11).** Out-of-family motion gave onset errors from 49 ms early to 271 ms late, and the EMG onset showed a sign bias of about ±11 ms, over the 6 ms margin. Nothing in this PR fixes that. The synthetic bias results below do not show the detectors work on real data. The kinematic onset is not validated, and README and PLAN say so.
+- **Unchanged on purpose:** the 68.67 ms gate (18.67 + 50), proportional mode (`triggered=False`), the 30 ms hold kept outside the budget, the 6 ms margin, the 10% miss cap, the 1.0 s / 12-SD baseline, and the EMG 2000 Hz / angle 150 Hz rates.
+- **Flags for a human call (not changed here):**
+  1. The base `OnsetParams.hold_s` is 0.025 s, but `EmgParams` and `ImuParams` both override it to 0.03 s, so the 25 ms default is never used by a detector. Docs say "30 ms hold".
+  2. `--total-latency-ms` overrides the budget by changing `imu_path_ms`. The 6 ms margin appears only in the power calculation (a test input), not in the pass gate. The gate is lower bound > 68.67 ms. Check that is what the margin decision intended.
+  3. The 6 ms margin is smaller than the ±11 ms EMG sign bias from round 2, so a synthetic pass near 68.67 ms says little about real data.
+  4. Power uses synthetic variance components (subject SD 8, session SD 6, trial SD 10). The real 16×3 power is unknown until pilot variances exist.
+  5. The Fact Checker round 2 out-of-family cases are not reproduced in tests here. Whether to add them is a decision for a human.
+
+## Fixes
+
+**CRITICAL #6.** IMU onset on a minimum-jerk rise was late, so the lead ran high (+14 to +89 ms on a replay of `main`'s detector; the fact-check reported +20 to +96 ms on its own draws). `KinematicOnset` fits both families on one fixed window ending at the commit sample. `test_lead_unbiased_across_motion` requires the mean lead error inside 5 ms on the in-family synthetic sweep only (minimum-jerk and critically damped; not out-of-family or real motion), and seed means must not share a sign when that mean is at least 1 ms. The same cells on `main`'s `detect.py` are far outside 5 ms (table below). `test_recovers_known_lead` is unchanged.
+
+**MAJOR #7.** `MinJerkSource` sits next to `SyntheticSource`. The critically damped source is unchanged (nonzero acceleration at onset) and is one of the two families in the fit, so the fix is not a `fit_s` retune on one shape. Covered by `test_lead_unbiased_across_motion`, which is an in-family synthetic check and does not show unbiasedness on out-of-family or real motion.
+
+**MAJOR #3.** The controller is proportional, so `LatencyConfig.triggered` defaults to false and `required_ms` stays 68.67 even if a delay is passed in. Triggered mode adds the measured EMG confirmation delay (commit time minus back-dated EMG onset) to the total budget only. The delay is always reported on `TrialResult.emg_confirmation_delay_ms` and in `summary["confirmation_delay_ms"]`. It is about 51.5 ms here, not the 30 ms hold. Covered by `test_triggered_mode_adds_confirmation_delay` and `test_latency_defaults`.
+
+**MAJOR #11.** `SampleSize.power` and `SampleSize.required_subjects` take between-subject variance, within-subject variance, effect margin, and alpha; real pilot variances are meant to go in. The test uses synthetic variances (subject/session/trial SD 8/6/10 ms, not pilot data): between-variance 64 ms², within-variance 46 ms² (a session mean: 6² + 10²/10), margin 6 ms, alpha 0.05 and 3 replicates. There, power is 0.529 at 8 subjects and 0.823 at 16. The variances were chosen so 8×3 comes out near 50%, so this does not show that 16 subjects give 80% power on real data. `summary["study"]["plan_status"]` is `unverified` until real pilot variances exist. Covered by `test_sample_size_helper_and_unverified_plan`.
+
+**MINOR #2.** The 50 ms term is documented as t_win/2, half of the controller's 100 ms EMG window (`LatencyConfig`, README, PLAN, and `summary["latency"]["emg_extra_is"]`).
+
+**MINOR #9.** The default CLI run is labeled a single-seed demo. On the default 16×3×10 draw, seed 0's subject-mean SD is 9.33 ms; `SampleSize.design_subject_sd(8, 6, 10, 3, 10)` is 8.91 ms. `--seeds N` pools seeds 0..N-1 and says that pool is not the planned 16×3. Covered by `test_cli_outputs`.
+
+**Addendum 1.** `LeadStats.summarize` fails the run when missed trials exceed 10%. 268 of 480 missed fails even though the detected trials clear 68.67 ms. Covered by `test_max_missed_trials_fails`.
+
+**Addendum 2.** Pass also requires exactly 16 subjects, each with exactly 3 sessions, counted from all input trials whether or not they were detected. A 3×1 run with a 120 ms lead fails, and so does 8×3. A fully missed subject or session still counts toward the shape, so 17×3 with one subject missed and 16×4 with every 4th session missed both fail. `summary["study"]["actual"]` reports that input shape. Covered by `test_three_by_one_fails_shape_gate`, `test_gate_accepts_16x3`, `test_gate_rejects_wrong_shapes`, `test_gate_rejects_uneven_sessions`, `test_shape_counts_fully_missed_subject`, `test_shape_counts_extra_subject_with_missed_session`, and `test_shape_counts_fully_missed_sessions`.
+
+**Addendum 3.** Same as MAJOR #3. Triggered mode is off unless requested.
+
+**Addendum 4.** `test_slope_nonpositive_fallback` forces `_backdate` on a falling window and on a flat window. Both return the threshold-crossing sample (`confirm - hold_n + 1`). A rising window does not. `fit_s` (70 ms) and EMG `k` (6) are unchanged.
+
+**Addendum 5.** The baseline is the first 1.0 s and must be at rest. `BaselineRest` flags a peak excursion above 12 early-baseline SDs (12 clears the resting EMG envelope, which reached about 10, and still flags a 60 deg move). An onset that would fall inside the baseline is rejected too. Moves that start at 0.6 s and at 0.9 s are rejected (`baseline_rest_ok` false, lead NaN). Covered by `test_baseline_movement_is_rejected`.
+
+**Addendum 6.** This description is the current behavior, including the numbers below.
+
+## Tests
+
+`ruff check` is clean. `pytest`: 44 passed on Python 3.11 and on 3.12, each run locally in a fresh venv with the same steps as CI (`pip install -e .[test]`, `ruff check .`, `pytest -q`). The three new shape tests fail on the previous gate.
+
+`test_lead_unbiased_across_motion` (in-family synthetic sweep only; Fact Checker round 2 found 49 ms early to 271 ms late out of family) was scored against `main`'s detectors (`c3b9aed`, file `src/emg_onset_lead/detect.py`) on the same cells. Those runs are the "main" column. They miss the 5 ms tolerance, so the test fails on `main` and passes here. Existing assertions, including `test_recovers_known_lead` (±3 ms, mixed seed sign, |z| < 3 on 720 critically damped trials), were not loosened.
+
+## Results
+
+All numbers are synthetic. They say nothing about real EMG or real motion.
+
+Lead bias is detected lead minus true lead, in ms. Sweep: 4 seeds × 3 subjects × 2 sessions × 4 trials, true lead 80 ms (measured before the 16×3 change; the sweep does not use the study shape).
+
+| Case | Bias on main | Bias on this branch |
+| --- | ---: | ---: |
+| Minimum-jerk 0.3 s, 60 deg, 0.3 deg | +13.59 | +0.60 |
+| Minimum-jerk 0.5 s, 60 deg, 0.3 deg | +37.10 | +0.31 |
+| Minimum-jerk 1.0 s, 60 deg, 0.3 deg | +88.66 | +0.47 |
+| Minimum-jerk 0.5 s, 10 deg, 0.3 deg | +77.73 | +0.24 |
+| Minimum-jerk 0.5 s, 120 deg, 0.3 deg | +23.41 | +0.60 |
+| Minimum-jerk 0.5 s, 60 deg, 1.0 deg | +67.25 | +0.13 |
+| Critically damped, 60 deg, 0.3 deg | -0.13 | +0.56 |
+| Critically damped, 60 deg, 1.0 deg | +14.15 | +0.23 |
+
+The 120 deg cell's four seed means were all positive (0.17, 1.58, 0.05, 0.59). The mean is +0.60 ms, under the 1 ms sign rule and under the 5 ms cap.
+
+Critically damped 16×3×10 (the new default), true lead 80 ms, single seed each. Proportional required is 68.67 ms. Triggered required is 68.67 plus that run's mean EMG confirmation delay. Both modes pass the shape and miss gates; triggered fails on the lower bound.
+
+| Seed | Pooled lead | Lower bound | Subject SD | Proportional | Triggered | Confirmation delay mean (min–max) | Triggered required |
+| --- | ---: | ---: | ---: | --- | --- | --- | ---: |
+| 0 | 76.55 | 72.46 | 9.33 | PASS | FAIL | 51.42 (48.51–57.11) | 120.09 |
+| 1 | 82.42 | 79.03 | 7.74 | PASS | FAIL | 51.55 (48.97–57.10) | 120.22 |
+| 2 | 85.12 | 79.78 | 12.19 | PASS | FAIL | 51.55 (48.66–58.35) | 120.22 |
+| 3 | 80.33 | 75.60 | 10.78 | PASS | FAIL | 51.47 (48.67–56.33) | 120.14 |
+| 4 | 80.33 | 75.15 | 11.82 | PASS | FAIL | 51.48 (49.31–55.39) | 120.15 |
+| 5 | 81.01 | 76.98 | 9.20 | PASS | FAIL | 51.39 (48.86–55.38) | 120.06 |
+
+Design subject-mean SD is 8.91 ms; each seed's SD is one draw. These tables replace the earlier 8×3×10 table, which no longer matches the default.
+
+The unchanged recovery check (`test_recovers_known_lead`, 8×3×5, seeds 0–5, 720 trials) has lead bias +0.26 ms (SD 3.37 ms). It deliberately stays at 8×3×5 because it measures detector bias, not the study gate. Pooled across seeds the cohort is 48 subjects, not the planned shape, so the shape gate would fail.
+
+## Known limits
+
+- The onset model was checked on synthetic minimum-jerk and critically damped flexion only. It is **unverified on real motion** until a recorded bench move with a known true onset is run through it.
+- **Fact Checker round 2 failed on 2026-11-11**: out-of-family motion 49 ms early to 271 ms late, EMG sign bias about ±11 ms (over the 6 ms margin). That is not fixed here.
+- The 16×3 plan is unverified until between- and within-subject variances come from real pilot data. The 0.529 / 0.823 power figures use the synthetic variance components, not a pilot.
+- Triggered mode fails this synthetic 80 ms lead on purpose: the budget becomes about 120 ms. Proportional mode is the default.
+- Confirmation delay on these runs is about 51.5 ms (widest range seen 48.51–58.35), not 30 ms and not a guaranteed 50.0–53.0 window.
+- A single seed is not the 8.91 ms design SD.
+- The bias sweep is one factor at a time around 0.5 s / 60 deg / 0.3 deg. It does not claim the corner of a 1 s, 10 deg move in 1 deg of noise.
+

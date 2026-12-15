@@ -1,0 +1,14 @@
+art_nebula.html https://www.nature.com/articles/s41597-025-05042-4
+art_myoki.html https://www.nature.com/articles/s41597-025-05852-6
+art_grabmyo.html https://www.nature.com/articles/s41597-022-01836-y
+cr_ultra.json https://api.crossref.org/works?query.bibliographic=ULTRA-MoCap+Multimodal+IMU+sEMG+Dataset+Upper+Body+Joint+Kinematics&rows=5
+cr_lucchetti.json https://api.crossref.org/works?query.bibliographic=Detailed+Kinematic+EMG+Dataset+Upper+Limb+Hand+Movement+Post-Stroke+Healthy+Functional+Daily+Tasks&rows=5
+cr_cemhsey.json https://api.crossref.org/works?query.bibliographic=CEMHSEY+consecutive+multi-day+high-density+surface+electromyography&rows=5
+cr_hyser.json https://api.crossref.org/works?query.bibliographic=Open+Access+Dataset+Toolbox+Benchmark+Processing+Results+High-Density+Surface+Electromyogram+Recordings&rows=3
+cr_3dc.json https://api.crossref.org/works?query.bibliographic=Virtual+Reality+to+Study+the+Gap+Between+Offline+and+Real-Time+EMG-based+Gesture+Recognition&rows=3
+cr_grabmyoflow.json https://api.crossref.org/works?query.bibliographic=GRABMyoFlow&rows=5
+dc_grabmyoflow.json https://api.datacite.org/dois?query=GRABMyoFlow
+dc_hdfwkin.json https://api.datacite.org/dois?query=%22HD-FW%22+physionet
+pn_hdfw_search.html https://physionet.org/content/?q=kinematics+high-density+forearm+wrist
+hsbi2290.json https://www.hsbi.de/publikationsserver/record/2290.json
+upc_rojas.json https://api.crossref.org/works?query.bibliographic=high-density+surface+EMG+dataset+upper-limb+muscles+isometric+contractions+healthy+humans&rows=5

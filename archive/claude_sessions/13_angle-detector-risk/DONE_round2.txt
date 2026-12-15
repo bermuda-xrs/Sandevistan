@@ -1,0 +1,6 @@
+DONE
+Fix round 2 on draft PR #14 (research/angle-detector-risk), head 38b65ed0d0ab6b4cb12e99f551fab4f7bb4df31e; CI test 3.11/3.12 success on push and PR; not merged; normal fast-forward push; wip/angle-r2-handoff deleted.
+SYNTHETIC, reported plainly: forearm angle (joint - pivot) FAILS PR #9's thresholds when scored with PR #9's chain (drop-at-200 -0.02630 vs 0.02627 deg; crossing 0.16025 vs 0.15999 ms at k 1.2655); options that pass are listed with numbers, none chosen, thresholds not loosened.
+Faults now on both channels plus partial sticking, slip, backlash, drift and common-mode (unmodelled faults listed); stuck-reading rates carry assumptions, sensitivity (after-check 13.9-35.7%) and 95% intervals at n 4000.
+"Second reading needed" reworded as an option (tight decel limit + frozen-count check missed 0 of 4000 with noise); joint-minus-pivot bound fixed to 0.0055 deg; exact worst case 0.14467 ms (room 0.0153); PR #9 cited at 335d4e5 (inputs identical to 58cce8d).
+Local: ruff clean, 142 passed + 7 xfailed, --check OK. Open items for Charlie/HE/FC are in REPORT.md (Fix round 2).

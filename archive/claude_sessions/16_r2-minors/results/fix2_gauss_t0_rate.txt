@@ -1,0 +1,7 @@
+Gaussian approximation for the T0-sample check alone: P(INVALID) = 2*Phi(-0.1*step/SD)
+  step/SD 10: 0.3173
+  step/SD 15: 0.1336
+  step/SD 20: 0.0455
+  step/SD 25: 0.0124
+  step/SD 30: 0.0027
+  step/SD 40: 0.0001

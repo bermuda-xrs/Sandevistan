@@ -1,0 +1,6 @@
+KILLED   t10 FC#5 quiet tol scaled by plateau level  (1 failing tests)
+KILLED   t10 FC#5 hold level without the baseline  (1 failing tests)
+KILLED   sd_stress sensitivity: all rises read the 10 ms EMG  (1 failing tests)
+KILLED   sd_stress sensitivity: no-detector row at 68.67 ms  (1 failing tests)
+KILLED   sd_stress sensitivity: no-detector row on config-0 offsets  (1 failing tests)
+KILLED   sd_stress SENS_MARGINS 9 -> 10  (3 failing tests)

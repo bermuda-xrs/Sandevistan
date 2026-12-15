@@ -1,0 +1,6 @@
+DONE
+Round 2: OUTLINE.md revised against CORRECTIONS.md and the FC verdict (read-only); a "Round 2 changes" section lists all 6 corrections; the r1 copy is still in OUTLINE_r1.md.
+Citations: "Lotti 2020" is recorded as Missiroli 2020, a lifting task and not a reach/tracking precedent; Sommer EMBC 2018 (day-2 failure UNVERIFIED) and MyoPro (no self-donning, no EMG analysis) are explicitly not relied on; all three are tagged [NEW, UNVERIFIED].
+SENIAM specifics (Ag/AgCl, 20 mm inter-electrode distance, parallel to fibres) are marked UNVERIFIED; the cited PDF is only a table of contents, and the SOP waits on the full text.
+Abstract-only reads: Rainoldi, Waris, Vidovic, Kyranou, Lenzi and Lobo-Prat are flagged at every citation; claims were trimmed to the abstract (Waris, Vidovic, the fatigue indicators).
+Zenodo 11209324 (CC BY-SA, licence NEEDS DECISION) and 7946782 (CC BY 4.0) were added as single-session references only, with no downloads; all TASK.md rules and protected values are unchanged.

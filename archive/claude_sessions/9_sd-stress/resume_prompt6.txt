@@ -1,0 +1,15 @@
+The SD stress sim has FINISHED. Do not re-run it. Do not start run.sh or sd_stress.py again. Do not pause. Do not merge. Do not force-push. Never print GITHUB_TOKEN.
+
+Status at 17:04 KST (Asia/Seoul) on 2026-11-26:
+- 40/40 chunks are in /workspace/claude_sessions/9_sd-stress/raw-data/ (raw_001000.npz through raw_001975.npz, 25 studies each, ids 1000-1999).
+- logs/run.log ends with ALLDONE; wall time 936m51.323s; end 2026-11-26 16:41:34 KST. Last chunk raw_001975.npz mtime 16:41 KST. Workers have exited.
+- DONE.txt is STALE (written 2026-11-25 03:02, first line PAUSED). Ignore it and the stale Nov 23/25 PAUSED note. Overwrite DONE.txt only when this wrap-up is truly done.
+- There is no REPORT.md yet. There is no open draft PR from sim/sd-stress (open drafts are only #14 and #15, unrelated).
+- Your worktree /workspace/sv-sdstress is on branch sim/sd-stress at c818622 (clean). Current origin/main is 070033072a1a (PRs #8-#13 already merged). Follow /workspace/claude_sessions/COMMON_RULES.md and your TASK.md addenda: open a DRAFT PR against main from sim/sd-stress. If the branch needs to incorporate current main, do it without a force-push. Label every simulated number SYNTHETIC. Cite script + output file for every number. Never invent sources.
+
+Do now:
+1. Summarize the completed sim results from the 40 saved chunks (data is complete; do not rerun the sim).
+2. Commit and push any remaining analysis or script work on sim/sd-stress (normal push only) and open a DRAFT PR against main via the GitHub REST API. Report the PR URL, head SHA, and CI check names+results when available (CI may still be running; that is fine).
+3. Write REPORT.md and overwrite DONE.txt in /workspace/claude_sessions/9_sd-stress (DONE.txt first line "DONE", then a 5-line summary including the PR URL and head SHA).
+
+If you hit the Claude usage limit, stop and write the reset time into the folder; do not loop. If something new and hard comes up, use the standing BLOCKED/PAUSED rule. Protected values stay untouched.

@@ -1,0 +1,28 @@
+{
+ "buggy_offsets": {
+  "corr_subj_sess0": 1.0,
+  "ratio_sess0_over_subj": 0.75,
+  "sd_subject_mean_true_lead": 10.553443265141292,
+  "n_subjects": 640
+ },
+ "offfix_offsets": {
+  "corr_subj_sess0": 0.04553107662920422,
+  "ratio_sess0_over_subj": 0.00599255832068639,
+  "sd_subject_mean_true_lead": 9.183829700590687,
+  "n_subjects": 640
+ },
+ "fullfix_offsets": {
+  "corr_subj_sess0": 0.04553107662920422,
+  "ratio_sess0_over_subj": 0.00599255832068639,
+  "sd_subject_mean_true_lead": 9.138475567622935,
+  "n_subjects": 640
+ }
+}
+buggy lead_err {'seed_means': [-3.702, -3.806, -4.167, -4.082, -3.908, -3.609], 'pooled_mean': -3.8790539974498617, 'pass_bound': True}
+offfix lead_err {'seed_means': [-3.803, -3.861, -4.217, -4.035, -4.041, -3.483], 'pooled_mean': -3.9069297399756047, 'pass_bound': True}
+fullfix lead_err {'seed_means': [-3.919, -3.926, -3.687, -4.382, -4.194, -3.866], 'pooled_mean': -3.9956888228884426, 'pass_bound': True}
+buggy delay {'mean': 46.562131870127416, 'min': 41.782163080256176, 'max': 49.99764901771009, 'pass_bound': True}
+offfix delay {'mean': 46.562131870127416, 'min': 41.782163080256176, 'max': 49.99764901771009, 'pass_bound': True}
+fullfix delay {'mean': 47.360996275877504, 'min': 42.453480270931095, 'max': 52.98445215781689, 'pass_bound': True}
+grid {'n_keys': 72, 'n_distinct_states': 72, 'n_with_trailing_zero': 12}
+AUDITDONE

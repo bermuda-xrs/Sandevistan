@@ -1,0 +1,2 @@
+rise 10: max|err diff| = 5.883 ms, frac exactly equal(<1e-9) 0.000, mean diff -0.1920, nan mismatch 0
+rise 80: max|err diff| = 5.863 ms, frac exactly equal(<1e-9) 0.000, mean diff +0.0063, nan mismatch 0

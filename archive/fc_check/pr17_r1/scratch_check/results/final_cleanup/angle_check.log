@@ -1,0 +1,6 @@
+[01:56:17] round 3: sweep over k across the 46.3 mm range (c
+[01:56:25] final cleanup: fine sweep 4001 x 512 x 512 at 41 k (3 processes)
+[02:42:54] round 3: options on the same footing
+[02:43:07] round 3: clean pools for the deceleration limits
+[02:43:33] round 3: random-draw maxima at the rounded k
+OK: results and doc reproduce

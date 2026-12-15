@@ -1,0 +1,27 @@
+metric | primary (len/dur) | 201 Hz
+floor A rms_dlog median [min-max] | 0.058 [0.038-0.144] | 0.062 [0.038-0.120]
+floor A mmd2 median [min-max] | 0.089 [0.028-0.266] | 0.082 [0.031-0.262]
+ref B rms_dlog median [min-max] | 0.104 [0.039-0.184] | 0.107 [0.040-0.216]
+ref B mmd2 median [min-max] | 0.229 [0.129-0.583] | 0.234 [0.128-0.589]
+vs Day 1 rms_dlog median [min-max] | 0.144 [0.057-0.678] | 0.145 [0.057-0.677]
+vs Day 1 mmd2 median [min-max] | 1.202 [0.209-1.407] | 1.203 [0.206-1.412]
+day-to-day rms_dlog median [min-max] | 0.148 [0.058-0.381] | 0.148 [0.060-0.378]
+day-to-day mmd2 median [min-max] | 1.041 [0.169-1.357] | 1.041 [0.164-1.349]
+subject-level median of medians | 0.118 | 0.117
+per-subject median rms_dlog | {'1': 0.105, '2': 0.115, '3': 0.122, '4': 0.112, '5': 0.259, '6': 0.397} | {'1': 0.104, '2': 0.111, '3': 0.122, '4': 0.11, '5': 0.248, '6': 0.395}
+n subject-days <= own floor A | 8 | 7
+n subject-days <= own ref B | 9 | 12
+S6 rms_dlog Holm12 task-mean | 0.0458 | 0.042 ; S6 mmd2 Holm12 | 0.0458 | 0.0266
+S6 rms_dlog Holm12 task-median | 0.0732 | 0.0732 ; S6 mmd2 Holm12 | 0.1738 | 0.1738
+S6 subject-day Day-11 amplitude (exp gain_log) | 1.967 | 1.964
+plateau windows (s) t0-t1, primary vs 201 Hz, files with n_force outside 6016-6048:
+  S2_Day3_Session1_Task1_Trial1 n_force 6052: 9.07-21.37 | 9.09-21.42
+  S2_Day4_Session1_Task1_Trial1 n_force 6052: 8.87-21.06 | 8.90-21.12
+  S2_Day6_Session1_Task1_Trial1 n_force 6052: 9.27-21.11 | 9.30-21.16
+  S3_Day3_Session1_Task2_Trial1 n_force 6056: 9.39-20.80 | 9.42-20.87
+  S4_Day10_Session1_Task3_Trial1 n_force 6068: 9.54-20.78 | 9.59-20.89
+  S4_Day1_Session1_Task3_Trial1 n_force 6304: 9.14-19.89 | 9.55-20.78
+  S4_Day2_Session1_Task1_Trial1 n_force 6056: 9.33-21.15 | 9.36-21.22
+  S5_Day1_Session1_Task3_Trial1 n_force 6660: 8.68-18.33 | 9.57-20.23
+  S5_Day3_Session1_Task3_Trial1 n_force 6484: 8.23-19.00 | 8.84-20.40
+  S6_Day6_Session1_Task1_Trial1 n_force 6052: 8.88-20.98 | 8.91-21.03

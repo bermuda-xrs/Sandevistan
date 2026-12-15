@@ -1,0 +1,91 @@
+== A. inputs (PR #9 58cce8d, Rev C) vs PR #14 constants ==
+  ENC_LAT_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  TRIG_SKEW_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  REL_SKEW_S: PR9 3.809696802309475e-05  PR14 3.809696802309475e-05  equal=True
+  U_T_S: PR9 0.0001599868492362151  PR14 0.0001599868492362151  equal=True
+  GUARD_DEG: PR9 0.026270778655533122  PR14 0.026270778655533122  equal=True
+  FS_REQ: PR9 15000.0  PR14 15000.0  equal=True
+  k_hi 1.5862286754583168 T0 6.304261267443454; J 0.333137270208 G 10.2970609532 (PR14 PR9_REF J 0.33313727020800005, G 10.297060953199999)
+  PR9 U_t = period+trig+rel+lat+ang_time = 0.1599868492 ms (json 0.1599868492); q = 0.00274658 deg; guard 0.026271 = U_t*w200_max 0.026344
+  h_B 54.000 mm (r_fa+shell+rail_h), s_mid 175.0 mm, L 0.183142 m, e_src 100 mm, e_cap/1.5 = 46.3333 mm (PR14 uses 46.3 mm exactly)
+
+== B. drop model, governing cell (b) e-stop 21 N*m/s, STO 148 ms, hold 0 ==
+  t10 201.904848 ms (PR14 201.904848, PR9 verdict 201.9048), drop200 9.688777 deg (9.688777), w10 165.046 deg/s (165.046), drop100 1.2102 (1.210), w200 161.723
+
+== C. catch model (ASSUMPTION constant arrest torque T_h from t_on until speed zero) ==
+  T_h   15: decel near 10 deg 836 deg/s^2, onset for 10 deg peak 161.05 ms, arrest complete 273.74 ms; peak if arrest completes at edge: 4.693 (author edge) / 4.694 (exact edge) deg
+  T_h   20: decel near 10 deg 1696 deg/s^2, onset for 10 deg peak 173.69 ms, arrest complete 242.10 ms; peak if arrest completes at edge: 6.018 (author edge) / 6.019 (exact edge) deg
+  T_h   30: decel near 10 deg 3416 deg/s^2, onset for 10 deg peak 184.26 ms, arrest complete 223.59 ms; peak if arrest completes at edge: 7.339 (author edge) / 7.340 (exact edge) deg
+  T_h   50: decel near 10 deg 6855 deg/s^2, onset for 10 deg peak 191.76 ms, arrest complete 213.26 ms; peak if arrest completes at edge: 8.394 (author edge) / 8.394 (exact edge) deg
+
+== D. crossing / drop-at-200 channel at the PR #9 requirement chain ==
+  10/q = 3640.8889 counts -> measured >= 10 deg at true 9.997559..10.000305 deg; quant time late <= 0.00185 ms, early <= 0.01479 ms
+  analytic sup of crossing error: late +0.1447 ms, early -0.0529 ms  (U_t 0.1600; PR14 MC max 0.1399, 'room 0.020')
+  approx sup of drop-at-200 error (low): -0.02585 deg (guard 0.02627; PR14 MC -0.0236, 'room 0.0027')
+  brute-force (801 phases x 401 mounts, skew -edge): max crossing error -1.00000 ms; min drop-at-200 error -5.07452 deg
+  room: U_t - sup = 1.15999 ms (PR14 0.0201); guard - |worst d200| = -5.04825 deg (PR14 0.0027)
+  my MC (400 trials, 5 seeds): max crossing err ms / min d200 err: [(np.float64(0.1337), np.float64(-0.0208)), (np.float64(0.1352), np.float64(-0.0236)), (np.float64(0.132), np.float64(-0.0208)), (np.float64(0.128), np.float64(-0.0208)), (np.float64(0.1364), np.float64(-0.0236))]
+  my MC skew -edge: crossing err 0.0626..0.1420 ms; d200 err min -0.0236
+  0.1 deg steps: crossing err -0.6075..0.1012 ms; d200 err -0.0888..0.0112
+  150 Hz: crossing err -0.0190..6.7166 ms (period 6.6667); d200 err -1.0370..-0.0098; margin 1.9048
+
+== E. P+R interface (Rev C 3.7), own vector geometry ==
+  46.3 mm           : k 0.734468..1.265532; forearm drop when device reads 10 deg 7.9030..13.6045; 10/k 7.9018..13.6153
+  e_cap/1.5 exact   : k 0.734275..1.265725; forearm drop when device reads 10 deg 7.9018..13.6081; 10/k 7.9006..13.6189
+  46.3 mm fine      : k 0.734468..1.265532; forearm drop when device reads 10 deg 7.9030..13.6046; 10/k 7.9018..13.6153
+  100 mm            : k 0.413771..1.586229; forearm drop when device reads 10 deg 6.3050..24.0040; 10/k 6.3043..24.1679
+  100 mm clip rail  : k 0.547300..1.583599; forearm drop when device reads 10 deg 6.3079..19.9298; 10/k 6.3147..18.2715
+  k=s_B/d vs dpsi/dphi at e=(30,-20) mm (author frame convention may differ): s_B/d 1.179076555; dpsi/dphi 1.179076555
+  identity psi - alpha = phi (joint minus pivot = forearm): max |residual| 8.33e-17 rad
+  Rev C k_hi 1.5862286755 vs my 100 mm k_max 1.5862286756
+
+== F. stuck encoder, plausibility checks (motion at 100 ms >= 0.5*model; max decel 1-ms windows <= A_lim) ==
+  base (delta 0.01, T_h 30, U[0,t_c=223.66 ms], n 20000): missed 0.9788 CI 0.9767-0.9808; flagged 0.7237; missed after checks 0.2551 CI 0.2491-0.2613  (PR14 0.975 / 0.712 / 0.262 at n=400)
+  missed-after-checks set: freeze time 77.9-219.2 ms; frozen peak reading 0.607-9.973 deg; share with reading < 5 deg 0.825; share frozen within 5 ms of arrest 0.009
+  seed sensitivity (n 4000, 4 seeds): missed / after checks: [(np.float64(0.9805), np.float64(0.2645)), (np.float64(0.9778), np.float64(0.2515)), (np.float64(0.9782), np.float64(0.2638)), (np.float64(0.9832), np.float64(0.2575))]
+  SeedSequence([5]) == SeedSequence([5,0]) entropy pool: True
+  sensitivity: true peak delta (T_h 30, n 4000):
+    delta  0.01: missed 0.979  after checks 0.252 (CI 0.239-0.266)
+    delta   0.1: missed 0.960  after checks 0.231 (CI 0.218-0.244)
+    delta   1.0: missed 0.894  after checks 0.202 (CI 0.189-0.215)
+    delta   3.0: missed 0.827  after checks 0.190 (CI 0.178-0.203)
+  sensitivity: arrest torque (delta 0.01, n 4000):
+    T_h   15: missed 0.963  after checks 0.357
+    T_h   20: missed 0.970  after checks 0.285
+    T_h   50: missed 0.983  after checks 0.239
+  sensitivity: A_lim (base draws):
+    A_lim    20000: missed after checks 0.0032
+    A_lim    30000: missed after checks 0.0762
+    A_lim    50000: missed after checks 0.2551
+    A_lim   100000: missed after checks 0.4994
+  sensitivity: freeze-time window (delta 0.01, n 4000):
+    U[0,t10]: missed 0.992 after checks 0.245
+    U[0,tc]: missed 0.981 after checks 0.241
+    U[0,tend]: missed 0.547 after checks 0.145
+  clean, 1 count noise: max decel 35706 deg/s^2 (PR14 38452); flagged at 50000 0.0000; at 20000 1.0000
+  FC probe, 1 count noise: longest constant-count run after onset: clean 0.867 ms max; stuck (100 ms..t_c) 176.9 ms min
+  pivot encoder stuck from onset, k_lo 0.7345: read peak 7.350-7.353 deg (true 10.01); missed 1.000, missed after checks 1.000
+  pivot encoder stuck from onset, k_hi 1.2655: read peak 12.667-12.670 deg (true 10.01); missed 0.000, missed after checks 0.000
+  joint - pivot, healthy, k_lo: peak err -0.0042..+0.0013
+  gain -0.5%: missed 1.000, flagged 0.000
+  stuck from onset: missed 1.000, flagged 1.000
+
+== G. analytic items ==
+  gain limit simple -(guard+0.002)/10.002 = -0.2827 %; zero limit -0.02827 deg
+  my chain (200 draws, CRN): gain -0.2642 %, zero -0.02658 deg (PR14 -0.2641 %, -0.02658)
+  bits for step < guard: ceil(log2(360/guard)) = 14  (log2 = 13.742)
+  plan n 59: p for 5% = 8.6900e-04; P(any) at p 1e-3 = 0.0573
+  plan n 330: p for 5% = 1.5542e-04; P(any) at p 1e-3 = 0.2812
+  T_h   15: flat time 1 count 2.564 ms; angle for U_t 1.070e-05 deg -> bits 26
+  T_h   20: flat time 1 count 1.800 ms; angle for U_t 2.170e-05 deg -> bits 24
+  T_h   30: flat time 1 count 1.268 ms; angle for U_t 4.371e-05 deg -> bits 23
+  T_h   50: flat time 1 count 0.895 ms; angle for U_t 8.773e-05 deg -> bits 22
+  gap rebound under-read 2 ms 0.00171 deg; max gap within guard 7.844 ms
+
+== H. noise / glitch ==
+  delta -0.03: 1 count: P(DROP) 1.000 (CI 0.996-1.000); peak err +0.0065..+0.0144
+  delta -0.03: 4 counts: P(DROP) 1.000 (CI 0.996-1.000); peak err +0.0289..+0.0529
+  delta -0.05: 1 count: P(DROP) 0.000 (CI 0.000-0.004); peak err +0.0069..+0.0136
+  delta -0.05: 4 counts: P(DROP) 1.000 (CI 0.996-1.000); peak err +0.0290..+0.0536
+  glitch 0.1 deg on 9.95: false trip 0.2760 CI 0.2622-0.2901 (PR14 0.295); glitch window is 0..0.3 s after onset (ASSUMPTION)
+  glitch + median-3: false trip 0.0000

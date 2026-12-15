@@ -1,0 +1,5 @@
+KILLED (timeout) if d <= i) -> if d <= i + 1)
+KILLED  if d > i} -> if d >= i}
+KILLED  acc[0] = 1.0 -> acc[0] = 0.9
+KILLED  FC_P = (0.20, 0.33) -> FC_P = (0.02, 0.33)
+4/4 killed

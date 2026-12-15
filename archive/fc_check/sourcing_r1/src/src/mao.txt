@@ -1,0 +1,806 @@
+[Author's version]
+
+ADVANCED ROBOTICS, 2017
+https://doi.org/10.1080/01691864.2017.1318716
+
+
+FULL PAPER
+
+Safety verification method for preventing friction blisters during utilization of
+physical assistant robots
+Xuewei Maoa              , Yoji Yamadaa , Yasuhiro Akiyamaa , Shogo Okamotoa and Kengo Yoshidab
+a Department of Mechanical Science and Engineering, Graduate School of Engineering, Nagoya University, Nagoya, Japan; b Reactor
+Maintenance and Repair Division, Mihama Nuclear Power Plant, Kansai Electric Power Co., Inc., Mihama, Japan
+
+
+
+    ABSTRACT                                                                                                     ARTICLE HISTORY
+    This study is mainly concerned with the potential hazards of interactive friction force on a human–          Received 4 October 2016
+    robot contact surface, which may result in various skin traumas, such as friction blisters. In this study,   Revised 21 January 2017
+    a novel safety verification method is developed for helping physical assistant robot users to avoid          Accepted 4 April 2017
+    this hazardous condition. First, based on the microscopic structure of the epidermis–dermis layer and        KEYWORDS
+    the characteristics of blisters on porcine skin, we prove that the porcine skin, instead of the human        Assistive robotics;
+    skin, is feasible as an innovative experimental material for generating friction blisters. Second, the       human–robot contacting;
+    conditions for generating blisters on porcine skin are confirmed using a series of adaptive time-            friction; health and safety;
+    gradient tests. Considering the properties of the censored results, we clarify an inherently safe region     life estimation
+    in the tangential traction–time relationship, which is based on a nonparametric estimation of the
+    survival function on the subjects. After a condition-matching calculation, this region for the porcine
+    skin is further verified to be consistent with that for the human skin. Third, the safety of the ‘stand-up
+    and sit-down’ motion of a physical assistant robot user is successfully validated by applying this
+    verification method, which finally proves its practical usability with regard to the possible physical
+    stress hazard.
+
+
+
+1. Introduction                                                          light mechanical impact, Yamada et al. ﬁrst investigated
+                                                                         the limit of human pain tolerance through a biomechani-
+Physical assistant robots, which are directly attached to
+                                                                         cal approach [9,10], and Saito et al. tried to determine the
+the human bodies, are expected to provide various oppor-
+                                                                         limit by a static measurement [11]. Further, a human–
+tunities of creating assisting technologies for eﬃciently
+                                                                         robot contact limit at a whole-body scale was intensively
+transferring power to the human musculoskeletal system
+                                                                         surveyed and provided under static conditions [12], and
+[1]. Consequently, physical assistant robots have found
+                                                                         Haddadin et al. directly related the medical observation
+increasingly wide applications in various ﬁelds [2] from
+                                                                         of injury to the physical input parameters of the motion
+industrial environments [3] to rehabilitation practices
+                                                                         of the robot and paved the way for generating safe robot
+[4,5]; however, because of the close human–robot con-
+                                                                         motions with more general terms [13].
+tact, misalignment between the human anatomical joints
+                                                                            Considering the biomechanical aspect, there have not
+and the exoskeleton of robot may exert continuous un-
+                                                                         been any reported studies regarding the dependence of
+desired friction force on the human body [6,7], which
+                                                                         tangential component on the harm severity, whereas the
+becomes a potential hazard for the users [8]. Considering
+                                                                         hazards of normal force have been considered seriously
+the results of the risk assessment, we concentrate on
+                                                                         using the existing safety assessment standard for
+the hazards of friction force, which are unique to the
+                                                                         machinery. However, the friction force exerted by the
+physical assistant robot operation, such as the one caused
+                                                                         brace parts of the physical assistant robots can lead to
+by anatomical mismatch.
+                                                                         considerably uncomfortable feelings for the users [14]. It
+   According to ISO 13482 [8], the measurement of
+                                                                         has also been observed that the friction force is the main
+hazardous physical stress is required for validating the
+                                                                         cause of skin friction traumas such as friction blisters and
+safety of devices in question for the physical assistant
+                                                                         abrasions [15], particularly for patients with poor health
+robots, particularly for the restraint type of physical as-
+                                                                         condition. In a clinical observation, Okado et al. observed
+sistant robots. So far, several studies have contributed
+                                                                         that patients with diabetes or liver cirrhosis obtained
+signiﬁcantly to the ﬁndings for the safety veriﬁcation of
+                                                                         friction blister trauma or skin ulcer more easily than
+human–robot coexistence systems. Regarding relatively
+
+CONTACT Xuewei Mao                mao.xuewei@e.mbox.nagoya-u.ac.jp
+© 2017 Taylor & Francis and The Robotics Society of Japan
+2       X. MAO ET AL.
+
+
+other users of physical assistant robots [16]. Our study         with controlled tangential traction (friction force per unit
+focuses on the grossly neglected friction blister injuries       area) and time. As the tangential traction is unique under
+and tries to ﬁll the gap in the existing safety veriﬁcation      diﬀerent contact states, the experimental condition of a
+methodology by mainly investigating the eﬀect of the             metal head rubbing a piece of porcine skin facilitates the
+friction force on human–robot contact surfaces.                  safety veriﬁcation for various human skin–cuﬀ contact
+    As is evident from some published investigations, the        states. Based on this method, the skin damage condition
+experimental studies of friction blisters have been con-         during the utilization of a physical assistant robot can be
+ducted on living subjects such as humans [17] or animals         simulated accurately under the application of repetitive
+[18], which inevitably inﬂict unwanted pain on the               interactive forces between the skin of the user and the
+subjects [17]. To avoid any possible ethical controversy,        cuﬀ of the robot.
+Xing et al. employed a dynamic non-linear ﬁnite-element              In this study, a novel safety veriﬁcation method is
+model for replicating the blister-characterized structure        developed for helping the users of physical assistant
+[19]. Using an algorithm for the outer covering and roof         robots to avoid possible skin friction blisters. This paper is
+of the blister, the model can qualitatively evaluate the         organized as follows: Section 2 provides a description of
+eﬀects of loading environments and contacting materials.         the entire experimental setup; the section also describes
+In addition, several studies have developed other kinds of       the main processing techniques used for the experimen-
+simulation models consisting of multiple layers for inves-       tal material before and after the test. In Section 3, the
+tigating the relationship among surface treatment, skin          loading principle used in our experiments is ﬁrst pre-
+condition, and damage caused by friction blisters [20,21];       sented, followed by an explanation of the adaptive testing
+however, they still contain less detailed information such       method. Using this specially designed method, the possi-
+as the eﬀects of diﬀerent friction force values on the actual    ble blister generation time under a certain tangential trac-
+blister generation time and cannot act as a standard for a       tion (friction force per unit area) value can be eﬃciently
+certain safety validation test. In our study, fresh porcine      conﬁrmed even when there is no obvious macroscopic
+skin was selected as a novel substitute for living subjects to   symptom on the skin surface. Section 4 brieﬂy introduces
+relieve them from the suﬀering caused by friction blisters.      the preprocessing process for microscopic analysis and
+As validated in previous studies, porcine tissue is a well-      then summarizes the unique characteristics of the friction
+suited substitute for human skin [22,23]. Moreover, con-         blisters formed on fresh porcine skin, which is based
+sidering the individualities of experimental subjects, the       on the observation results. Considering that most of the
+results obtained using porcine skin can conform better to        experimental results obtained from the microscopic ob-
+the results obtained under real human conditions, which          servation are censored data, an inherently safe condition
+diﬀer even in one group of people and are diﬃcult to be          region for the tangential traction–time relationship is
+simulated using a single ﬁxed model.                             clariﬁed in this section by conducting a nonparamet-
+    From several experimental studies on friction blisters,      ric estimation of the survival function on the subjects.
+we can argue that there are several factors aﬀecting the         Furthermore, Section 5 enhances the calculation of the
+degree of damage caused by friction blisters, such as the        inherently safe threshold to make it more appropriate for
+loading mode [24], skin surface conditions [15,24], and          the condition of human blister generation. In Section 6,
+the individualities of diﬀerent skin types [15]. A credible      this novel safety veriﬁcation method is applied to the
+safety validation should be conducted under the same             safety validation of human–robot interaction during a
+condition as that of the target condition [25]. There-           ‘stand-up and sit-down’ motion, and the feasibility of
+fore, the results of the friction blisters obtained from         the method is conﬁrmed by the agreement between our
+previous tests, which were performed under diﬀerent              experimental result inferences and microscopic observa-
+environmental conditions, cannot be directly used in our         tion results.
+safety veriﬁcation test, which focuses on a new condition
+– the utilization of physical assistant robots. During this      2. Experimental material and method
+condition, if the robots are excessively used, the undesired
+friction force exerted by the robot cuﬀs may cause blisters      2.1. Experimental material
+on the surface of the human skin contacting with the             As a well-suited substitute for human skin, the physiolog-
+cuﬀs. Therefore, experimental results obtained under the         ical and biological properties of porcine skin are similar
+condition of rubbing over long periods of time are more          to those of human skin [18], particularly in the epidermis
+practical for our purpose of applying them in the daily          and dermis layers, which are closely related to the gener-
+use of robots. In addition, considering that the contact         ation of friction blisters [15,24]. In the structural aspect,
+state always varies with diﬀerent ways of using the robots,      the epidermal thickness of the porcine skin and the ratio
+we selected a rheometer for performing rubbing tests             of it to the dermal thickness are both similar to those of
+                                                                                                     ADVANCED ROBOTICS      3
+
+
+the human skin [23,26]. The histological appearance of
+the porcine skin is demonstrated to be similar to that
+of the human skin, including the epidermis keratinous
+protein fractions [27], stratum corneum’s variable ﬁl-
+ament density and areas of cell overlapping [28], and
+the dermal architecture of collagen ﬁbers and ﬁber bun-
+dles [26], which can signiﬁcantly aﬀect the friction blister
+generation. Moreover, it is conﬁrmed that the epidermal–
+dermal junction of the porcine skin resembles that of the
+human skin [28]. There are also several studies detail-
+ing the similarity of the mechanical properties between
+human skin and porcine skin, among which, their simi-            Figure 1. Main experimental apparatus of rubbing test.
+larity under dynamic tensile loading helps most in
+exhibiting the feasibility of porcine skin acting as a substi-   were manually cut into ﬁne cubes and mixed with optimal
+tute for human skin friction blister tests [29]. Therefore,      cutting temperature (O.C.T.) compound for fast freezing
+the fresh porcine skin excised from the anterior shank           with dry ice. Subsequently, they were placed in a cryostat
+was used as the experimental material. It was delivered          (CM 3050 S, Leica Biosystems, Germany) and sectioned
+to our laboratory within 16 h below a temperature of             at 10 μm after precooling for 30 min. To detect the
+4 ◦ C. So as to shape it more similar to human skin, we          presence of the skin structure, the histological sections of
+shaved and cleaned its surface and removed the excessive         the samples were stained using the normal H&E staining
+underneath fat.                                                  technique, which stains the basophilic structures in blue
+                                                                 using hematoxylin and the acidophilic structures in red
+                                                                 using eosin. After dehydration with a descending array
+2.2. Experimental setup                                          of ethanol and xylene, the sections were mounted and
+In most studies about friction blisters [15,30], friction        observed under a microscope.
+force is regarded as one of the most signiﬁcant factors for         As the porcine skin sample after one test was sectioned
+generating blisters. In our experiments, friction force was      and examined immediately, every rubbing test needed
+also selected as the representative direction (tangential        one new piece of fresh porcine skin, i.e. there were no
+direction) of force component, which was applied for             tested porcine skin samples continuously applied in the
+emulating the repetitive rubbing motion of the cuﬀ of            subsequent rubbing tests.
+a physical assistant robot on the skin surface. As the
+force eﬀects on blisters are also related to the actual
+                                                                 3. Experimental design
+contacting area, our study utilized the friction force per
+unit area as tangential traction. To achieve a horizontal        The distribution of tangential traction on the surface of
+reciprocating rubbing action under controlled tangential         the skin sample under the rubbing head can be calculated
+traction, the Discovery Hybrid Rheometer (DHR-2-NA,              as follows:
+TA Instruments, US) was used for performing oscillating
+rotational rubbing on the porcine skin with high cali-                                              r   
+                                                                              τ (r) = ηγ̇ (r) = η      =η ·r              (1)
+bration accuracy (0.1 Pa). During the experiment, the                                               H    H
+revolving geometry of the DHR acted as a rubbing head
+                                                                 where η is the viscosity, H is the thickness, and γ̇ is the
+and the tangential traction exerted in the skin surface
+                                                                 shear rate of the porcine skin ﬁrst conﬁrmed by DHR.
+oscillated with a preset frequency and constant ampli-
+                                                                 Moreover,  is the angular velocity measured during the
+tude. The normal force was approximately 5 N, and the
+                                                                 test, and r is the distance from the contact center [31].
+reason for selecting this value is shown later.
+                                                                    Using the contact area between the rubbing head and
+   To avoid undesired displacement of the experimental
+                                                                 the tested porcine skin A, the torque of the rubbing head,
+material, a ﬁxation frame was used for clamping the
+                                                                 T, can be calculated as follows:
+porcine skin on the plate of the rheometer. A sheet of
+                                                                                                         
+sandpaper (grit size: 40) was attached between the skin                                               
+and the plate for a ﬁrmer ﬁxation, as shown in Figure 1.                    T = dA · τ (r) · r = η · r 2 dA              (2)
+                                                                                                      H
+After every rubbing test, the porcine skin sample was
+immersed sequentially in 10% formalin solution, 20%                 As it can also be measured using DHR in real time, the
+sucrose, and 30% sucrose with phosphate-buﬀered saline           tangential traction distributed on the porcine skin surface
+for 8 h. Before histological sectioning, the tissue samples      can also be calculated as follows:
+4       X. MAO ET AL.
+
+
+                                  2T
+                        τ (r) =       ·r                 (3)
+                                  πR4
+where R is the radius of the contact area.
+   According to the above equations, we can accurately
+ﬁx a certain tangential traction value exerted to a tar-
+get area of the porcine skin surface contacting with the
+rubbing head of DHR.
+   With regard to the individuality of porcine skin pieces,
+it is not suﬃciently reliable to conduct only one test
+for one tangential traction–time point for obtaining the        Figure 2. Intact stratum spinosum of porcine skin before tests
+veriﬁcation data. In addition, as the blister generation        (indicated by an arrow).
+cannot be directly observed from the appearance of the
+skin surface, it is not suﬃciently eﬃcient to use the ob-       traction–rubbing time condition. Moreover, a series of
+servation of the sections acquiring from a series of ﬁxed       rubbing tests under one tangential traction value was
+time-gradient tests for approaching the possible initial        continued until three sets of tests under three diﬀer-
+time of blister generation. To solve these two problems,        ent lengths of rubbing time conditions were observed
+we designed the test method as follows.                         to be ended with three diﬀerent incidences of blister
+   First, for one series of experiments under the same tan-     samples, 33%, 67%, and 100%. Therefore, a series of rub-
+gential traction value, several diﬀerent rubbing durations      bing tests under one tangential traction value condition
+were tested with a time gradient of t, and for every           contained at least three sets of tests, which rubbed nine
+tangential traction–time condition, one set of tests was        pieces of porcine skin under three diﬀerent time dura-
+conducted with n pieces of porcine skin. Second, under          tions of rubbing conditions. In addition, the average value
+one tangential traction value condition, the rubbing tests      of the previous two rubbing time values might be selected
+were started from a relatively long time. The rubbing time      for avoiding the unnecessary repetition test. A more
+for the next step, Tk+1 , was decided on the basis of the       detailed and general experimental procedure ﬂowchart is
+result of the last step that was obtained using the H&E         presented in Appendix 1.
+staining method. Moreover, to avoid the unnecessary
+tests conducted on areas where no blisters can be gener-
+ated or all samples can be heavily damaged, it is essential     4. Experimental results and discussions
+to conduct most of the tests around the condition areas         4.1. Feasibility analysis of porcine skin for
+that are worth testing, i.e. under the conditions where         developing experimental friction blisters
+about half of the samples can generate blisters, and this
+area will be investigated in the near future. Therefore,        Because of the eﬀect of stress concentration [32], the
+the rubbing time of the next test was decided according         tangential traction increased sharply when it approached
+to the number of blister samples after the last test, bk . If   the rim of the surface of the sample, and this part of the
+most of the samples develop blisters after a test, a shorter    skin was typically badly worn. For obtaining relatively
+rubbing time will be selected for the next step; otherwise,     stable results, we focused on the condition of the skin
+the rubbing time will be increased.                             located 0.5R from the center of the rubbing area. The
+   If n is an odd number, Tk+1 can be calculated as             appearance of the microscopic porcine skin structure
+follows:                                                        before tests and the appearance of the samples, rubbed
+                                                               under the tangential traction of 32 kPa for 1200 s, are
+                   Tk + ( n+1                   n+1
+                             2 − bk )t if bk < 2               shown in Figures 2 and 3, respectively.
+        Tk+1 =             n−1                           (4)
+                   Tk + ( 2 − bk )t otherwise                     From Figure 2, it can be clearly observed that the
+                                                                skin epidermal structure was maintained intact before
+   Similarly, if n is an even number, Tk+1 can be calcu-        the tests. Similar to the human skin [27], the epidermis of
+lated as follows:                                               the porcine skin also includes the stratum corneum, stra-
+                              n                               tum granulosum, stratum spinosum, and epidermal basal
+                Tk+1 = Tk +       − bk t            (5)        layer. As claimed by the previous studies of experimental
+                                2
+                                                                friction blisters on human skin [24], the friction force
+   As 3 is the smallest number that can help us identify        exerted on the skin surface can be transmitted through
+whether a tangential traction–time condition can gen-           the stratum corneum and granulosum of the epidermis.
+erate a blister more easily, we ﬁxed n as 3, i.e. three         Subsequently, the stratum spinosum can be degenerated
+pieces of porcine skin were tested under one tangential         and some clefts can be produced between the stratum
+                                                                                                           ADVANCED ROBOTICS        5
+
+
+                                                                        the friction blister generation, which proves that our
+                                                                        new experimental model is still eﬀective to be applied to
+                                                                        investigate the generation condition of friction blisters.
+
+
+                                                                        4.2. Censored properties of current results
+                                                                        After one set of rubbing tests under the same tangential
+                                                                        traction–rubbing time condition, the number of pieces
+Figure 3. Intra-epidermal clefts of porcine skin after test indicated   of skin that obtained blisters was observed under the
+by arrows.                                                              microscope. However, the results we observed after rub-
+                                                                        bing tests were all censored data [33], and it is signif-
+                                                                        icantly diﬃcult to obtain the exact time condition of
+                                                                        the initial blister generation. For example, if we observe
+                                                                        one piece of porcine skin that developed blisters after a
+                                                                        rubbing test, then the only information it can provide us
+                                                                        is that the blisters were generated before this observation
+                                                                        time; however, no one can determine when it was initially
+                                                                        generated. Such results are regarded as left-censored data.
+                                                                        In contrast, if a piece of skin did not develop blisters after
+                                                                        a rubbing test, we can infer that it will develop blisters in
+                                                                        the future but we still cannot determine the exact time.
+Figure 4. Intact stratum spinosum of porcine skin after test
+(indicated by arrow).
+                                                                        Such results are called right-censored data.
+                                                                            We conducted experiments for each set of the porcine
+                                                                        skin consisting of three pieces, and the results of all the
+granulosum and the basal layer. Within a short period                   rubbing tests are summarized with the tangential trac-
+of time, those clefts are ﬁlled with free ﬂuid from the                 tion and time as shown in Figure 5. The percentages of
+dermis layer of the skin and macroscopic friction blisters              generating friction blisters vary: 100%, 67%, and 33%,
+are developed.                                                          respectively, from the left to the right in Figure 5.
+   Unlike the sample without any rubbing test in
+Figure 2 and the sample after a shorter rubbing test (900 s)
+                                                                        4.3. Inherently safe thresholds to prevent friction
+under the same tangential traction in Figure 4, the sam-
+                                                                        blisters on porcine skin
+ple shown in Figure 3 developed severe splits in the
+stratum spinosum layer. According to the study sum-                     To estimate the probability of the blister generation on
+marized by Knapik and his colleagues [15], the cavities                 the porcine skin based on the current results, a survival
+or clefts of friction blisters produced on human skin                   analysis technique for the censored data was selected so
+are invariably observed at the same intra-epidermal lay-                that this special state can be taken into consideration [33].
+ers, which include the stratum corneum composing the                       In general, the diﬀerent groups of the three samples
+blister roof, the stratum granulosum, and a segment of                  tested under diﬀerent rubbing time values have similar
+the stratum spinosum that is traumatically degenerated                  properties with regard to blister generation. For most of
+during the blister generation. As the clefts observed after             the tangential traction values tested in our experiments,
+our rubbing tests were also located in the same intra-                  the second piece of porcine skin used less than 50 s for
+epidermal layers and were composed with the intact stra-                developing blisters after the ﬁrst piece of skin developed
+tum corneum and stratum granulosum similar to the                       blisters. If we considered the severest state, this piece of
+human friction blisters, we regarded the clefts shown in                skin might develop blisters just after the shortest ob-
+Figure 3 as an essential evidence of the initial stage of the           servation time; i.e. if we did not stop the rubbing test
+experimental friction blisters in our tests.                            for observation, this piece of skin would develop blisters
+   Considering the biophysical property changes in the                  at the previous stopping time point. As the application
+in vitro experiment compared to the in vivo experiment,                 of the survival analysis technique requires at least one
+the available ﬂuid left in the skin after excision was in-              datum that is not censored, we assumed that only one
+suﬃcient for ﬁlling the clefts and raising the blister roof.            piece of skin developed blisters exactly at the observa-
+Therefore, the macroscopic blisters were diﬃcult to be                  tion time, instead of one sample developing blisters after
+developed on the porcine skin used in our tests. However,               this time. Similarly, for almost all the results, the test
+those intro-epidermal clefts act well as an indicator of                in which two blisters were generated is only 50 s or
+6       X. MAO ET AL.
+
+
+
+
+Figure 5. Experimental results after rubbing tests.
+
+
+
+100 s shorter than the one in which three blisters were           where m is the total number of left-censored samples.
+generated under the same tangential traction. Therefore,          Step (K) - 3: Calculate the usual product-limit estimator
+a similar assumption was considered for the results in            based on d̂i and ri at ti , while ignoring the left-censored
+which two samples developed blisters; i.e. one more piece         samples. If this estimate, SK (t), is close to SK−1 (t) for all
+of skin developed blisters exactly at the observation time        ti , stop this procedure; if not, increase K by 1 and go back
+point, instead of one sample developing blisters after this       to Step (K) - 1 and repeat the subsequent steps.
+time. According to the above assumptions, the original                 Based on the Ŝ(t) estimated above, the mean time
+experimental results can be converted to the ones listed          for the blister generation restricted to the interval [0, τ ],
+in Table 1.                                                       where τ is the time required for obtaining three blister
+    Under these assumptions, if we consider a grid of time        samples, can be estimated using
+points 0 = t0 < t1 < t2 < · · · < tm as the rubbing time we                                        τ
+tested previously, di as the number of samples developing                               μ̂τ =           Ŝ(t)dt                (9)
+blisters at time ti , Yi as the number of samples at risk at                                       0
+time ti , ri as the number of samples developing no blisters
+at time ti , ci as the number of samples developing blisters         The expected value of the deviation of the blister gen-
+before time ti , and j as the order of only the time points       eration probability, σ̂ , can also be computed using
+with left-censored data, then the survival functions for
+                                                                                              n
+diﬀerent tangential traction values can be estimated based
+on the following algorithm [33]:                                                   σ̂τ =           pi · (ti − μ̂τ )2          (10)
+                                                                                             i=1
+Step 0: Compute an initial estimate of the survival func-
+tion, S0 (tj ), at each tj based on the product-limit estimator                             i−1
+while ignoring the left-censored samples,                         where pi = 1 − Si − k=0       pk , p0 = 0 and i = 1, 2, 3, . . ..
+                                                                      Combining the estimated mean value and variance of
+                                      di
+                                                                 the blister generation time condition, a time point for
+                    Ŝ0 (tj ) =      1−                    (6)    every tangential traction value, such as μ̂τ − 3σ̂τ , can be
+                                t ≤t
+                                        Yi
+                               i     j                            calculated with a relatively less blister generation proba-
+                                                                  bility. This kind of points is deﬁned as the inherently safe
+where i = 1, 2, 3, . . . ; j = 1, 2, 3, . . . .                   tangential traction–time conditions in this paper, and the
+Step (K) - 1: Using the current estimate of the survival          practical method of deﬁning inherently safe conditions
+function, SK−1 (tj ), at each tj , estimate pji for i ≤ j :       for the usage of robots is discussed in the later part.
+                                                                      To provide robot users with more options, three kinds
+                        SK−1 (ti−1 ) − SK−1 (ti )                 of inherently safe time conditions indicating three diﬀer-
+                pji =                                      (7)    ent levels of safety are computed by μ̂τ − 2σ̂τ , μ̂τ − 3σ̂τ
+                            1 − SK−1 (tj )
+                                                                  and μ̂τ −4σ̂τ , and summarized in Table 2. The inherently
+where K = 1, 2, 3, . . . .                                        safe points and all the time points tested under one tan-
+Step (K) - 2: Use pji for estimating the number of samples        gential traction value, 30 kPa, are shown in Figure 6, from
+developing blisters at time ti :                                  which, it can be deduced that the possibility of obtaining
+                                                                  blisters under the inherently safe condition is eﬀectively
+                                         m                        reduced.
+                        d̂i = di +             cj pji      (8)        Three regression curves were drawn from the three
+                                         j=1                      types of inherently safe time points. They were regarded
+                                                                                                                                      ADVANCED ROBOTICS                 7
+
+
+
+Table 1. Converted experimental results based on assumptions.
+                                                                                                          Tangential traction [kPa]
+Group of
+tested samples          Incidence of samples/ Survival times [s]      42                 40                 36              34                 32              30
+                                         33%                         (0, 300)           (0, 450)          (0, 500)       (0, 450)            (0, 950)        (0, 1400)
+1st 3 of 9 samples                       33%                           300                450               500            450                 950             1400
+                                         33%                       [300, +∞)          [450, +∞)         [500, +∞)      [450, +∞)           [950, +∞)       [1400, +∞)
+
+                                         67%                        (0, 350)           (0, 500)           (0, 550)       (0, 500)           (0, 1000)       (0, 1600)
+2nd 3 of 9 samples                       33%                          350                500                550            500                1000            1600
+
+                                          0%                       [350, +∞)          [500, +∞)         [550, +∞)      [500, +∞)           [1000, +∞)      [1600, +∞)
+3rd 3 of 9 samples                       100%                        (0, 400)           (0, 600)          (0, 600)       (0, 600)            (0, 1100)       (0, 2000)
+
+
+
+
+Table 2. Inherently safe conditions to prevent friction blisters on porcine skin.
+Tangential traction [kPa]            τ [s]              μ̂τ [s]            σ̂τ [s]                μ̂τ − 2σ̂τ [s]            μ̂τ − 3σ̂τ [s]               μ̂τ − 4σ̂τ [s]
+42                                   400                322.92             24.91                     273.1                       248.19                     223.28
+40                                   600                472.92             24.91                     423.1                       398.19                     373.28
+36                                   600                522.92             24.91                     473.1                       448.19                     423.28
+34                                   600                472.92             24.91                     423.1                       398.19                     373.28
+32                                   1100               972.92             24.91                     923.1                       898.19                     873.28
+30                                   2000              1491.66             99.65                    1292.36                      1192.71                   1093.06
+
+
+
+
+                                                                                     Figure 7. Inherently safe condition to prevent friction blisters on
+                                                                                     porcine skin.
+Figure 6. Comparison between the inherently safe time condition
+and tested time condition.
+                                                                                     with the type of μ̂τ − α σ̂τ can help the users of robots
+                                                                                     to avoid friction blisters; however, the real number α
+as three types of inherently safe thresholds for exhibiting a                        should be decided according to the various speciﬁc social
+unique characteristic of the porcine skin friction blisters                          backgrounds.
+in the tangential traction–time relationship (Figure 7).
+Moreover, the equations of these thresholds are shown
+                                                                                     5. Feasibility confirmation of porcine skin for
+in the same ﬁgure, where the vertical axis, y, represents
+                                                                                     safety verification
+the tangential traction condition and the horizontal axis,
+x, represents the time condition. It should be noted that                            To conﬁrm the feasibility of using porcine skin as an
+the three inherently safe thresholds shown in Figure 7                               experimental model for developing friction blisters, the
+only act as an example for three possible types of the                               characteristics of blister generation should match with
+inherently safe conditions. The inherently safe conditions                           the characteristics obtained by the studies conducted on
+8       X. MAO ET AL.
+
+
+normal human skin, such as the one performed by Nay-              were assumed to be 0.45 and 130 kPa, respectively, [35].
+lor [24]. The normal force set in Naylor’s study was also         Based on this condition-matching calculation, the fric-
+5 N [24], and the tested area on the human body was also          tion blister generation conditions tested in the Naylor’s
+similar to our tested area; therefore, it is possible for us to   study can be ﬁnally described with the rubbing time and
+combine the results of human skin tests with ours. How-           its corresponding tangential traction values. Moreover,
+ever, in our rubbing tests, the tangential traction was set as    as the highest tangential traction in the center of the
+the parameter for analyzing the interaction between the           contacting circle played a dominant role in generating
+rubbing head and the porcine skin surface, which was dif-         blisters, the p(0) was considered as a representative value
+ferent from Naylor’s results described with the compres-          in the tangential direction.
+sion and average friction force only [24]. To compare the
+blister generation characteristics, a condition-matching
+calculation was applied for converting the parameters             5.2. Feasibility analysis of porcine skin for safety
+used in the Naylor’s study to ours.                               veriﬁcation test
+                                                                  To provide a more appropriate inherently safe thresh-
+                                                                  old for human blister generation state, we calculated the
+5.1. Matching diﬀerent experimental criteria
+                                                                  inherently safe points from the Naylor’s results [24] and
+As Naylor applied a small hemisphere head for rub-                used them as a reference for improving the previous
+bing [34], the tangential traction value tested in their          threshold. As the tangential traction gradient in our study
+studies can be approximately calculated based on the              is 2 kPa, the tangential traction values tested in the Nay-
+Amontons’ law [32]                                                lor’s study were also separated into several groups with
+                                   √                              a diﬀerence of 2 kPa. The subjects tested in one group
+                          3μd P     a2 − r 2                      were regarded as being tested under the medial tangential
+                   q(r) =                                 (11)
+                          2πa2        a                           traction of this group, and then, their inherently safe
+                                                                  points, μ̂τ −2σ̂τ , μ̂τ −3σ̂τ , and μ̂τ −4σ̂τ , were computed
+where μd is the dynamic friction coeﬃcient between the            using the similar method described in Section 4.3. The
+human skin and the rubbing head, P is the total load              results of this calculation are summarized in Table B1 of
+compressing the skin surface, and a is the radius of the          Appendix 2.
+contact circle. According to Hertz theory [32], a can be              As the negative values in Table B1 had no practical
+calculated as follows:                                            signiﬁcance, these negative values were ignored. Only
+                                       1                        the positive values were added to the inherently safe
+                                 3PR     3
+                                                                  points obtained in Section 4.3 for calculating an enhanced
+                        a=                                (12)
+                                 4E ∗                             inherently safe threshold. In addition, the inherently safe
+                                                                  points calculated using the excessively concentrated data
+where R is the relative curvatures. The principal curvature       (with σ̂τ < 5) were also removed from this enhanced
+of the two surfaces contacting with each other, R1 and R2 ,       operation because they contributed less to the statistical
+are used for calculating R with the following equation.           distribution. As the tangential traction applied on the skin
+                        1   1    1                                of the users of the robots is usually not signiﬁcantly large,
+                          =    +                          (13)    this time we only focused on the area of lower tangential
+                        R   R1   R2
+                                                                  traction. The three enhanced inherently safe thresholds
+   In addition, using the elastic moduli of the two surfaces      are shown in Figure 8. From Figure 8, it can be concluded
+contacting with each other, E1 and E2 , and Poisson’s             that the three diﬀerent thresholds are almost similar to
+ratios, ν1 and ν2 , E ∗ can be calculated as follows:             each other.
+                                                                      Therefore, the medial threshold calculated according
+                   1    1 − ν12 1 − ν22                           to the inherently safe points of μ̂τ − 3σ̂τ was selected
+                      =        +                          (14)    as an example of the inherently safe threshold and used
+                   E∗     E1      E2
+                                                                  in the following discussion. As noted before, the real
+   The rubbing head used in the Naylor’s study was fab-           number α in μ̂τ − α σ̂τ should be selected adequately
+ricated using polythene. As its elastic modulus is con-           in the community where the safety veriﬁcation data are
+siderably larger than that of the skin, we can ignore its         used considering other factors such as social background.
+contribution to E ∗ . With regard to the tested human                 To conﬁrm the diﬀerences between the enhanced
+skin area, which was located in about the middle third            threshold and the previous one, we combined the curves
+of the anterior surface of the tibia [24], the Poisson’s          for these two thresholds in Figure 9. As shown in the
+ratio and the elastic modulus used in the above equations         ﬁgure, the inherently safe points calculated using part of
+                                                                                                     ADVANCED ROBOTICS        9
+
+
+
+
+Figure 8. Inherently safe threshold improved by combining          Figure 10. Comparison of different thresholds for analyzing
+porcine skin’s and human skin’s test results.                      outlier’s influence.
+
+                                                                   longtime region in Figure 9. After the regression curve
+                                                                   was drawn from the inherently safe points and was regar-
+                                                                   ded as the inherently safe threshold, one point (398.19
+                                                                   s–34 kPa) constituting a small inconsistency with this
+                                                                   curve, in the long time, was observed.
+                                                                       For analyzing the inﬂuence of this outlier on the entire
+                                                                   threshold, a new inherently safe threshold was calculated
+                                                                   from the same group of safe points but ignored the outlier
+                                                                   point. The new threshold was compared with the previ-
+                                                                   ous one, and the combined threshold curves are shown
+                                                                   in Figure 10. As 1600 s was the longest rubbing time
+                                                                   under which at least one no-blister result can still be
+                                                                   acquired, more attention was paid to the time interval that
+                                                                   is appropriately 1600 s; however, there was only a small
+                                                                   diﬀerence, 0.68 kPa at maximum, between these two
+                                                                   thresholds, and the percentage of this diﬀerence to the
+                                                                   entire corresponding tangential traction range was only
+                                                                   2%. Therefore, the inﬂuence of the outlier is regarded to
+                                                                   be suﬃciently small and can be eliminated. Moreover, the
+Figure 9. Comparison of two kinds of inherently safe thresholds.   new threshold computed without the outlier is applied to
+                                                                   the ﬁnal safety veriﬁcation.
+the human test results do not change the entire threshold
+considerably. The agreement between these two thresh-              6. Safety validation test using porcine skin and
+olds again proves that it is feasible to apply our novel           manipulator
+method for determining the inherently safe threshold for
+                                                                   Owing to the diﬀerence in the contact states between the
+human users.
+                                                                   stainless steel plate–porcine skin in Figure 1 and the cuﬀ–
+                                                                   human skin of the physical assistant robot, it is essential
+                                                                   to conﬁrm the feasibility of the characteristics obtained
+5.3. Analysis of inﬂuence of outlier on ﬁnal result
+                                                                   in Section 5. Two series of safety validation tests were
+Considering that our study mainly focuses on the practi-           performed. These tests focused on the ‘stand-up and sit-
+cal operation of physical assistant robots, a more detailed        down’ motion of a human subject, which had the ability
+discussion is essential for the points in the relatively           to exhibit a general function of a physical assistant robot.
+10       X. MAO ET AL.
+
+
+
+
+Figure 11. Experimental setup of preliminary application.
+
+
+6.1. Experimental design of safety validation
+                                                              Figure 12. Samples’ positions for safety validation.
+6.1.1. For original ‘stand-up and sit-down’ motion
+In our previous studies [36], the original cuﬀ–skin
+                                                              6.3. Experimental result inferences
+interactive force was ﬁrstly measured on human subjects
+wearing physical assistant robots. After equipping a con-     6.3.1. For original ‘stand-up and sit-down’ motion
+tact sensing function by implementing iterative feedback      In the ﬁrst series of validation tests, three pieces of intact
+tuning (IFT) control, a manipulator exerted the interac-      porcine skin were tested under the same interactive force
+tive force repetitively on a piece of dummy skin using a      as the one measured during the ‘stand-up and sit-down’
+cuﬀ mounted on its end tip [36]. This manipulator was         motion of a robot user. According to previous studies
+also utilized for performing our safety validation tests.     of the normal rehabilitation training program, patients
+Moreover, in the ﬁrst series of the validation tests, the     usually need 100 repetitions at most for enhancing their
+manipulator rubbed the porcine skin by repeating the          ‘stand-up and sit-down’ motion every day [37,38]. To
+actual human skin–robot interactive force, which was          conduct suﬃciently long and convincing tests, each of
+measured during the ‘stand-up and sit-down’ motion of         the test lasted for 1800 s. Moreover, the human–robot
+a human subject, on the skin surface.                         interactive force of one ‘stand-up and sit-down’ motion
+                                                              was repeated for more than 200 times.
+6.1.2. For relatively higher human–robot interactive              As the smallest contact area between the porcine skin
+force                                                         and the cuﬀ was approximately 12×10−4 m2 and the
+Considering the hazards of the relatively higher part in      highest friction force exerted on the porcine skin was 27.7
+the entire human–robot interactive force, it is essential     N, the highest tangential traction exerted on the porcine
+to ensure the feasibility of our safety veriﬁcation method    skin was approximately 23 kPa. As shown in Figure 10,
+under higher friction force. Therefore, the original human–   the experimental condition, 1800 s–23 kPa, is located in
+robot interactive force was increased by 1.3 times, and a     the inherently safe region and the tested skin should be
+2.5 s part with the highest force value in the middle was     relatively safe in less than 7500 s. Even if the highest
+repeated on porcine skin in the second series of safety       tangential traction is exerted on the porcine skin for the
+validation tests.                                             entire 1800 s, there should be few blisters observed in the
+                                                              skin samples. Therefore, we supposed that the porcine
+                                                              skin would remain intact after the rubbing test.
+6.2. Experimental setup of safety validation
+                                                              6.3.2. For relatively higher part of human–robot
+Figure 11 shows the main part of the experimental             interactive force
+apparatus used in the validation test, where the cuﬀ of       After the original force value was increased by 1.3 times,
+a physical assistant robot is simulated using a piece of      the highest tangential traction exerted on the porcine skin
+urethane foam and the structure of fat and muscle are         became 30 kPa. As shown in Figure 10, the experimental
+simulated by pasting the polyurethane gel (whose hard-        condition, 1800 s–30 kPa, is located in the hazardous
+ness, as measured using the ASKER Durometer Type C, is        region and there may be friction blisters generated in
+0) on the dummy leg. The porcine skin was ﬁnally pasted       the tested porcine skin. Two other durations, 1000 s and
+on the gel after the same preprocessing method described      2600 s, were also considered for conﬁrming the feasibility
+in Section 2.1 and the multiple-layer structure was ﬁxed      of our safety veriﬁcation method under diﬀerent condi-
+using tapes and bands.                                        tions, which should, respectively, acquire intact porcine
+                                                                                                              ADVANCED ROBOTICS          11
+
+
+
+
+Figure 13. Appearances of three porcine skin samples after first series of safe validation tests (arrows indicate intact stratum spinosum).
+
+
+
+
+Figure 14. Appearances of nine porcine skin samples after second series of safe validation tests (arrows indicate friction blisters or
+damaged skin surface).
+
+
+
+
+skin and damaged samples according to our veriﬁcation                   top, medium, and bottom parts of the skin–cuﬀ contact
+results in Figure 10.                                                   area after every validation test. The purple rectangles
+                                                                        show the examined areas. Each of them contains a small
+                                                                        additional control part, which did not contact the cuﬀ
+6.4. Safety validation test results
+                                                                        during the entire test. Moreover, the part, which is located
+The positions of samples used for observation after the                 far from the skin–cuﬀ contact area and marked by a green
+tests are shown in Figure 12. The area of the porcine skin              circle shown in Figure 12, was considered for providing
+surface under rubbing is indicated by a red rectangle in                a control sample and for ensuring the intact condition of
+Figure 12. Three samples were considered, each from the                 the original skin.
+12      X. MAO ET AL.
+
+
+6.4.1. For original ‘stand-up and sit-down’ motion              considering the subject individualities. An inherently safe
+Using the same method described in Sections 2.1 and             condition region for the tangential traction–time rela-
+4, the porcine skin samples after validation tests were         tionship was then estimated by a nonparametric survival
+processed and examined. After the ﬁrst series of tests, no      analysis technique, which eﬃciently used the experimen-
+blister was observed in the skin samples. As shown in           tal results containing the censored data. After performing
+Figure 13, the appearances of the skin samples selected         a condition-matching calculation, it was observed that
+from three positions are almost similar to each other, with     the inherently safe condition for the porcine skin was
+a slight stratum corneum avulsion but an intact stratum         similar to that for the human skin. This ﬁnding further
+spinosum. This result indicates that the duration time          veriﬁed the feasibility of our novel safety veriﬁcation
+of 1800 s ‘stand-up and sit-down’ motion is suﬃciently          method for the human users. Our novel method was then
+short for the users of the robot system with the cuﬀ under      used for performing safety validation tests focusing on
+our experiments to accept it.                                   the ‘stand-up and sit-down’ motion of a physical assistant
+                                                                robot user. Based on the safety veriﬁcation results, correct
+6.4.2. For relatively higher part of human–robot                inferences were made for the experimental results, which
+interactive force                                               conﬁrmed that our novel method is suﬃciently practical
+The results of the second series of safety validation tests     for the safety validation of the physical assistant robots
+are shown in Figure 14. From Figure 14(a), it can be            with possible physical stress hazards.
+clearly observed that the porcine skin samples after the            Considering that the daily usage of a physical assis-
+1000 s test still maintain intact epidermis layers, without     tant robot typically exerts relatively low tangential trac-
+considering from where the sample is selected. However,         tion on the skin of the users, in this study, we provide
+several friction blisters can be observed in the epidermis      more attention to the low tangential traction area. In the
+layer from 1800 s as indicated by the arrows in Figure          future, more tests will be performed on porcine skin at
+14(b). After 2600 s tests, the epidermis layers of the tested   higher tangential traction values for further enhancing
+samples were heavily damaged or even removed from the           the inherently safe threshold.
+skin surface as shown in Figure 14(c).
+    The second series of safety validation tests eﬀectively
+demonstrates that the inherently safe condition summa-          Acknowledgements
+rized using our veriﬁcation method described in Sec-            The authors would also like to thank Dr. Cota Nabeshima,
+tion 5 is suﬃciently feasible for helping the robot users       Cyberdyne Inc., for discussing the possible injury in the frame-
+to avoid blister injuries, even though the experimental         work of contact safety associated with physical assistant robots.
+                                                                The authors are also grateful to Prof. Susumu Hara, Nagoya
+environment in the veriﬁcation method is diﬀerent from          University, for his helpful advice of data analysis improvement,
+the environment of the actual robot usage. Moreover,            and Mr. Ishiguro Kenji, Nagoya University, for his technical
+all these safety validation test results are consistent with    support for human–robot data collection.
+our inference for relatively longer time of rubbing tests,
+which cannot be evidently concluded from the Naylor’s
+study. The validation tests conﬁrm not only the feasibility     Disclosure statement
+of our novel safety veriﬁcation method for the actual           No potential conﬂict of interest was reported by the authors.
+human–robot contact state, but also its practicability for
+the relatively longtime utilization of physical assistant
+robots.                                                         Funding
+                                                                This work was supported by NEDO (New Energy and In-
+                                                                dustrial Technology Development Organization) and AMED
+7. Conclusions                                                  (Japan Agency for Medical Research and Development) [grant
+                                                                number 16he1202004h0004].
+A novel safety veriﬁcation method was established in this
+study for preventing friction traumas on the skin of phys-
+ical assistant robot users. To the best of our knowledge,
+                                                                Notes on contributors
+we ﬁrst conﬁrmed the feasibility of using porcine skin as
+a substitute material for the experimental friction blister     Xuewei Mao received the BE and MS degree in Measurement
+                                                                and Control Technology and Instrument in 2010 and 2013,
+generation by performing a series of time-gradient rub-
+                                                                respectively, from the Graduate School of Precision Instrument
+bing tests. We also identiﬁed its unique properties with        and Opto-electronics Engineering, Tianjin University, China.
+reference to previous results for human skin. In addition,      Since 2013, she has been a PhD candidate at Nagoya University,
+we used an adaptive repetitive testing method for eﬃ-           Japan. Her main areas of research interests are mechanical
+ciently clarifying the blister generation condition while       safety and human-robot interaction.
+                                                                                                     ADVANCED ROBOTICS         13
+
+
+Yoji Yamada received a doctor degree from Tokyo Institute of       [8] International Standards Organization (ISO). Robots and
+Technology in 1990. He had been with Toyota Technological              robotics devices - safety requirements for personal care
+Institute, Nagoya, Japan, since 1983 and became an associate           robot. Geneva: ISO; 2014. Standard No. ISO 13482: 2014.
+professor in the Graduate School of the Institute. In 2004,        [9] Yamada Y, Suita K, Ikeda H, et al. Evaluation of
+he joined Intelligent Systems Research Institute of National           pain tolerance based on a biomechanical method for
+Institute of Advanced Industrial and Science Technology                human-robot coexistence. Trans Jpn Soc Mech Eng.
+(AIST). In 2008, he moved to the Department of Mechani-                1997;63:2814–1819. Japanese.
+cal Science and Engineering, Graduate School of Engineering,      [10] Yamada Y, Hirasawa Y, Huang S, et al. Human-robot
+Nagoya University as a professor. He is a member of Robotics           contact in the safeguarding space. IEEE/ASME Trans
+Society of Japan, and his current research interests include           Mechatron. 1997;2(4):230–236.
+safety and intelligence technology in human/machine systems,      [11] Saito T, Ikeda T. Measuring system and analytical method
+their robotic sensing and control.                                     of pain tolerance to mechanical stimulus for sale design
+Yasuhiro Akiyama received the BE degree in Engineering from            of human-collaborative robots. Specif Res Rep Natl Inst
+Tokyo Institute of Technology, Tokyo, Japan, in 2006, and the          Ind Saf. 2005;33:15–23.
+MS and the PhD degree in Engineering from the University          [12] ISO. Robots and robotic devices - safety requirements for
+of Tokyo, Tokyo, Japan, in 2008 and 2011, respectively. Since          industrial robots - collaborative operation. Geneva: ISO;
+2016, he has been an assistant professor at the Graduate School        2013. Standard No. ISO/CDTS 15066.
+of Engineering, Nagoya University, Japan. His main areas of       [13] Haddadin S, Haddadin S, Khoury A, et al. On making
+research interests are mechanical safety, humanrobot interac-          robots understand safety: Embedding injury knowledge
+tion, and manned space mission.                                        into control. Int J Robot Res. 2012;31(13):1578–1602.
+                                                                  [14] Schmalz T, Knopf E, Drewitz H, et al. Analysis of
+Shogo Okamoto received MS and PhD degrees in Information               biomechanical eﬀectiveness of valgus-inducing knee
+Sciences in 2007 and 2010, respectively, from the Graduate             brace for osteoarthritis of knee. J Rehabil Res Dev.
+School of Information Sciences, Tohoku University. Since 2016,         2010;47(5):419–430.
+he has been an associate professor at the Graduate School of      [15] Knapik JJ, Reynolds KL, Duplantis KL, et al. Friction
+Engineering, Nagoya University. His research interests include         blisters. Sports Med. 1995;20(3):136–147.
+haptics and human-assistive technology.                           [16] Kyouko O. Current status of the introduction of lower
+                                                                       extremity functional training with the robot suit HAL in
+Kengo Yoshida received the BE and MS degree in Mechano-                our hospital. Jpn J Press Ulcers. 2014;16(3):289. Japanese.
+informatics and Systems in 2013 and 2015, respectively, from      [17] Hashmi F, Richards BS, Forghany S, et al. The formation
+Nagoya University, Nagoya, Japan.                                      of friction blisters on the foot: the development of
+                                                                       a laboratory-based blister creation model. Skin Res
+                                                                       Technol. 2013;19(1):e479–e489.
+ORCID                                                             [18] Goldstein B, Sanders J. Skin response to repetitive
+Xuewei Mao     http://orcid.org/0000-0002-2300-5723                    mechanical stress: a new experimental model in pig. Arch
+                                                                       Phys Med Rehabil. 1998;79(3):265–272.
+                                                                  [19] Xing M, Pan N, Zhong W, et al. Skin friction blistering:
+References                                                             computer model. Skin Res Technol. 2007;13(3):310–316.
+                                                                  [20] Guerra C, Schwartz C. Investigation of the inﬂuence of
+ [1] Rosen J, Brand M, Fuchs MB, et al. A myosignal-                   textiles and surface treatments on blistering using a novel
+     based powered exoskeleton system. IEEE Trans Syst Man             simulant. Skin Res Technol. 2012;18(1):94–100.
+     Cybern part A: Syst Hum. 2001;31(3):210–222.                 [21] Guerra C, Schwartz C. Development of a synthetic
+ [2] Pons JL. Wearable robots: biomechatronic exoskeletons.            skin simulant platform for the investigation of dermal
+     Hoboken (NJ): Wiley; 2008.                                        blistering mechanics. Tribol Lett. 2011;44(2):223–228.
+ [3] Naito J, Obinata G, Nakayama A, et al. Development of        [22] Meyer W. [comments on the suitability of swine skin
+     a wearable robot for assisting carpentry workers. Intern J        as a biological model for human skin]. Der Hautarzt;
+     Adv Robot Syst. 2007;4(4):431–436.                                Zeitschrift fur Dermatologie, Venerologie, und verwandte
+ [4] Hornby TG, Zemon DH, Campbell D. Robotic-assisted,                Gebiete. 1996;47(3):178–182. German.
+     body-weight-supported treadmill training in individuals      [23] Swindle M. Porcine integumentary system models: part 1-
+     following motor incomplete spinal cord injury. Phys Ther.         dermal toxicology. Sinclair Res. 2008. [cited 2016 Dec 10];
+     2005;85(1):52–66.                                                 [7p.]. Available from:http://www.sinclairresearch.com/
+ [5] Wier LM, Hatcher MS, Lo AC. Eﬀect of robot-assisted               assets/Porcine-Integumentary-System-Model-Part-1.
+     versus conventional body-weight-supported treadmill               locked.pdf .
+     training on quality of life for people with multiple         [24] Naylor P. Experimental friction blisters. Br J Dermatol.
+     sclerosis. J Rehabil Res Dev. 2011;48(4):483.                     1955;67(10):327–342.
+ [6] Akiyama Y, Yamada Y, Okamoto S. Interaction forces           [25] Akiyama Y, Okamoto S, Yamada Y, et al. Measurement
+     beneath cuﬀs of physical assistant robots and their               of contact behavior including slippage of cuﬀ when using
+     motion-based estimation. Adv Robot. 2015;29(20):                  wearable physical assistant robot. IEEE Trans Neural Syst
+     1315–1329.                                                        Rehabil Eng. 2016;24:784–793.
+ [7] Zanotto D, Akiyama Y, Stegall P, et al. Knee joint           [26] Vardaxis NJ, Brans TA, Boon ME, et al. Confocal laser
+     misalignment in exoskeletons for the lower extremities:           scanning microscopy of porcine skin: implications for
+     Eﬀects on user’s gait. IEEE Trans Robot. 2015;31(4):
+     978–987.
+14       X. MAO ET AL.
+
+
+     human wound healing studies. J Anat. 1997;190(04):           [37] Monger C, Carr JH, Fowler V. Evaluation of a home-
+     601–611.                                                          based exercise and training programme to improve sit-
+[27] Sullivan TP, Eaglstein WH, Davis SC, et al. The pig as a          to-stand in patients with chronic stroke. Clin Rehabil.
+     model for human wound healing. Wound Repair Regen.                2002;16(4):361–367.
+     2001;9(2):66–76.                                             [38] Canning CG, Shepherd RB, Carr JH, et al. A randomized
+[28] Monteiro-Riviere N. Ultrastructural evaluation of the             controlled trial of the eﬀects of intensive sit-to-stand
+     porcine integument. New York (NY): Plenum Press; 1986.            training after recent traumatic brain injury on sit-to-stand
+[29] Lim J, Hong J, Chen WW, et al. Mechanical response of             performance. Clin Rehabil. 2003;17(4):355–362.
+     pig skin under dynamic tensile loading. Int J Impact Eng.
+     2011;38(2):130–135.
+[30] Hoﬀman MD. Etiological foundation for practical              Appendix 1
+     strategies to prevent exercise-related foot blisters. Curr
+                                                                  This appendix provides a more detailed and general introduction
+     Sports Med Rep. 2016;15(5):330–335.                          to the experimental procedure presented in Section 3. The main
+[31] Hetnarski RB, Ignaczak J. Mathematical theory of             experimental parameters and experimental procedure ﬂowchart
+     elasticity. Boca Raton (Florida): CRC Press; 2004.           are listed in Table A1 and shown in Figure A1, respectively, where
+[32] Johnson KL, Johnson KL. Contact mechanics. New York          Tbn and bk are initially set as 0.
+     (NY): Cambridge University Press; 1987.
+[33] Klein JP, Moeschberger ML. Survival analysis: techniques
+     for censored and truncated data. New York (NY):              Table A1. Main parameters of improved experimental method.
+     Springer; 2003.                                              k           order of test
+[34] Naylor P. The skin surface and friction. Br J Dermatol.      Tk          rubbing duration for kth test
+     1955;67(7):239–248.                                          Tbn         rubbing duration developing blisters in n samples
+[35] Mak AF, Liu GH, Lee S. Biomechanical assessment of           bk          number of samples with blisters generated obtained in kth test
+     below-knee residual limb tissue. J Rehabil Res Dev.          t          gradient of time
+                                                                  Testi       estimation of initial time when blister is generated
+     1994;31(3):188–198.                                                           k                k             k
+[36] Yoshida K, Yamada Y, Akiyama Y, et al. 20th robotics         Q           Q=        (bi − 1) +      (bi − 2) +      (bi − 3)
+                                                                                   i=1            i=1            i=1
+     symposia, Nagano, Japan; 2015 Mar 15–16.
+
+
+
+
+     Figure A1. Experimental procedure flow chart.
+                                                                                                           ADVANCED ROBOTICS             15
+
+
+Appendix 2
+The inherently safe points for human skin tested in Naylor’s study [24] were computed using the similar method described in Section 4.3.
+The results of this calculation are summarized in Table B1.
+
+
+
+Table B1. Inherently safe conditions against friction blister generation on human skin.
+Tangential traction [kPa]       τ [s]          μ̂τ [s]         σ̂τ [s]          μ̂τ − 2σ̂τ [s]       μ̂τ − 3σ̂τ [s]         μ̂τ − 4σ̂τ [s]
+78                              102              96              4.9                86.2                 81.3                    76.4
+75                               76             75.5             0.5                74.5                  74                     73.5
+73                              108              87             20.05               46.9                26.85                      6.8
+71                              123             88.5             34.5               19.5                  -15                    -49.5
+69                              165            111.43           25.78              59.87                34.09                     8.31
+67                              153            118.2            25.29              67.62                42.33                   17.04
+65                              192            129.86           37.08               55.7                18.62                   -18.46
+63                              195            128.32           38.91               50.5                11.59                   -27.32
+61                              237            145.5            52.09              41.32                -10.77                  -62.86
+59                              294            153.73           57.80              38.13                -19.67                  -77.47
+57                              255             159             48.73              61.54                12.81                   -35.92
+55                              264            217.8            56.01              105.78               49.77                    -6.24
+53                              354            227.57           78.16              71.25                 -6.91                  -85.07
+51                              414            264.75           96.24              72.27                -23.97                 -120.21
+

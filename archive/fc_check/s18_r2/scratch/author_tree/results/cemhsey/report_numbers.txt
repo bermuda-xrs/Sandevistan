@@ -1,0 +1,22 @@
+vs_day1 task rows 170 max |plateau force ratio - 1| 0.3856 median 0.0133
+S1 vs_day1 n_days 10 median rms_dlog 0.105 mmd2 0.318 map_r 0.924 auc 1.000
+S2 vs_day1 n_days 10 median rms_dlog 0.115 mmd2 1.224 map_r 0.906 auc 1.000
+S3 vs_day1 n_days 10 median rms_dlog 0.122 mmd2 1.198 map_r 0.634 auc 1.000
+S4 vs_day1 n_days 10 median rms_dlog 0.112 mmd2 1.222 map_r 0.747 auc 1.000
+S5 vs_day1 n_days 10 median rms_dlog 0.259 mmd2 1.194 map_r 0.791 auc 1.000
+S6 vs_day1 n_days 10 median rms_dlog 0.397 mmd2 1.266 map_r 0.819 auc 1.000
+channels used per comparison: min 298 max 319
+vs_day1 S1-S3 n 30 median rms_dlog 0.117 mmd2 1.187 map_r 0.873
+vs_day1 S4-S6 n 30 median rms_dlog 0.221 mmd2 1.222 map_r 0.781
+vs_day1 all n 60 median rms_dlog 0.144 mmd2 1.202 map_r 0.807
+vs_prev_day S1-S3 n 30 median rms_dlog 0.129 mmd2 0.871 map_r 0.937
+vs_prev_day S4-S6 n 30 median rms_dlog 0.157 mmd2 1.173 map_r 0.892
+vs_prev_day all n 60 median rms_dlog 0.148 mmd2 1.041 map_r 0.910
+noise floor n 6 median rms_dlog 0.058 mmd2 0.089
+S1 Spearman(day, rms_dlog) 0.12 p=0.751; (day, mmd2) 0.19 p=0.603
+S2 Spearman(day, rms_dlog) 0.70 p=0.025; (day, mmd2) 0.12 p=0.751
+S3 Spearman(day, rms_dlog) 0.27 p=0.446; (day, mmd2) 0.04 p=0.907
+S4 Spearman(day, rms_dlog) 0.42 p=0.229; (day, mmd2) -0.16 p=0.651
+S5 Spearman(day, rms_dlog) 0.53 p=0.117; (day, mmd2) 0.44 p=0.200
+S6 Spearman(day, rms_dlog) 0.82 p=0.004; (day, mmd2) 0.82 p=0.004
+trial1_vs_trial2 n 6 median rms_dlog 0.104 mmd2 0.229

@@ -1,0 +1,922 @@
+Paper 12-0220                                                                                                                                  1
+
+
+
+
+        NEUROExos: a powered elbow exoskeleton for
+                physical rehabilitation
+       Nicola Vitiello, Member, IEEE¸ Tommaso Lenzi, Student Member, IEEE, Stefano Roccella, Stefano Marco
+       Maria De Rossi, Student Member, IEEE, Emanuele Cattin, Francesco Giovacchini, Fabrizio Vecchi, Member,
+                                    IEEE, Maria Chiara Carrozza, Member, IEEE
+
+
+   
+   Abstract — This paper presents the design and experimental
+test of the robotic elbow exoskeleton NEUROExos
+(NEUROBOTICS Elbow Exoskeleton). The design of
+NEUROExos was focused on three solutions which enable its use
+for post-stroke physical rehabilitation. Firstly, double-shelled
+links allow an ergonomic physical human-robot interface, and
+consequently a comfortable interaction. Secondly, a 4-degree-of-
+freedom passive mechanism, embedded in the link, allows the
+user’s elbow and robot axes to be constantly aligned during
+movement. The robot axis can passively rotate on the frontal and
+horizontal planes 30° and 40° respectively, and translate on the
+horizontal plane 30 millimeters. Finally, a variable impedance
+antagonistic actuation system allows NEUROExos to be                         Fig. 1 Overview of NEUROExos: (a) lateral view, (b) front view.
+controlled with two alternative strategies: independent control of
+the joint position and stiffness, for robot-in-charge rehabilitation         consisting of repetitive movements of the impaired limb [7]-
+mode, and near-zero impedance torque control, for patient-in-
+                                                                             [9]. Robots can allow patients to receive a more effective and
+charge rehabilitation mode. In robot-in-charge mode, the passive
+joint stiffness can be changed in the range 24-56 N∙m/rad. In                stable rehabilitation process, and therapists to reduce their
+patient-in-charge mode, NEUROExos output impedance ranges                    workload. Robots can also offer reliable tools for functional
+from 1 N∙m/rad, for 0.3 Hz motion, to 10 N∙m/rad, for 3.2 Hz                 assessment of patient progress and recovery by measuring
+motion.                                                                      physical parameters, such as speed, direction, and strength of
+                                                                             patient residual voluntary activity [10]. Robot-aided
+  Index Terms — Rehabilitation Robotics, Wearable Robotics,                  rehabilitation is slowly convincing the community of
+Smart Actuators, Human-Robot Joint Axes Self-Alignment,
+Physical Human-Robot Interaction.
+                                                                             therapists to be as good as or even better than manual therapy
+                                                                             [10]-[12].
+                                                                                Common architectures of rehabilitation robots include: end-
+                       I. INTRODUCTION                                       point manipulators [11], [13]-[16], cable suspensions [17]-
+                                                                             [19], and powered exoskeletons [20]-[33]. Among these,
+  S   troke is the major cause of adult long-term disability in
+      Europe and many other countries [1]-[3] and strains
+      national services and related costs [4]-[6]. In about 85%
+                                                                             powered exoskeletons, despite their higher system complexity,
+                                                                             can provide assistance independently to each user’s joint. This
+                                                                             allows to better retrain the correct physiological muscle-
+of cases, stroke causes hemiparesis in subjects, resulting in
+                                                                             skeletal synergies, minimizing and controlling any
+impairment of the upper limb and disabilities in performing
+                                                                             compensatory movement.
+activities of daily living, with consequent medical and social
+                                                                                An exoskeleton for post-stroke physical rehabilitation is a
+care consuming a huge amount of healthcare resources [7].
+                                                                             non-portable mechanical device that is anthropomorphic in
+  Robot-aided physical rehabilitation has been proposed to
+                                                                             nature, is “worn” by the user and fits closely to his or her body
+support the physicians in providing high-intensity therapy,
+                                                                             [33]. Given the close interaction with the user, comfort is a
+                                                                             major concern. The robot should be lightweight and take into
+   Manuscript received on April 29, 2012. This work was partly supported
+by: EU within the NEUROBOTICS Integrated Project (FP6-IST-FET Project        account the user’s joints range of motion (ROM),
+#2003-001917), the EVRYON Project (FP7/2007-2013 Grant Agreement             anthropometry, and kinematics [32], [34]. The physical
+num. 231451) and the CYBERLEGs Project (FP7/2007-2013 Grant                  human-robot interaction (pHRI) area should be large and
+Agreement num. 287894); and Regione Toscana under the Health Regional
+Research Programme 2009 within the project EARLYREHAB.
+                                                                             match the shape of the patient’s limb, to reduce the pressure
+   All authors are with The BioRobotics Institute, Scuola Superiore          on the user’s skin [27], [35]. Furthermore, the actuation and
+Sant’Anna, viale Rinaldo Piaggio, 34, 56025, Pontedera (PI), Italy. Nicola   control of the robot should allow safe execution of
+Vitiello is corresponding author to provide phone: +39 050 883472; fax:
++39050 883 497; e-mail: n.vitiello@sssup.it. Emanuele Cattin was with The
+                                                                             rehabilitation exercises in two modes of operation: robot-in-
+BioRobotics Institute (formerly ARTS Lab) of Scuola Superiore Sant’Anna,     charge, when the robot is driving the subject in doing the
+viale Rinaldo Piaggio, 34, 56025, Pontedera (PI), Italy, until 2009.
+Paper 12-0220                                                                                                                            2
+
+exercises, and patient-in-charge, when the subject is driving
+the robot that is only partially assisting the movement [11].
+   In this paper we introduce NEUROExos, a novel elbow
+powered exoskeleton (see Fig. 1) designed for post-stroke
+rehabilitation of the arm, ensuring maximum comfort and
+safety to the patient. NEUROExos presents three innovative
+design solutions:
+1. a compact and light-weight mechanical structure with
+     double-shelled links, with a wide pHRI area to minimize
+     the pressure on the skin;
+2. a 4-degree-of-freedom passive mechanism that unloads
+     the elbow articulation from undesired loads by ensuring
+     the alignment of human and robot joint axes;
+3. an antagonistic, compliant remote actuation system with
+     an independent joint position and stiffness control (for
+     robot-in-charge exercises) and a near-zero impedance
+     torque control (for patient-in-charge exercises).
+   In the paper we also present the results of the experimental
+characterization carried out to assess: the suitability of the
+pHRI area for a comfortable interaction, the functionality of
+the 4-DOF passive mechanism by comparing its degree of
+laxity with the one of the human elbow axis, and the
+performance of the actuation, sensory and control system.
+   NEUROExos was previously introduced by two conference
+papers: in [36] we gave an overview of the design paradigm,
+and in [37] we presented the passive compliance controller.
+NEUROExos was also used as a test bed for control
+algorithms and sensory system: in [38]-[40] we used it to test
+two different algorithms for detecting user motor intentions,
+and in [41] to validate a new sensing technology for
+measuring human-robot interaction pressure onto a wide
+tailored interaction surface.
+   The design of NEUROExos is described in Section II,              Fig. 2 Double-shelled links: (a) exploded view of the links, (b) zoom
+results of the experimental characterization are reported in        on the double-walled carbon-fiber structure of outer shells, and (c)
+Section III and are discussed in Section IV. Finally, Section V     section view of the mechanism connecting outer and inner shells: (1)
+draws the conclusions.                                              layer of polypropylene, (2) layer of ethylene vinyl acetate (EVA), (3)
+                                                                    elastic bushing, (4) aluminium frame, (5) spherical joint, (6) threaded
+                                                                    rod.
+              II. THE NEUROEXOS PLATFORM
+  This section presents the main technical solutions of             Compared with bar links, shell-shaped links have their center
+NEUROExos. Five subsystems are implemented on the                   of mass closer to the longitudinal axis of the human limb
+platform and described hereafter: the double-shelled link           segment thanks to an optimized material distribution around
+structure, the 4-DOF passive mechanism, the antagonistic            the limb segment. This reduces the possibility that the
+tendon-driven compliant actuation, and the control and              assistive load applies an uncomfortable torque about the
+sensory systems.                                                    longitudinal axis of the human limb segment.
+                                                                      Inner shells are in direct contact with the user’s arm to
+  A. Double-shelled links                                           transfer the loads. Thanks to the use of a soft orthopaedic
+  Most upper-limb powered exoskeletons are made of bar-             material and a wide interaction area, they contribute to reduce
+shaped links, coupled with the user's limb segments through         the pressure on the user’s skin and ensure a comfortable
+multiple orthotic shells or cuffs [26]-[32]. This solution, while   interaction [41].
+simple, introduces problems in terms of encumbrance, inertia,       1) Inner shells
+and kinematic compatibility with the limb, resulting in a poor        Each inner shell is made of two half-shells, coupled with the
+wearability of the robot. To overcome these limitations, the        dorsal and ventral sides of the arm (Fig. 2-a) and fastened with
+links of NEUROExos are made of a double-shelled structure           velcro belts, as shown in Fig. 1. Inner shells have a two-
+(Fig. 2-a) composed of two concentric shells (inner and outer       layered structure: a 3 mm-thick internal layer of ethylene vinyl
+shells).                                                            acetate (555XEB/3, M.T.O., Italy), for moisture draining and
+  Outer shells provide structural stiffness and strength to the     skin transpiration, and a 3 mm-thick outer layer of
+robot, and transfer the load to the human limb segments.            polypropylene (558/3 M.T.O., Italy). Inner shells come in
+Paper 12-0220                                                                                                                            3
+
+different sizes, and can also be tailor-made on each subject
+(e.g. by thermo-shaping a polypropylene layer).
+2) Outer shells
+   Outer shells have a double-walled carbon fibre structure,
+which has total height of 10 millimeters and thickness of 1.5
+millimeters (see Fig. 2-b). Size and shape of the NEUROExos
+outer shells were designed by using a 3D model of the human
+arm surface. This surface was obtained by laser-scanning
+(INKAY, Italy) and digitalization (Pro/Engineer, PTC, MA,
+USA) of the arm surface of a voluteer (male, height 175 cm,
+weight 75 kg). Outer shells can be connected to inner shells of
+different shapes, and, therefore, allow the same exoskeleton
+links to be used by several users. Outer shells also house the
+aluminium frames of the 4-DOF passive mechanism, the gear
+box for the active flexion-extension DOF, and the inner-outer
+shell connecting elements (Fig. 2-a).
+   NEUROExos upper-arm and forearm links (including all
+actuation and mechanics components) have a total weight of
+1.65 kg and 0.65 kg respectively, and the moment of inertia of
+the forearm link about the flexion-extension axis is equal to
+7.2·10-3 kg·m2.
+3) Inner-outer shell connecting elements
+  The connection between inner and outer shells is obtained        Fig. 3 Anatomy of the human elbow: (1) humerus, (2) radius, (3)
+through a small mechanism that allows small relative               ulna, (4) capitellum, (5) throclea, (6) lateral facet of capitellum, (7)
+                                                                   lateral facet of trochlea. AH is the humerus longitudinal axis, AU is
+adjustments.                                                       the ulna longitudinal axis, AML is the anatomical medial-lateral axis
+  The connection is depicted in Fig. 2-c. An aluminium frame       passing from the capitellum center to the trochlear center [46], βh and
+is embedded within the carbon fiber structure and houses a         βf are the frustum vertex angles respectively on the horizontal and
+ball joint (GE 8C, SKF, Sweden). A threaded rod passes             frontal planes (adapted from [71]).
+through the ball joint and is screwed into an elastic bushing      Given that each limb segment is connected rigidly to the robot,
+(Radialflex M4, Paulstra, France), which is connected to the       translational forces are entirely unloaded on the user’s skin
+inner shell. Turning the threaded rod allows the regulation of     and articulation. A correct alignment is difficult to achieve in
+the inter-shell distance (dimension d in Fig. 2-c) in a range of   exoskeletons, given that the exact location and orientation of
+15 millimiters. Four connecting mechanisms are used for each       human joint axes cannot be detected from the outside without
+couple of inner-outer shells. The relative spatial orientation     complex imaging techniques. Moreover, many human joints
+between inner and outer shells is set by independently             do not behave as simple hinges, changing the spatial
+changing the distance d at each connection point. Passive ball     configuration of their rotation axis along with the joint motion.
+joints allow the rods to passively tilt of a maximum angle α of      The misalignment problem has been often addressed by
+15° (see Fig. 2-c), thus preventing the inner shells from being    designing specific kinematics schemes [26], [28]-[31] or joints
+strained. Elastic bushings provide the connecting mechanisms       [27], [32]. However, a more general methodology to address
+with a high longitudinal (along the threaded rod longitudinal      this issue has been proposed in [34]. The basic idea consists of
+axis) compression stiffness (100 N/mm), which is needed for        mounting the active rotational joint on a moveable
+load transferring between inner and outer shells, and a low        translational passive mechanism which decouples the robot
+tangential stiffness (15 N/mm) allowing small relative sliding     joint rotations from axis translations. Translational passive
+motions between shells.                                            mechanisms unload human limb segments and articulations
+  B. The 4-DOF passive mechanism                                   from undesired translational forces, while the rotational active
+  Exoskeletal machines are worn by the user, therefore they        joints transfer the assistive torques onto the human joints [34].
+should match the constraints given by the kinematics of the          This solution, however, does not take into account the laxity
+limb to be assisted because misalignements between human           of the elbow articulation. Elbow laxity has been widely
+and robot joint rotation axes can cause translational forces at    investigated in orthopedics studies, showing that elbow
+the pHRI surface [43]. These translational forces are highly       articulation behaves as a “loose hinge joint” [44]-[46]. Over
+undesired, since they load the skin and the muscleskeletal         the flexion-extention motion range, the elbow rotation axis is
+system, and make the interaction uncomfortable or even             not firm, but traces the surface of a double quasi-conic frustum
+painful [34].                                                      with an elliptical cross-section [44]-[45] (see Fig. 3). The
+  The problem of joint axes misalignment is particularly           double frustum has both an inter- and intra-individual
+critical in exoskeletons interacting with the upper limb in        variability, the latter being determined by: the flexion mode
+multiple points (i.e. hand, forearm, upper-arm, and/or trunk).     (active or passive motion of the joint), the forearm position
+                                                                   (pronated or supinated) and any varus or valgus torque loading
+Paper 12-0220                                                                                                                                          4
+
+
+
+
+Fig. 4 Schematic drawings and pictures describing the strucutre and
+working principles of the NEUROExos 4-DOF passive mechanism:
+(a) CAD and (b) layout of the passive mechanism: (1) NEUROExos
+flexion-extension joint, axis AFE, (2) prismatic joint trough splined
+shaft, (3) universal joint, (4) circular slider, (5) carbon fiber link, (6)
+linear slider, (7) spherical joint, (8) spherical joint, (9) rotational
+joint, (c) zoom on joins (1), (2), (3) and (4): AUv and AUh are the
+vertical and horizontal rotational axes of the universal joint, the
+splined shaft allows for the prismatic joint (2) whose axis coincides
+with AFE, (d) implementation of the passive mechanism.
+
+the articulation. In particular, the frustum vertex angles βf, on
+the frontal plane, and βh, on the horizontal plane, assume a
+maximum value of about 10° and 6° respectively. In addition,                  Fig. 5 Description of the passive movements obtained by means of
+the elbow average rotation axis over a full flexion-extension                 the NEUROExos 4-DOF passive mechanism: (a) rotation in the
+task forms an angle of 80°-92° with the humerus longitudinal                  frontal plane, (b) rotation in the horizontal plane, (c) translation of the
+axis AH onto the frontal plane, and an angle of ±5° with the                  forearm link along the flexion-extension axis, and (d) translation in
+                                                                              the horizontal plane.
+medial-lateral anatomic axis AML onto the horizontal plane.
+  Starting from the variability of the human elbow laxity, we                 Despite its complexity, this compact mechanism fits within the
+designed a 4-DOF passive mechanism which provides the                         space between upper-arm inner and outer shells, and therefore
+NEUROExos powered axis with the same degree of laxity of                      does not affect the overall system encumbrance.
+the human elbow. Thanks to this passive mechanism, the                           NEUROExos flexion-extension axis AFE is identified by the
+active axis can trace a double conoid whose frustum vertex                    two axes of the prismatic joints labeled as 2 in Fig. 4. These
+angles satisfy both the intra- and inter-subject variability of               joints are implemented by means of two splined shaft-hole
+elbow axis laxity. In addition, two passive translational DOFs                couplings having a ROM of 35 millimeters. Each splined shaft
+unload the elbow articulation from undesired translational                    is attached to a universal joint (labeled as 3, see Fig. 4), whose
+forces.                                                                       ROM is 100° around its horizontal axis (AUh) and 24° around
+   The passive mechanism scheme along with its                                its vertical axis (AUv) (see Fig. 4-c). Each fork housing a
+implementation is depicted in Fig. 4. The mechanism consists                  universal joint is then attached to a slider (joint number 4 in
+of a closed-chain composed of 13 passive joints: 4 prismatic, 4               Fig. 4) which moves along a circular trajectory having a
+spherical, 2 circular sliders, 2 universal and 1 rotational joint.            diameter of 120 millimeters and an angular ROM of 42°.
+Paper 12-0220                                                                                                                           5
+
+Through an L-shaped carbon fiber link, the circular slider is
+connected to a linear slider (joint number 6, ROM of 30
+millimeters). The linear slider is linked to the rotational joint
+labeled as 9 (ROM of 40°) by means of two spherical joints
+(male threaded, maintenance-free rod ends, SKF, Göteborg,
+Sweden), labeled as 7 and 8, connected by a bar with an
+adjustable length.
+   The passive mechanism provides four DOFs as depicted in
+Fig. 5. Three DOFs are used to allow the NEUROExos axis
+AFE to trace a double conic frustum:
+1. AFE can rotate in the frontal plane of an angle γf = ±15°
+     (see Fig. 5-a);
+2. AFE can rotate in the horizontal plane of an angle γh =
+     ±21° (see Fig. 5-b);
+3. the NEUROExos forearm link can slide along the axis
+     AFE of a distance of ±15 mm (see Fig. 5-c).
+This latter DOF, which is determined by the prismatic joints
+labeled as 2 in Fig. 4, allows the self-alignment of the waist of
+the double quasi-conic frustum traced by the elbow axis with
+the vertex of the double conoid traced by the NEUROExos
+axis along the anatomical medial-lateral axis AML.
+   The fourth DOF, shown in Fig. 5-d, allows the AFE to
+translate on the horizontal plane along the antero-posterior
+direction of a segment Δh= ±15 mm. Therefore it allows any
+undesired translational force acting on this direction to be
+unloaded [34].
+   Finally, the elastic bushings of NEUROExos allow the
+user’s upper arm (rigidly connected to the upper inner shell) to
+slide against the NEUROExos upper shell. This way an
+additional DOF is given to the NEUROExos axis AFE which
+unloads the subject’s articulation from the frontal-plane
+component of the undesired translational force.
+  C. Antagonistic compliant actuation
+  The actuation and control system of an exoskeleton for post-
+stroke physical rehabilitation should provide two different
+therapy protocols. The two modalities can be described as
+robot-in-charge and patient-in-charge [47], [48]. In robot-in-
+charge mode, which is usually implemented in the initial stage
+of the rehabilitation process when patients cannot move
+autonomously, the robot should be able to promote a desired
+motion pattern. This modality requires the robot to have
+relatively high joint impedance. Patient-in-charge mode is
+needed when the subject can control some movements of
+his/her limb, and requires some assistance from the system to
+complete the task. In this latter case, the robot should not
+hinder the patient motion, but rather it should show near-zero       Fig. 6 Schematic drawing of the antagonistic tendon-driven
+impedance while assisting the user. Therefore it is                  compliant actuation and sensory system of the NEUROExos: (a) two
+fundamental to provide the robot with impedance control.             remote antagonistic units, named flexor (‘flx’) and extensor (‘ext’),
+  Active control of impedance can be achieved using rigid            power the NEUROExos active joint, (b) exploded view of the driving
+actuation systems, such as geared electric motors, and a             block, and (c) working principle of the cable force sensors.
+closed-loop torque control. Unfortunately, beyond the closed-        variations in the output impedance can still be achieved only
+loop control bandwidth, the system will show high inherent           by means of closed-loop interaction control strategies [49].
+impedance [27]-[28], which raises strong safety issues [49].           The so called “actively-adjustable passive compliance”
+Series elastic actuators have been successfully applied in this      actuators [52]-[55] overcome these limitations. This kind of
+field to solve safety issues [47], [48], [50], [51]. In this case,   actuation system can provide software-controllable hardware
+the actuation is not rigid and allows relatively low joint           compliance, simplifying the control system, minimizing the
+impedance across the entire frequency spectrum. However,             risk of instabilities of active impedance control, and
+Paper 12-0220                                                                                                                       6
+
+guaranteeing maximum safety in the interaction with the              the NEUROExos joint when controlled in passive-compliance
+robot. The adjustable compliant behavior of this actuator            control mode (see Section E.1): higher the friction, higher the
+system is obtained by means of an inherent hardware property         discrepancy between the desired and actual torque field.
+of the actuation, requiring no closed-loop control.                  Second, lowering the transmitted force on the tendon cable
+  NEUROExos is powered by an antagonistic-driven                     also reduces - by the same factor four - the full-scale range of
+compliant joint (ADCJ), an actively-adjustable passive               the cable force sensor, which can therefore have smaller size
+compliance actuator successfully exploited in [20], [25]. The        and, consequenlty, the overall design of the driving block can
+ADCJ is powered by two antagonist actuation units, each              be more compact.
+showing a non-linear elastic behaviour with an adjustable
+resting position.                                                      D. Sensory apparatus
+  The layout of the ADCJ implemented on NEUROExos is                   A 1024 ppr incremental optical encoder (2420, Kübler,
+depicted in Fig. 6-a. It consists of a pair of remote and            Germany) was assembled coaxially with the driving pulley
+independent antagonistic units [56]-[60]. Each unit consists of      (see Fig. 6-a and Fig. 6-b) and the sun gear to measure the
+a series of: a non-linear elastic mechanism with a quadratic         flexion-extension rotation angle (resolution of 0.022°).
+force ( ) vs. cable elongation ( ) function (                          Two custom-made load cells were included in the design to
+        with                N/mm2 and                 N/mm), a       measure the force transmitted by the antagonist tendon cables.
+linear hydraulic actuator with a stroke of 50 millimeters            In Fig. 6-c the working principle and the layout of the force
+(Parker-Hannifin Corp., OH, USA), a stroke amplifier                 sensors is depicted. Each antagonist cable comes out from the
+(transforming a hydraulic piston displacement            into an     Bowden cable, passes through an idle pulley, and then wraps
+elongation of the transmission             , where          is the   on the driving one. The idle pulley is hinged on a shaft rigidly
+amplification ratio), and a steel-wire rope with a diameter of       connected to the cantilever of the force sensor and deflects the
+1.4 millimeters (Carl Stahl, Süssen, Germany) which transmits        cable of an angle φ of 15°. Consequently, a component of the
+the force to the NEUROExos driving block through a Bowden            cable force (              )) bends the cantilever. The strain of
+cable.                                                               the cantilever, which is linearly dependant on , is measured
+  The non-linear elastic mechanism is based on a linear              by means of four piezoresistive strain gauges (ESU-025-1000,
+tension spring coupled with a cam mechanism (see Fig. 6-a),          Entran, England, UK) mounted in full-bridge configuration,
+which was presented and characterized in [57]. By using a            and conditioned by a commercial electronics (MecoStrain,
+tension spring of 80 N/mm (T series, D.I.M. srl, Italy)              MECO, Italy). The mechanical structure of the force sensor
+NEUROExos achieves a passive joint stiffness in the range            was designed to work in safe condition against any overload.
+20-60 N m/rad. This range is comparable to the one of the            In fact, a mechanical end stop prevents the cantilever from
+human elbow measured in single- [61] and multi-joint arm             becoming loaded over the yield stress and limits the maximum
+movements [62] and thus prevents the subject from an                 sensed cable force to 200 N. Voltage-to-force curves of the
+uncomfortable (or even painful) interaction with an                  force sensors were characterized and exhibited high linearity
+excessively stiff device in case of involuntary spastic              (RMSE=0.05 N and R2=1) and low hysteresis (0.05% of the
+movements. Moreover, the stiffness range of NEUROExos is             full-scale range). Peak-to-peak noise was quantified as 0.05 N,
+also comparable to that generated by state-of-the-art end-point      constant over the full-scale range.
+manipulators on the elbow [11].                                        Two linear potentiometers (SLS095, Penny&Giles, Dorset,
+  Each hydraulic cylinder is controlled by a three-land-four-        UK) are used for the measurement of the piston positions with
+way proportional electronic valve, commanded by a ±10 V              an accuracy of 0.01 millimeters.
+DC signal, which sets the piston velocity [56], [60]. The
+hydraulic circuit is powered by a three-phase 1.1 kW AC                E. Control system
+motor (Parker-Hannifin Corp., OH, USA).                                The actuation system of NEUROExos allows for the use of
+  Fig. 6-b shows an exploded view of the driving block, which        two alternative control strategies: the passive-compliance
+has a maximum output torque of 15 Nm. This unit is                   control and the torque control, respectively for the execution
+composed by the driving pulley (radius of 19 millimeters),           of robot-in-charge and patient-in-charge exercises.
+which the antagonistic steel ropes wrap around, a custom-            1) Passive-compliance control
+made planetary gear that amplifies the torque by a factor of            NEUROExos antagonistic actuation and passive-
+four, the frame housing the force sensors, and two mechanical        compliance control take inspiration from the human
+end stops that prevent elbow hyperextension and hyperflexion.        musculoskeletal system, which powers the limbs by using
+  Although the planetary gear slightly increases the                 antagonistic muscle pairs. The musculoskeletal system
+                                                                     generates a convergent force field around an equilibrium
+encumbrance and the inertia of the driving block, its use
+                                                                     position of the limb by relying on the elastic properties of
+enables the force transmitted by each antagonist cable to be
+                                                                     antagonistic muscles. The selective activation of one of the
+lowered by a factor of four. This is beneficial for two reasons.
+                                                                     two muscles displaces the convergent field towards a new
+First, the lower the trasmitted force, the lower is the friction     equilibrium position and, consequently, changes the position
+loss given by the Bowden cables, as outlined in [63] and             of the limb. The simultaneous co-activation of both muscles
+discussed in our previous works [56]-[60], [64]. In fact, high       (i.e. muscles co-contraction) increases the slope of the
+values of friction would affect the static passive behaviour of      convergent field (i.e. the joint stiffness), leaving the limb
+Paper 12-0220                                                                                                                           7
+
+position unchanged [65]-[69]. In a similar way, the actuation
+system of NEUROExos can apply a convergent torque field
+around a certain angular position (i.e. the equilibrium point)
+by regulating the rest lengths of two opposite elastic actuation
+lines. The slope of this convergent torque field (i.e. the joint
+stiffness) can be regulated independently of the equilibrium
+position, thanks to the non-linearity of the compliant elements
+[69].
+   The torque       applied by the antagonistic cables on the
+NEUROExos active joint is:
+                                                             (1)
+where         is the radius of the driving pulley,          is the
+transmission ratio of the planetary gear, and         and      are
+the force applied by the flexor and extensor units respectively.
+Assuming the steel cable is infinitely stiff, the total elongation
+    of the transmission line coincides with the elongation of the
+non-linear elastic element and, consequently, the force driven
+by each cable is a non-linear function of the spring elongation:
+
+                                      .                        (2)      Fig. 7 Block diagram of NEUROExos control strategies: (a) passive-
+                                                                        compliance control, (b) torque control.
+ The elongation , of each actuation unit, depends linearly
+on both the piston position and the joint angle                                                     .                         (7)
+                                                                        The common-mode command, is an equal shift of the
+                                                               (3)      antagonist pistons:
+where        and       are the piston positions of the extensor                                                               (8)
+and flexor units respectively,      is a fixed reference angle, and     Substituting (7) and (8) into (5) and (6), we get the final
+                                                                        equations describing how differential- and common-mode
+     and       are the positions for which the elongations
+                                                                        commands can be used to respectively control the joint
+and        are nil when           (                  , and
+                                                                        position (9) and stiffness (10):
+   corresponds to the configuration of maximum extension).                                                                    (9)
+  The joint equilibrium position            is easily calculated by
+                                                                                                                 .            (10)
+making         , and substituting (3) in (2):
+                                                                        The differential- and common-mode commands are then
+                                                                 (4)
+                                                                        converted into piston positions:
+where                            and                           . By
+appropriately changing the reference frames for the piston                                      .                                   (11)
+positions, it is possible to have                       , so that (4)
+                                                                          The low-level layer controls the hydraulic piston positions
+becomes:
+                                                                              and       by means of two independent PI closed-loop
+                                      .                          (5)
+The joint stiffness, defined as                   , is equal to:        regulators [57] with a 20 Hz bandwidth.
+                                                                          In a robot-in-charge task, the passive-compliance controller
+                                                               (6)      moves the human elbow by displacing the equilibrium
+  As equations (5) and (6) show, the joint equilibrium position         position      of NEUROExos along a desired trajectory. The
+is proportional to                     while the joint stiffness        passive-compliance controller acts in open-loop fashion with
+changes linearly with                     . Thereby, the joint          respect to , and generates a torque field proportional to the
+equilibrium position and stiffness can be regulated                                    and . This way, NEUROExos does not force
+independently.                                                          the position of the human joint (like a position servo would
+  NEUROExos joint passive compliance is controlled by                   do), but rather it allows deviations from the predefined path:
+means of a two-layer hierarchical control system.                       the actual position is regulated by the following dynamics
+  The high-level layer is dedicated to the coordination of the          equation:
+piston positions. Given the desired passive compliance, i.e.                                                                     (12)
+desired joint equilibrium position (       ) and stiffness (    ),      where [N·m·s2/rad],        [kg] and [m] denote the inertia,
+the high-level layer calculates the desired piston positions of         mass and equivalent length of human forearm and hand
+both the flexor and extensor units by using two new control             coupled with the NEUROExos forearm module,              [m/s2]
+variables, which are a linear combination of         and     (see       denotes the constant of gravity,              and      denote
+Fig. 7-a). The differential-mode command, is defined as a               respectively the torque applied by the NEUROExos actuation,
+reciprocal shift of the antagonist pistons:                             i.e.                           , and the torque applied by
+Paper 12-0220                                                                                                                              8
+
+human muscles activation on the elbow,                takes into
+account the friction loss in the planetary gear and the Bowden
+cables, and        is the angle between the longitudinal axis of
+the upper-arm link and the gravity vector (adjustable in the
+range [0°,45°] by an external frame).
+  In quasi-stationary (i.e.             ) condition and ignoring
+static friction losses, the actual position depends solely on
+the human muscles activation and the gravity:
+                                                           (13)
+In this case, it follows that                 when
+                , which happens when the human voluntary
+action balances the gravity action.
+2) Torque control
+   In order to be used for patient-in-charge control strategies,
+torque control should be able to provide the patient with an
+assisitve torque with near-zero output impedance, i.e. with
+minimum to null joint parasitic stiffness.
+   As shown in the block diagram of Fig. 7-b, the torque
+control of NEUROExos relies on the independent closed-loop
+control of the cable force powered by each actuation unit. The
+desired torque          is converted to desired forces on the
+antagonistic cables by means of the following equation:
+
+
+                                                            (14)
+
+
+where                             is a preload force constantly
+                                                                     Fig. 8 Plots of experimental data recorded during the characterization
+applied to both the antagonist cables and                            of 4-DOF passive mechanism: (a) reference coordinate system and
+                     . Then, the desired cable forces serve as       instantaneous rotation axes AFE(n) for Subject 1, (b)     , Δh(t), γh(t)
+input of two independent closed-loop force controllers. The          and γf(t) for Subject 1.
+closed-loop control architecture is that of a classical PID            The NEUROExos control system implements a safety loop
+regulator, with a saturation interval of [-0.14, 0.14] m/s for the   that switches off the actuation when the force on a cable
+speed of the hydraulic piston, and an anti-wind-up scheme.           exceeds 150 N, the joint torque 10 Nm, or the joint speed is
+The PID regulator operates on the error between the desired          greater than 400 deg/s. In addition, in order to detect possible
+and measured cable forces and outputs the speed of the               failures of the force sensors and prevent the user from injuries
+hydraulic piston, which is controlled by means of the DC             and the system from damages, the safety loop compares the
+proportional electro valve (see Section III.C). PID regulators       output of the force sensor with an estimate of          obtained
+were tuned manually for achieving the widest possible closed-        through (2) and (3), and switches off the actuation when the
+loop bandwidth.                                                      difference is more than 30 N.
+  By setting the preload force        we tune the physical joint
+stiffness, which is then lowered by the action of the closed-                    III. EXPERIMENTAL CHARACTERIZATION
+loop controllers. The relationship between preload force and            In this section, we characterized the 4-DOF passive
+physical stiffness can be obtained by reversing (2)-(3) and          mechanism (Section II.B), by testing its effectiveness in
+applying (6):                                                        aligning the robot with the user’s elbow axis, and the
+                                                            (15)     performance of the two control strategies (Section II.E).
+3) Control unit and safety loop                                        A. Characterization of the 4-DOF passive mechanism
+  NEUROExos controllers run on a real-time control system
+(PXI-8196 RT, National Instrument, Austin, TX, USA)                     Five healthy subjects (3 males and 2 females) volunteered
+equipped with a data acquisition card (M-series, National            to participate in the experiment. Each subject wore
+Instrument, Austin, TX, USA). The high-level layers run at           NEUROExos and performed a cyclical flexion-extension
+100 Hz, while the low-level closed-loop (position and force)         movement (amplitude of about 100°, frequency of about 0.35
+controllers run at 1 kHz. Signals of both cable force and piston     Hz, total duration of 120 s). Actuation was unplugged during
+positions sensors are sampled at 250 kHz, then low-pass              the experiment. The AFE rotation axis was tracked by means of
+filtered and down-sampled to 1 kHz.                                  an optical motion capture system (460, VICON, Oxford, UK)
+                                                                     using six passive optical markers. Two markers were placed
+Paper 12-0220                                                                                                                                             9
+
+on upper- and forearm external shells to identify the               Table I Results of the 4-DOF passive mechanism characterization.
+longitudinal axis of each link. Two markers were applied            For each subject, we reported the mean of the absolute value, the
+coaxially to the driving pulley to identify the AFE axis.           maximum and the minimum of γf [deg], γh [deg] and Δh [mm], along
+                                                                    with their averaged value overall five subjects.
+    The motion of the AFE rotation axis was described in terms
+of the two angles γf and γh, which indicate respectively the         Subject         #1       #2           #3           #4          #5        Mean ± std
+rotation on the frontal and on the horizontal planes, and a          mean(|γf|)     2.38     2.08         2.05      3.46            2.45      2.49±0.56
+translation Δh on the horizontal plane. For each subject and         max(γf)        6.13     6.05         7.08      8.68            8.96      7.38±1.29
+each trial, we applied the following four-step algorithm to          min(γf)       -9.62     -6.81        -5.97     -14.2       -9.03         -9.12±1.05
+identify the horizontal and frontal planes of the human elbow        mean(|γh|)     1.90     1.88         1.95      1.73            0.61      1.62±0.56
+articulation and to compute γf, γh and Δh.                           max(γh)        3.22     4.61         5.46      3.05            2.25      3.72±1.29
+    Step 1) For each time sample n between 1 and N, we
+                                                                     min(γh)       -4.40     -4.13        -4.13     -4.96       -2.16         -3.96±1.05
+extracted a geometrical representation of the rotation axis
+AFE(n), and of the longitudinal segment of the NEUROExos             mean(|Δh|)     0.52     0.84         1.79      1.37            0.86      1.07±0.52
+upper-arm UA(n) and forearm FA(n) links (UA(n) is fixed).            max(Δh)        2.89     5.56         9.52      12.5            6.39      7.39±3.73
+    Step 2) We calculated the average rotation axis avAFE over       min(Δh)       -2.27     -3.37        -5.12     -5.55       -8.82         -5.03±2.49
+the entire set of recorded rotation axes AFE(1 … N).
+                                                                    Table II Static Characterization: fitting results.
+    Step 3) We identified three orthogonal datum planes.
+Among the infinite planes orthogonal to avAFE, the reference                [mm]                      0           1           2         3        4
+Sagittal Plane (rSP) was chosen to minimize the average                   [N·m/rad]                  24.6        29.2        36.6      46.4     56.7
+distance between the intersection points of AFE(1 … N) and              RMSE [N·m/rad]               0.06        0.04        0.07      0.06     0.13
+rSP with avAFE. The reference Frontal Plane (rFP) was               Table III Angular step response results.
+defined as the plane orthogonal to rSP which passes trough                       [mm]                               0            1           2
+av
+   AFE and the segment UA. Finally, a reference Horizontal                 Rise Time [s]                          0.071        0.067       0.064
+Plane (rHP) was defined to be orthogonal to both rSP and rFP,              Steady-state      [deg]                 0.51         0.23        0.12
+and passing through avAFE. In Fig. 8-a, the three datum planes
+                                                                    Table IV Angular chirp response results.
+along with AFE(1 … N) are depicted for Subject 1.
+    Step 4) We computed γf(n) as the angle between rFP and the                   [mm]                              0            1           2
+projection of AFE(n) on rSP. Likewise, γh(n) was calculated as             -3dB bandwidth [Hz]                    6.45         6.91        7.24
+the angle between rHP and the projection of AFE(n) on rSP.                 -3 dB phase [deg]                      93.1         89.5        85.8
+Δh(n) is obtained from the projection of the distance between       Table V Mean and the standard deviation of the amplitude difference
+AFE(n) and avAFE onto rHP.                                          between the reference and actual angular, and RMSE of
+    Fig. 8-b shows the position of AFE for Subject 1, in terms of    , for the four joint stiffness levels.
+γh, γf and Δh, along with the elbow flexion-extension angle  .               [mm]                   0              1                 2            3
+Table I reports the mean absolute value, the minimum and               Amplitude
+                                                                                              22.2±1.4           15.6±2.2       6.1±1.8        2.2±0.4
+maximum of γh, γf and Δh for all subjects, plus the average of         difference [deg]
+these values over all subjects.                                        RMSE of       [deg]         12.1            8.06              5.7         4.96
+  B. Characterization of the passive-compliance control
+                                                                    estimated through linear fitting (see Fig. 9-a) and are reported
+   In this Section we evaluate the static and dynamic               in Table II.
+performances of the passive-compliance control. All the             2) Dynamic characterization
+experiments were performed with                .                       To characterize the dynamic behaviour of the passive-
+1) Static characterization                                          compliance control, we performed a step and chirp response
+   The static characterization aims to verify the NEUROExos         analysis with three different common-mode values. The
+passive joint stiffness performances in static conditions (i.e.     passive compliance control was also tested in a prototypical
+       ). The equilibrium position was set to            , then,    robot-in-charge task.
+for five different common-mode commands (i.e.                          Step response) To characterize the adjustable dynamic
+                ), we manually displaced the NEUROExos              behaviour of the variable-compliance joint, the step and chirp
+joint about 15° in both directions in quasi-static conditions       response analysis was executed with NEUROExos unloaded,
+(i.e.      ). For each value of      the procedure was iterated     i.e. neither did a subject wear it nor were additionally mock-up
+ten times in both flexion and extension directions.                 masses connected to the moving link. A 30° position step was
+  The results of this characterization are shown in Fig. 9-a.       given at three        levels: 0, 1 and 2 mm. Twenty repetitions
+The measured torque increases linearly with the absolute value      were performed. Fig. 9-b shows the angular trajectory
+of the difference between the equilibrium position and the          averaged over all the iterations for each stiffness level. As
+actual position                 . An increase of the common-        reported in Table III, the rise time decreases proportionally
+mode command results in a higher slope of the torque vs.            with the increase of the joint stiffness. Moreover, the steady-
+angular displacement curve, and therefore, in an increased          state angular error     decreases with the level of stiffness (see
+passive joint stiffness. The joint stiffness values were            Table III).
+Paper 12-0220                                                                                                                               10
+
+
+
+
+Fig. 9 Experimental characterization of the passive-compliance control: (a) joint torque vs. joint angle displacement curves, (b) step response
+averaged over 20 iterations, (c) chirp response, (d) sine-wave prototypical task.
+
+   The step response is underdamped, with an overshoot of                105° deg, from 10° to 115°, frequency 0.5 Hz). A two-minute
+3.7-19% and a steady-state error of 0.4-1.7% of the amplitude.           sequence was repeated with four levels of joint stiffness,
+By increasing the joint stiffness, over-shoot, steady-state error        obtained by setting         equal to 0, 1, 2, 3 mm. Fig. 9-d
+and rise time decrease of 80.8% (from 5.79 to 1.11 deg),                 shows the commanded and measured angular trajectories for
+76.4% (from 0.51 to 0.12 deg) and 9.85% (from 0.071 to                   the four levels of stiffness. For the sake of clarity, only one
+0.064 s) respectively, and the peak velocity increases of                sine wave period is shown. It can be seen that there is an
+11.1%, from 420.1 to 467.2 deg/s.                                        angular difference between the equilibrium and the actual
+  Steady-state       results from the combined action of the             trajectory. By increasing the joint stiffness, the difference
+gravity and friction. In fact, the value of   resulting from the         is reduced. Table V reports the mean and standard deviation of
+sole action of the gravity (which can be computed by means of            the amplitude difference between the equilibrium and the
+(13) and assuming =0.65 kg and =10.36·10-2 m) is lower                   actual angular trajectory, and the RMSE of         over the entire
+than the actual one of 0.66°, 0.75° and 0.66°, for       equal to        duration of the sine wave, for the four levels of joint stiffness.
+1, 2 and 3 mm respectively.
+                                                                           C. Characterization of the torque control
+   Chirp response) The frequency response of the position
+control was characterized by displacing the equilibrium                     In order to characterize the closed-loop torque control
+position along a linear chirp (frequency 0-8 Hz, duration 480            performance, we analyzed the response of the system to a
+s, amplitude 30°). The same chirp was repeated for three                 torque step and a torque chirp command, calculating also the
+stiffness levels (      equal to 0, 1 and 2 mm). The estimated           resulting output impedance.
+Bode diagram (amplitude and phase) of the system                         1) Step and chirp response
+                                                                            Both step and chirp responses were evaluated in static
+               was obtained as the ratio between the power
+                                                                         conditions (i.e.        ) with the NEUROExos joint being
+spectral density of the measured and input positions. Fig. 9-c
+shows the resulting Bode plot for each stiffness level and               mechanically blocked and the preloading force set to
+Table IV reports the -3dB bandwidth.                                           .
+   Prototypical robot-in-charge task) In order to evaluate the              The step response (from 1 to 7 N·m) was evaluated over 20
+functionality of the NEUROExos system, a prototypical task               iterations. The averaged response is shown in Fig. 10-a. The
+was designed and tested on a healthy volunteer (male, 27 years           average value of the rise time was 0.054±0.002 s, the settling
+old, 70 Kg). This task simulates a simple rehabilitation                 time was 0.08±0.003 and the maximum overshoot was
+procedure, with the subject totally passive and the exoskeleton          0.27±0.007 N·m.
+driving his arm. NEUROExos was programmed to move the                       The chirp response was iterated three times. The reference
+equilibrium position along a sinusoidal trajectory (amplitude            torque was a chirp signal with mean amplitude of 2 N·m (1 to
+Paper 12-0220                                                                                                                            11
+
+3 N·m) and a 0-12 Hz linear frequency sweep over 600 s. The            about 10 N·m/rad at 3.2 Hz.
+resulting amplitude Bode diagram of the chirp response is
+reported in Fig. 10-b, and the estimated -3 dB bandwidth was                                    IV. DISCUSSION
+10.35 Hz.                                                                This paper introduced the design of the robotic elbow
+2) Characterization of the joint output impedance                      exoskeleton NEUROExos and presented the results of the
+  The output impedance of NEUROExos in torque control                  experimental activities which aimed at assessing: 1) the
+mode was tested to assess quantitatively the effort that users         NEUROExos pHRI surface, 2) the functionality of the 4-DOF
+need to move the robot in zero torque mode (i.e.            ).         passive mechanism for aligning the robot and user’s flexion-
+  Impedance was evaluated by moving the joint in zero torque           extension axes; 3) the performance of the antagonistic
+mode and measuring the interaction with force sensors. The             actuation, and control system.
+transfer function from joint angle to actuator torque is an
+estimate of the output impedance of NEUROExos in torque                  A. pHRI surface
+control mode [48].                                                       The double-shelled structure allowed users with different
+  A volunteer wore NEUROExos and performed a quasi-                    arm sizes to fit easily in the exoskeleton, thanks to the
+sinusoidal flexion-extension motion, with a torque reference           different sizes of inner shells and to the laxity between inner
+of zero and                . The amplitude of the movement was         and outer parts.
+about 30°, the frequency varied linearly in the range 0.3-3.2            Shaped inner shells maximized the human-robot contact area
+Hz for total 40 s of recording. The movement pace was                  reducing the pressure on the user’s skin and improving
+indicated to the user by visual feedback and a metronome.              comfort. This latter aspect was quantitatively assessed in [41],
+Five iterations were performed for statistical purposes.               showing typical peak pressures of 7.5 kPa, which is well under
+  Fig. 10-c shows the profile of the interaction torque felt by        the threshold of pain [72], [73]. In addition, despite inner
+the subject during the task, along with the profile of the             shells encompass the arm, they allowed unconstrained elbow
+flexion-extension angle. It can been seen that the interaction         movement thanks to the compliance of the inner layer and of
+torque amplitude increases with the motion frequency,                  the sylicon belts, which absorbed the volumetric changes of
+reaching 1.80 N·m for 3 Hz motion.                                     upper-arm and forearm, caused by the muscular activity.
+  Fig. 10-d shows the Bode plot of the transfer function from            NEUROExos links (outer shells) provided sufficient
+the joint angle to the interaction torque. It can be seen that the     structural rigidity to transfer torques up to ±15 Nm, despite
+joint output impedance increases across the spectrum,                  the low weight (1.65 kg and 0.65 kg for the upper and lower
+increasing from about 1 N·m/rad, for a 0.3 Hz motion, up to            arm, resepctively), thanks to the double-walled carbon-fiber
+
+
+
+
+Fig. 10 Experimental characterization of the NEUROExos torque control: (a) step response averaged over 20 iterations, (b) chirp response:
+amplitude Bode diagram of the transfer function from desired to measured joint torque, (c) characterization of the joint output impedance:
+angular displacement and interaction torque over a 3 Hz motion range, (d) Bode diagram of the transfer function from angular displacement to
+interaction torque.
+Paper 12-0220                                                                                                                     12
+
+structure.                                                          with different levels of stiffness, full stable dynamic behaviour
+                                                                    and adequate bandwidth.
+  B. 4-DOF mechanism
+                                                                      Bode diagram of Fig. 9-c shows that             has a resonance
+  The 4-DOF passive mechanism aligns the human and robot            frequency around 4.5-5 Hz. Since most rehabilitation tasks are
+rotation axes, and follows the physiological displacement of        commonly limited to about 1 Hz [11], [24], [25], [28], the
+the elbow axis during flexion-extension movements (see Fig.
+                                                                    passive-compliance control will guarantee 0 dB and full
+3). This mechanism (see Fig. 5), allows a frontal plane rotation
+                                                                    stability.
+γf = ±15° and a horizontal plane rotation γh = ±21°. Such
+                                                                      Dynamic responses also show that, by increasing the joint
+ROMs are larger than the displacement of human elbow axis
+during flexion-extension movements. In fact, human studies          stiffness, the system becomes faster (i.e., increase of natural
+showed that the observed frontal plane rotation βf was ±5° and      frequency, decrease of rise time) and more damped (i.e.,
+the horizontal plane rotation βh was ±3°. Having larger ROM         decrease of overshoot and resonance peak). The increased
+the 4-DOF mechanism can compensate for inter-subject                damping is likely due to the Bowden transmission combined
+variability [44]-[46], which acts as an offset on the               with the antagonistic actuation. By increasing the joint
+physiological rotation ranges.                                      stiffness, and thus the preloading force, we get a higher cable
+  Results on five healthy subjects clearly showed that the          friction and, consequenlty, higher joint viscosity and damping
+system can track the elbow axis on the whole movement               [57], [64]. This behaviour enhances the safety of NEUROExos
+range. Fig. 8-b shows (for Subject 1) that the rotation angles γf   in the stiffer range, with the system capable of better
+and γh have a periodic trend along with the task of flexion-        absorbing the effect of undesired (e.g. spastic) movements of
+extension. Data in Table I, show that the average measured          the user.
+ROM of γf and γh (respectively equal to 16° and 7°) complies          Results of the prototypical task, shown in Fig. 9-d,
+with the ROM of the human elbow axis found in [44]-[46].            demonstrate that NEUROExos can drive the human elbow
+Table I also shows that ∆h has an average measured peak-to-         along a desired path in a stable and compliant manner. The
+peak ROM of about 10 millimeters. This shows that the               passive-compliance control softly attracts the human elbow on
+rotation axis moves on the horizontal plane during the flexion-     the desired path and allows a difference between and
+extension task and can unload the human joint from undesired        ( ), which lowers with                increasing. This feature is
+translational forces.                                               important to successful restore the patient’s motor function.
+                                                                    An adjustable soft assistance allows the adaptation of the
+  C. Passive-compliance and torque control modalities
+                                                                    torque field to the specific level of impairment of the patient
+  The experimental characterization of the passive-compliance       and promotes a gradual active involvement of the subject [11],
+control and the torque control proved the usability of              [74]-[77].
+NEUROExos in different rehabilitation therapies.                      Steady-state       is significantly higher when driving the arm
+  Considering both control modes, the joint stiffness can be        (Fig. 9-d) than when empty (Table III and Table V). This
+tuned from near-zero to about 60 N·m/rad (see Fig. 9 and Fig.       discrepancy is related to the compliant behaviour of the
+10). The robot is therefore suitable to execute both robot-in-      control and actuation system, which allows a                which
+charge and patient-in-charge exercises and, as a consequence,       depends upon the stiffness coefficient and the loading
+to assist the movement of users with different level of             conditions. When the arm is fit in the exoskeleton,
+impairment.                                                         gravitational (          kg) and inertial (          m) loads are
+  Passive-compliance control) Results of the static                 much higher than in the free movement conditions, and thus
+characterization (Fig. 9-a and Table I) prove that, by                   is also higher.
+regulating the resting length of the two springs through the          Torque control) By using the same actuation system we
+       command, the passive compliance of NEUROExos can             could implement a closed-loop torque control. The dynamic
+be tuned from 24 N m/rad up to 57 N m/rad, with                     characterization of the controller showed a -3dB bandwidth of
+increasing from 0 to 4 millimeters.                                 10.35 Hz which is sufficiently high for most rehabilitation
+  The friction loss given by Bowden cables is relatively low        exercises, given the fact that the human arm can produce
+and does not affect significantly the passive elastic behaviour     muscular torque with a bandwidth of about 3.5 Hz [78].
+of the joint. This is evidenced by two factors. First, static         Importantly, the system shows low output impedance over
+friction torque (i.e. torque offset in Fig. 9-a) is relatively      the typical bandwidth of the human arm movement. This
+small: it is 0.5 N m, equal to 3.5% of the maximum torque           means that if users can actively move their arm, the
+output. Second, the sitffness range is close to the nominal         exoskeleton would have a minimal load on it avoiding to
+values calculated through (6) (                                     increase the effort. Under the action of the torque control, the
+N m/rad), 5-8% lower than the measured. Furthermore, the            joint output impedance is lowered (by 29 dB) to 1 N·m/rad
+passive stiffness is highly linear, as shown by the maximum         and (by 9 dB) to 10 N·m/rad, during respectively 0.3 Hz and
+RMSE of the fitting in Fig. 10-a (see Table I), spanning from       3.2 Hz motion, compared to the passive impedance of 30
+0.8% to 2.6% of the maximum torque (i.e. 5 N m).                    N·m/rad for                   (see (15)).
+  The results of the dynamic characterization (Fig. 9-b, c, d         Over the band 0.3-3.2 Hz, the measured values of parasitic
+and Table II-V) show that the passive-compliance control can        torque (and stiffness) are relatively low and comparable to the
+be used to displace the user’s elbow, along a desired trajectory    ones reported in state-of-the-art robots [48]. Furthermore, over
+Paper 12-0220                                                                                                                                              13
+
+the typical frequency spectrum of rehabilitation tasks (which                         recovery of the hemiparetic arm after stroke”, Journal of Rehabilitation
+                                                                                      Research and Development, vol. 43(2), pp. 171-184, 2006.
+is usually upper limited to about 0.5-1 Hz), NEUROExos                           [7] S. Barreca, S.L. Wolf, S. Fasoli, and R. Bohannon, “Treatment
+stiffness is as low as 1.5 N m/rad, introducing parasitic torque                      interventions for the paretic upper limb of stroke survivors: a critical
+peaks (see also Fig. 10-c, d) which are negligible during the                         review”, Neurorehabilitation and Neural Repair, vol. 17(4), pp. 220-
+                                                                                      226, 2003.
+execution of active movements, as demonstrated by the                            [8] H.M. Feys, W.J. De Weerdt, B.E. Selz, G.A. Cox Steck, R. Spichiger,
+experiments carried out in [38]-[40]. Indeed, as shown in [38],                       C.E. Vereeck, K.D. Putman, G.A. Van Hoydonock, “Effect of a
+wide bandwidth and minimum parasitic stiffness allow the                              therapeutic intervention for the hemiplegic upper limb in the acute phase
+torque control to be used in a hierarchical control strategy,                         after stroke. A single-blind, randomized, controlled multicenter trial”,
+                                                                                      Stroke, vol. 29(4), pp. 785-792, 1999.
+where a higher control layer sets the desired value of                           [9] G. Kwakkel, R.C. Wagenaar, J.W. Twisk , G.J. Lankhorst, J.C. Koetsier,
+according to a defined assistance strategy which partly                               “Intensity of leg and arm training after primary middle-cerebral-artery
+compensates for inertia, viscosity and gravity torque of the                          stroke: a randomized trial”, Lancet, vol. 354(9174), pp.191-196, 1999.
+                                                                                 [10] G. Kwakkel, B. Kollen, and H. Krebs, “Effects of robot-assisted therapy
+elbow-NEUROExos coupled system.                                                       on upper limb recovery after stroke: A systematic review”,
+  Actuation and control hardware modules) The hardware                                Neurorehabilitation and Neural Repair, vol. 22, pp.111-121, 2007.
+modules of NEUROExos actuation and control system have                           [11] H.I. Krebs, N. Hogan, M.L. Aisen, and B.T. Volpe, “Robot-Aided
+                                                                                      Neurorehabilitation”, IEEE Transactions on Rehabilitation Engineering
+been designed in order to fit a typical clinical environment for                      vol. 6(1), pp. 75-87, 1998.
+physical rehabilitation. The remote position of the actuation                    [12] A.C. Lo, P.D. Guarino, L.G. Richards, J.K. Haselkorn, G.F. Wittenberg,
+system allows to reduce the encumbrance and mass of the part                          D.G. Federman, R.J. Ringer, T.H. Wagner, H.I. Krebs, B.T. Volpe, C.T.
+                                                                                      Bever, D.M. Bravata, P.W. Duncan, B.H. Corn, A.D.Maffucci, S.E.
+of the robot that is actually worn by the user. This increase the                     Nadeau, S.S. Conroy, J.M. Powell, G.D. Huang, and P. Peduzzi, “Robot-
+performance of the systems as well as its acceptability.                              Assisted Therapy for Long-Term Upper-Limb Impairment after Stroke”,
+                                                                                      The New England Journal of Medicine, vol. 362, pp. 1772-1783, 2010.
+                                                                                 [13] S.E. Fasoli, H.I. Krebs, J.Stein, W.R. Frontera, and N. Hogan, “Effects
+                            V. CONCLUSION                                             of Robotic Therapy on Motor Impairement and Recovery in Chronic
+  In this paper, we presented NEUROExos, a novel powered                              Stroke”, Archives of Physical Medicine and Rehabilitation, vol. 84(4),
+                                                                                      pp. 477-482, 2003.
+exoskeleton for elbow rehabilitation. NEUROExos possesses                        [14] P.S. Lum, C.G. Burgar, D.E. Kenney, and H.F. Machiel Van der Loos,
+three main innovative features: the double-shelled links, the                         “Quantification of Force Abnormalities During Passive and Active-
+four DOF passive mechanism and a compliant antagonistic                               Assisted Upper-Limb Reaching Movements in Post-Stroke
+actuation system. These features address three important                              Hemiparesis”, IEEE Transactions on Biomedical Engineering, vol.
+                                                                                      46(6), pp. 652-662, 1999.
+design requirements for a dependable device for physical                         [15] S. Micera, M.C. Carrozza, E. Guglielmelli, G. Cappiello, F. Zaccone, C.
+rehabilitation: (1) a wide and comfortable human-robot                                Freschi, R. Colombo, A. Mazzone, C. Del conte, F. Pisano, G. Minuto,
+physical interface which can gently transmit the interaction                          and P. Dario, “A Simple Robotic System for Neurorehabilitation”,
+                                                                                      Autonomous Robots, vol. 19(3), pp. 271-284, 2006.
+torque, (2) the kinematic compatibility between the human and                    [16] D.J. Reinkensmeyer, C.D. Takahashi, W.K. Timoszyk, A.N.
+the exoskeleton, to ensure a proper torque transmission to the                        Reinkensmeyer, and L.E. Kahn, “Design of robot assistance for arm
+human joint without the risk of overloading the patient's                             movement therapy following stroke”, Advanced Robotics, vol. 14(7), pp.
+                                                                                      625-637, 2001.
+articulations, and (3) a safe and effective actuation system,                    [17] R. Loureiro, F. Amirabdollahian, M. Topping, B. Dressen, and W.
+which can allow the execution of both robot-in-charge and                             Harwin, “Upper Limb Robot Mediated Stroke Therapy – GENTLE/s
+patient-in-charge rehabilitation exercises. In this paper, the                        Approach”, Autonomous Robot, vol.15(1), pp. 35-51, 2003.
+                                                                                 [18] D. Mayhew, B. Bachrach, W. Rymer, and R. Beer, “Development of the
+design and development of the system was described in detail,                         MACARM-a Novel Cable Robot for upper Limb Neurorehabilitation”,
+in assocition with experimental characterization performed to                         in Proc. of the IEEE International Conference on Rehabilitation
+assess its effectiveness in a working scenario.                                       Robotics, Chicago, US, pp. 299-302, 2005.
+                                                                                 [19] A. Stienen, E. Hekman, F. Van der Helm, G. Prange, M. Jannink, A.
+  Future works will aim at using NEUROExos to carry out                               Aalsm, and H. Van der Kooij, “Freebal: Dedicated gravity compensation
+post-stroke rehabilitation trials inside a clinica setting.                           for the upper extremities“, in Proc. of the International Conference on
+Attention will be also devoted to explore design solutions for                        Rehabilitation Robotics, Noordwijk, The Netherlands, pp. 804-808,
+developing a more compact acutation and control system,                               2007.
+                                                                                 [20] Z. Jia-Fan, Y. Can.Jun, C. Ying, Z. Yu, and D. Yi-Ming, “Modeling and
+based on the use of electromagnetic motors and embedded                               control of a curved pneumatic muscle actuator for wearable elbow
+control units.                                                                        exoskeleton”, Mechatronics, vol. 18, pp. 448-457, 2008.
+                                                                                 [21] K. Kiguchi, T. Tanaka, and T. Fukuda, “Neuro-fuzzy control of a robotic
+                                                                                      exoskeleton with EMG signals”, IEEE Transactions on Fuzzy Systems,
+                               REFERENCES                                             vol. 12(4), pp. 481-490, 2004.
+[1]   The world health report 2008, http://www.who.int/whr/2008/en               [22] J.C. Perry, J. Rosen, and S. Burns, “Upper-Limb Powered Exoskeleton
+[2]   T. Ingall, “Stroke-Incidence, mortality, morbidity and risk”, Journal of        Design”, IEEE/ASME Transactions on Mechatronics, vol. 12(4), pp.
+      Insurance Medicine, vol. 36(2), pp. 143-152, 2004.                              408-417, 2007.
+[3]   V. L. Roger et al., “Heart Disease and Stroke Statistics—2011 Update:      [23] A. Frisoli, L. Borelli, A. Montagner, S. Marcheschi, C. Procopio, F.
+      A Report From the American Heart Association”, Circulation 123: e18-            Salsedo, M. Bergamasco, M.C. Carboncini, M. Tolaini, and B. Rossi,
+      209e;         published        online       before        print       as        “Arm rehabilitation with a robotic exoskeleton in Virtual Reality”, in
+      doi:10.1161/CIR.0b013e3182009701                                                Proc. of IEEE International Conference on Rehabilitation Robotics,
+[4]   On the situation of women with disabilities in the European Union,              Noordwijk, The Netherlands, pp. 631-642, 2007.
+      http://www.europarl.europarl.europa.eu/ ,2007.                             [24] A. Frisoli, F. Salsedo, M. Bergamasco, B. Rossi, and M.C. Carboncini,
+[5]   Healthy      ageing:     keystone     for   a    sustainable    Europe,         “A force-feedback exoskeleton for upper-limb rehabilitation in virtual
+      http://ec.europa.eu/health7ph_information/indicators /docs, 2007.               reality”, Applied Bionics and Biomechanics, 1754-2103, vol. 6(2), pp.
+[6]   G. Prange, M. Jannink, C. Groothuis-Oudshoorn, H. Hermens, and M.               115-126, 2009.
+      IJzerman, “Systematic review of the effect of robot-aided therapy on
+Paper 12-0220                                                                                                                                              14
+
+[25] N.G. Tsagarakis and D.G. Caldwell, “Development and Control of a               a DC-based electromagnetic tracking system”, Journal of Biomechanical
+     ‘Soft-Actuated’ Exoskeleton for Use in Physiotherapy and Training”,            Engineering, vol. 120(3), pp. 431-435, 1998.
+     Autonomous Robots, vol. 15, pp. 21-23, 2003.                              [45] M. Bottlang, S.M. Madey, C.M. Steyers, J.L. Marsh, and T.D. Brown,
+[26] C. Carignan, J. Tang, S. Roderick, and M. Naylor, “A Configuration-            “Assessment of elbow joint kinematics in passive motion by
+     Space Approach to Controlling a Rehabilitation Arm Exoskeleton”, in            electromagnetic motion tracking”, Journal of Orthopaedic Research,
+     Proc. IEEE International Conference on Rehabilitation Robotics,                vol. 18, pp. 195-201, 2000.
+     (ICORR), Noordwijk, The Netherlands, pp. 524-531, 2007.                   [46] T. R. Duck, C.E. Dunning, G.J.W. King, and J.A. Johnson, “Variability
+[27] E. Rocon, J.M. Belda-Lois, A.F. Ruiz, M. Manto, J.C. Moreno, and J.L.          and repeatability of the flexion axis at the ulnohumeral joint”, Journal of
+     Pons, “Design and Validation of a Rehabilitation Robotic Exoskeleton           Orthopaedic Research, vol. 21, pp. 399–404, 2003.
+     for Tremor Assessment and Suppression”, IEEE Transactions on Neural       [47] A.H.A. Stienen, E.E.G. Hekman, H. ter Braak, A.M.M. Aalsma, F. van
+     Systems and Rehabilitation Engineering, vol. 15(3), pp. 367-378, 2007.         der Helm, and H. van der Kooij, “Design of a rotational hydro-elastic
+[28] T. Nef, M. Mihelj, and R. Riener, “ARMin: A robot for patient-                 actuator for a powered exoskeleton for upper-limb rehabilitation”, IEEE
+     cooperative arm therapy”, Medical and Biological Engineering and               Transactions on Biomedical Engineering, vol. 57(3):728-735, 2010.
+     Computing, vol. 45(9), pp. 887-900, 2007.                                 [48] J.F. Veneman, R. Ekkelenkamp, R. Kruidhof, F.C.T. van der Helm, and
+[29] M. Mihelj, T. Nef, and R. Riener, “ARMin II – 7 DoF rehabilitation:            H. van der Kooij, “A Series Elastic- and Bowden-Cable-Based
+     mechanics and kinematics”, in Proc. of IEEE International Conference           Actuation of Use Torque Actuator in Exoskeleton-Type Robots”, The
+     on Robotics and Automation (ICRA), pp. 4120-4125, 2007.                        International Journal of Robotics Research, vol. 25(3), pp. 261-281,
+[30] R.J. Sanchez, E. Wolbrecht, R. Smith, J. Liu, S. Rao, S. Cramer, T.            2006.
+     Rahman, J.E. Bobrow, and D.J. Reinkensmeyer, “A Pneumatic Robot           [49] M. Zinn, O. Khatib, B. Roth, and J.K. Salisbury, “A New Actuation
+     for Re-Training Arm Movement after Stroke: Rationale and Mechanical            Approach for Human-Friendly Robot Design”, The International
+     Design”, in Proc. of the IEEE International Conference on                      Journal of Robotics Research, vol. 23(4-5), pp.379-398, 2004.
+     Rehabilitation Robotics (ICORR), pp. 500-504, 2005.                       [50] G. Pratt and M.M. Williamson, “Series elastic actuators”, in Proc. of the
+[31] R.J. Sanchez, J. Liu, S. Rao, P. Shah, R. Smith, T. Rahman, S.C.               IEEE International Conference on Intelligent Robots and Systems,
+     Cramer, J.E. Bobrow, and D.J. Reinkensmeyer, “Automating Arm                   Pittsburgh, US, pp. 339-406.
+     Movement Training Following Severe Stroke: Functional Exercises           [51] J. Oblak, I. Cikajlo, and Z. Matjačić, “Universal Haptic Drive: A Robot
+     With Quantitative Feedback in a Gravity-Reduced Environment”, IEEE             for Arm and Wrist Rehabilitation”, IEEE Transactions on Neural
+     Transactions on Neural Systems and Rehabilitation Engineering, vol.            Systems and Rehabilitation Engineering, vol. 18(3), pp. 293-302, 2010.
+     14(3), pp. 378-389, 2006.                                                 [52] R. Schiavi, G. Grioli, S. Sen, and A. Bicchi, “VSA-II: a novel prototype
+[32] A. Schiele and F.C. van der Helm, “Kinematic Design to Improve                 of variable stiffness actuator for safe and performing robots interacting
+     Ergonomics in Human Machine Interaction”, IEEE Transaction on                  with humans”, in Proc. of the IEEE International Conference on
+     Neural Systems and Rehabilitation Engineering, vol. 14(4), pp. 456–            Robotics and Automation, pp. 2171-2176, 2008.
+     469, 2006.                                                                [53] S.A. Migliore, E.A. Brown, and S.P. De Weerth, “Biologically inspired
+[33] A.M. Dollar and H. Herr, “Lower Extremity Exoskeletons and Active              joint stiffness control”, in Proc. of the IEEE International Conference on
+     Orthoses: Challenges and State-of-the-Art”, IEEE Transactions on               Robotics and Automation, pp. 4508-4513, 2005.
+     Robotics, vol. 24, pp. 144-158, 2008.                                     [54] K. Koganezawa, T. Inaba, and T. Nakazawa, “Stiffness and angle
+[34] A.H.A. Stienen, E.E.G. Hekman, F.C.T. van der Helm, and H. van der             control of antagonistically driven joint”, in Proc. of the IEEE
+     Kooij, “Self-Aligning Exoskeleton Axes Trough Decoupling of Joint              International Conference on Biomedical Robotics and Biomechatronics,
+     Rotations and Translations, IEEE Transactions on Robotics, vol. 25(3),         pp. 1007-1013, 2006.
+     pp. 628-633, 2009.                                                        [55] D.G. Caldwell, G.A. Medrano-Cerda, and M. Goodwin, “Control of
+[35] J.L. Pons, “Rehabilitation Exoskeletal Robotics”, IEEE Engineering in          pneumatic muscles actuators”, IEEE Control System Magazine, vol.
+     Medicine and Biology Magazine, vol. 29(3), pp. 57-63, 2010.                    15(1), pp. 40-48, 1995.
+[36] T. Lenzi, S.M.M. De Rossi, N. Vitiello, A. Chiri, S. Roccella, F.         [56] N. Vitiello, T. Lenzi, S.M.M. De Rossi, S. Roccella, M.C. Carrozza, “A
+     Giovacchini, F. Vecchi, and M.C. Carrozza, “The neuro-robotics                 sensorless torque control for Antagonistic Driven Compliant Joints”,
+     paradigm: NEURARM, NEUROExos, HANDEXOS”, in Proc. of the                       Mechatronics, vol. 20(3), pp. 355-367, 2010.
+     International Conference of the IEEE Engineering in Medicine and          [57] T. Lenzi, N. Vitiello, J. McIntyre, S. Roccella, M.C. Carrozza, “A
+     Biology Society, Minneapolis, US, pp. 2430-2433, 2009.                         robotic model to investigate the human motor control”, Biological
+[37] T. Lenzi, N. Vitiello, S.M.M. De Rossi, S. Roccella, F. Vecchi, and            Cybernetics, vol. 105(1), pp. 1-19, 2011.
+     M.C. Carrozza, “NEUROExos: a variable impedance powered elbow             [58] E. Cattin, S. Roccella, N. Vitiello, I. Sardellitti, K.A. Panagiotis, P.
+     exoskeleton”, in Proc. of the IEEE International Conference on Robotics        Vacalebri, F. Vecchi, M.C. Carrozza, K. Kyriakopulos, and P. Dario,
+     and Automation (ICRA),Shanghai, China, pp.1419-1426, 2011.                     “Design and Development of a Novel Robotic Platform for Neuro-
+[38] T. Lenzi, S.M.M. De Rossi, N. Vitiello, and M.C. Carrozza,                     Robotics Applications: the NEURobotics ARM (NEURARM)”,
+     “Proportional EMG control for upper-limb powered exoskeletons”, in             Advanced Robotics, Special Issue on Robotics platforms for
+     Proc. of the International Conference of the IEEE Engineering in               Neuroscience, vol. 22, pp. 3-37, 2008.
+     Medicine and Biology Society, Boston, US, pp. 628-631, 2011.              [59] N. Vitiello, E. Cattin, S. Roccella, F. Giovacchini, F. Vecchi, M.C.
+[39] T. Lenzi, S.M.M. De Rossi, N. Vitiello, and M.C.C. Carrozza,                   Carrozza, and P. Dario, “The NEURARM towards a Platform for Joint
+     “Intention-Based EMG Control for Powered Exoskeletons”, IEEE                   Neuroscience Experiments on Human Motion Control Theories”, in
+     Transactions on Biomedical Engineering, vol. 59(8), pp. 2180- 2190,            Proc. IEEE International Conference on Intelligent Robots and Systems,
+     2012.                                                                          San Diego, pp. 1852-1857, 2007.
+[40] R. Ronsse, N. Vitiello, T. Lenzi, J. Van den Kieboom, M.C. Carrozza,      [60] N. Vitiello, T. Lenzi, J. McIntyre, S. Roccella, E. Cattin, F. Vecchi, and
+     and A.J. Ijspeert, “Human-robot synchrony: flexible assistance using           M.C. Carrozza, “Characterization of the NEURARM bio-inspired joint
+     adaptive oscillators”, IEEE Transactions on Biomedical Engineering,            position and stiffness open loop controller”, in Proc. of IEEE
+     vol. 58(4), pp. 1001-1012, 2011.                                               International Conference on Biomedical Robotics and Biomechatronics,
+[41] T. Lenzi, N. Vitiello, S.M.M. De Rossi, A. Persichetti, F. Giovacchini,        Scottsdale, US, pp. 138-143, 2008.
+     S. Roccella, F. Vecchi, M.C. Carrozza, "Measuring Human-Robot             [61] M.O. Abe and N. Yamada, “Modulation of elbow joint stiffness in a
+     Interaction on Wearable Robots: a Distributed approach", Mechatronics,         vertical plane during cyclic movement at lower or higher frequencies
+     vol. 21(6), pp. 1123-1131, 2011.                                               than natural frequency”, Experimental Brain Research, vol. 153, pp.
+[42] A. Schiele, “Fundamental of Ergonomic Exoskeleton Robots”, Ph.D.               394-299, 2003.
+     dissertation, Technishe Universiteit Delft, 2008.                         [62] D.W. Franklin, E. Burdet, R. Osu, M. Kawato, and T.E. Milner,
+[43] A. Schiele and F.C.T van der Helm, “Kinematic Design to improve                “Functional significance of stiffness in adaptation of multijoint arm
+     Ergonomics in Human-Machine Interaction”, IEEE Transactions on                 movements to stable and unstable dynamics, Experimental Brain
+     Neural Systems and Rehabilitation Engineering, vol. 14(2), pp. 456-469,        Research, vol. 151, pp. 145-157, 2003.
+     2006.                                                                     [63] A. Schiele, P. Letier, R. van der Linde, and F.C.T. van der Helm,
+[44] M. Bottlang, S.M. Madey, C.M. Steyers, J.L. Marsh, and T.D. Brown,             “Bowden cable actuator for force-feedback exoskeletons”, in Proc. of
+     “Factors influencing accuracy of screw displacement axis detection with        IEEE International Conference on Intelligent Robots and Systems, pp.
+                                                                                    3599-3604, 2006.
+Paper 12-0220                                                                                                                                                 15
+
+[64] A. Chiri, N. Vitiello, F. Giovacchini, S. Roccella, F. Vecchi, and M.C.      control of powered exoskeletons for human assistance and rehabilitation. He
+     Carrozza, “Mechatronic Design and Characterization of the Index Finger       is author and co-author of 8 ISI Journal papers and 16 peer-review
+     Module of a Hand Exoskeleton for Post-stroke Rehabilitation”,                conference-proceedings papers and serves as a reviewer of IEEE/ASME
+     IEEE/ASME Transactions on Mechatronics, in press, doi:                       Transaction on Mechatronics, and Applied Bionics and Biomechanics. From
+     10.1109/TMECH.2011.2144614, 2011.                                            2010 Mr. Lenzi is student member of IEEE, RAS and EMBS scientific
+[65] N. Hogan, “An organizing principle for a class of voluntary                  society.
+     movements”, Journal of Neuroscience, vol. 4, pp. 2745-2754, 1984.
+[66] N. Hogan, E. Bizzi, and F.A. Mussa-Ivaldi, T. Flash, “Controlling                              Stefano Roccella received his Laurea Degree in
+     multijoint motor behaviour”, Exercise and Sport Sciences Reviews, vol.                         Aeronautical Engineering from the University of Pisa. In
+     15, pp. 153-190, 1987.                                                                         1999 he joined The BioRobotics Institute of Scuola
+[67] E. Bizzi, N. Accornero, W. Chapple, and N. Hogan, “Posture control and                         Superiore Sant’Anna as a Research Assistant. In March
+     trajectory formation during arm movement”, Journal of Neuroscience,                            2006, he received his Ph.D. in Robotics at University of
+     vol. 4, pp. 2738-2744, 1984.                                                                   Genova. Currently, he is a PhD Technical Research
+[68] A. Polit and E. Bizzi, “Characteristics of motor programs underlying                           Manager at Scuola Superiore Sant’Anna. His research
+     arm movements in monkeys”, Journal of Neurophysiology, vol. 42, pp.          interests are in the fields of mechatronic systems, humanoid robotics,
+     183-194, 1979.                                                               biomedical robotics, rehabilitation engineering, biomechatronics, and MEMS
+[69] A.G. Feldman, “Functional tuning of the nervous system with control of       design and development.
+     movement or maintenance of steady posture, II: controllable parameters
+     of the muscles”, Biophysics, vol. 11, pp. 565-578, 1966.                                       Stefano Marco Maria De Rossi (S'10) received the M.Sc.
+[70] A. Bicchi and G. Tonietti, “Fast and Soft Arm Tactics: Dealing with the                        degree in control engineering (cum laude) both from the
+     Safety-Performance Trade-Off in Robot Arms Design and Control”,                                University of Pisa, Italy and from Scuola Superiore
+     IEEE Robotics and Automation Magazine, vol. 11(2), pp. 22-33, 2004.                            Sant'Anna, Pisa, Italy in 2009. He is currently working
+[71] I.A. Kapandji, “Fisiologia articolare. Arto Superiore”, Editions                               toward the Ph.D. degree in Biorobotics at The BioRobotics
+     MALOINE, Paris, France, 2002.                                                                  Institute, Scuola Superiore Sant’Anna, Pisa, Italy. His
+[72] J.L. Pons, “Wearable Robots: Biomechatronic Exoskeletons”, Wiley-                              current research interests include wearable robotics,
+     Blackwell, Hoboken (2008).                                                   human-robot interfaces and robotics for upper and lower limb rehabilitation.
+[73] S.M.M. De Rossi, N. Vitiello, T. Lenzi, R. Ronsse, B. Koopman, A.
+     Persichetti, F. Vecchi, A.J. Ijspeert, H. van der Kooij, and M.C.                                 Emanuele Cattin received his Laurea Degree in
+     Carrozza, “Sensing Pressure Distribution on a Lower-Limb Exoskeleton                              Mechanical Engineerig from the University of Padova in
+     Physical Human-Machine Interface”, Sensors, vol. 11(1), pp.: 207-227,                             July 2003, and the Ph.D. degree in Robotics from the
+     2011.                                                                                             University of Genova in 2008. In January 2004 he joined
+[74] M. Ziegler, H. Zhong, R.R. Roy, and V. Reggie Edgerton, “Why                                      the Advanced Robotic Technology and Systems (ARTS)
+     Variability Facilitates Spinal Learning”, Journal of Neuroscience, vol.                           Lab (now The BioRobotics Institute) at the Scuola
+     30(32), pp. 10720-10726, 2010.                                                                    Superiore Sant’Anna in Pisa, Italy., where he conducted
+[75] L.L. Cai, A.J. Fong, C.K. Otoshi, Y. Liang, J.W. Burdick, R.R. Roy, and      research activities in the field of wearable robotics until 2009.
+     V. Reggie Edgerton, “Implications of Assist-As-Needed Robotic Step
+     Training after a Complete Spinal Cord Injury on Intrinsic Strategies of                         Francesco Giovacchini received his M.S. degree in
+     Motor Learning”, Journal of Neuroscience, vol. 26(41), pp. 10564-                               Mechanical Engineering in 2006. Since January 2007 he
+     10568, 2006.                                                                                    has worked at The BioRobotics Institute of Scuola
+[76] J.L. Patton, M.E. Stoykov, M. Kovic, and F.A. Mussa-Ivaldi,                                     Superiore Sant’Anna. His research interests are in the field
+     “Evaluation of robotic training forces that either enhance or reduce error                      of biomechatronics, and more specifically in the
+     in chronic hemiparetic stroke survivors”, Experimental Brain Research,                          development of robotic platforms and wearable devices for
+     vol. 168, pp. 368-383, 2006.                                                                    rehabilitation and neurobotics.
+[77] H.I. Krebs, J.J. Palazzolo, L. Dipietro, M. Ferraro, J. Krol, K.
+     Rannekleiv, B.T. Volpe and N. Hogan, “Rehabilitation Robotics:
+     Performance-Based Progressive Robot-Assisted Therapy Autonomous                                 Fabrizio Vecchi (M’04) received the University Degree
+     Robots”, Autonomous Robot, vol. 15(1), pp. 7-20, 2003.                                          (Laurea) in electrical engineering from the University of
+[78] H.S. Milner-Brown, R.B. Stein, and R. Yemm, “The contractile                                    Pisa, Italy, in 1999 and the Ph.D. in Robotics from the
+     properties of human motor units during voluntary isometric                                      University of Genova in 2003. He is Post-Doc research
+     contractions”, Journal of Physiology, vol. 228, pp.: 285-306, 1973.                             scientist at The BioRobotics Institute of Scuola Superiore
+                                                                                                     Sant’Anna. During his career he participated in the design
+                   Nicola Vitiello (M’12) is Assistant Professor at The                              and development of human-machine interfaces,
+                   BioRobotics Institute of Scuola Superiore Sant’Anna. He                           biomechatronic prosthetic and robotic hands, passive and
+                   received the M.Sc. degree in Biomedical Engineering (cum       active orthoses, flexible sensory skin, and technical assistive devices. He is
+                   laude) both from the University of Pisa, Italy, in 2006, and   co-inventor of 7 national and international patents, and is co-author of more
+                   from Scuola Superiore Sant’Anna, Italy, in 2007. He            than 40 scientific papers published on ISI journals and on proceedings of
+                   received the Ph.D. degree in Biorobotics from the Scuola       international conferences.
+                   Superiore Sant'Anna, Italy, in 2010. His main research
+interests include the development of wearable robotic devices for human                               Maria Chiara Carrozza (Master in Physics at University
+motion assistance and rehabilitation and of robotic platforms for                                     of Pisa in 1990, PhD in Engineering at Scuola Superiore
+neuroscientific investigations. He is author and co-author of 11 ISI papers and                       Sant'Anna in 1994) is Full Professor of Biomedical
+23 peer-review conference-proceedings papers. He served as scientific                                 Engineering and Robotics at Scuola Superiore Sant’Anna
+secretary of the EU FP7 CA-RoboCom project, and he is currently project                               (SSSA). Since Nov. 2007, she is Rector of Scuola
+manager of the EU FP7 CYBERLEGs Project.                                                              Superiore Sant’Anna. Her research interests are in ambient
+                                                                                                      assisted living, biorobotics, rehabilitation engineering,
+                   Tommaso Lenzi (S’10) received the B.Sc and M.Sc in                                 bionics, cybernetic hands, humanoid robotics, systems for
+                   Biomedical Engineering (cum laude) from University of          functional replacements and augmentation, biomechatronic interfaces, tactile
+                   Pisa in 2005 and 2008 respectively. Since 2008 is a PhD        sensors and artificial skin. She coordinates several research projects funded by
+                   student in BioRobotics at The BioRobotics Institute            national and European grants in the area of rehabilitation engineering,
+                   (former ARTS Lab) of Scuola Superiore Sant'Anna (Italy).       prosthetics, human-machine interfaces and exoskeleton for functional
+                   From August 2011 to February 2012 he has been a Visiting       replacement and assistance. She is author of several scientific papers (more
+                   Research Scientist at the Mechanical Engineering               than 60 ISI papers and more than 100 papers in referred conference
+                   Department of University of Delaware (USA) under the           proceedings) and of 12 national and international patents. She is Member of
+supervision of Dr. S. K. Agrawal. His main research interests lies in between     IEEE Robotics and Automation and Engineering in Medicine and Biology
+robotics, biomechanics and neurophysiology with a major in design and             Societies.
+

@@ -1,0 +1,11 @@
+== add-1: joint - pivot scoring (two 17-bit floor quantizers, independent mounts), skew at -edge, governing free-fall ==
+  k 0.7345: max crossing err 0.16004 ms (U_t 0.15999) -> within=False; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  k 1.0001: max crossing err 0.15519 ms (U_t 0.15999) -> within=True; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  k 1.2655: max crossing err 0.14874 ms (U_t 0.15999) -> within=True; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  k 1.5862: max crossing err 0.15140 ms (U_t 0.15999) -> within=True; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  single channel, same 200k-trial MC for reference:
+  k 1 (one channel): max crossing err 0.14469 ms; min drop-at-200 err -0.02355 deg
+
+== add-2: stuck during drop, A_lim between clean-noise max and 50k (delta 0.01, T_h 30, n 8000) ==
+  noise 0 count(s) before freeze: missed 0.9784; missed after checks by A_lim: [(38500.0, np.float64(0.1688), [np.float64(0.1606), np.float64(0.1771)]), (40000.0, np.float64(0.1688), [np.float64(0.1606), np.float64(0.1771)]), (45000.0, np.float64(0.2105), [np.float64(0.2016), np.float64(0.2196)]), (50000.0, np.float64(0.2499), [np.float64(0.2404), np.float64(0.2595)])]
+  noise 1 count(s) before freeze: missed 0.9815; missed after checks by A_lim: [(38500.0, np.float64(0.138), [np.float64(0.1305), np.float64(0.1458)]), (40000.0, np.float64(0.138), [np.float64(0.1305), np.float64(0.1458)]), (45000.0, np.float64(0.1882), [np.float64(0.1797), np.float64(0.197)]), (50000.0, np.float64(0.2265), [np.float64(0.2174), np.float64(0.2358)])]

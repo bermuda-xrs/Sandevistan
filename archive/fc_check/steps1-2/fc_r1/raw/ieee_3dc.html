@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<meta name="description" content="Long-term 3DC Dataset as described in Virtual Reality to Study the Gap Between Offline and Real-Time EMG-based Gesture Recognition" />
+<link rel="canonical" href="https://ieee-dataport.org/open-access/long-term-3dc-dataset" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Dataset",
+            "creator": {
+                "@type": "Person",
+                "name": "Ulysse Cote Allard"
+            },
+            "keywords": "Artificial Intelligence",
+            "name": "Long-term 3DC Dataset",
+            "citation": "https://dx.doi.org/",
+            "description": "Long-term 3DC Dataset as described in Virtual Reality to Study the Gap Between Offline and Real-Time EMG-based Gesture Recognition",
+            "url": "https://ieee-dataport.org/open-access/long-term-3dc-dataset",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+    ]
+}</script>
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<link rel="icon" href="/themes/custom/dataport_bootstrap/favicon.ico" type="image/vnd.microsoft.icon" />
+
+    <title>Long-term 3DC Dataset | IEEE DataPort</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_bxjNTOxx1mSbQLuDBdjJKL1SO68WxCqNJ82tUitFLEM.css?delta=0&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJyNj9EOwjAIRX-oWz-poS3OJqU0QF329-rMNJk--ELgngu5RGZTE-ghgkhhn5gIm6mLZ3LhZrCiMuEvKPStLpUj1Eltq6Ut35xQFRbUsF6L_bjaOKNLLPiM1bk9g81n1zQ9Ao8_bSFxHdT0Zc8yOtQ5F6i8uAwGncXCe_X8wNuRhhqTv0LLFUMugslYtmCC6C7lhmogPoKW9BmPZn7o6LoUpSPBPjjd1JD8jm8FV_V7nYnzqHgHk7ipcw" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_qGrhoZ18OWA1kiDKC0G_btwRnMn6bJbxYcdfrdpUh5M.css?delta=1&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJyNj9EOwjAIRX-oWz-poS3OJqU0QF329-rMNJk--ELgngu5RGZTE-ghgkhhn5gIm6mLZ3LhZrCiMuEvKPStLpUj1Eltq6Ut35xQFRbUsF6L_bjaOKNLLPiM1bk9g81n1zQ9Ao8_bSFxHdT0Zc8yOtQ5F6i8uAwGncXCe_X8wNuRhhqTv0LLFUMugslYtmCC6C7lhmogPoKW9BmPZn7o6LoUpSPBPjjd1JD8jm8FV_V7nYnzqHgHk7ipcw" />
+<link rel="stylesheet" media="all" href="//use.fontawesome.com/releases/v5.13.0/css/all.css" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_HfW4YXvPu6gOV-SPR1hiFqJQQ_JPCqrrQAanKBmWXsE.css?delta=3&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJyNj9EOwjAIRX-oWz-poS3OJqU0QF329-rMNJk--ELgngu5RGZTE-ghgkhhn5gIm6mLZ3LhZrCiMuEvKPStLpUj1Eltq6Ut35xQFRbUsF6L_bjaOKNLLPiM1bk9g81n1zQ9Ao8_bSFxHdT0Zc8yOtQ5F6i8uAwGncXCe_X8wNuRhhqTv0LLFUMugslYtmCC6C7lhmogPoKW9BmPZn7o6LoUpSPBPjjd1JD8jm8FV_V7nYnzqHgHk7ipcw" />
+<link rel="stylesheet" media="print" href="/sites/default/files/css/css_68St8S24FiDpzbt-VrxGFV66UCFZn1wkHs9nPoQjACE.css?delta=4&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJyNj9EOwjAIRX-oWz-poS3OJqU0QF329-rMNJk--ELgngu5RGZTE-ghgkhhn5gIm6mLZ3LhZrCiMuEvKPStLpUj1Eltq6Ut35xQFRbUsF6L_bjaOKNLLPiM1bk9g81n1zQ9Ao8_bSFxHdT0Zc8yOtQ5F6i8uAwGncXCe_X8wNuRhhqTv0LLFUMugslYtmCC6C7lhmogPoKW9BmPZn7o6LoUpSPBPjjd1JD8jm8FV_V7nYnzqHgHk7ipcw" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/1948","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJyNUsGWgyAM_CGVw34QL0Lq0gJxk1DXv19qtX1VD3vhkZkhQwZ6IhVlGG0PzIGMo5QwqzT9nrlQVphQKOEZyemIDpF6iK3oHEMejnxFbydOCUVgQLHTd9ATs0wem_WixnMZIXZr2fZzew84IVcB42OckfJjoG7fpm3rgfJPmXUUS8rylK-ePkCkoYMr_D7xkBU5V-b6U5DnbknFg8JIrPbV2YCXM_i1OyN3WZ4oaMRswbmank3kIb5FrohSMi6GsSdgf2A8TTkS-DpnyXqgLyGilZIS8HwgvyH7SvvA6JR4tsqIB1U9ekMl-5nJSsqX3W7QXMIdRYFNDxLcu9w2XcWxGYiGaqowmKEu-_r5KB9gakYOkrbHW4qmNtQgGpxs-BtpZBbFZBa_x6cSs6xdDbdE_AOFTEgp","theme":"dataport_bootstrap","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/open-access\/long-term-3dc-dataset?ajax_form=1":true},"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"","blocklist_classes":"","include_environment":false,"environment_id":"","environment_token":""},"tagIds":["GTM-NSLFHWSR"]},"statistics":{"data":{"nid":"1948"},"url":"\/core\/modules\/statistics\/statistics.php"},"ajax":{"edit-submit":{"event":"click","callback":"::fivestarAjaxVote","method":"replaceWith","wrapper":"vote","effect":"fade","url":"\/open-access\/long-term-3dc-dataset?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Rate"}}},"user":{"uid":0,"permissionsHash":"bfc0c4dc818bcd93842fbbd4fb5c0a28cfa89f445011633b425112f3ed64a483"}}</script>
+<script src="/sites/default/files/js/js_2-IcgO8WrvNbyWl-rnJxI2PZ6QJQGnxGB-vm4IiGXZE.js?scope=header&amp;delta=0&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJxtkVFywyAMRC9km48eiBEgU1JAVJKT-vZlmtBMYv8w2n0L0iBHpKIMzTpgTmRiJgd5Ft1zqnHyVApWNYG3Bnl5yNnt8zXhDbkHGAcNCTLFBS7wc_dTVeTayeV7Q96XlbhMARQasVo3ehsIcmb_V2fwbdCTBDWsFrxHEVsoQH6G_CZKxficmiPgcCCBbjUTBOtpq3rAa8poZSsFeD_AT6ih45AYvRLvVhnxkOpXv1DJvv7JA8qHHRNMa7qiKLAZxeJAcIpEsXdRiCb2413ft_BilqlxkjK29Sem_qAm0eRl-E_nFzqB1oI"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tooetk"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tooetk"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://cmp.osano.com/AzyzptTmRlqVd2LRf/ae923df5-3102-4fd5-823d-d18db6ce5c2f/osano.js"></script>
+    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=67e1a10b59793500196aafc8&product=sop' async='async'></script>
+	  <link rel="stylesheet" href="https://cookie-consent.ieee.org/ieee-cookie-banner.css" type="text/css"/>
+    </head>
+  <body class="layout-no-sidebars page-node-1948 path-node node--type-open-access">
+    <a href="#main-content" class="visually-hidden-focusable">
+      Skip to main content
+    </a>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSLFHWSR"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+      <nav class="navbar" id="navbar-top">
+                <section class="container-fluid region region-top-header">
+    <nav role="navigation" aria-labelledby="block-dataport-bootstrap-ieeemenus-menu" id="block-dataport-bootstrap-ieeemenus" class="block block-menu navigation menu--ieee-menus">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-ieeemenus-menu">IEEE Menus</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item">
+                <a href="https://www.ieee.org/" target="_blank" class="nav-link nav-link-https--wwwieeeorg-">IEEE.org</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://ieeexplore.ieee.org/" target="_blank" class="nav-link nav-link-https--ieeexploreieeeorg-">IEEE Xplore Digital Library</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://standards.ieee.org/" target="_blank" class="nav-link nav-link-https--standardsieeeorg-">IEEE Standards</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://spectrum.ieee.org/" target="_blank" class="nav-link nav-link-https--spectrumieeeorg-">IEEE Spectrum</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://www.ieee.org/sitemap.html" target="_blank" class="nav-link nav-link-https--wwwieeeorg-sitemaphtml">More Sites</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-dataport-bootstrap-account-menu-menu" id="block-dataport-bootstrap-account-menu" class="block block-menu navigation menu--account">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="clearfix nav flex-row" data-component-id="bootstrap_barrio:menu_columns">
+                    <li class="d-none d-md-block btn btn-primary btn-sm my-2 py-1 nav-item">
+                <a href="/subscribe" class="text-white rounded p-0 nav-link text-white rounded p-0 nav-link--subscribe" target="_blank" data-drupal-link-system-path="node/914">Subscribe</a>
+              </li>
+                <li class="d-none d-md-block cart nav-item">
+                <a href="https://www.ieee.org/cart/public/myCart/page.html?refSite=https://ieee-dataport.org&amp;refSiteName=IEEE%20DataPort" target="_blank" class="nav-link nav-link-https--wwwieeeorg-cart-public-mycart-pagehtmlrefsitehttps--ieee-dataportorgrefsitenameieee20dataport">Cart</a>
+              </li>
+                <li class="nav-item">
+                <a href="/saml_login?idp=IEEEDataport&amp;destination=/" class="nav-link nav-link--saml-loginidpieeedataportdestination-" data-drupal-link-query="{&quot;destination&quot;:&quot;\/&quot;,&quot;idp&quot;:&quot;IEEEDataport&quot;}" data-drupal-link-system-path="saml_login">Login</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://www.ieee.org/profile/public/createwebaccount/showCreateAccount.html?sourceCode=dataport&amp;signinurl=https://ieee-dataport.org/&amp;url=https://ieee-dataport.org/" target="_blank" class="nav-link nav-link-https--wwwieeeorg-profile-public-createwebaccount-showcreateaccounthtmlsourcecodedataportsigninurlhttps--ieee-dataportorg-urlhttps--ieee-dataportorg-">Create Free Account</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+  </section>
+
+          </nav>
+    <div class="container-fluid">
+    <div class="row py-4 px-0 px-sm-3 mx-auto">
+      <nav class="navbar navbar-expand-lg" id="navbar-main">
+                          <a href="/" title="Home" rel="home" class="navbar-brand">
+              <img src="/themes/custom/dataport_bootstrap/logo.svg" alt="Home" class="img-fluid d-inline-block align-top" />
+            
+    </a>
+    <nav role="navigation" aria-labelledby="block-dataport-bootstrap-main-menu-menu" id="block-dataport-bootstrap-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-main-menu-menu">Main navigation</h2>
+  
+
+        <ul class="navbar-nav justify-content-between w-100">
+      <li class="nav-item ">
+      <a href="/datasets"  class="nav-link "  >
+        Datasets
+      </a>
+    </li>
+      <li class="nav-item ">
+      <a href="/submit-dataset"  class="nav-link "  >
+        Submit a Dataset
+      </a>
+    </li>
+      <li class="nav-item ">
+      <a href="/competitions"  class="nav-link "  >
+        Competitions
+      </a>
+    </li>
+      <li class="nav-item ">
+      <a href="/search"  class="nav-link "  >
+        Search
+      </a>
+    </li>
+  </ul>
+
+  </nav>
+<div id="block-dataport-bootstrap-ieeelogo" class="block-content-basic block block-block-content block-block-contentbf31f3fb-7ce3-4e1b-bf33-5b4ec9a3fff3">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><nav class="navbar"><div><a class="navbar-brand-ieee" href="https://www.ieee.org" target="_blank"><img class="partner-logo" src="https://ieee-dataport.org/themes/custom/dataport_bootstrap/images/ieee-logo.svg" alt="IEEE" width="120" height="35" loading="lazy"></a></div></nav></div>
+      
+    </div>
+  </div>
+
+
+                      <button class="navbar-toggler navbar-toggler-left" type="button" data-bs-toggle="collapse" data-bs-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="CollapsingNavbar">
+                <nav role="navigation" aria-labelledby="block-dataport-bootstrap-mainnavigation-menu" id="block-dataport-bootstrap-mainnavigation" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-mainnavigation-menu">Main navigation</h2>
+  
+
+        <ul class="navbar-nav justify-content-between w-100">
+      <li class="nav-item ">
+      <a href="/datasets"  class="nav-link "  >
+        Datasets
+      </a>
+    </li>
+      <li class="nav-item ">
+      <a href="/submit-dataset"  class="nav-link "  >
+        Submit a Dataset
+      </a>
+    </li>
+      <li class="nav-item ">
+      <a href="/competitions"  class="nav-link "  >
+        Competitions
+      </a>
+    </li>
+      <li class="nav-item ">
+      <a href="/search"  class="nav-link "  >
+        Search
+      </a>
+    </li>
+  </ul>
+
+  </nav>
+
+
+            </div>
+                                  </nav>
+    </div>
+  </div>
+
+          <div data-drupal-messages-fallback class="hidden"></div>
+<div id="block-dataport-bootstrap-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+			<h2 class="title">
+			Datasets
+			<h3>Open Access</h3>
+		</h2>
+	
+
+    </div>
+  </div>
+
+
+  
+  
+  <div id="main" class="container-fluid mx-auto">
+    <div class="row row-offcanvas row-offcanvas-left clearfix">
+            <main class="main-content col" id="content" role="main">
+        <section class="section">
+          <a href="#main-content" id="main-content" tabindex="-1"></a>
+          
+            <div id="block-dataport-bootstrap-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+
+
+
+
+
+                                                                                                                              
+
+<article data-history-node-id="1948" class="node node--type-open-access node--view-mode-full clearfix">
+  <div class="node__content clearfix container-fluid">
+    <div class="container-fluid" id="infocard">
+      <header class="row pt-0 py-4 mx-auto">
+        
+        <h1 class="node__title">
+          Long-term 3DC Dataset
+        </h1>
+        
+      </header>
+      <div class="row mx-auto">
+        <div class="col-lg-3 col-xl-2 pb-1 featured-image">
+
+                    
+                                  <img src="/sites/default/files/styles/home/public/3DC_Armband_cropped.jpg.webp?itok=PRhiKbUD" alt="Dataset image">
+                    <div class="mt-3">
+            
+            <div class="field field--name-field-rating field--type-fivestar field--label-hidden field__item">
+<form class="fivestar-form-1" id="vote" data-drupal-selector="fivestar-form-1" action="/open-access/long-term-3dc-dataset" method="post" accept-charset="UTF-8">
+  <div class="clearfix fivestar-average-text fivestar-average-stars fivestar-form-item fivestar-basic">
+
+
+
+
+
+  <div class="js-form-item js-form-type-fivestar form-type-fivestar js-form-item-vote form-item-vote form-no-label mb-3">
+                    
+
+
+
+
+
+  <div class="js-form-item js-form-type-select form-type-select js-form-item-vote form-item-vote form-no-label mb-3">
+                    
+<select class="vote form-select" data-drupal-selector="edit-vote" aria-describedby="edit-vote--2--description" id="edit-vote--2" name="vote"><option value="-">Select rating</option><option value="20">Give it 1/5</option><option value="40">Give it 2/5</option><option value="60">Give it 3/5</option><option value="80">Give it 4/5</option><option value="100">Give it 5/5</option></select>
+                          <small id="edit-vote--2--description" class="description text-muted">
+        <div class="fivestar-summary fivestar-summary-average-count">
+  
+  
+            <span class="empty">No Ratings Yet</span>
+      </div>
+
+      </small>
+      </div>
+
+                      </div>
+</div><button class="js-hide button js-form-submit form-submit btn btn-primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op" value="Rate">Rate</button>
+<input autocomplete="off" data-drupal-selector="form-n-0bzj2enoo9f14uavgdiizc3squhwksctrixifu4ay" type="hidden" name="form_build_id" value="form-N-0bzJ2eNOo9F14uAVgdIizC3sQuhwKsctrIXiFU4aY" class="form-control" />
+<input data-drupal-selector="edit-fivestar-form-1" type="hidden" name="form_id" value="fivestar_form_1" class="form-control" />
+
+</form>
+</div>
+      
+          </div>
+        </div>
+        <div class="col-xs-12 col-md-9  col-xl-6 col-lg-5">
+          <dl class="topinfo">
+            <dt>Citation Author(s):</dt>
+            <dd>
+                                                                <div>
+  Ulysse Côté-Allard
+    </div>                                                                                <div>
+  Gabriel Gagnon-Turcotte
+    </div>                                                                                <div>
+  Angkoon Phinyomark
+    </div>                                                                                <div>
+  Kyrre Glette
+    </div>                                                                                <div>
+  Erik Scheme
+    </div>                                                                                <div>
+  François Laviolette
+    </div>                                                                                <div>
+  Benoit Gosselin
+    </div>                                          </dd>
+                                      <dt>Submitted by:</dt>
+              <dd>
+                <a href="/authors/ulysse-cote-allard">
+                  Ulysse
+                  Cote Allard
+                </a>
+              </dd>
+                        <dt>Date Created:</dt>
+            <dd>
+              <time datetime="2019-12-21T19:57:29+00:00">
+                Sat, 12/21/2019 - 19:57
+              </time>
+            </dd>
+            <dt>Last updated:</dt>
+            <dd>
+              <time datetime="2019-12-21T19:57:29+00:00">
+                Sat, 12/21/2019 - 19:57
+              </time>
+            </dd>
+            <dt>DOI:</dt>
+            <dd>
+              <a href=https://dx.doi.org/10.21227/f5ne-ya31 target="_blank">10.21227/f5ne-ya31</a>
+            </dd>
+                          <dt>Data Format:</dt>
+              <dd>
+      <div class="field field--name-field-format field--type-entity-reference field--label-hidden field__items">
+              <div class="field__item"><a href="/data-formats/txt-2" hreflang="en">.txt</a></div>
+          </div>
+  </dd>
+                                                  <dt>Links:</dt>
+              <dd>
+      <div class="field field--name-field-external-links field--type-link field--label-hidden field__items">
+              <div class="field__item"><a href="https://arxiv.org/abs/1912.09380">Virtual Reality to Study the Gap Between Offline and Real-Time EMG-based Gestur…</a></div>
+          </div>
+  </dd>
+                                      <dt>License:</dt>
+              <dd>
+            <div class="field field--name-field-additional-license field--type-link field--label-hidden field__item"><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution</a></div>
+      </dd>
+                      </dl>
+
+        </div>
+        <div class="col-xs-12 offset-xs-0 col-lg-4 col-md-9">
+          <div class="mb-3">
+            <img src="/themes/custom/dataport_bootstrap/images/view.svg" style="height: 1.5em;">
+            1408 views
+
+            <span class="file-download-count ps-3" data-content-id="1948"></span>
+            
+            <dl class="topinfo d-flex flex-wrap mt-3">
+                              <dt class="float-none w-25">Categories:</dt>
+                <dd class="float-none w-75"><div class="field field--name-field-tags field--type-entity-reference field--label-hidden clearfix">
+    <ul class='links field__items'>
+          <li><a href="/topic-tags/artificial-intelligence" hreflang="en">Artificial Intelligence</a></li>
+      </ul>
+</div>
+</dd>
+                                            <dt class="float-none w-25">Keywords:</dt>
+                <dd class="float-none w-75">
+      <div class="field field--name-field-keywords field--type-entity-reference field--label-hidden field__items">
+              <div class="field__item"><a href="/keywords/long-term-3dc-dataset" hreflang="en">Long-term 3DC Dataset</a></div>
+          </div>
+  </dd>
+                                        </dl>
+            <a class="btn btn-primary mt-3 me-3" href="#" id="cite"
+               data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="top"
+               data-bs-content="Generate citations in IEEE, BibTeX, APA, and other formats."
+               data-modal-target="#citeModal">
+              <i class="icon quote"></i>CITE</a>
+            <a class="btn btn-primary mt-3 me-3" href="#" id="share"
+               data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="top"
+               data-bs-content="Share this dataset via social media, email, or embed on your website."
+               data-modal-target="#shareModal">
+              <i class="icon share"></i>SHARE/EMBED</a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid">
+      <div class="row py-4 mx-auto mainContentClass">
+        <div class="col-lg-8 col-md-12">
+          <div id="mainContentId">
+                        
+                                                                      <div class="ai-analysis-section">
+                  <div class="alert alert-info d-flex justify-content-between align-items-center"><div><em><i class="fas fa-info-circle me-2">​</i></em>AI-Powered Dataset Intelligence is available for this dataset exclusively to <a class="fw-bold" href="https://ieee-dataport.org/institutional-subscriptions" target="_blank">institutional subscribers</a>.</div><div><a class="btn btn-primary btn-sm" href="https://ieee-dataport.org/institutional-subscriptions">Learn More</a></div></div>
+                </div>
+                          
+                                    
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+              <li class="nav-item fw-bold" role="presentation">
+                <button class="nav-link active" id="abstract-tab" data-bs-toggle="tab" data-bs-target="#abstract-tab-pane" type="button" role="tab" aria-controls="abstract-tab-pane" aria-selected="true"><i class="fas fa-paragraph"></i> Abstract & Instructions</button>
+              </li>
+              <li class="nav-item fw-bold" role="presentation">
+                <button class="nav-link" id="comments-tab" data-bs-toggle="tab" data-bs-target="#comments-tab-pane" type="button" role="tab" aria-controls="comments-tab-pane" aria-selected="false"><i class="fas fa-comments"></i> Comments </button>
+              </li>
+                          </ul>
+
+            <div class="tab-content" id="myTabContent">
+              <div class="tab-pane p-4 fade show active" id="abstract-tab-pane" role="tabpanel" aria-labelledby="abstract-tab" tabindex="0">
+
+                <h4>Abstract</h4>
+                
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Long-term 3DC Dataset as described in&nbsp;</p>Virtual Reality to Study the Gap Between Offline and Real-Time EMG-based Gesture Recognition</div>
+      
+                                  <h4>Instructions:</h4>
+                  
+            <div class="clearfix text-formatted field field--name-field-instructions field--type-text-long field--label-hidden field__item"><p>See instruction at:&nbsp;<a href="https://github.com/UlysseCoteAllard/LongTermEMG">https://github.com/UlysseCoteAllard/LongTermEMG</a></p></div>
+      
+                                                              </div>
+              <div class="tab-pane fade p-4" id="comments-tab-pane" role="tabpanel" aria-labelledby="comments-tab" tabindex="0">
+                <div>
+                  <section class="field field--name-comment field--type-comment field--label-hidden comment-wrapper">
+  
+  
+<article role="article" data-comment-user-id="61712" id="comment-1427" class="comment js-comment clearfix">
+  <i class="fas fa-quote-left text-primary lead"></i>
+  <div class="comment__meta col-sm-3">
+        <span class="hidden text-danger" data-comment-timestamp="1745406453"></span>
+
+          </div>
+
+  <div class="comment__content card border-0">
+    <div class="card-body">
+      
+            <div class="clearfix text-formatted field field--name-comment-body field--type-text-long field--label-hidden field__item">learning</div>
+      
+    </div>
+    <div class="card-body pt-0">
+      <small class="comment__author"><a title="View user profile." href="/authors/li-xinwei" class="username">Li Xinwei</a></small>
+      <span class="comment__time">Sat, 04/24/2021 - 14:59</span>
+      <span class="comment__permalink"><a href="/comment/1427#comment-1427" hreflang="en">Permalink</a></span>
+
+              <nav class="mt-3">
+
+  <div class="inline__links"><nav class="links inline nav links-inline"><span class="comment-forbidden nav-link"><a href="/user/login?destination=/open-access/long-term-3dc-dataset%23comment-form">Log in</a> to post comments</span></nav>
+  </div>
+</nav>
+      
+    </div>
+  </div>
+</article>
+
+<article role="article" data-comment-user-id="64854" id="comment-1496" class="comment js-comment clearfix">
+  <i class="fas fa-quote-left text-primary lead"></i>
+  <div class="comment__meta col-sm-3">
+        <span class="hidden text-danger" data-comment-timestamp="1745406453"></span>
+
+          </div>
+
+  <div class="comment__content card border-0">
+    <div class="card-body">
+      
+            <div class="clearfix text-formatted field field--name-comment-body field--type-text-long field--label-hidden field__item">learning</div>
+      
+    </div>
+    <div class="card-body pt-0">
+      <small class="comment__author"><a title="View user profile." href="/authors/ming-li-0" class="username">ming li</a></small>
+      <span class="comment__time">Fri, 05/14/2021 - 07:17</span>
+      <span class="comment__permalink"><a href="/comment/1496#comment-1496" hreflang="en">Permalink</a></span>
+
+              <nav class="mt-3">
+
+  <div class="inline__links"><nav class="links inline nav links-inline"><span class="comment-forbidden nav-link"><a href="/user/login?destination=/open-access/long-term-3dc-dataset%23comment-form">Log in</a> to post comments</span></nav>
+  </div>
+</nav>
+      
+    </div>
+  </div>
+</article>
+
+<article role="article" data-comment-user-id="116869" id="comment-2755" class="comment js-comment clearfix">
+  <i class="fas fa-quote-left text-primary lead"></i>
+  <div class="comment__meta col-sm-3">
+        <span class="hidden text-danger" data-comment-timestamp="1745406453"></span>
+
+          </div>
+
+  <div class="comment__content card border-0">
+    <div class="card-body">
+      
+            <div class="clearfix text-formatted field field--name-comment-body field--type-text-long field--label-hidden field__item">learning</div>
+      
+    </div>
+    <div class="card-body pt-0">
+      <small class="comment__author"><a title="View user profile." href="/authors/xiang-wang-2" class="username">xiang wang</a></small>
+      <span class="comment__time">Mon, 03/14/2022 - 07:07</span>
+      <span class="comment__permalink"><a href="/comment/2755#comment-2755" hreflang="en">Permalink</a></span>
+
+              <nav class="mt-3">
+
+  <div class="inline__links"><nav class="links inline nav links-inline"><span class="comment-forbidden nav-link"><a href="/user/login?destination=/open-access/long-term-3dc-dataset%23comment-form">Log in</a> to post comments</span></nav>
+  </div>
+</nav>
+      
+    </div>
+  </div>
+</article>
+
+
+  
+</section>
+
+                </div>
+              </div>
+                          </div>
+
+
+
+            <div class="mt-3">
+              <div class="views-element-container"><div class="view view-latest-posts view-id-latest_posts view-display-id-block_1 js-view-dom-id-4a3af3c902e9d49b2ba937edf744a62b6ef22f1fc9bd60f1ef3b7105d5ba06cd">
+  
+    
+      
+  
+          </div>
+</div>
+
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <div class="column-box">
+            <div class="mb-3">
+              <h4>Dataset Files</h4>
+              <a name="files"></a>
+                              
+      <div class="field field--name-field-open-access-files field--type-file field--label-hidden field__items">
+              <div class="field__item"><div class="s3-file-lists"><div class="item-list"><ul class="list-group"><li class="zip list-group-item"><a href="#" data-bs-toggle="modal" data-bs-target="#accessModal" class="refresh-get-customer">longterm_dataset_3DC.zip (Size: 776.69 MB)</a></li></ul></div></div></div>
+              <div class="field__item"><div class="s3-file-lists"><ul><li class="folder restricted"><span class="caret" data-bs-toggle="modal" data-bs-target="#accessModal">longterm_dataset_3DC_zip</span></li></ul></div></div>
+              <div class="field__item">				<a href="/saml_login?idp=IEEEDataport&amp;destination=%2Fopen-access%2Flong-term-3dc-dataset" id="accesss3" class="btn btn-primary my-2">
+			<i class="icon document-cloud"></i>LOGIN TO ACCESS DATASET FILES</a>
+				<div><em>Open Access dataset files are accessible to all logged in users. Don't have a login? Create a
+			<a href="https://www.ieee.org/profile/public/createwebaccount/showCreateAccount.html?sourceCode=dataport&signinurl=https://ieee-dataport.org/&url=https://ieee-dataport.org/">free IEEE account</a>. IEEE Membership is not required.</em></div>
+		</div>
+              <div class="field__item"></div>
+          </div>
+  
+                          </div>
+                                    <div class="mb-3">
+              <em class="small">Advertisement</em>
+              
+              <div id="div-gpt-ad-4507714-2"></div>
+            </div>
+            <div class="pt-1 questions">
+              <h4>QUESTIONS?</h4>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item list-group-item-action">
+                  <img src="/themes/custom/dataport_bootstrap/images/email.svg" style="height: 12px; margin-left: -20px; vertical-align: baseline;">
+                  <a href="/private-message/create?recipient=18866&amp;node=1948">Send Author a Private Message</a>
+                </li>
+                <li class="list-group-item list-group-item-action">
+                  <img src="/themes/custom/dataport_bootstrap/images/caution.svg" style="height: 13px; margin-left: -20px; vertical-align: baseline;">
+                  <a href="/contact">Report a problem with this Dataset</a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- upload Modal -->
+<div class="modal modalDataSet fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="uploadModalLabel">Upload your Dataset</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body">
+          <div class="modal-body">
+            <h3>How to Upload Dataset Files Directly to AWS</h3>
+            <p>IEEE DataPort Subscribers may upload their dataset files directly to IEEE DataPort's AWS S3 file storage. Please read the
+              <a href="https://ieee-dataport.org/help/upload-your-files-directly-ieee-dataport-s3-bucket" target="_blank">Upload Your Files directly to the IEEE DataPort S3 Bucket</a>
+              help topic for detailed instructions.</p>
+            <p>You will need the following information to complete your upload:</p>
+            <ol>
+              <li>Your AWS Access Key and Secret key, which can be found on your
+                <a href="/user">IEEE DataPort User Profile</a>.</li>
+              <li>
+                <em>DATASET TYPE:</em>
+                data</li>
+              <li>
+                <em>USERID:</em>
+                1353045</li>
+              <li>
+                <em>DATASETID:</em>
+                14627</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- access Modal -->
+<div class="modal modalDataSet fade" id="accessModal" tabindex="-1" aria-labelledby="accessModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="accessModalLabel">Dataset Access</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <h2>How to access this dataset</h2>
+        <p>This dataset requires an IEEE DataPort Subscription.</p>
+        <p>For all the IEEE Society Members, please
+          <a href="/saml_login?idp=IEEEDataport&amp;destination=%2Fopen-access%2Flong-term-3dc-dataset">login now</a>
+          to the IEEE DataPort platform to access your FREE IEEE DataPort Subscription.</p>
+        <a href="/subscribe" class="btn btn-primary">Subscribe Now</a>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cite Modal -->
+<div class="modal modalDataSet fade" id="citeModal" tabindex="-1" aria-labelledby="citeModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="citeModalLabel">Dataset Citation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+                
+                                                                                
+          <div class="accordion" id="accordionDatasetCitation">
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  IEEE
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark, Kyrre Glette, Erik Scheme, François Laviolette, Benoit Gosselin, "Long-term 3DC Dataset", IEEE Dataport,
+                  December 21, 2019, doi:10.21227/f5ne-ya31
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  BibTeX
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  @data{f5ne-ya31-19,<br/>
+                  doi =
+                  {10.21227/f5ne-ya31},<br/>
+                  url =
+                  {https://dx.doi.org/10.21227/f5ne-ya31},<br/>
+                  author =
+                  {Ulysse Côté-Allard and Gabriel Gagnon-Turcotte and Angkoon Phinyomark and Kyrre Glette and Erik Scheme and François Laviolette and Benoit Gosselin},<br/>
+                  publisher = {IEEE Dataport},<br/>
+                  title =
+                  {Long-term 3DC Dataset},<br/>
+                  year =
+                  {2019} }<br/>
+
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  RIS
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  TY  - DATA<br/>
+                  T1  -
+                  Long-term 3DC Dataset<br/>
+                                      AU  -
+                    Ulysse Côté-Allard; Gabriel Gagnon-Turcotte; Angkoon Phinyomark; Kyrre Glette; Erik Scheme; François Laviolette; Benoit Gosselin<br/>
+                                    PY  -
+                  2019<br/>
+                  PB  - IEEE Dataport<br/>
+                  UR  -
+                  10.21227/f5ne-ya31<br/>
+                  ER  -<br/>
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  APA
+                </button>
+              </h2>
+              <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark, Kyrre Glette, Erik Scheme, François Laviolette, Benoit Gosselin
+                  (2019).
+                  Long-term 3DC Dataset. IEEE Dataport.
+                  https://dx.doi.org/10.21227/f5ne-ya31
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFive">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  Harvard
+                </button>
+              </h2>
+              <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark, Kyrre Glette, Erik Scheme, François Laviolette, Benoit Gosselin
+                  2019
+                  Long-term 3DC Dataset. Available at:
+                  https://dx.doi.org/10.21227/f5ne-ya31
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingSix">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                  MLA
+                </button>
+              </h2>
+              <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark, Kyrre Glette, Erik Scheme, François Laviolette, Benoit Gosselin.(2019). "Long-term 3DC Dataset." Web,
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingSeven">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                  Vancouver
+                </button>
+              </h2>
+              <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  1.
+                  Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark, Kyrre Glette, Erik Scheme, François Laviolette, Benoit Gosselin.
+                  Long-term 3DC Dataset
+                  [Internet]. IEEE Dataport;
+                  2019. Available from:
+                  https://dx.doi.org/10.21227/f5ne-ya31
+                </div>
+              </div>
+            </div>
+
+                        <div class="accordion-item">
+              <h2 class="accordion-header" id="headingEight">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                  Chicago
+                </button>
+              </h2>
+              <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight" data-bs-parent="#accordionDatasetCitation">
+                <div class="accordion-body">
+                  Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark, Kyrre Glette, Erik Scheme, François Laviolette, Benoit Gosselin, "Long-term 3DC Dataset,",
+                  doi: 10.21227/f5ne-ya31.
+                </div>
+              </div>
+            </div>
+          </div>
+              </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Share Modal -->
+<div class="modal modalDataSet fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="shareModalLabel">Share / Embed</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title" id="embedDescription">Embed this dataset on another website</h4>
+            <p class="mb-3">Copy and paste the HTML code below to embed your dataset:</p>
+            <textarea id="embed-code" class="form-control mb-2" rows="4" spellcheck="false"><iframe width="100%" height="600" src="https://ieee-dataport.org//open-access/long-term-3dc-dataset" title="Embedded Dataset Viewer" frameborder="0" allowfullscreen></iframe></textarea>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Share via email or social media</h4>
+            <p style="padding-bottom: 10px;">Click the buttons below:</p>
+            <!-- Share this -->
+            <div class="sharethis-inline-share-buttons"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Share a link to this dataset</h4>
+            <p>
+              <strong>Permalink:</strong>
+              https://ieee-dataport.org//open-access/long-term-3dc-dataset
+            </p>
+            <p>
+              <strong>DOI Link:</strong>
+              https://dx.doi.org/10.21227/f5ne-ya31
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="modal modalDataSet fade" id="engagementModalRegister" tabindex="-1" aria-labelledby="engagementModalLabel" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="engagementModalLabel">Want to access the data files?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="lead">Open Access data files are available to all users upon login. <a href="/saml_login?idp=IEEEDataport&amp;destination=/open-access/long-term-3dc-dataset&amp;utm_source=openaccess&amp;utm_medium=popup&amp;utm_campaign=login_campaign&amp;utm_content=Login">Login</a> or <a href="http://www.ieee.org/go/create_web_account?utm_source=openaccess&amp;utm_medium=popup&amp;utm_campaign=login_campaign&amp;utm_content=Create_a_free_account" target="_blank">create a free account</a> today.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="/saml_login?idp=IEEEDataport&amp;destination=/open-access/long-term-3dc-dataset"><button type="button" class="btn btn-primary">Login</button></a>
+          <a href="http://www.ieee.org/go/create_web_account" target="_blank"><button type="button" class="btn btn-primary">Create Account</button></a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!--Zip Content Modal -->
+<div class="modal modalDataSet fade" id="zipContentModal" tabindex="-1" aria-labelledby="zipContentModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="zipContentModalLabel"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body overflow-auto" style="max-height: 500px;">
+        <div id="tree-container" class="s3-file-lists">
+          Loading...
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+<div class="views-element-container block block-views block-views-blockdatasets-home-block-2" id="block-dataport-bootstrap-views-block-datasets-home-block-2">
+  
+    
+      <div class="content">
+      <div><div class="px-4 mb-4 view view-datasets-home view-id-datasets_home view-display-id-block_2 js-view-dom-id-b7073cc32d30babc52119fdaa99ed3411958a3e012168687d427c35392d91135">
+  
+    
+      
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+<div class="views-element-container block block-views block-views-blockdatasets-home-block-3" id="block-dataport-bootstrap-views-block-datasets-home-block-3">
+  
+    
+      <div class="content">
+      <div><div class="px-4 view view-datasets-home view-id-datasets_home view-display-id-block_3 js-view-dom-id-8935af275aaf708d1d121967e422ee378c49391d62f6833fa29b02d7e706536c">
+  
+    
+      <div class="view-header">
+      <h3>More like this Dataset</h3>
+    </div>
+      
+      <div class="view-content row">
+          <div class="col-md-4 col-lg-2 pb-2 views-row">
+    
+
+<article data-history-node-id="3323" class="node node--type-open-access node--view-mode-card clearfix">
+  <div>
+        
+        <img src="/sites/default/files/styles/home/public/dataset_intro.jpg.webp?itok=OT4n8N8s" alt="Dataset image">
+      </div>
+  <h6>
+	  <a class="text-break" href="/open-access/flame-dataset-aerial-imagery-pile-burn-detection-using-drones-uavs">The FLAME dataset: Aerial Imagery Pile burn detection using drones (UAVs)</a>
+	</h6>
+</article>
+
+  </div>
+    <div class="col-md-4 col-lg-2 pb-2 views-row">
+    
+
+<article data-history-node-id="11235" class="node node--type-document node--view-mode-card clearfix">
+  <div>
+            
+                      <img src="/sites/default/files/styles/home/public/rout-4-2023.png.webp?itok=rwlH0vdP" alt="Dataset image">
+        </div>
+  <h6>
+	  <a class="text-break" href="/documents/rout-4-2023-rpl-based-routing-attack-dataset-iot">ROUT-4-2023: RPL Based Routing Attack Dataset for IoT</a>
+	</h6>
+</article>
+
+  </div>
+    <div class="col-md-4 col-lg-2 pb-2 views-row">
+    
+
+<article data-history-node-id="4469" class="node node--type-document node--view-mode-card clearfix">
+  <div>
+            
+                      <img src="/sites/default/files/styles/home/public/SAS6.png.webp?itok=alKRxKR9" alt="Dataset image">
+        </div>
+  <h6>
+	  <a class="text-break" href="/documents/weather-monitoring-station-farms-and-agriculture">Weather Monitoring Station For Farms And Agriculture</a>
+	</h6>
+</article>
+
+  </div>
+    <div class="col-md-4 col-lg-2 pb-2 views-row">
+    
+
+<article data-history-node-id="9217" class="node node--type-document node--view-mode-card clearfix">
+  <div>
+            
+                      <img src="/sites/default/files/styles/home/public/rssi.PNG.webp?itok=VZCKuJjc" alt="Dataset image">
+        </div>
+  <h6>
+	  <a class="text-break" href="/documents/trilateration-based-rssi-values-transmitters-and-receivers">Trilateration based on RSSI values in transmitters and receivers</a>
+	</h6>
+</article>
+
+  </div>
+    <div class="col-md-4 col-lg-2 pb-2 views-row">
+    
+
+<article data-history-node-id="3354" class="node node--type-open-access node--view-mode-card clearfix">
+  <div>
+        
+        <img src="/sites/default/files/styles/home/public/Logo_ISBI_640.png.webp?itok=Jhzxji8H" alt="Dataset image">
+      </div>
+  <h6>
+	  <a class="text-break" href="/open-access/retinal-fundus-multi-disease-image-dataset-rfmid">Retinal Fundus Multi-disease Image Dataset (RFMiD)</a>
+	</h6>
+</article>
+
+  </div>
+    <div class="col-md-4 col-lg-2 pb-2 views-row">
+    
+
+<article data-history-node-id="2700" class="node node--type-open-access node--view-mode-card clearfix">
+  <div>
+        
+        <img src="/sites/default/files/styles/home/public/Workbench.png.webp?itok=gGI9eNxH" alt="Dataset image">
+      </div>
+  <h6>
+	  <a class="text-break" href="/open-access/experimental-database-detecting-and-diagnosing-rotor-broken-bar-three-phase-induction">Experimental database for detecting and diagnosing rotor broken bar in a three-phase induction motor.</a>
+	</h6>
+</article>
+
+  </div>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+
+        </section>
+      </main>
+          </div>
+  </div>
+
+      <div class="container-fluid py-4 px-4 featured-bottom">
+        <section class="row region region-featured-bottom">
+    <div id="block-dataport-bootstrap-marketonewslettersignup" class="block block-dataport-custom block-marketo-newsletter-block">
+  
+    
+            <nav class="py-1 pl-0">
+        <a href="/">
+          <img class="logo" src="/themes/custom/dataport_bootstrap/images/dataport-logo-white.svg" alt="IEEE DataPort" width="300" height="53" loading="lazy">
+        </a>
+      </nav>
+        <div class="content">
+      <div class="marketo-newsletter-form"><div class="marketo-newsletter-title">Newsletter Signup:</div><form class="marketo-pending"></form></div>
+    </div>
+          <div class="mb-3">
+        <a href="https://x.com/IEEEDataPort" target="_blank">
+          <img class="mr-2" src="/themes/custom/dataport_bootstrap/images/x-logo.svg" alt="X" width="21" height="21" loading="lazy">
+        </a>
+        <a href="https://www.youtube.com/@ieeedataport7743" target="_blank">
+          <img style="margin-left:6px;" src="/themes/custom/dataport_bootstrap/images/youtube.svg" alt="Youtube" width="32" height="22" loading="lazy">
+        </a>
+        <a href="https://www.linkedin.com/company/ieee-dataport" target="_blank">
+          <img style="margin-left:6px;" src="/themes/custom/dataport_bootstrap/images/InBug-White.png" alt="LinkedIn" width="24" height="22" loading="lazy">
+        </a>
+      </div>
+      </div>
+<nav role="navigation" aria-labelledby="block-dataport-bootstrap-whyieeedataport-menu" id="block-dataport-bootstrap-whyieeedataport" class="block block-menu navigation menu--why-ieee-dataport">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-whyieeedataport-menu">Why IEEE DataPort?</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item">
+                <a href="/why-ieee-dataport" class="nav-link nav-link--why-ieee-dataport" data-drupal-link-system-path="node/2567">Why IEEE DataPort?</a>
+              </li>
+                <li class="nav-item">
+                <a href="/datasets" class="nav-link nav-link--datasets" data-drupal-link-system-path="node/20">Access Datasets</a>
+              </li>
+                <li class="nav-item">
+                <a href="/submit-dataset" class="nav-link nav-link--submit-dataset" data-drupal-link-system-path="node/782">Submit a Dataset</a>
+              </li>
+                <li class="nav-item">
+                <a href="/subscribe" class="nav-link nav-link--subscribe" data-drupal-link-system-path="node/914">Subscribe</a>
+              </li>
+                <li class="nav-item">
+                <a href="/contact-us" class="nav-link nav-link--contact-us" data-drupal-link-system-path="node/93991">Contact Us</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-dataport-bootstrap-ieeedataportresources-menu" id="block-dataport-bootstrap-ieeedataportresources" class="block block-menu navigation menu--ieee-dataport-resources">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-ieeedataportresources-menu">IEEE DataPort Resources</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item">
+                <a href="/news" class="nav-link nav-link--news" data-drupal-link-system-path="node/3906">IEEE DataPort Resources</a>
+              </li>
+                <li class="nav-item">
+                <a href="/search" class="nav-link nav-link--search" data-drupal-link-system-path="search">Dataset Search</a>
+              </li>
+                <li class="nav-item">
+                <a href="/news" class="nav-link nav-link--news" data-drupal-link-system-path="node/3906">Newsletters and Insights</a>
+              </li>
+                <li class="nav-item">
+                <a href="/use-cases-and-additional-resources" class="nav-link nav-link--use-cases-and-additional-resources" data-drupal-link-system-path="node/4591">Use Cases</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://supportcenter.ieee.org/" class="nav-link nav-link-https--supportcenterieeeorg-">IEEE Support Center</a>
+              </li>
+                <li class="nav-item">
+                <a href="/help" class="nav-link nav-link--help" data-drupal-link-system-path="node/744">Help &amp; FAQs</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-dataport-bootstrap-businesssolutions-menu" id="block-dataport-bootstrap-businesssolutions" class="block block-menu navigation menu--business-solutions">
+            
+  <h2 class="visually-hidden" id="block-dataport-bootstrap-businesssolutions-menu">Business Solutions</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item">
+                <a href="/institutional-subscriptions" class="nav-link nav-link--institutional-subscriptions" data-drupal-link-system-path="node/9127">Business Solutions</a>
+              </li>
+                <li class="nav-item">
+                <a href="/institutional-subscriptions" class="nav-link nav-link--institutional-subscriptions" data-drupal-link-system-path="node/9127">Institutional Subscriptions</a>
+              </li>
+                <li class="nav-item">
+                <a href="/corporate-programs" class="nav-link nav-link--corporate-programs" data-drupal-link-system-path="node/12786">Corporate Partnerships</a>
+              </li>
+                <li class="nav-item">
+                <a href="https://ieee-dataport.org/sites/default/files/2025-09/IEEE_DataPort_Media_Kit_2025_Rev2.pdf" class="nav-link nav-link-https--ieee-dataportorg-sites-default-files-2025-09-ieee-dataport-media-kit-2025-rev2pdf">Advertising/Media Kit</a>
+              </li>
+                <li class="nav-item">
+                <a href="/ieee-dataport-data-competition-sponsorship-opportunities" class="nav-link nav-link--ieee-dataport-data-competition-sponsorship-opportunities" data-drupal-link-system-path="node/15019">Data Competition Sponsorship</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+  </section>
+
+    </div>
+  
+      <footer class="site-footer py-3">
+        <section class="row region region-footer mx-3">
+    <div id="block-dataport-bootstrap-footerlinks" class="block-content-basic block block-block-content block-block-contentb4865bc9-dce6-425e-977d-076a76a6da91">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="row py-2 mx-auto justify-content-center"><p class="text-center"><a href="http://www.ieee.org/index.html" target="_blank">Home</a> &nbsp;|&nbsp; <a href="http://www.ieee.org/sitemap.html" target="_blank">Sitemap/More Sites</a> &nbsp;|&nbsp; <a href="http://www.ieee.org/about/contact_center/index.html" target="_blank">Contact</a> &nbsp;|&nbsp; <a href="http://www.ieee.org/accessibility_statement.html" target="_blank">Accessibility</a> &nbsp;|&nbsp; <a href="http://www.ieee.org/p9-26.html" target="_blank">Nondiscrimination Policy</a> &nbsp;|&nbsp; <a href="http://ieee-ethics-reporting.org/" target="_blank">IEEE Ethics Reporting</a> &nbsp;|&nbsp; <a href="http://www.ieee.org/security_privacy.html" target="_blank">IEEE Privacy Policy</a> &nbsp;|&nbsp; <a href="https://www.ieee.org/about/help/site-terms-conditions.html" target="_blank">Terms &amp; Disclosures</a></p><p class="text-center">© Copyright&nbsp;<script type="text/javascript">document.write((new Date()).getFullYear());</script> IEEE - All rights reserved. A public charity, IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity.<br>&nbsp;</p></div></div>
+      
+    </div>
+  </div>
+
+  </section>
+
+    </footer>
+  
+  </div>
+
+    
+    <script src="/sites/default/files/js/js_bq_ck48z7J1yLyY9mQJi6Iz6FHAoIIuYXfUwQCzFavk.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJxtkVFywyAMRC9km48eiBEgU1JAVJKT-vZlmtBMYv8w2n0L0iBHpKIMzTpgTmRiJgd5Ft1zqnHyVApWNYG3Bnl5yNnt8zXhDbkHGAcNCTLFBS7wc_dTVeTayeV7Q96XlbhMARQasVo3ehsIcmb_V2fwbdCTBDWsFrxHEVsoQH6G_CZKxficmiPgcCCBbjUTBOtpq3rAa8poZSsFeD_AT6ih45AYvRLvVhnxkOpXv1DJvv7JA8qHHRNMa7qiKLAZxeJAcIpEsXdRiCb2413ft_BilqlxkjK29Sem_qAm0eRl-E_nFzqB1oI"></script>
+<script src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" async crossorigin="anonymous"></script>
+<script src="/sites/default/files/js/js_eQMUDb4tCH8W3VUHsEMLlXImiGGff-hbaxUh8lZqwfo.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJxtkVFywyAMRC9km48eiBEgU1JAVJKT-vZlmtBMYv8w2n0L0iBHpKIMzTpgTmRiJgd5Ft1zqnHyVApWNYG3Bnl5yNnt8zXhDbkHGAcNCTLFBS7wc_dTVeTayeV7Q96XlbhMARQasVo3ehsIcmb_V2fwbdCTBDWsFrxHEVsoQH6G_CZKxficmiPgcCCBbjUTBOtpq3rAa8poZSsFeD_AT6ih45AYvRLvVhnxkOpXv1DJvv7JA8qHHRNMa7qiKLAZxeJAcIpEsXdRiCb2413ft_BilqlxkjK29Sem_qAm0eRl-E_nFzqB1oI"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/1.5.10/clipboard.min.js"></script>
+<script src="/sites/default/files/js/js_aqNJp2akDtKCoLfqUIDMZp6tmBQUxDhgM3F_9FkDQ78.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJxtkVFywyAMRC9km48eiBEgU1JAVJKT-vZlmtBMYv8w2n0L0iBHpKIMzTpgTmRiJgd5Ft1zqnHyVApWNYG3Bnl5yNnt8zXhDbkHGAcNCTLFBS7wc_dTVeTayeV7Q96XlbhMARQasVo3ehsIcmb_V2fwbdCTBDWsFrxHEVsoQH6G_CZKxficmiPgcCCBbjUTBOtpq3rAa8poZSsFeD_AT6ih45AYvRLvVhnxkOpXv1DJvv7JA8qHHRNMa7qiKLAZxeJAcIpEsXdRiCb2413ft_BilqlxkjK29Sem_qAm0eRl-E_nFzqB1oI"></script>
+<script src="//engage.ieee.org/js/forms2/js/forms2.min.js"></script>
+<script src="/sites/default/files/js/js_p3s_iUOaVJpaYp-rWTJElG9F4NyoMQXfe2IIxCNKNrs.js?scope=footer&amp;delta=6&amp;language=en&amp;theme=dataport_bootstrap&amp;include=eJxtkVFywyAMRC9km48eiBEgU1JAVJKT-vZlmtBMYv8w2n0L0iBHpKIMzTpgTmRiJgd5Ft1zqnHyVApWNYG3Bnl5yNnt8zXhDbkHGAcNCTLFBS7wc_dTVeTayeV7Q96XlbhMARQasVo3ehsIcmb_V2fwbdCTBDWsFrxHEVsoQH6G_CZKxficmiPgcCCBbjUTBOtpq3rAa8poZSsFeD_AT6ih45AYvRLvVhnxkOpXv1DJvv7JA8qHHRNMa7qiKLAZxeJAcIpEsXdRiCb2413ft_BilqlxkjK29Sem_qAm0eRl-E_nFzqB1oI"></script>
+
+  </body>
+</html>

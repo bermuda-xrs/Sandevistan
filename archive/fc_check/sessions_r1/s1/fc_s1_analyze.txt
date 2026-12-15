@@ -1,0 +1,47 @@
+pass/fail keys compared: 58 x 250 studies; total mismatches 0 {}
+max |diff| mean lead err / corrected err: 0.00e+00
+
+== Power vs subjects (true 74.67)
+r10: 16:209  20:223  24:235  28:239  32:242  36:247  40:248  44:250  48:250
+   0.8 crossing probit-sqrt(n): 14.74 subj, 95% study-bootstrap [12.34,16.75]; alt logit-in-n: 14.59; first grid point already >=0.8: True
+r20: 16:167  20:189  24:206  28:217  32:228  36:228  40:234  44:239  48:245
+   0.8 crossing probit-sqrt(n): 22.84 subj, 95% study-bootstrap [20.19,25.47]; alt logit-in-n: 23.08; first grid point already >=0.8: False
+
+== Five-row baseline + corrected (16x3x10)
+r10: power 209/250=0.836 (0.784-0.880) | FP 12/250=0.048 (0.025-0.082) p=0.6 | err -0.25 | corr power 245/250=0.980 (0.954-0.993) | corr FP 69/250=0.276 (0.222-0.336) p=9.5e-32 | cerr +2.27 | rise err +17.8±15.9
+      cutoffs (power/FP): 20 Hz 249/153; 40 Hz 245/69; 80 Hz 241/31
+r20: power 167/250=0.668 (0.606-0.726) | FP 6/250=0.024 (0.009-0.052) p=0.99 | err -1.38 | corr power 241/250=0.964 (0.933-0.983) | corr FP 43/250=0.172 (0.127-0.225) p=1.7e-12 | cerr +1.64 | rise err +12.4±16.8
+      cutoffs (power/FP): 20 Hz 249/121; 40 Hz 241/43; 80 Hz 236/25
+r30: power 100/250=0.400 (0.339-0.464) | FP 0/250=0.000 (0.000-0.015) p=1 | err -3.01 | corr power 236/250=0.944 (0.908-0.969) | corr FP 23/250=0.092 (0.059-0.135) p=0.0039 | cerr +0.72 | rise err +8.9±17.7
+      cutoffs (power/FP): 20 Hz 246/72; 40 Hz 236/23; 80 Hz 213/14
+r40: power 59/250=0.236 (0.185-0.294) | FP 0/250=0.000 (0.000-0.015) p=1 | err -3.95 | corr power 234/250=0.936 (0.898-0.963) | corr FP 22/250=0.088 (0.056-0.130) p=0.0078 | cerr +0.62 | rise err +6.6±18.4
+      cutoffs (power/FP): 20 Hz 245/61; 40 Hz 234/22; 80 Hz 208/13
+r80: power 3/250=0.012 (0.002-0.035) | FP 0/250=0.000 (0.000-0.015) p=1 | err -7.96 | corr power 217/250=0.868 (0.820-0.907) | corr FP 15/250=0.060 (0.034-0.097) p=0.27 | cerr +0.16 | rise err -0.8±21.4
+      cutoffs (power/FP): 20 Hz 241/35; 40 Hz 217/15; 80 Hz 166/5
+Holm-adjusted corrected FP p: [(10, np.float64(0.0)), (20, np.float64(0.0)), (30, np.float64(0.0117)), (40, np.float64(0.0155)), (80, np.float64(0.2712))]
+
+== Fisher vs FC powersim_r1 (two-sided)
+power raw  r10: author 209/250  FC 96/120  p=0.3862
+power c40  r10: author 245/250  FC 117/120  p=0.7177
+FP raw     r10: author 12/250  FC 11/250  p=1.0000
+FP c40     r10: author 69/250  FC 66/250  p=0.8404
+power raw  r20: author 167/250  FC 81/120  p=0.9066
+power c40  r20: author 241/250  FC 111/120  p=0.1226
+FP raw     r20: author 6/250  FC 3/250  p=0.5038
+FP c40     r20: author 43/250  FC 38/250  p=0.6275
+power raw  r30: author 100/250  FC 39/120  p=0.1708
+power c40  r30: author 236/250  FC 101/120  p=0.0028
+FP raw     r30: author 0/250  FC 1/250  p=1.0000
+FP c40     r30: author 23/250  FC 30/250  p=0.3836
+power raw  r40: author 59/250  FC 26/120  p=0.7919
+power c40  r40: author 234/250  FC 105/120  p=0.0693
+FP raw     r40: author 0/250  FC 0/250  p=1.0000
+FP c40     r40: author 22/250  FC 22/250  p=1.0000
+power raw  r80: author 3/250  FC 0/120  p=0.5540
+power c40  r80: author 217/250  FC 94/120  p=0.0480
+FP raw     r80: author 0/250  FC 0/250  p=1.0000
+FP c40     r80: author 15/250  FC 9/250  p=0.2955
+min p over uncorrected power + all FP cells (15): 0.1708; min over all 20: 0.0028; count p<0.05: 2; Bonferroni 0.05/20=0.0025
+
+30 ms corrected LB: author mean 71.777 sd 2.226; FC mean 71.138 sd 2.506; Welch p=0.018; KS p=0.273
+30 ms raw LB: author mean 68.046 sd 2.225; FC mean 67.429 sd 2.501; Welch p=0.022

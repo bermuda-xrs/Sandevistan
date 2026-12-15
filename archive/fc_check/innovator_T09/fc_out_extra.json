@@ -1,0 +1,14 @@
+{
+ "estop_rmax_clamp": 44.878799586369105,
+ "comm_rmax_clamp": 47.32784482102194,
+ "t_react_flip_estop40_assist": 210.15908405682876,
+ "t_react_flip_emg60_clamp": 235.049320720187,
+ "t_react_flip_emg80_clamp": 223.419585274345,
+ "t_react_flip_opt2_10_40": 242.2853530322753,
+ "t_react_flip_opt3_c400": 266.37523038925,
+ "t_react_flip_comm40_assist": 213.15908405294752,
+ "k_flip_estop40": 1.2224047065914434,
+ "k_flip_comm40": 1.306483041089416,
+ "t_det_flip_r60_ms": 100.18254882504094,
+ "rate_flip_r60": 39.926980469983626
+}

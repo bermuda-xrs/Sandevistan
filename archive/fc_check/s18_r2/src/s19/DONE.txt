@@ -1,0 +1,7 @@
+DONE /workspace/claude_sessions/19_s18-report-fixes/REPORT_revised.md
+Session 19: S18 CEMHSEY report revised per FC round 1 (all 58 rows answered in CHANGELOG.md; nothing left open except items listed in REPORT_revised.md "Open items").
+- Noise floor: added same-day Trial 1 vs Trial 2 reference (FC's 18 Trial 2 files, re-verified 18/18 against Zenodo CRC32): rms_dlog 0.104 vs within-halves floor 0.058; vs-Day-1 median 0.144 = 2.50x floor A but 1.39x reference B. "Every subject-day above floor" withdrawn: 8/60 at or below own floor.
+- S6: "rising but not monotonic"; Holm/Bonferroni over 12 tests 0.046 (task-mean), 0.073 (task-median); 2.8x replaced by subject-day 1.97x. MMD2 ratio shown to be kernel/z-dependent (4.7x-50.7x vs floor A).
+- Method text fixed to match code (task-mean, reference-side per-channel z, force ~201 Hz and the 10 long-force files, matched rows, 9.12 GB, 6 subjects, subject-level median 0.118, nominal vs realised lead 82.75 ms, descriptor facts). 201 Hz sensitivity run shows the force-rate defect is small.
+- ULTRA onset script: SYNTHETIC only, no real latency number; figshare/ULTRA-MoCap not touched. No PR, no push, no repo or session-18 changes, no processes left running.
+- Caveats: reference B is Day 1 only, n=6; dataset descriptor (%MVC, sessions=grasps) cited via FC because Nature redirected to a login page; scripts/results in this folder (results/, scripts/, raw/).

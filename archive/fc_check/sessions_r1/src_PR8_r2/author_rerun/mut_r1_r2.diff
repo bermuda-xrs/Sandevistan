@@ -1,0 +1,17 @@
+26a27,29
+> | M19 subject tree rooted at seed + 8 x subject (cross-seed, stride 8) | 3: variance_components_match_design, no_stream_overlaps_another_within_or_across_seeds[SyntheticSource], no_stream_overlaps_another_within_or_across_seeds[MinJerkSource] |
+> | M20 subject tree rooted at seed + 64 x subject (cross-seed, stride 64) | 2: no_stream_overlaps_another_within_or_across_seeds[SyntheticSource], no_stream_overlaps_another_within_or_across_seeds[MinJerkSource] |
+> | M21 seed reduced modulo 10**6 (cross-seed) | 2: no_stream_overlaps_another_within_or_across_seeds[SyntheticSource], no_stream_overlaps_another_within_or_across_seeds[MinJerkSource] |
+30c33
+< | test_variance_components_match_design | 4: M0, M1, M3, M6 |
+---
+> | test_variance_components_match_design | 5: M0, M1, M3, M6, M19 |
+33,34c36,37
+< | test_no_stream_overlaps_another_within_or_across_seeds[SyntheticSource] | 14: M0, M1, M2, M3, M4, M5, M5b, M6, M7, M8, M10, M12, M14, M18 |
+< | test_no_stream_overlaps_another_within_or_across_seeds[MinJerkSource] | 14: M0, M1, M2, M3, M4, M5, M5b, M6, M7, M8, M10, M12, M15, M18 |
+---
+> | test_no_stream_overlaps_another_within_or_across_seeds[SyntheticSource] | 17: M0, M1, M2, M3, M4, M5, M5b, M6, M7, M8, M10, M12, M14, M18, M19, M20, M21 |
+> | test_no_stream_overlaps_another_within_or_across_seeds[MinJerkSource] | 17: M0, M1, M2, M3, M4, M5, M5b, M6, M7, M8, M10, M12, M15, M18, M19, M20, M21 |
+43,44d45
+< 
+< exit 0

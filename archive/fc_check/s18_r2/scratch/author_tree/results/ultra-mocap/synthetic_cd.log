@@ -1,0 +1,39 @@
+{
+ "n_trials": 130,
+ "n_valid": 130,
+ "n_missed": 0,
+ "miss_fraction": 0.0,
+ "n_subjects_valid": 13,
+ "gate_ms": 68.67,
+ "p5": 57.88295190741844,
+ "p10": 61.72410413282912,
+ "p25": 69.28661177654988,
+ "p50": 77.53378515041543,
+ "p75": 88.7270073703902,
+ "p90": 97.67697445710795,
+ "p95": 103.1271102174496,
+ "median": 77.53378515041543,
+ "iqr": 19.44039559384032,
+ "mean": 78.64329981449809,
+ "sd": 14.529441990131193,
+ "frac_lead_ge_gate": 0.7538461538461538,
+ "median_minus_gate": 8.863785150415424,
+ "median_ci95_cluster_boot": [
+  71.69069684926943,
+  82.4823517275334
+ ],
+ "estimate_note": "ESTIMATE: pooled-trial median vs 68.67 ms; not the PLAN.md 16x3 gate test.",
+ "median_ci_lower_above_gate": true,
+ "lead_error_vs_truth_ms": {
+  "mean": -4.106750256614729,
+  "median": -3.839982589138792,
+  "sd": 2.9730599687149217
+ },
+ "data_label": "SYNTHETIC (SyntheticSource, 13x1x10, true lead 80.0 ms, seed 18)",
+ "latency_config": {
+  "imu_path_ms": 18.67,
+  "emg_extra_ms": 50.0,
+  "triggered": false,
+  "total_ms": 68.67
+ }
+}

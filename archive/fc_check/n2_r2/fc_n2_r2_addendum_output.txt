@@ -1,0 +1,7 @@
+D. Monte Carlo: slope, two-level, q gate (fs 10 Hz, CV 0.15, OU tau_c)
+a=1.2: kappa at anchor gain 1.2, share 0.545 (cap g<=1 does not bound kappa); exact q=1.091
+   tau_c 0: P(q within 1+-0.15, i.e. read as 'task change'/no action) 0.807; P(q<0.85) 0.000
+   tau_c 0.3: P(q within 1+-0.15, i.e. read as 'task change'/no action) 0.637; P(q<0.85) 0.025
+a=1.4: kappa at anchor gain 1.4, share 0.583 (cap g<=1 does not bound kappa); exact q=1.167
+   tau_c 0: P(q within 1+-0.15, i.e. read as 'task change'/no action) 0.394; P(q<0.85) 0.000
+   tau_c 0.3: P(q within 1+-0.15, i.e. read as 'task change'/no action) 0.436; P(q<0.85) 0.004

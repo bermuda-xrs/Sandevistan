@@ -1,0 +1,716 @@
+2024 IEEE Conference on Control Technology and Applications (CCTA)
+August 21-23, 2024. Newcastle upon Tyne, UK
+
+2024 IEEE Conference on Control Technology and Applications (CCTA) | 979-8-3503-7094-2/24/$31.00 ©2024 IEEE | DOI: 10.1109/CCTA60707.2024.10666517
+
+Extremum Seeking Control of a Robotic Ankle-Foot Orthosis Targeting
+the Soleus Muscle Activation During Walking
+Evan Tulsky1 , Nicholas Rubino1 , Jade Carter1 , Aiko K. Thompson2 , Victor H. Duenas1
+develop a reliance on robotic assistive devices that can
+result in misuse of the paretic leg [5]. Hence, it is wellmotivated to develop gait training approaches to encourage
+the human to produce voluntary muscle contraction in the
+paretic leg. However, a technical challenge is to integrate
+wearable devices and their controllers during these types of
+gait training strategies.
+The ankle joint and plantarflexors are critical for walking
+because they store mechanical energy throughout the stance
+phase leading to propulsive push-off [6], [7]. However,
+muscle activation patterns and propulsion are diminished
+in the paretic leg after a stroke. In the mid-late stance
+phase, load-sensing Ib afferents are active and reinforce ankle
+extensor activity (i.e., soleus muscle loading response) that
+triggers propulsion and force generation [8]. However, after
+a stroke, the soleus muscle is not loaded correctly, which
+diminishes paretic plantarflexor activity and limits gait speed.
+Targeting and increasing the activity of the soleus muscle
+during walking can facilitate training and promote lasting
+gait benefits [9] (e.g., natural soleus activity and increased
+propulsion) without developing a dependence on an assistive
+device.
+Exoskeletons can impose gait patterns that aim to replicate
+normal activation of muscles [10], however, the effectiveness
+of such approaches to induce lasting gait benefits has not
+been established. Open-loop perturbations applied to the
+ankle joint have been demonstrated to yield increased excitation in ankle flexor and extensor muscles [8]. Alternatively,
+a backstepping controller with an integral control input
+was developed to target the soleus muscle using surface
+electromyography (EMG) to track a predetermined excitation
+level [11]. However, it is unknown how to determine the
+optimal perturbation magnitude during walking to accommodate for the specific characteristics of the human. Hence,
+an online adaptive strategy is well-motivated to compute the
+perturbation magnitude based on the muscle responses during
+walking.
+Extremum seeking control (ESC) is an adaptive-based
+method that leverages an unknown input-output map with a
+local or global extremum to implement online optimization
+of a nonlinear system [12]. The classical ESC architecture
+uses a dither signal to inject excitation and explore the
+neighborhood around a setpoint to find the extremum. One
+of the main advantages of ESC is that knowledge of the
+cost function and the input-output map does not need to be
+known [12]. In the context of human-robot interaction, ESC
+has been used to control lower-limb prostheses [13], maximize the human’s power output in an exercise machine [14],
+
+Abstract— Stroke survivors experience muscle weakness and
+low weight-bearing capacity that impair their walking. The
+activation of the plantarflexor muscles is diminished following
+a stroke, which degrades propulsion and balance. Powered
+exoskeletons can improve gait capacity and restore impaired
+muscle activity. However, a technical barrier exists to generate
+systematic control methods to predictably and safely perturb
+the paretic leg using a wearable device to characterize the
+plantarflexors’ muscle output for gait training. In this paper,
+a closed-loop robust controller is designed to impose an ankle
+joint rotation (i.e., a kinematic perturbation) in the mid-late
+stance phase to target the soleus muscle using a powered
+cable-driven ankle-foot orthosis. The goal is to generate soleus
+muscle activity increments throughout a gait experiment by
+applying ankle perturbations. This ability to modulate plantarflexor activity can be used in future conditioning studies
+to improve push-off and propulsion during walking. However,
+the optimal perturbation magnitude for each participant is
+unknown. Hence, online adaptation of the ankle perturbation
+is well-motivated to modulate the soleus response measured
+using surface electromyography (EMG). An extremum seeking
+controller (ESC) is implemented in real-time to compute the
+ankle perturbation magnitude (i.e., dorsiflexion angle) exploiting the soleus EMG response from the previous perturbed step
+to maximize the soleus response in the next perturbed step. A
+Lyapunov-based stability analysis is used to guarantee exponential kinematic tracking of the ankle perturbation objective.
+Index Terms— Extremum seeking control; ankle exoskeleton;
+nonlinear systems
+
+I. I NTRODUCTION
+Stroke survivors experience gait and sensory deficits, weak
+voluntary muscle activations, low weight-bearing capacity,
+and loss of balance that negatively interfere with activities
+of daily living [1]. Restoring gait function is a priority for
+stroke survivors [2]. Powered exoskeletons and therapeutic
+interventions can improve range of motion, restore gait
+function, and improve endurance [3], [4]. However, typical
+robotic-assisted approaches cannot ensure people post-stroke
+will retain gait benefits once the assistance provided by
+the device is removed. Furthermore, stroke survivors can
+*Research reported in this publication was supported in part by the
+National Science Foundation under Grant No. 2218913 and by pilot funding
+from the National Institutes of Health National Center of Neuromodulation
+for Rehabilitation, the National Center for Complementary and Integrative
+Health, the National Institute on Deafness and Other Communication
+Disorders, and the National Institute of Neurological Disorders and Stroke;
+NIH/NICHD Grant Number P2CHD086844 which was awarded to the Medical University of South Carolina. The contents are solely the responsibility
+of the authors and do not necessarily represent the official views of the NSF,
+NIH or NICHD.
+1 Department of Mechanical and Aerospace Engineering, Syracuse University, Syracuse NY 13244, USA. 2 Medical University of South Carolina, Charleston SC 26425, USA. Email: {ertulsky,narubino,
+
+jcarte19,vhduenas}@syr.edu {thompsai}@musc.edu
+979-8-3503-7094-2/24/$31.00 ©2024 IEEE
+
+14
+
+Authorized licensed use limited to: Syracuse University Libraries. Downloaded on September 23,2024 at 17:14:05 UTC from IEEE Xplore. Restrictions apply.
+
+with functional electrical stimulation-induced cycling [15],
+and to minimize muscular effort in an ankle exoskeleton
+[16].
+This paper exploits the ESC as a real-time adaptive method
+to compute the ankle kinematic perturbation magnitude (i.e.,
+joint angle deviation from the natural ankle kinematics) to
+characterize the unknown ankle angle-soleus muscle activation map (i.e., the relationship between the perturbation input
+and the muscle output).
+In this paper, an ESC algorithm leveraging the architecture
+in [12], [14], [17] is developed to compute the ankle perturbation angle using a motorized ankle-foot orthosis and soleus
+EMG measurements. The objective is to perturb the ankle
+joint using the device to generate increments in soleus muscle
+responses (i.e., maximize the muscle activity) during walking. The capacity to modulate the soleus muscle responses
+using the device despite differences across participants (e.g.,
+differences in muscle force production, joint kinematics, etc.)
+will be exploited in subsequent studies for gait training. A
+closed-loop robust feedback controller is designed to track
+the computed perturbation by the ESC algorithm during the
+mid-late stance phase of walking. A piecewise continuous
+switching signal is developed to activate the perturbation
+controller using ground reaction force measurements and the
+ankle angular velocity to stop the perturbation. A Lyapunovbased stability analysis is developed to ensure global exponential tracking of the perturbation trajectory.
+
+the peak dorsiflexion) that yields predictable soleus muscle
+activity increments is unknown. Hence, the ESC algorithm
+computes a perturbation magnitude trajectory Qd : R≥t0 →
+R that is used to calculate Q̃d . The ESC algorithm and
+the Bézier curve are then used to generate the perturbation
+trajectory qd for the tracking objective as illustrated in the
+block diagram in Fig.1.
+The measurable soleus muscle response S : Q×R → R≥0
+can be modeled as [18], [19]
+S(q, q̇) = s1 + s2 q(t) + s3 q̇(t),
+
+(1)
+
+which is measurable using EMG, q : R≥t0 → Q denotes
+the measurable ankle joint angular position, q̇ : R≥t0 → R
+denotes the measurable angular velocity, Q ⊆ R is the
+set of ankle angles, and s1 , s2 , s3 ∈ R>0 are uncertain
+positive constants. The objective of the ESC algorithm is
+to yield increments of the steady state value of soleus
+muscle response S due to the applied ankle perturbations
+∗
+without requiring the knowledge of q d . The only assumption
+∗
+is that q d exists such that each participant can evoke a
+maximum soleus response during walking. Inspired by ESC
+algorithms [14], [15], [17] that leverage dither signals to
+aid with convergence to a neighborhood of the extremum, a
+saturated extremum-seeking algorithm is developed to generate the ankle dorsiflexion (perturbation) magnitude profile
+Qd : R≥t0 → R as
+w = −(kh2 ν + kh satβ (S)),
+˙
+θ̂ = −kθ w sin(ωq),
+ν̇ = −(kh ν + satβ (S)),
+kd
+w) sin(ωq),
+Qd = θ̂ + (αp −
+αp
+
+II. C ONTROL D EVELOPMENT
+Fig. 1 depicts the block diagram of the closed-loop ankle
+perturbation controller. The participant wears a robotic anklefoot orthosis during walking. The soleus muscle activity
+(denoted S after signal processing) and ankle angular position and velocity q, q̇ are measurable. An ESC algorithm is
+implemented to generate the ankle perturbation trajectory and
+a nonlinear robust controller is designed to track the perturbation, and thus, apply the perturbation about the ankle joint
+using the device. The ESC algorithm and robust tracking
+controller are developed in the following subsections.
+
+(2)
+
+which leverages S from the previous perturbed step to
+generate the perturbation trajectory for the next perturbed
+step computed as qd (t) ≜ Q̃d qb (t), where Q̃d ≜ med(Qd )
+is the median of Qd . The median is a robust measure with
+respect to the peak-to-peak variability. In the ESC algorithm
+in (2), αp ∈ R>0 denotes a positive constant amplitude of
+the dither signal, ω ∈ R>0 denotes the frequency of the
+dither, kd , kθ , kh ∈ R>0 denote positive constant parameters,
+θ̂, ν, w : R≥t0 → R denote auxiliary signals, and satβ (·)
+denotes the saturation function defined as
+(
+·
+for | · | ≤ β
+satβ (·) ≜
+,
+(3)
+sgn(·)β for | · | > β
+
+A. Extremum Seeking Control for Ankle Perturbation Trajectory Generation
+To apply perturbations about the ankle joint, a kinematic
+perturbation trajectory qd : R≥t0 → R can be generated
+∗
+∗
+using ESC such that qd ∈ L∞ and qd → q d , where q d is
+an unknown optimal perturbation magnitude that maximizes
+the participant’s soleus muscle response during walking
+(i.e., generate the largest increment in muscle response with
+respect to the baseline muscle activity) and t0 ∈ R≥0 denotes
+the initial time. The perturbation trajectory is obtained by
+imposing a deviation from the natural ankle kinematics
+within the mid-late stance phase of walking. A Bézier curve
+qb : R≥t0 → R is designed to depart from the current
+natural ankle joint trajectory q (i.e., the actual ankle position),
+impose the perturbation (i.e., an ankle dorsiflexion), and
+then connect back to the natural ankle trajectory in realtime. However, the perturbation magnitude Q̃d ∈ R>0 (i.e.,
+
+where β ∈ R is a saturation limit and sgn(·) : R → [−1, 1]
+is the signum function. The saturation function is integrated
+in the ESC algorithm in (2) to ensure Qd is bounded, and
+hence, qd is bounded since the Bézier curve qb is bounded by
+design. The ESC algorithm in (2) replaces the typical timebased dither signal in classical ESC with a time-invariant
+dither (i.e., state-dependent) as in [20] to adapt the joint
+perturbation trajectory using the ankle angle q within the
+perturbation region in the stance phase of walking. The
+state-dependent time-invariant dither signal proportionally
+15
+
+Authorized licensed use limited to: Syracuse University Libraries. Downloaded on September 23,2024 at 17:14:05 UTC from IEEE Xplore. Restrictions apply.
+
+Fig. 1. Block diagram of the human-robot system. The participant wears the ankle orthosis during walking. The ankle joint angle and velocity, q, q̇, and
+the soleus muscle activity (EMG) are collected. The soleus EMG is rectified and low-pass filtered to obtain S, which is the input to the ESC algorithm.
+ESC computes the perturbation angle trajectory Qd for the next perturbed step using the soleus EMG data from the previous perturbed step. The median
+of the trajectory Qd is denoted as Q̃d . Concurrently, a Bézier curve qb is implemented to generate the deviation from the actual ankle angle trajectory q
+to apply the joint perturbation and then smoothly connect to the natural ankle trajectory (outside of the perturbation region). The perturbation trajectory
+qd used for the tracking objective is obtained as qd = Q̃d qb . The tracking controller ue applies the perturbation input using the tracking errors e, r.
+
+the viscous effects due to damping in the musculotendon
+complex as derived in [21], [22]; G : Q → R denotes the
+effects of gravity; and d : R≥t0 → R denotes the external
+disturbances and the biological torque from the human. The
+torque applied by the electric motor about the ankle joint is
+denoted by τ : R≥t0 → R and is defined as
+
+3
+
+2
+
+1
+
+τ (t) ≜ σp Be ue (t),
+0
+201.5
+
+202
+
+202.5
+
+203
+
+203.5
+
+204
+
+204.5
+
+where ue : R≥t0 → R is the motor current control input
+designed subsequently, Be ∈ R>0 is a known positive torque
+constant, and σp ∈ {0, 1} is a piecewise constant switching
+signal developed to apply an ankle joint perturbation per
+step cycle within the mid-late stance phase of walking (i.e.,
+the perturbation region). The switching signal is defined as
+σp = 1 within the perturbation region and σp = 0 outside
+of the perturbation region to stop perturbing the ankle joint
+and thus, interfering with natural ankle kinematics. A gait
+phase detection algorithm is implemented to compute the
+switching signal σp using heel and toe ground reaction forces
+to determine the heel strike and define the perturbation phase.
+The ankle angular velocity q̇ is used to determine when to
+stop the perturbation phase. The perturbation phase ends
+when the ankle joint reaches peak dorsiflexion such that
+q̇ > 0. Fig. 2 depicts the transition of gait phases, the toe
+and heel forces and an example of a perturbation region (i.e.,
+the shaded region when σp = 1).
+The following assumption and properties are exploited the
+subsequent control design and analysis.
+
+205
+
+Fig. 2. The gait phase detection (dashed gray) computed using the heel
+(orange) and toe (blue) ground reaction forces and ankle angular velocity
+(not shown) is depicted for three consecutive step cycles. The switching
+signal σp (red) determines when perturbations are applied. The ankle
+perturbation is not applied in the first two steps (σp = 0). Then, the
+kinematic perturbation is applied in the third step during mid-late stance
+phase (σp = 1). The phases transition between phase = 0 (swing),
+phase = 1 (heel strike and early stance), phase = 2 (perturbation region
+in mid-late stance), and phase = 3 (stop perturbation in terminal stance),
+which ensures the perturbation is halted prior to the start of the swing phase.
+The perturbation region is denoted by σp = 1 depicted by the shaded orange
+region in the third step.
+
+updates the ESC based on the evolution of the stance phase
+and the ankle kinematics. A time-dependent dither signal is
+not implemented because the ESC algorithm and tracking
+controller are only switched on in the mid-late stance phase
+and switched off elsewhere. In this way, the ESC is active
+within the soleus muscle loading phase in the step cycle.
+B. Dynamic Model
+
+Assumption 1. The additive disturbance d is bounded as
+|d| ≤ ζd , where ζd ∈ R>0 is a known positive constant.
+
+The single degree-of-freedom ankle-joint muscle-tendon
+and powered orthosis system can be modeled with the
+following dynamics
+J q̈(t) + f (q(t), q̇(t)) + G(q(t)) + d(t) = τ (t),
+
+(5)
+
+Property 1. |f (q, q̇)| ≤ cf 1 + cf 2 |q̇|, where cf 1 , cf 2 ∈ R>0
+are known constants [23].
+
+(4)
+
+Property 2. |G(q)| ≤ g, where g ∈ R>0 is a known
+constant [24, Ch. 3].
+
+where J ∈ R>0 is an uncertain positive constant denoting the
+combined inertia of the overall ankle-foot orthosis and jointmuscle system; q̈ : R≥t0 → R denotes the unmeasurable
+ankle angular acceleration; the nonlinear function f : Q ×
+R → R denotes the elasticity due to the ankle stiffness and
+
+C. Ankle Perturbation Tracking Controller
+To quantify the kinematic tracking objective, a measurable
+angular joint position error e : R≥t0 → R and an auxiliary
+16
+
+Authorized licensed use limited to: Syracuse University Libraries. Downloaded on September 23,2024 at 17:14:05 UTC from IEEE Xplore. Restrictions apply.
+
+filtered tracking error r : R≥t0 → R are defined as
+e(t) = qd (t) − q(t),
+r(t) = ė(t) + αe(t),
+
+provided the following sufficient gain conditions are satisfied
+(6)
+(7)
+
+k2 ≥
+
+J ṙ = J q̈d + f (q, q̇) + G(q) + d − τ + Jαr − Jα2 e. (8)
+
+λ1 ∥z∥2 ≤ V (z, t) ≤ λ2 ∥z∥2 ,
+
+Segregating terms that can be upper bounded by a positive
+constant and a state-dependent function, respectively, the
+following auxiliary signals Nd : R≥t0 → R and Ñ : R≥t0 →
+R are defined as
+
+− Jα e + e,
+
+(9)
+
+h1 ≜ r − αe,
+
+1
+h2 ≜ {Ñ + Nd − e − Be k1 r + k2 sgn(r) + k3 ϱ2 (∥z∥)r }.
+J
+The control input in (11) has the signum function; hence,
+the time derivative of (15) exists almost everywhere (a.e.),
+a.e.
+i.e., for almost all t. Based on [26, Lemma 2], V̇ (z, t) ∈
+Ṽ˙ (z, t), where Ṽ˙ is the generalized time derivative of (15)
+along the Filippov trajectories of ż = h(z) and is defined
+
+T
+T
+in [26] as Ṽ˙ ≜ ξ∈∂V ξ T K ė ṙ 1
+(e, r, t), where
+∂V (z, t) is the generalized gradient of V at (z, t). Since
+V (z, t) is continuously differentiable in z, ∂V = {∇V },
+
+T
+a.e.
+Ṽ˙ ⊂ [e, Jr]K ė ṙ
+. Therefore, after substituting (7)
+and (12), canceling common terms, the generalized time
+derivative of (15) can be expressed as
+
+(10)
+
+where the desired dynamics τd (qd , q̇d ) : R≥t0 → R ≜
+f (qd , q̇d ) + G(qd ) were added and subtracted in (9) and (10),
+respectively, to generate an upperbound of (10) using the
+mean value theorem. The auxiliary signal in (9) can be upper
+bounded as |Nd | ≤ ξd leveraging Assumption 1 and the
+fact that τd ∈ L∞ , where ξd ∈ R>0 is a known positive
+constant. The auxiliary signal in (10) can be upperbounded
+as |Ñ | ≤ ϱ(||z||)||z||, where z : R≥t0 → R2 is defined as
+z ≜ [ e r ]T , and ϱ : R → R is a known positive, nondecreasing, radially unbounded function.
+Given the open-loop error system in (8), the control input
+is designed as
+ue ≜ k1 r + k2 sgn(r) + k3 ϱ2 (∥z∥)r,
+
+(16)
+
+where λ1 ≜ min( 21 , J) and λ2 ≜ max( 12 , J), where J, J ∈
+R>0 are positive constant bounds of the system’s inertia J.
+Let z(t) be a Filippov solution to the differential inclusion
+ż ∈ K[h](z), where K[h](·) is defined as in [25], and h is
+defined by using (7) and (12) as h ≜ [h1 h2 ], where
+
+Ñ ≜ f (q, q̇) − f (qd , q̇d ) + G(q) − G(qd ) + Jαr
+2
+
+(14)
+
+Proof. Let V : R2 ×R≥t0 → R be a positive definite, radially
+unbounded, continuously differentiable Lyapunov function
+candidate defined as
+1
+1
+(15)
+V ≜ e2 + Jr2 .
+2
+2
+The function in (15) satisfies the following inequalities
+
+where α ∈ R>0 is a selectable constant control gain and
+qd : R≥t0 → R is the bounded ankle perturbation trajectory.
+The open-loop error system is obtained by taking the time
+derivative of (7), pre-multiplying it by J, substituting for (4),
+(6) and (7), and performing algebraic manipulation as
+
+Nd ≜ d + J q̈d + f (qd , q̇d ) + G(qd ),
+
+ξd
+1
+, δ ≜ min{α, k1 Be } >
+.
+Be
+2k3 Be
+
+a.e.
+Ṽ˙ ⊂ −αe2 + r Ñ + Nd
+
+(11)
+
+
+− Be (k1 r + k2 K[sgn(r)] + k3 ϱ2 (∥z∥)r) ,
+
+where k1 , k2 , k3 ∈ R>0 are selectable positive gain constants. The motor control input in (11) includes a feedback
+term, a high-frequency term to compensate for the auxiliary
+term in (9) that is upper bounded by a constant, and a
+nonlinear damping term to compensate for the auxiliary
+signal in (10) that is upper bounded by a state-dependent
+function. The closed-loop kinematic error system is obtained
+by substituting (5), (9), (10), and (11) when σp = 1 into (8)
+as
+
+
+J ṙ = Ñ +Nd −e−Be k1 r+k2 sgn(r)+k3 ϱ2 (∥z∥)r . (12)
+
+(17)
+
+where K[sgn(r)] = SGN (r) such that SGN (r) = 1 if
+r > 0, [−1, 1] if r = 0, and −1 if r < 0. Substituting
+the upper bounds of (9) and (10), the previous expression
+can be upperbounded as
+a.e.
+Ṽ˙ ≤ −αe2 − k1 Be r2 − (k2 Be − ξd )|r|
+
++ ϱ(∥z∥)∥z∥|r| − k3 Be ϱ2 (∥z∥)r2 .
+
+(18)
+
+By completing the squares for the last two terms in the
+previous inequality, (18) can be rewritten as
+
+III. S TABILITY A NALYSIS
+
+1
+∥z∥2 . (19)
+4k3 Be
+Provided the gain conditions in (14) are satisfied, the inequality in (19) can be further upper bounded as
+δ
+a.e.
+δ
+1 
+−
+∥z∥2 .
+(20)
+Ṽ˙ ≤ − ∥z∥2 −
+2
+2 4k3 Be
+a.e.
+Ṽ˙ ≤ −αe2 −k1 Be r2 −(k2 Be −ξd )|r|+
+
+The stability of the closed-loop ankle kinematic controller
+to impose joint perturbations during the mid-late stance phase
+can be examined using the following theorem.
+Theorem 1. The controller in (11) ensures global exponential joint kinematic tracking within the perturbation region,
+i.e., for σp = 1, in the sense that
+r
+δ
+λ2
+∥z(t0 )∥e− 4λ2 (t−t0 ) ,
+(13)
+∥z(t)∥ ≤
+λ1
+
+By invoking [26, Corollary 2], |e|, |r| → 0 as t → ∞. Using
+the inequalities in (16) and (20) and solving the differential
+a.e.
+inequality yields (13). Since V > 0 and V̇ ≤ 0, V ∈ L∞ ;
+17
+
+Authorized licensed use limited to: Syracuse University Libraries. Downloaded on September 23,2024 at 17:14:05 UTC from IEEE Xplore. Restrictions apply.
+
+hence, e, r ∈ L∞ , which implies that z ∈ L∞ , and thus
+ue ∈ L∞ in (11) and τ ∈ L∞ in (5). Since e, r ∈ L∞ ,
+then ė ∈ L∞ from (7), and hence q, q̇ ∈ L∞ , which implies
+q̈ ∈ L∞ from (12).
+■
+
+V. C ONCLUSION
+In this paper, a closed-loop robust controller was developed to track a perturbation trajectory using a customized
+powered ankle-foot orthosis with a cable-driven mechanism.
+The wearable orthosis is used to apply ankle joint perturbations within the mid-late stance phase of walking. The
+perturbation trajectory was updated by a state-dependent
+ESC algorithm to generate increments in the soleus muscle
+activity with respect to the baseline muscle activation while
+walking. The ankle dorsiflexions applied to evoke increments
+in the activity of the soleus muscle will be used for gait
+training in people post-stroke. The robust controller included
+feedback terms to compensate for the effects of exogenous
+disturbances and upper bounds of the uncertainties in the
+dynamic model. Future work includes the implementation
+of the closed-loop controller and ESC algorithm in stroke
+survivors during walking.
+
+IV. A PPARATUS
+The apparatus consists of a powered, wearable ankle-foot
+orthosis that is customizable to various foot sizes. Fig. 3
+depicts the wearable ankle device. Straps are utilized around
+the foot and shank to maintain alignment with the user’s
+ankle joint. The wearable orthosis has a mechanism to apply
+unilateral joint perturbations to the left ankle using cabledriven actuation as in [8], [27]. The device is connected to
+a separate actuation unit with a brushless 24 VDC electric
+motor (Maxon International Ltd.) to apply torque inputs
+about the ankle joint. An optical encoder (US Digital) is
+mounted on the orthosis to measure the ankle joint angular
+position q and velocity q̇. The heel and toe reaction forces are
+measured using force sensitive resistors (FlexiForceA401),
+which are placed within the sole of the foot orthosis. EMG
+data of the soleus muscle is collected using two 0.875 ×
+1.375 inch electrode pads (13-NEURO PLUS A10041-60)
+placed one inch apart along the center line of the lower leg
+below the head of the gastrocnemius. The surface electrodes
+are connected to a Bortec AMT-8 amplifier to amplify and
+send the EMG data to the data acquisition board (QPIDe,
+Quanser) connected to a desktop computer (Windows 10
+OS) running a real-time target sampled at 1 kHz (QUARC
+2.6, Quanser) using MATLAB/Simulink 2018a (Mathworks,
+Inc). A modified treadmill (NordicTrack T7.5S) is used
+for the walking experiments and a closed-loop controller
+is implemented to keep the treadmill belt at the desired
+constant walking speed. For safety purposes, the participants
+have access to an emergency stop button and software stop
+conditions are implemented to limit the amount of motor
+current compliant with hardware limits.
+
+R EFERENCES
+[1]
+[2]
+
+[3]
+[4]
+
+[5]
+
+[6]
+[7]
+[8]
+
+[9]
+[10]
+
+[11]
+Fig. 3. The wearable orthosis is connected to a cable-driven system actuated
+by an electric motor to apply torque inputs about the ankle joint using the
+controller in (11). The cable applies tension as shown using the red arrow
+to rotate the ankle joint q. The perturbations are applied as dorsiflexions
+(DF) or upward rotations of the ankle. The toe and heel ground reaction
+forces are collected using force sensitive resistors. EMG measurements are
+collected on the soleus muscle.
+
+[12]
+
+V. Weerdesteyn, M. De Niet, H. J. Van Duijnhoven, et al.,
+“Falls in individuals with stroke,” J. Rehabil. Res. Dev.,
+vol. 45, no. 8, pp. 1195–1214, 2008.
+A. Pollock, B. St George, M. Fenton, et al., “Top 10
+research priorities relating to life after stroke - consensus
+from stroke survivors, caregivers, and health professionals,”
+Int. J. Stroke, vol. 9, no. 3, pp. 313–320, 2014.
+L. Marchal-Crespo and D. J. Reinkensmeyer, “Review of
+control strategies for robotic movement training after neurologic injury,” J. Neuroeng. Rehabil., vol. 6, no. 1, 2009.
+T. G. Hornby, D. S. Reisman, I. G. Ward, et al., “Clinical
+practice guideline to improve locomotor function following
+chronic stroke, incomplete spinal cord injury, and brain
+injury,” J. Neurol. Phys. Ther., vol. 44, no. 1, pp. 49–100,
+Jan. 2020.
+A. L. Hall, C. L. Peterson, S. A. Kautz, et al., “Relationships between muscle contributions to walking subtasks
+and functional walking status in persons with post-stroke
+hemiparesis,” Clin. Biomech., vol. 26, no. 5, pp. 509–515,
+2011.
+D. A. Winter, Biomechanics and Motor Control of Human
+Movement. New York: Wiley, 1990.
+E. J. Rouse, H. Lee, and H. I. Krebs, “Summary of human ankle mechanical impedance during walking,” IEEE J.
+Transl. Eng. Health Med., vol. 4, pp. 1–7, 2016.
+N. Mazzaro, M. J. Grey, and T. Sinkjær, “Contribution of
+afferent feedback to the soleus muscle activity during human
+locomotion,” J. Neurophysiol., vol. 93, no. 1, pp. 167–177,
+2005.
+A. K. Thompson, C. R. Gill, W. Feng, et al., “Operant downconditioning of the soleus h-reflex in people after stroke,”
+Front. Rehabilit. Sci., vol. 3, 2022.
+M. Gandolla, E. Guanziroli, A. D. Angelo, et al., “Automatic
+setting procedure for exoskeleton-assisted overground gait:
+Proof of concept on stroke population,” Front. Neurorob.,
+vol. 12, no. 10, Mar. 2018.
+N. Rubino, E. Lawler, J. Casas, et al., “Backstepping
+control of a motorized ankle orthosis targeting the soleus
+muscle during walking,” IFAC-PapersOnLine, vol. 56, no. 2,
+pp. 4484–4489, 2023, 22nd IFAC World Congress.
+M. Krstic and H.-H. Wang, “Stability of extremum seeking
+feedback for general nonlinear dynamic systems,” Automatica, vol. 36, no. 4, pp. 595–601, Apr. 2000.
+
+18
+Authorized licensed use limited to: Syracuse University Libraries. Downloaded on September 23,2024 at 17:14:05 UTC from IEEE Xplore. Restrictions apply.
+
+[13]
+
+[14]
+[15]
+
+[16]
+
+[17]
+[18]
+
+[19]
+[20]
+[21]
+
+[22]
+
+[23]
+
+[24]
+[25]
+
+[26]
+[27]
+
+S. Kumar, A. Mohammadi, D. Quintero, et al., “Extremum
+seeking control for model-free auto-tuning of powered prosthetic legs,” IEEE Trans. Control Syst. Tech., vol. 28, no. 6,
+pp. 2120–2135, 2020.
+X. T. Zhang, D. M. Dawson, W. E. Dixon, et al., “Extremum
+seeking nonlinear controllers for a human exercise machine,”
+IEEE Trans. Mechatron., vol. 11, pp. 233–240, 2006.
+V. H. Duenas, C. A. Cousin, C. A. Rouse, et al., “Extremum
+seeking control for power tracking via functional electrical
+stimulation,” IFAC-PapersOnLine, vol. 51, no. 34, pp. 164–
+169, 2019, 2nd IFAC Conference on Cyber-Physical and
+Human Systems CPHS 2018.
+S. Kumar, M. R. Zwall, E. A. Bolı́var-Nieto, et al., “Extremum seeking control for stiffness auto-tuning of a quasipassive ankle exoskeleton,” IEEE Rob. Autom. Letters,
+vol. 5, no. 3, pp. 4604–4611, 2020.
+M. Guay, “A perturbation-based proportional integral
+extremum-seeking control approach,” IEEE Trans. Autom.
+Cont., vol. 61, no. 11, pp. 3370–3381, 2016.
+J. Yang, R. Stein, and K. James, “Contribution of peripheral
+afferents to the activation of the soleus muscle during
+walking in humans,” Exp. Brain Res., vol. 87, pp. 679–687,
+1991.
+G. L. Gottlieb and G. C. Agarwal, “Response to sudden
+torques about ankle in man: Myotatic reflex,” J. Neurophysiol., vol. 42, no. 1, pp. 91–106, 1979.
+S. Kumar, A. Mohammadi, R. D. Gregg, et al., “Limit
+Cycle Minimization by Time-Invariant Extremum Seeking
+Control,” Proc. Amer. Control Conf., pp. 2359–2365, 2019.
+R. Riener, F. Ferrarin, E. E. Pavan, et al., “Patient-driven
+control of FES-supported standing up and sitting down:
+Experimental results,” IEEE Trans. Rehabil. Eng., vol. 8,
+no. 4, pp. 523–529, 2000.
+T. Schauer, N. O. Negård, F. Previdi, et al., “Online identification and nonlinear control of the electrically stimulated
+quadriceps muscle,” Control Eng. Pract., vol. 13, no. 9,
+pp. 1207–1219, Sep. 2005.
+C. Chang, J. Casas, and V. H. Duenas, “Closed-loop kinematic and indirect force control of a cable-driven knee
+exoskeleton: A lyapunov-based switched systems approach,”
+IEEE Open J. Control Syst., vol. 2, pp. 171–184, 2023.
+F. L. Lewis, D. M. Dawson, and C. T. Abdallah, Robot
+Manipulator Control. 2003, p. 638.
+A. F. Filippov, “Differential equations with discontinuous
+right-hand side,” in Fifteen papers on differential equations,
+ser. American Mathematical Society Translations - Series 2,
+vol. 42, American Mathematical Society, 1964, pp. 199–231.
+N. Fischer, R. Kamalapurkar, and W. E. Dixon, “LaSalleYoshizawa corollaries for nonsmooth systems,” IEEE Trans.
+Autom. Control, vol. 58, no. 9, pp. 2333–2338, Sep. 2013.
+J. B. Andersen and T. Sinkjaer, “Mobile ankle and knee
+perturbator,” IEEE Trans. Biomed. Eng., vol. 50, no. 10,
+pp. 1208–1211, 2003.
+
+19
+Authorized licensed use limited to: Syracuse University Libraries. Downloaded on September 23,2024 at 17:14:05 UTC from IEEE Xplore. Restrictions apply.
+
+

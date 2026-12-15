@@ -1,0 +1,25 @@
+X QUIET_TOL 0.10 -> 0.09           ramp -9.5/100 (offset 0.093)                               head PASS    t50   41.0 | mutant INVALID t50   41.0  FLIP True
+X QUIET_TOL 0.10 -> 0.11           ramp -10.5/100 (offset 0.103)                              head INVALID t50   40.0 | mutant PASS    t50   40.0  FLIP True
+X quiet <= -> <                    glitch 1.0 x step at T0 (offset exactly 0.1)               head PASS    t50   70.5 | mutant INVALID t50   70.5  FLIP True
+X quiet tol x plateau level        ramp -30/100 on baseline 5.0                               head INVALID t50   21.0 | mutant PASS    t50   21.0  FLIP True
+X tail tol 0.15 -> 0.13            tail 0.14 off the plateau                                  head PASS    t50   20.5 | mutant INVALID t50   20.5  FLIP True
+X tail <= -> <                     40 % at 20 + 60 % at 595 ms (tail exactly 0.15 x step)     head PASS    t50   20.5 | mutant INVALID t50   20.5  FLIP True
+X tail vs baseline-step            tail 0.16 off                                              head INVALID t50   20.5 | mutant INVALID t50   20.5  FLIP False
+X tail vs baseline-step            tail 0.14 off                                              head PASS    t50   20.5 | mutant PASS    t50   20.5  FLIP False
+X tail vs PLAT_A mean              halves 0/+0.14, tail +0.17 (head 0.10, mutant 0.17 vs 0.16) head PASS    t50   20.5 | mutant INVALID t50   20.5  FLIP True
+X TAIL drops last 10 samples       plateau 1, late +10 at 597 ms                              head INVALID t50   20.5 | mutant PASS    t50   20.5  FLIP True
+X settle-halves tol 0.15 -> 0.10   plateau halves differ by 0.12                              head PASS    t50   20.5 | mutant INVALID t50   20.5  FLIP True
+X CONFIRM_LEVEL 0.75 -> 0.70       shelf 0.36                                                 head INVALID t50   10.0 | mutant PASS    t50   10.0  FLIP True
+X CONFIRM_LEVEL 0.75 -> 0.65       shelf 0.33                                                 head INVALID t50   10.0 | mutant PASS    t50   10.0  FLIP True
+X CONFIRM_MS 10 -> 9               burst 4.5 ms                                               head INVALID t50   10.0 | mutant PASS    t50   10.0  FLIP True
+X level ignores base               1-sample spike on a slow ramp, baseline 5.0                head INVALID t50   10.0 | mutant PASS    t50   10.0  FLIP True
+X hold hit ignores T0              8x glitch 100 ms before T0 in 1 repeat, valid ramp         head PASS    t50   70.5 | mutant INVALID t50   70.5  FLIP True
+X hold uses thr from PLAT_B        shelf 0.41 + halves 0/+0.14                                head PASS    t50   10.0 | mutant INVALID t50   10.0  FLIP True
+X K_NOISE 10 -> 12                 step/SD about 11                                           head PASS    t50   20.5 | mutant INVALID t50   20.5  FLIP True
+X K_NOISE 10 -> 8                  step/SD about 9                                            head INVALID t50   20.5 | mutant PASS    t50   20.5  FLIP True
+X MIN_STEP 0.5 -> 0.6              step 0.55                                                  head PASS    t50   20.5 | mutant INVALID t50   20.5  FLIP True
+X base_sd ddof 1 -> 0              step/SD(ddof1) 9.999, ddof0 ratio 10.0090                  head valid False | mutant valid True  FLIP True
+X step from PLAT_B                 plateau halves 0.46/0.53 (mean 0.495 < floor)              head INVALID t50   20.5 | mutant PASS    t50   20.5  FLIP True
+X pass <= -> <                     t50 on the 100 ms sample                                   head PASS    t50  100.0 | mutant PASS    t50  100.0  FLIP False
+X pass <= -> <                     t50 on 99.5 ms                                             head PASS    t50  100.0 | mutant PASS    t50  100.0  FLIP False
+X T10_PASS_MS 100 -> 100.5         t50 100.5 ms                                               head FAIL    t50  100.5 | mutant PASS    t50  100.5  FLIP True

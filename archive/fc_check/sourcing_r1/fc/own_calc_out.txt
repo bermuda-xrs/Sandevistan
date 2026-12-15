@@ -1,0 +1,27 @@
+1 mmHg in kPa: 0.13332238741500002 kilopascal
+1 N/cm2 in kPa: 10.0 kilopascal
+20 kPa in mmHg: 150.01231516913126 millimeter_Hg
+20 kPa in N/cm2: 2.0 newton / centimeter ** 2
+10 mmHg = 1.333 kilopascal  = 0.133 newton / centimeter ** 2
+20 mmHg = 2.666 kilopascal  = 0.267 newton / centimeter ** 2
+30 mmHg = 4.000 kilopascal  = 0.400 newton / centimeter ** 2
+50 mmHg = 6.666 kilopascal  = 0.667 newton / centimeter ** 2
+60 mmHg = 7.999 kilopascal  = 0.800 newton / centimeter ** 2
+1.3 kPa / 4.0 kPa / 2.7 kPa in mmHg: [9.75, 30.0, 20.25]
+180 N/cm2 in kPa: 1800.0 kilopascal  x2 = 3600.0 kilopascal
+180 N/cm2 in mmHg: 13501.108365221813 millimeter_Hg
+282.0 kPa = 28.20 newton / centimeter ** 2 = 2115 millimeter_Hg
+278.2 kPa = 27.82 newton / centimeter ** 2 = 2087 millimeter_Hg
+237.7 kPa = 23.77 newton / centimeter ** 2 = 1783 millimeter_Hg
+lever | 160N->Nm | 320N->Nm
+0.1 m: 16.0 meter * newton  32.0 meter * newton
+0.15 m: 24.0 meter * newton  48.0 meter * newton
+0.2 m: 32.0 meter * newton  64.0 meter * newton
+0.25 m: 40.0 meter * newton  80.0 meter * newton
+Kotte: N·m -> N at 0.264 m
+Askew M 71.1 N·m -> 269.3 N
+Askew F 33.0 N·m -> 125.0 N
+Andrews M 69.2 N·m -> 262.1 N
+Andrews F 40.6 N·m -> 153.8 N
+231-213 = 18 ms; 0.55 ms/yr x 47 yr = 25.9 ms
+stretch reflex 22+-2 ; 62+-8 ms

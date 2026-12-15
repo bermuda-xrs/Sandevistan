@@ -1,0 +1,103 @@
+========================================================================
+A. Conditional decoder algebra (sympy)
+  intent = -ghat/(k - 1) ; tau_a = -ghat*k/(k - 1) ; gain on ghat = -k/(k - 1)
+   k=0.3: gain 0.4286; human share 1-k=0.70 = 1/(1+kappa) 0.70; current-error assist k/(1-k)*0.3 = 0.129 N*m; filtered-loop slowdown 1/(1-k) = 1.43x
+   k=0.5: gain 1.0000; human share 1-k=0.50 = 1/(1+kappa) 0.50; current-error assist k/(1-k)*0.3 = 0.300 N*m; filtered-loop slowdown 1/(1-k) = 2.00x
+   k=0.7: gain 2.3333; human share 1-k=0.30 = 1/(1+kappa) 0.30; current-error assist k/(1-k)*0.3 = 0.700 N*m; filtered-loop slowdown 1/(1-k) = 3.33x
+  with current error e: tau_a = -k*(e + ghat)/(k - 1) -> extra assist k*e/(1-k)
+  k>=1: algebraic loop gain >=1 -> no finite fixed point (unstable). The 'coefficient = 1' is a property of the LABEL (total torque) only;
+  if EMG->tau_h mapping itself depends on tau_a (co-contraction, assist-dependent synergy), ghat(EMG, tau_a) has content to learn.
+========================================================================
+B. Statics on a fixed-load hold
+  prop. control kappa 0.25, EMG/torque gain x1.0: tau_h 3.664, tau_a 0.916, share 0.200, EMG ~ 3.664
+  prop. control kappa 0.25, EMG/torque gain x0.8: tau_h 3.817, tau_a 0.763, share 0.167, EMG ~ 3.053
+  prop. control kappa 0.5, EMG/torque gain x1.0: tau_h 3.053, tau_a 1.527, share 0.333, EMG ~ 3.053
+  prop. control kappa 0.5, EMG/torque gain x0.8: tau_h 3.271, tau_a 1.309, share 0.286, EMG ~ 2.617
+  prop. control kappa 1.0, EMG/torque gain x1.0: tau_h 2.290, tau_a 2.290, share 0.500, EMG ~ 2.290
+  prop. control kappa 1.0, EMG/torque gain x0.8: tau_h 2.544, tau_a 2.036, share 0.444, EMG ~ 2.036
+  -> EMG down 20% at fixed load raises tau_h (less assist); 'slacking' (lower tau_h) needs MORE EMG/torque gain -> co-contraction (wildcard)
+========================================================================
+C. Idea 1 probe: accuracy and sd per 240 s block (kappa=1, 1x load)
+  open   tau_c 0: ratio median 0.9819 mean 0.9823 sd 0.0161
+  open   tau_c 0.1: ratio median 0.9824 mean 0.9829 sd 0.0228
+  open   tau_c 0.3: ratio median 0.9819 mean 0.9836 sd 0.0329
+  inloop tau_c 0: ratio median 0.9956 mean 0.9959 sd 0.0325
+  inloop tau_c 0.1: ratio median 0.9979 mean 0.9981 sd 0.0463
+  inloop tau_c 0.3: ratio median 0.9949 mean 0.9987 sd 0.0713
+  log-linearisation: probe/tau_h = 0.262; noiseless ratio 0.9825 (approx 1/(1+x^2/4) = 0.9831)
+========================================================================
+D. Electrode loss (a=0.6, 1x) vs half load (a=1, 0.5x), one block; rule: electrode loss if plain/probe < 0.8
+  open   tau_c 0: a=0.6 probe ratio median 0.982 plain/true 0.607; miss 0.0000, FA 0.0000 (4000 each)
+  open   tau_c 0.1: a=0.6 probe ratio median 0.982 plain/true 0.607; miss 0.0000, FA 0.0000 (4000 each)
+  open   tau_c 0.3: a=0.6 probe ratio median 0.982 plain/true 0.607; miss 0.0000, FA 0.0000 (4000 each)
+  inloop tau_c 0: a=0.6 probe ratio median 1.244 plain/true 0.751; miss 0.0000, FA 0.0000 (4000 each)
+  inloop tau_c 0.1: a=0.6 probe ratio median 1.243 plain/true 0.751; miss 0.0000, FA 0.0000 (4000 each)
+  inloop tau_c 0.3: a=0.6 probe ratio median 1.241 plain/true 0.751; miss 0.0000, FA 0.0000 (4000 each)
+  0/100 95% Clopper-Pearson upper bound: 0.0362  (rule of three ~0.03)
+========================================================================
+E. Limits: open-loop peak = kappa/(1+kappa)*L + D (joint), arm = x1.5862
+  kappa 1.0 load 0.5x L 4.35: peak 1.688 joint (<=4.838, <=5.148), arm 2.677 (<=8)
+  kappa 1.0 load 0.5x L 4.81: peak 1.802 joint (<=4.838, <=5.148), arm 2.859 (<=8)
+  kappa 1.0 load 1x L 4.35: peak 2.775 joint (<=4.838, <=5.148), arm 4.402 (<=8)
+  kappa 1.0 load 1x L 4.81: peak 3.005 joint (<=4.838, <=5.148), arm 4.767 (<=8)
+  kappa 1.0 load 2x L 4.35: peak 4.950 joint (>4.838, <=5.148), arm 7.852 (<=8)
+  kappa 1.0 load 2x L 4.81: peak 5.410 joint (>4.838, >5.148), arm 8.581 (>8)
+  kappa 0.5 load 0.5x L 4.35: peak 1.325 joint (<=4.838, <=5.148), arm 2.102 (<=8)
+  kappa 0.5 load 0.5x L 4.81: peak 1.402 joint (<=4.838, <=5.148), arm 2.223 (<=8)
+  kappa 0.5 load 1x L 4.35: peak 2.050 joint (<=4.838, <=5.148), arm 3.252 (<=8)
+  kappa 0.5 load 1x L 4.81: peak 2.203 joint (<=4.838, <=5.148), arm 3.495 (<=8)
+  kappa 0.5 load 2x L 4.35: peak 3.500 joint (<=4.838, <=5.148), arm 5.552 (<=8)
+  kappa 0.5 load 2x L 4.81: peak 3.807 joint (<=4.838, <=5.148), arm 6.038 (<=8)
+  kappa 0.25 load 0.5x L 4.35: peak 1.035 joint (<=4.838, <=5.148), arm 1.642 (<=8)
+  kappa 0.25 load 0.5x L 4.81: peak 1.081 joint (<=4.838, <=5.148), arm 1.715 (<=8)
+  kappa 0.25 load 1x L 4.35: peak 1.470 joint (<=4.838, <=5.148), arm 2.332 (<=8)
+  kappa 0.25 load 1x L 4.81: peak 1.562 joint (<=4.838, <=5.148), arm 2.478 (<=8)
+  kappa 0.25 load 2x L 4.35: peak 2.340 joint (<=4.838, <=5.148), arm 3.712 (<=8)
+  kappa 0.25 load 2x L 4.81: peak 2.524 joint (<=4.838, <=5.148), arm 4.004 (<=8)
+  probe alone at arm: 0.952; Innovator 2.888 joint x 1.5862 = 4.581 m⋅N
+  in-loop: peak includes EMG ripple: kappa*tau_h*exp(n)+D, p99.9 at kappa 1, 1x: 4.248 joint; at 2x: 7.891
+========================================================================
+F. Sensitivity (open-loop, white, kappa 1, 1x)
+  P true 1.2, assumed 1.0: ratio 0.819 (exact 1/1.2 = 0.833)
+  EMG floor b = 12.8% of tau_h: ratio 1.113 (exact (th+b)/th = 1.128)
+  EMG floor b = 20.0% of tau_h: ratio 1.185 (exact (th+b)/th = 1.200)
+  beta (share of probe carried by EMG-driven torque) 1.0: ratio 0.983 (exact 1/beta 1.000)
+  beta (share of probe carried by EMG-driven torque) 0.9: ratio 1.096 (exact 1/beta 1.111)
+  beta (share of probe carried by EMG-driven torque) 0.8: ratio 1.237 (exact 1/beta 1.250)
+  beta (share of probe carried by EMG-driven torque) 0.7: ratio 1.416 (exact 1/beta 1.429)
+  probe amplitude 0.2: ratio median 0.998 sd 0.049
+  probe amplitude 0.4: ratio median 0.992 sd 0.024
+  probe amplitude 0.6: ratio median 0.983 sd 0.015
+  probe amplitude 1.0: ratio median 0.950 sd 0.009
+  probe amplitude 1.5: ratio median 0.878 sd 0.005
+========================================================================
+G. Kill test: P from 2 load levels/day (0.5L, 1L), 30 s holds, 3 days, pass if sample sd(P) <= 0.1
+  tau_c 0, hold-to-hold lnEMG jitter 0: within-day sd(P_hat) 0.017
+  tau_c 0, hold-to-hold lnEMG jitter 0.03: within-day sd(P_hat) 0.064
+  tau_c 0, hold-to-hold lnEMG jitter 0.05: within-day sd(P_hat) 0.103
+  tau_c 0.3, hold-to-hold lnEMG jitter 0: within-day sd(P_hat) 0.043
+  tau_c 0.3, hold-to-hold lnEMG jitter 0.03: within-day sd(P_hat) 0.075
+  tau_c 0.3, hold-to-hold lnEMG jitter 0.05: within-day sd(P_hat) 0.111
+  true day-to-day sd(P) 0.05: P(sample sd of 3 days <= 0.1) = 0.982  (measurement noise excluded)
+  true day-to-day sd(P) 0.1: P(sample sd of 3 days <= 0.1) = 0.632  (measurement noise excluded)
+  true day-to-day sd(P) 0.15: P(sample sd of 3 days <= 0.1) = 0.359  (measurement noise excluded)
+  true day-to-day sd(P) 0.2: P(sample sd of 3 days <= 0.1) = 0.221  (measurement noise excluded)
+========================================================================
+H. Default-k sweep (kappa 0.2-1.0, share 0.17-0.5) x load 0.5-2x: ratio, sd/block, separation, open-loop peak
+  kappa 0.20 (share 0.167) load 0.5x tau_h 1.91: tc0: ratio 0.975 sd 0.013 miss 0.000 FA 0.000 | tc0.3: ratio 0.976 sd 0.028 miss 0.000 FA 0.000 | peak 0.982 joint, arm 1.56 
+  kappa 0.20 (share 0.167) load 1x tau_h 3.82: tc0: ratio 0.993 sd 0.028 miss 0.000 FA 0.000 | tc0.3: ratio 0.992 sd 0.059 miss 0.000 FA 0.000 | peak 1.363 joint, arm 2.16 
+  kappa 0.20 (share 0.167) load 2x tau_h 7.63: tc0: ratio 0.999 sd 0.055 miss 0.000 FA 0.000 | tc0.3: ratio 1.002 sd 0.125 miss 0.005 FA 0.000 | peak 2.127 joint, arm 3.37 
+  kappa 0.33 (share 0.248) load 0.5x tau_h 1.72: tc0: ratio 0.968 sd 0.011 miss 0.000 FA 0.000 | tc0.3: ratio 0.969 sd 0.025 miss 0.000 FA 0.000 | peak 1.168 joint, arm 1.85 
+  kappa 0.33 (share 0.248) load 1x tau_h 3.44: tc0: ratio 0.993 sd 0.024 miss 0.000 FA 0.000 | tc0.3: ratio 0.992 sd 0.053 miss 0.000 FA 0.000 | peak 1.736 joint, arm 2.75 
+  kappa 0.33 (share 0.248) load 2x tau_h 6.89: tc0: ratio 0.995 sd 0.051 miss 0.000 FA 0.000 | tc0.3: ratio 1.000 sd 0.115 miss 0.001 FA 0.000 | peak 2.873 joint, arm 4.56 /workspace/fc_check/n3_r1/fc_n3_check.py:28: RuntimeWarning: invalid value encountered in log
+  lnE=np.log(a)+np.log((th+b)**P)+nz
+
+  kappa 0.50 (share 0.333) load 0.5x tau_h 1.53: tc0: ratio 0.961 sd 0.010 miss 0.000 FA 0.000 | tc0.3: ratio 0.959 sd 0.021 miss 0.000 FA 0.000 | peak 1.363 joint, arm 2.16 
+  kappa 0.50 (share 0.333) load 1x tau_h 3.05: tc0: ratio 0.991 sd 0.021 miss 0.000 FA 0.000 | tc0.3: ratio 0.988 sd 0.047 miss 0.000 FA 0.000 | peak 2.127 joint, arm 3.37 
+  kappa 0.50 (share 0.333) load 2x tau_h 6.11: tc0: ratio 0.997 sd 0.044 miss 0.000 FA 0.000 | tc0.3: ratio 1.000 sd 0.096 miss 0.000 FA 0.000 | peak 3.653 joint, arm 5.79 
+  kappa 0.75 (share 0.429) load 0.5x tau_h 1.31: tc0: ratio 0.944 sd 0.008 miss 0.000 FA 0.000 | tc0.3: ratio 0.945 sd 0.018 miss 0.000 FA 0.000 | peak 1.581 joint, arm 2.51 
+  kappa 0.75 (share 0.429) load 1x tau_h 2.62: tc0: ratio 0.985 sd 0.018 miss 0.000 FA 0.000 | tc0.3: ratio 0.985 sd 0.040 miss 0.000 FA 0.000 | peak 2.563 joint, arm 4.07 
+  kappa 0.75 (share 0.429) load 2x tau_h 5.23: tc0: ratio 0.997 sd 0.037 miss 0.000 FA 0.000 | tc0.3: ratio 1.001 sd 0.079 miss 0.001 FA 0.000 | peak 4.526 joint, arm 7.18 
+  kappa 1.00 (share 0.500) load 0.5x tau_h 1.15: tc0: ratio 0.926 sd 0.007 miss 0.000 FA 0.000 | tc0.3: ratio 0.927 sd 0.015 miss 0.000 FA 0.000 | peak 1.745 joint, arm 2.77 
+  kappa 1.00 (share 0.500) load 1x tau_h 2.29: tc0: ratio 0.983 sd 0.016 miss 0.000 FA 0.000 | tc0.3: ratio 0.982 sd 0.034 miss 0.000 FA 0.000 | peak 2.890 joint, arm 4.58 
+  kappa 1.00 (share 0.500) load 2x tau_h 4.58: tc0: ratio 0.995 sd 0.033 miss 0.000 FA 0.000 | tc0.3: ratio 0.996 sd 0.070 miss 0.000 FA 0.000 | peak 5.180 joint, arm 8.22 OVER-4.838 OVER-5.148 OVER-8arm

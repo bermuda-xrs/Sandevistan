@@ -1,0 +1,7 @@
+spike burst 2 ms in 1 of 10 repeats at 10 ms: INVALID t50 9.999999999999954
+spike burst 4 ms in 1 of 10 repeats at 10 ms: INVALID t50 9.999999999999954
+spike burst 5 ms in 1 of 10 repeats at 10 ms: PASS t50 9.999999999999954
+spike burst 6 ms in 1 of 10 repeats at 10 ms: PASS t50 9.999999999999954
+spike burst 8 ms in 1 of 10 repeats at 10 ms: PASS t50 9.999999999999954
+spike burst 12 ms in 1 of 10 repeats at 10 ms: PASS t50 9.999999999999954
+masking 6x20+4x300: PASS 20.499999999999964

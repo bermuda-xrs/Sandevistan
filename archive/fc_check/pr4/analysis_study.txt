@@ -1,0 +1,8 @@
+head smoothstep rise   10 ms: gate PASS 26/40 = 0.65 (95% CP 0.48-0.79); mean lead error -0.38 ms (SD across studies 0.48); per-trial err SD 5.27; missed/study 0.1
+head smoothstep rise   40 ms: gate PASS 4/40 = 0.10 (95% CP 0.03-0.24); mean lead error -4.04 ms (SD across studies 0.54); per-trial err SD 5.53; missed/study 0.1
+head smoothstep rise   80 ms: gate PASS 0/40 = 0.00 (95% CP 0.00-0.09); mean lead error -8.04 ms (SD across studies 0.55); per-trial err SD 6.18; missed/study 0.1
+head smoothstep rise  150 ms: gate PASS 0/40 = 0.00 (95% CP 0.00-0.09); mean lead error -14.58 ms (SD across studies 0.53); per-trial err SD 7.14; missed/study 0.1
+base smoothstep rise   10 ms: gate PASS 40/40 = 1.00 (95% CP 0.91-1.00); mean lead error +9.91 ms (SD across studies 0.56); per-trial err SD 5.91; missed/study 0.1
+base smoothstep rise   40 ms: gate PASS 32/40 = 0.80 (95% CP 0.64-0.91); mean lead error +0.28 ms (SD across studies 0.57); per-trial err SD 6.56; missed/study 0.1
+base smoothstep rise   80 ms: gate PASS 0/40 = 0.00 (95% CP 0.00-0.09); mean lead error -7.72 ms (SD across studies 0.58); per-trial err SD 7.61; missed/study 0.1
+base smoothstep rise  150 ms: gate PASS 0/40 = 0.00 (95% CP 0.00-0.09); mean lead error -17.96 ms (SD across studies 0.63); per-trial err SD 9.24; missed/study 0.1

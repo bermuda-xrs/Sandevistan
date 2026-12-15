@@ -1,0 +1,31 @@
+== A. inputs (PR #9 58cce8d, Rev C) vs PR #14 constants ==
+  ENC_LAT_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  TRIG_SKEW_S: PR9 1.9048484011547375e-05  PR14 1.9048484011547375e-05  equal=True
+  REL_SKEW_S: PR9 3.809696802309475e-05  PR14 3.809696802309475e-05  equal=True
+  U_T_S: PR9 0.0001599868492362151  PR14 0.0001599868492362151  equal=True
+  GUARD_DEG: PR9 0.026270778655533122  PR14 0.026270778655533122  equal=True
+  FS_REQ: PR9 15000.0  PR14 15000.0  equal=True
+  k_hi 1.5862286754583168 T0 6.304261267443454; J 0.333137270208 G 10.2970609532 (PR14 PR9_REF J 0.33313727020800005, G 10.297060953199999)
+  PR9 U_t = period+trig+rel+lat+ang_time = 0.1599868492 ms (json 0.1599868492); q = 0.00274658 deg; guard 0.026271 = U_t*w200_max 0.026344
+  h_B 54.000 mm (r_fa+shell+rail_h), s_mid 175.0 mm, L 0.183142 m, e_src 100 mm, e_cap/1.5 = 46.3333 mm (PR14 uses 46.3 mm exactly)
+
+== B. drop model, governing cell (b) e-stop 21 N*m/s, STO 148 ms, hold 0 ==
+  t10 201.904848 ms (PR14 201.904848, PR9 verdict 201.9048), drop200 9.688777 deg (9.688777), w10 165.046 deg/s (165.046), drop100 1.2102 (1.210), w200 161.723
+
+== C. catch model (ASSUMPTION constant arrest torque T_h from t_on until speed zero) ==
+  T_h   15: decel near 10 deg 836 deg/s^2, onset for 10 deg peak 161.05 ms, arrest complete 273.74 ms; peak if arrest completes at edge: 4.693 (author edge) / 4.694 (exact edge) deg
+  T_h   20: decel near 10 deg 1696 deg/s^2, onset for 10 deg peak 173.69 ms, arrest complete 242.10 ms; peak if arrest completes at edge: 6.018 (author edge) / 6.019 (exact edge) deg
+  T_h   30: decel near 10 deg 3416 deg/s^2, onset for 10 deg peak 184.26 ms, arrest complete 223.59 ms; peak if arrest completes at edge: 7.339 (author edge) / 7.340 (exact edge) deg
+  T_h   50: decel near 10 deg 6855 deg/s^2, onset for 10 deg peak 191.76 ms, arrest complete 213.26 ms; peak if arrest completes at edge: 8.394 (author edge) / 8.394 (exact edge) deg
+
+== add-1: joint - pivot scoring (two 17-bit floor quantizers, independent mounts), skew at -edge, governing free-fall ==
+  k 0.7345: max crossing err 0.16004 ms (U_t 0.15999) -> within=False; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  k 1.0001: max crossing err 0.15519 ms (U_t 0.15999) -> within=True; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  k 1.2655: max crossing err 0.14874 ms (U_t 0.15999) -> within=True; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  k 1.5862: max crossing err 0.15140 ms (U_t 0.15999) -> within=True; min drop-at-200 err -0.02630 deg (guard 0.02627) -> within=False  [200k trials]
+  single channel, same 200k-trial MC for reference:
+  k 1 (one channel): max crossing err 0.14469 ms; min drop-at-200 err -0.02355 deg
+
+== add-2: stuck during drop, A_lim between clean-noise max and 50k (delta 0.01, T_h 30, n 8000) ==
+  noise 0 count(s) before freeze: missed 0.9784; missed after checks by A_lim: [(38500.0, np.float64(0.1688), [np.float64(0.1606), np.float64(0.1771)]), (40000.0, np.float64(0.1688), [np.float64(0.1606), np.float64(0.1771)]), (45000.0, np.float64(0.2105), [np.float64(0.2016), np.float64(0.2196)]), (50000.0, np.float64(0.2499), [np.float64(0.2404), np.float64(0.2595)])]
+  noise 1 count(s) before freeze: missed 0.9815; missed after checks by A_lim: [(38500.0, np.float64(0.138), [np.float64(0.1305), np.float64(0.1458)]), (40000.0, np.float64(0.138), [np.float64(0.1305), np.float64(0.1458)]), (45000.0, np.float64(0.1882), [np.float64(0.1797), np.float64(0.197)]), (50000.0, np.float64(0.2265), [np.float64(0.2174), np.float64(0.2358)])]

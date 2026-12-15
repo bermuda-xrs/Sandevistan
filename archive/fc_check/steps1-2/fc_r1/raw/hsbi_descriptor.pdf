@@ -1,0 +1,594 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   	
+
+
+
+<!DOCTYPE HTML >
+<html lang="de">
+    <head>
+        <meta name="viewport" content="width=device-width,minimum-scale=1,maximum-scale=1">
+        <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0,user-scalable=yes">
+
+        <title>Access Manager</title>
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+          <script type="text/javascript" src="/nidp/javascript/jquery.min.js"></script>
+        <link rel="stylesheet" href="/nidp/javascript/smart-app-banner.css">
+        <script src="/nidp/javascript/smart-app-banner.js"></script>
+
+        <script>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+
+            
+            
+
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        </script>
+
+        <script>
+            banner = undefined;
+            function run(force) {
+                var n = document.querySelector('.smartbanner');
+                if (n) {
+                    n.parentNode.removeChild(n);
+                }
+                new SmartBanner({
+                        daysHidden: 0, // days to hide banner after close button is clicked (defaults to 15)
+                        daysReminder: 0, // days to hide banner after "VIEW" button is clicked (defaults to 90)
+                        appStoreLanguage: 'us', // language code for the App Store (defaults to user's browser language)
+                        title: 'MobileAccess 2',
+                        author: 'MicroFocus',
+                        button: 'OPEN',
+                        force: force
+                });
+            }
+        </script>
+
+	<link href="/nidp/css/ux_access.css" rel="stylesheet" type="text/css" media="screen" />
+	<script type="text/javascript" src="/nidp/javascript/jquery.min.js"></script>
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.masthead {
+    position: relative;
+    color:#ffffff;
+    background:#0088ce;
+    min-height: 40px;
+    max-height: 80px;
+    margin:0;
+    vertical-align: middle;
+
+    background: -webkit-linear-gradient(left, #00a1de, #0088ce); /* For Safari 5.1 to 6.0 */
+	background: -o-linear-gradient(right, #00a1de, #0088ce); /* For Opera 11.1 to 12.0 */
+	background: -moz-linear-gradient(right, #00a1de, #0088ce); /* For Firefox 3.6 to 15 */
+	background: linear-gradient(to right, #00a1de, #0088ce); /* Standard syntax */
+
+	background-color:#0088ce;
+}
+
+.mast-title {
+    vertical-align: middle;
+    margin-left: 15px;
+    color:#ffffff;
+    font-family: Roboto, "OpenText Sans", Arial, sans-serif;
+    font-size:20px;
+    font-weight:400;
+    letter-spacing: 1px;
+    display: inline;
+}
+
+.user-menu {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 13px;
+    color:#ffffff;
+}
+
+#nam-ham-menu {
+    top: 110px;
+}
+
+#nam-ham-but {
+   z-index: 610;
+}
+
+.glass-auth-menu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 610;
+}
+
+.glass-auth-user {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 1999;
+}
+
+.mast-logo img {
+    max-height: 50px;
+    vertical-align: middle;
+}
+
+</style>
+
+
+
+
+
+        <script>
+
+
+
+        function updateQueryString(key, value, url)
+        {
+            if (url)
+            {
+                var re = new RegExp("([?&])" + key + "=.*?(&|#|$)(.*)", "gi"), hash;
+
+                if (re.test(url))
+                {
+                    if (typeof value !== 'undefined' && value !== null)
+                        return url.replace(re, '$1' + key + "=" + value + '$2$3');
+                    else
+                    {
+                        hash = url.split('#');
+                        url = hash[0].replace(re, '$1$3').replace(/(&|\?)$/, '');
+                        if (typeof hash[1] !== 'undefined' && hash[1] !== null)
+                            url += '#' + hash[1];
+                       return url;
+                    }
+                }
+                else
+                {
+                    if (typeof value !== 'undefined' && value !== null)
+                    {
+                        var separator = url.indexOf('?') !== -1 ? '&' : '?';
+                        hash = url.split('#');
+                        url = hash[0] + separator + key + '=' + value;
+                        if (typeof hash[1] !== 'undefined' && hash[1] !== null)
+                            url += '#' + hash[1];
+                        return url;
+                    }
+                    else
+                        return url;
+                }
+            }
+        }
+
+            function getToContent(strUrl, strTargetDivId)
+            {
+                if ((null == strTargetDivId) || (null == strUrl))
+                {   // Required parameters missing. Return true to continue processing.
+                    return true;
+                }
+                var elementTargetDiv = document.getElementById(strTargetDivId);
+                if (!elementTargetDiv)
+                {   // Required element not resolvable. Return true to continue processing.
+                    return true;
+                }
+                strUrl = updateQueryString("uiDestination", "contentDiv", strUrl);
+                $.ajaxSetup({xhrFields: { withCredentials: true } });
+                $.get(strUrl, function(data) {
+                    $(elementTargetDiv).html(data);
+                    return false;
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    if (jqXHR)
+                    {
+                        if ((0 == jqXHR.readyState) && (0 == jqXHR.status))
+                        {
+                            setGlobalMessage("Im Webbrowser ist ein Fehler aufgetreten, der eine erfolgreiche Initiierung der Anforderung verhindert hat.");
+                        }
+                        if (4 == jqXHR.readyState)
+                        {
+                            if (401 == jqXHR.status)
+                            {
+                                setGlobalMessage("Der Zugriff auf die angeforderte Ressource wurde verweigert. (HTTP 401) (Wenn eine browserbasierte Authentifizierung abgebrochen wurde oder fehlerhaft war, wählen Sie eine neue Authentifizierungsmethode aus.)");
+                            }
+                            else if (404 == jqXHR.status)
+                            {
+                                setGlobalMessage("Die angeforderte Ressource wurde vom Webserver nicht gefunden. (HTTP 404)");
+                            }
+                            else if (500 == jqXHR.status)
+                            {
+                                setGlobalMessage("Unerwarteter Fehler beim Webserver. (HTTP 500)");
+                            }
+                            else if (503 == jqXHR.status)
+                            {
+                                setGlobalMessage("Der Webserver ist zurzeit nicht verfügbar. (HTTP 503)");
+                            }
+                            else if ((12156 == jqXHR.status) || (12157 == jqXHR.status))
+                            {
+                                setGlobalMessage("Der Webbrowser konnte keine sichere Verbindung zum Webserver erstellen. (HTTP 12157)");
+                            }
+                            else
+                            {
+                                var strErrorInstance = "Fehler bei der Webserveranforderung: (HTTP {0})".replace("{0}", jqXHR.status);
+                                setGlobalMessage(strErrorInstance);
+                            }
+                        }
+                    }
+                });
+                return true;
+            }
+
+            function postToContent(strUrl, strTargetDivId)
+            {
+                if ((null == strTargetDivId) || (null == strUrl))
+                {   // Required parameters missing. Return true to continue processing.
+                    return true;
+                }
+                var elementTargetDiv = document.getElementById(strTargetDivId);
+                if (!elementTargetDiv)
+                {   // Required element not resolvable. Return true to continue processing.
+                    return true;
+                }
+                strUrl = updateQueryString("uiDestination", "contentDiv", strUrl);
+                $.ajaxSetup({xhrFields: { withCredentials: true } });
+                
+                $.post(strUrl, {
+                		
+                		}, function(data) {
+                    $(elementTargetDiv).html(data);
+                    return false;
+                })
+                .fail(function(jqXHR, textStatus, errorThrown){
+                    if (jqXHR)
+                    {
+                        if ((0 == jqXHR.readyState) && (0 == jqXHR.status))
+                        {
+                            setGlobalMessage("Im Webbrowser ist ein Fehler aufgetreten, der eine erfolgreiche Initiierung der Anforderung verhindert hat.");
+                        }
+                        if (4 == jqXHR.readyState)
+                        {
+                            if (401 == jqXHR.status)
+                            {
+                                setGlobalMessage("Der Zugriff auf die angeforderte Ressource wurde verweigert. (HTTP 401) (Wenn eine browserbasierte Authentifizierung abgebrochen wurde oder fehlerhaft war, wählen Sie eine neue Authentifizierungsmethode aus.)");
+                            }
+                            else if (404 == jqXHR.status)
+                            {
+                                setGlobalMessage("Die angeforderte Ressource wurde vom Webserver nicht gefunden. (HTTP 404)");
+                            }
+                            else if (500 == jqXHR.status)
+                            {
+                                setGlobalMessage("Unerwarteter Fehler beim Webserver. (HTTP 500)");
+                            }
+                            else if (503 == jqXHR.status)
+                            {
+                                setGlobalMessage("Der Webserver ist zurzeit nicht verfügbar. (HTTP 503)");
+                            }
+                            else if ((12156 == jqXHR.status) || (12157 == jqXHR.status))
+                            {
+                                setGlobalMessage("Der Webbrowser konnte keine sichere Verbindung zum Webserver erstellen. (HTTP 12157)");
+                            }
+                            else
+                            {
+                                var strErrorInstance = "Fehler bei der Webserveranforderung: (HTTP {0})".replace("{0}", jqXHR.status);
+                                setGlobalMessage(strErrorInstance);
+                            }
+                        }
+                    }
+                });
+                return true;
+            }
+            
+            function goToHelp()
+            {
+                var helpButtonDiv = document.getElementById('helpButton');
+                if (helpButtonDiv)
+                {
+                    var strHelpUrl = helpButtonDiv.getAttribute("data-helpURL");
+                    if (strHelpUrl)
+                    {
+                        var w = window.open(strHelpUrl, "nidsPopupHelp", "toolbar=no,location=no,directories=no,menubar=no,scrollbars=yes,resizable=yes,width=500,height=500");
+                        if (w != null)
+                        {
+                            w.focus();
+                        }
+                    }
+                }
+            }
+
+            function setHelpUrl(strHelpUrl)
+            {
+                var helpButtonDiv = document.getElementById('helpButton');
+                if (helpButtonDiv)
+                {
+                    helpButtonDiv.setAttribute("data-helpURL", strHelpUrl);
+                }
+            }
+
+            function setFederationsHelp()
+            {
+                setHelpUrl('/nidp/html/help/de/federations.html');
+            }
+
+            function setLogTicketHelp()
+            {
+                setHelpUrl('/nidp/html/help/de/logTicketsubtab.html');
+            }
+
+            function isNumberKey(event)
+            {
+                var charCode = (event.which) ? event.which : event.keyCode;
+                if (charCode > 31 && (charCode < 48 || charCode > 57))
+                {
+                    return false;
+                }
+                return true;
+            }
+
+            function isEnterKey(event)
+            {
+                return isKey(event, 13);
+            }
+
+            function isSpaceKey(event)
+            {
+                return isKey(event, 32);
+            }
+
+            function isKey(event, targetKeyCode)
+            {
+                var candidateKeyCode = (event.which) ? event.which : event.keyCode;
+                if (candidateKeyCode !=targetKeyCode)
+                {
+                    return false;
+                }
+                return true;
+            }
+
+            function setGlobalMessage(strMessage)
+            {
+                var globalMessage = document.getElementById('globalMessage');
+                if (globalMessage)
+                {
+                    globalMessage.innerHTML = strMessage;
+                    return true;
+                }
+                return false;
+            }
+
+            $(document).ready(function(){
+                $("#nam-ham-but").click(function () {
+                    $("#glass-div-auth-menu").show();
+                    if ($("#nam-ham-menu").css('display') != 'block')
+                    {
+                        $('#nam-ham-menu').toggle('slide');
+                    }
+                });
+
+	         $("#glass-div-auth-menu").click(function () {
+                    $(this).hide();
+                    if ($("#nam-ham-menu").css('display') == 'block')
+                    {
+                       $("#nam-ham-menu").toggle('slide');
+                    }
+                });
+
+	         $("#username-namclient").click(function () {
+                    $("#glass-div-auth-user").show();
+                    if ($("#username-dialog-namclient").css('display') != 'block')
+                    {
+                        $("#username-dialog-namclient").slideDown('fast');
+                    }
+                });
+
+	         $("#glass-div-auth-user").click(function () {
+                    $(this).hide();
+                    if ($("#username-dialog-namclient").css('display') == 'block')
+                    {
+                        $("#username-dialog-namclient").slideUp('fast');
+                    }
+                });
+
+            });
+        </script>
+    </head>
+
+    <body>
+        <div id="runningInEndUserLoginEnvironment" style="display: none"></div>
+        <div id="glass-div-auth-menu" class="glass-auth-menu">&nbsp;</div>
+        <div id="glass-div-auth-user" class="glass-auth-user">&nbsp;</div>
+        <div id="masthead-namclient" class="masthead">
+        <div id="branding-namclient">
+            <div class="mast-logo">
+                <img id="mastheadImage" src="/nidp/images/pool/[NAM30IND41V2JgJ2xuCQYfClpYfyUkRyMoYmE3SjoiaGJhEjVTA1RiAAFL/[NAM30IND41V2JgJ2xuCQYfClpYfyUkRyMoYmE3SjoiaGJhEjVTA1RiAAFL.png">
+                <span class="mast-title" id="mastheadTitle">Access Manager</span>
+            </div>
+        </div>
+
+        </div>
+
+
+        <div id="nam-ham-menu" class="menu" style="display: none">
+
+
+
+                    <div class="menu-separator">&nbsp;</div><div class="menu-label">Lokale Anmeldungen</div>
+
+                <div id="samllogin" class="menu-option-mark">
+
+                    <a href="https://login.hsbi.de/nidp/jsp/main.jsp?id=samllogin&sid=0&target=https%3A//www.hsbi.de/publikationsserver/download/2290/2312/sEMG_recordings-Mechtenberg_et_al_2023.pdf" target="" >
+	                    <img class="access-card" src="/nidp/images/pool/[NAM30IND41KSl7bGAgHhQ~3D/[NAM30IND41LjR9PnA2Bxs~3D.png">
+                    </a>
+                </div>
+
+
+
+
+                    
+
+                <div id="2734" class="menu-option-mark">
+
+                    <a href="https://login.hsbi.de/nidp/jsp/main.jsp?id=2734&sid=0&target=https%3A//www.hsbi.de/publikationsserver/download/2290/2312/sEMG_recordings-Mechtenberg_et_al_2023.pdf" target="" >
+	                    <img class="access-card" src="/nidp/images/pool/[NAM30IND41IhBSSFI1Ex9ZY2s0FTJmRmI~3D/[NAM30IND41IhBSSFI1Ex9ZY2s0FTJmRmI~3D.png">Name/Password - Basic
+                    </a>
+                </div>
+
+
+
+
+                    
+
+                <div id="2736" class="menu-option-mark">
+
+                    <a href="https://login.hsbi.de/nidp/jsp/main.jsp?id=2736&sid=0&target=https%3A//www.hsbi.de/publikationsserver/download/2290/2312/sEMG_recordings-Mechtenberg_et_al_2023.pdf" target="" >
+	                    <img class="access-card" src="/nidp/images/pool/[NAM30IND41JhpZR2sqGgF7bmo9KT95WQ~3D~3D/[NAM30IND41JhpZR2sqGgF7bmo9KT95WQ~3D~3D.png">Name/Password - Form
+                    </a>
+                </div>
+
+
+
+
+                    
+
+                <div id="mfa" class="menu-option-mark">
+
+                    <a href="https://login.hsbi.de/nidp/jsp/main.jsp?id=mfa&sid=0&target=https%3A//www.hsbi.de/publikationsserver/download/2290/2312/sEMG_recordings-Mechtenberg_et_al_2023.pdf" target="" >
+	                    <img class="access-card" src="/nidp/images/pool/[NAM30IND41ITNWakcl/[NAM30IND41ITNWakcl.png">Secure Name/Password + MFA
+                    </a>
+                </div>
+
+
+
+
+                    
+
+                <div id="2735" class="menu-option-mark">
+
+                    <a href="https://login.hsbi.de/nidp/jsp/main.jsp?id=2735&sid=0&target=https%3A//www.hsbi.de/publikationsserver/download/2290/2312/sEMG_recordings-Mechtenberg_et_al_2023.pdf" target="" >
+	                    <img class="access-card" src="/nidp/images/pool/[NAM30IND41MwVXUVoNGhJVSEIlEgBHWmwzMQNSbVY~3D/[NAM30IND41MwVXUVoNGhJVSEIlEgBHWmwzMQNSbVY~3D.png">Secure Name/Password - Basic
+                    </a>
+                </div>
+
+
+
+
+
+
+        </div>
+    </div>
+
+    <div class="tabs">
+
+        <div id="nam-ham-but" class="ham-menu hover"><img src="/nidp/images/hamburger_52.png"></div>
+
+        <div id="nam-login-tabs-div">
+            <div id="multi-login-div">
+
+
+
+            </div>
+            <div id="globalMessage">Anmelden, um verfügbare Anwendungen zu verwenden</div>
+        </div>
+    </div>
+
+    <div id="contentContainer" class="content login-page" style="margin: 25px;"></div>
+
+
+        <div id="currentCardDisplay" class="content login-page" style="margin: 25px; display: block">
+	     <div class="signin-div"><img class="access-card" src="/nidp/images/pool/[NAM30IND41MwVXUVoNHhheR3s6Gx5lV206DQ5Ncg~3D~3D/[NAM30IND41MwVXUVoNHhheR3s6Gx5lV206DQ5Ncg~3D~3D.png"><span class="access-card-label-onwhite">Secure Name/Password - Form</span></div>
+        </div>
+
+        <div id="theNidpContent">
+
+
+
+        </div>
+    </div>
+
+
+   <script>
+   
+       getToContent('/nidp/jsp/content.jsp?sid=0&login_hint&RequestID=id0Gyp3FSmc5zMLNYjVeJrDK6qWa4&MajorVersion=1&MinorVersion=2&IssueInstant=2026-11-30T16%253A30%253A11Z&ProviderID=https%253A%252F%252Fwww.hsbi.de%253A443%252Fnesp%252Fidff%252Fmetadata&RelayState=MA%253D%253D&consent=urn%253Aliberty%253Aconsent%253Aunavailable&agAppNa=Publikationsserver-hsbi&ForceAuthn=false&IsPassive=false&NameIDPolicy=onetime&ProtocolProfile=http%253A%252F%252Fprojectliberty.org%252Fprofiles%252Fbrws-art&target=https%253A%252F%252Fwww.hsbi.de%252Fpublikationsserver%252Fdownload%252F2290%252F2312%252FsEMG_recordings-Mechtenberg_et_al_2023.pdf&AuthnContextStatementRef=secure%252Fname%252Fpassword%252Furi&id=snpw', 'theNidpContent');
+   
+   	</script>
+
+   	
+    
+
+
+
+<script type="text/javascript">
+
+        var redirectUri = 'null';
+        console.log(redirectUri);
+        if (redirectUri != 'null' && redirectUri.trim() !== ""){
+
+            window.location.href = redirectUri;
+
+
+    }
+</script>
+
+
+
+
+
+
+
+    </body>
+</html>

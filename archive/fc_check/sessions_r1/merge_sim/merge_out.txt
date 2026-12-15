@@ -1,0 +1,17 @@
+base=mainref order=10 11 12 -> #10:clean #11:clean #12:clean tree=54b9c79
+base=mainref order=10 12 11 -> #10:clean #12:clean #11:clean tree=54b9c79
+base=mainref order=11 10 12 -> #11:clean #10:clean #12:clean tree=54b9c79
+base=mainref order=11 12 10 -> #11:clean #12:clean #10:clean tree=54b9c79
+base=mainref order=12 10 11 -> #12:clean #10:clean #11:clean tree=54b9c79
+base=mainref order=12 11 10 -> #12:clean #11:clean #10:clean tree=54b9c79
+base=504c035 order=10 11 12 -> #10:clean #11:clean #12:clean tree=1c6d093
+base=504c035 order=10 12 11 -> #10:clean #12:clean #11:clean tree=1c6d093
+base=504c035 order=11 10 12 -> #11:clean #10:clean #12:clean tree=1c6d093
+base=504c035 order=11 12 10 -> #11:clean #12:clean #10:clean tree=1c6d093
+base=504c035 order=12 10 11 -> #12:clean #10:clean #11:clean tree=1c6d093
+base=504c035 order=12 11 10 -> #12:clean #11:clean #10:clean tree=1c6d093
+rebase-chain on main order=10 11 12 -> #10:rebase-clean #11:rebase-clean #12:rebase-clean tree=54b9c79
+rebase-chain on main order=11 12 10 -> #11:rebase-clean #12:rebase-clean #10:rebase-clean tree=54b9c79
+rebase-chain on main order=12 10 11 -> #12:rebase-clean #10:rebase-clean #11:rebase-clean tree=54b9c79
+main+all README refine paragraph count: 1
+main+all '24 ms' occurrences: 

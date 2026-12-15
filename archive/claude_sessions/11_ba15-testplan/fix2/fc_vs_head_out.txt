@@ -1,0 +1,15 @@
+sup p0.2                             FC 0.0021  head 0.00209953  OK
+sup p0.33                            FC 0.0005657  head 0.000565687  OK
+tabulated p0.2                       FC 2.423e-05  head 2.42322e-05  OK
+33x10 ICC0.6 worst                   FC 0.0624  head 0.0623768  OK
+33x10 ICC0.6 bb                      FC 0.0173  head 0.017293  OK
+33x10 ICC0.8 worst                   FC 0.1221  head 0.122136  OK
+33x10 ICC0.8 bb                      FC 0.0653  head 0.0652915  OK
+33x10 ICC1.0                         FC 0.184  head 0.184026  OK
+59x1                                 FC 0.04849  head 0.0484945  OK
+contact nominal (earliest cell)      FC 0.0453  head 0.0452692  OK
+contact zero hold (earliest cell)    FC 0.0696  head 0.0695632  OK
+encoder bw kHz                       FC 18.4  head 18.3742  OK
+undersized best p0.2                 FC 0.0878  head 0.0878191  OK
+first m DE fails                     FC 47  head 47  OK
+ALL MATCH

@@ -1,0 +1,77 @@
+2a3,4
+> **Revision 2 (2026-11-22, session 8), after Fact Checker's S5 verdict (PASS, `/workspace/fc_check/sessions_r1/S5_verdict.md`). `REPORT.md` is the unchanged original.** Wording only: no number in the original was changed or recomputed. Numbers marked FC come from Fact Checker's scripts; numbers marked s8 from session 8's scripts in `/workspace/claude_sessions/8_seedfix-prs/`. Changes are listed at the end.
+> 
+13,15c15,17
+< 2. **Most of the delay is the 0.1 s refine wait, not the detector.** The production commit is exactly 100 ms after the hold. Using the hold time as the live flag saves 100.0 ms at SNR 3, 5 and 15 [D]. It costs false alarms: 0.0062/min at the hold against 0.00011/min at the commit [T]. It also gives no back-dated onset at that moment.
+< 3. **The detectors themselves save another 36-40 ms at SNR 3/5/15, at the production trigger's own white-rest false-alarm rate.** CUSUM, GLR, BOCPD and a 25 ms RMS all land there. The envelope or TKEO variants save 17-33 ms. `rms50` is at 36-37 ms. The four fast families differ from each other by about 1 ms at most, so this study does not pick a winner among them.
+< 4. **The saving has a price that white-noise matching hides:**
+---
+> 2. **The 0.1 s refine wait is not live delay (corrected).** The production commit is exactly 100 ms after the hold [D], but no controller path waits for the commit. Proportional control does not use the onset time for torque. For triggered control, README lines 162-163 say: "A triggered controller fires at the hold, so the 0.1 s refine wait is not in it." The wait is there for back-dated onset accuracy (README lines 56-57); in FC's sweep at 150 ms rise, SNR 3, going from no wait to 0.1 s moves the onset bias from +37.10 to +1.49 ms (FC, `check_S5_out.txt` section 4, SYNTHETIC). Reading the hold instead of the commit raises the ungated diagnostic `detect_lead_ms` by 100.0 ms at SNR 3, 5 and 15 [D]. **That saves no device latency.** As a flag the hold also has more false alarms, 0.0062/min against 0.00011/min at the commit [T], and gives no back-dated onset at that moment.
+> 3. **The only latency-relevant saving is against the hold: 17-40 ms, and only for a triggered controller, which is not the default.** It was measured **on white noise**, at SNR 3/5/15 and at the production trigger's own white-rest false-alarm rate. The fast families save 36-40 ms: CUSUM, GLR, BOCPD and a 25 ms RMS all land there. The envelope or TKEO variants save 17-33 ms. `rms50` is at 36-37 ms. The four fast families differ from each other by about 1 ms at most, so this study does not pick a winner among them. That near-tie holds for white noise only; under one shaped-noise spectrum it breaks (4d).
+> 4. **The saving has a price that white-noise matching hides** (the figures in this item are themselves for white noise and a white transient; see 4d for a shaped spectrum):
+19,20c21,23
+<    - **Lowest-risk option:** the same 8 Hz envelope with a 10 ms hold and a re-calibrated threshold (7.08). It saves 17-19 ms against the hold time and keeps the 5-SD artefact rate near production (141 against 120 of 480).
+<    - **Fastest option:** BOCPD or CUSUM rho = 3, about 38 ms, but only with an artefact rejector that this study did not build or test.
+---
+>    - **Lowest-risk option:** the same 8 Hz envelope with a 10 ms hold and a re-calibrated threshold (7.08). It saves 17-19 ms against the hold time on white noise (12.7 / 17.3 / 18.6 ms at SNR 3 / 5 / 15 in FC's shaped-noise test, 4d) and keeps the 5-SD artefact rate near production (141 against 120 of 480).
+>    - **Fastest option on white noise:** BOCPD or CUSUM rho = 3, about 38 ms, but only with an artefact rejector that this study did not build or test. **They are not equal beyond white noise:** in FC's shaped-noise test, after recalibration, CUSUM rho = 3 saves 42.5 / 39.8 / 38.3 ms and BOCPD 26.8 / 38.1 / 37.4 ms at SNR 3 / 5 / 15 (4d).
+>    - **Any threshold here needs recalibration on recorded rest.** White-calibrated thresholds do not transfer (4d).
+63c66,68
+< ## 4. Results (SYNTHETIC, 40 ms smoothstep, repo generator)
+---
+> ## 4. Results (SYNTHETIC, WHITE NOISE, 40 ms smoothstep, repo generator)
+> 
+> 4a-4c and every detector claim drawn from them are scoped to white Gaussian noise. 4d is the only shaped-noise result.
+91c96
+< Gain = production commit - alarm (ms) = the increase in live `detect_lead_ms`, at SNR 3 / 5 / 15 [D]. About 100 ms of every value is "not waiting for the refine".
+---
+> Gain = production commit - alarm (ms) = the increase in live `detect_lead_ms`, at SNR 3 / 5 / 15 [D]. About 100 ms of every value is "not waiting for the refine", **which is a change in an ungated diagnostic and not a latency saving**. Subtract the `env8_h30` white trigger-rate value (100.0) to read the saving against the hold.
+101c106
+< - Raising only the production threshold from 6 to about 7.7 and using the hold as the flag gives a 95.7-98.4 ms gain at the commit's own white false-alarm rate (0.00011/min [1.3e-5, 4e-4], 2 alarms held out) and about its +20% floor rate (0.22 against 0.196/min). It is the cheapest variant measured, but as a production change it would alter the detector's k, so it is a research data point only.
+---
+> - Raising only the production threshold from 6 to about 7.7 and using the hold as the flag gives a 95.7-98.4 ms gain in `detect_lead_ms` (not device latency; it is later than the present hold) at the commit's own white false-alarm rate (0.00011/min [1.3e-5, 4e-4], 2 alarms held out) and about its +20% floor rate (0.22 against 0.196/min). It is the cheapest variant measured, but as a production change it would alter the detector's k, so it is a research data point only.
+117a123,147
+> ### 4d. Shaped noise, with recalibration (FC, SYNTHETIC; added in v2)
+> 
+> Source: FC's `/workspace/fc_check/sessions_r1/check_S5.py` (section 3e) -> `check_S5_out.txt`, "coloured noise"; table extracted by `scripts/s5_coloured_table.py` -> `out/s5_coloured_table.md` (s8). Rest and bursts share one 30-150 Hz Gaussian spectrum. 60 h of rest, 300 trials per SNR, 40 ms smoothstep, gain U(0.7, 1.3). The production trigger (h = 6) gives 63 alarms, 0.0175/min. Each other threshold was then reset on the same 60 h to the 63rd-largest segment maximum, so it matches 0.0175/min, not the 0.0062/min of 4a. The saving is against the hold, not the commit.
+> 
+> | Detector | FA/min at the white-noise threshold | Saving vs the hold after recalibration, SNR 3 / 5 / 15 (ms) |
+> |---|---|---|
+> | env8_h30 | 0.0175 | reference: trigger at 88.5 / 69.7 / 55.1 ms |
+> | env8_h10 | 0.01833 | 12.7 / 17.3 / 18.6 |
+> | env20_h10 | 0.04361 | 16.2 / 26.4 / 25.4 |
+> | env40_h5 | 0.06806 | 11.8 / 33.0 / 32.5 |
+> | tkeo20_h10 | 0.07389 | 36.9 / 31.3 / 27.9 |
+> | tkeo40_h5 | 0.08278 | 33.2 / 36.1 / 34.1 |
+> | rms25 | 1.858 | 39.9 / 39.2 / 37.8 |
+> | rms50 | 1.718 | 40.5 / 37.6 / 37.0 |
+> | cusum_r2 | 1.921 | 41.5 / 38.4 / 37.6 |
+> | cusum_r3 | 1.898 | 42.5 / 39.8 / 38.3 |
+> | glr_w50 | 1.916 | 42.0 / 39.5 / 38.2 |
+> | glr_w100 | 1.903 | 41.9 / 38.9 / 37.9 |
+> | bocpd | 2 | 26.8 / 38.1 / 37.4 |
+> 
+> - **White-calibrated thresholds do not transfer.** At them, RMS, CUSUM, GLR and BOCPD give 1.7-2.0 false alarms/min, about 98-114 times the production trigger.
+> - **After recalibration, CUSUM, GLR and RMS still save 37.0-42.5 ms.** Their advantage was not flattered by this spectrum. It is measured against a hold that itself slows to 88.5 ms at SNR 3 (FC white noise: 70.4 ms).
+> - **BOCPD drops to 26.8 ms at SNR 3** and keeps 38.1 / 37.4 ms at SNR 5 / 15. `env8_h10`, `env20_h10` and `env40_h5` drop to 12.7 / 16.2 / 11.8 ms at SNR 3. The TKEO variants keep 36.9 and 33.2 ms there.
+> - Limits: one arbitrary spectrum, not recorded EMG; thresholds set and judged on the same rest, with no held-out half and no CI; no raised floor and no artefact test under shaped noise; BOCPD through the author's `stat_bocpd`.
+> 
+148,149c178,179
+< 1. **SYNTHETIC only.** The bursts are white Gaussian noise with a time-varying amplitude. Real EMG has a non-white spectrum, motor-unit firing, ECG, motion artefact and crosstalk. The model-based detectors (CUSUM, GLR, RMS, BOCPD) match the simulator exactly, so their advantage is likely flattered.
+< 2. **TKEO gains little here** (equal or within about 1 ms of the same-filter envelope in 4a). The burst has the same spectrum as the baseline in this generator, which removes the frequency cue TKEO uses. That is my explanation, not tested; it says nothing about TKEO on real EMG.
+---
+> 1. **SYNTHETIC only.** The bursts are white Gaussian noise with a time-varying amplitude. Real EMG has a non-white spectrum, motor-unit firing, ECG, motion artefact and crosstalk. The model-based detectors (CUSUM, GLR, RMS, BOCPD) match the simulator exactly. The original said their advantage was "likely flattered"; that was untested. FC's shaped-noise test (4d) shows it both ways: not flattered for CUSUM, GLR and RMS after recalibration, and flattered for BOCPD at SNR 3. All detector rankings, thresholds and false-alarm rates in 4a-4c are for white noise only.
+> 2. **TKEO gains little here, on white noise** (equal or within about 1 ms of the same-filter envelope in 4a). The burst has the same spectrum as the baseline in this generator, which removes the frequency cue TKEO uses. That is my explanation, not tested; it says nothing about TKEO on real EMG. Under FC's shaped noise at SNR 3 `tkeo20_h10` saves 36.9 ms against 16.2 ms for `env20_h10` (4d), so the statement does not carry over.
+155c185
+< 8. `detect_lead_ms` gains exceed 100 ms mostly because the candidates do not wait for the refine, so they do not deliver a back-dated onset. They are live flags only.
+---
+> 8. `detect_lead_ms` gains exceed 100 ms mostly because the candidates do not wait for the refine, so they do not deliver a back-dated onset. They are live flags only. The refine wait is in no controller path, so that 100 ms is not a live-delay saving; only the 17-40 ms against the hold is, for triggered mode, on white noise (11.8-42.5 ms under FC's shaped noise, 4d).
+158a189,196
+> 
+> ## What changed in v2
+> | FC S5 item | Change |
+> |---|---|
+> | #4 (MISLEADING, major) | The refine wait is no longer called live delay. Only the 17-40 ms against the hold is latency-relevant, in triggered mode only (sections 1.2, 1.3, 4b, 6.8) |
+> | #18 (MISLEADING, major) | Detector claims scoped to white noise; FC's shaped-noise recalibration added with its script and output (1.3-1.5, 4, 4d, 6.1, 6.2) |
+> 
+> Not addressed (outside the addendum, FC minor): #13 (the "8 Hz envelope gives most of this protection" line depends on the 5 ms white transient), #17 (seed collision unmentioned; FC finds it immaterial here), #5. The committed `results/`, `PR_BODY.md` and `DONE.txt` still carry the old wording.

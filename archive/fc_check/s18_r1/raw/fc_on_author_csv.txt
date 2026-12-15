@@ -1,0 +1,36 @@
+kinds {'within_day1_ses2_vs_ses1': 3, 'within_trial_halves': 6, 'vs_prev_day': 60, 'vs_day1': 60}
+floor rms per subj {1: 0.049, 2: 0.0711, 3: 0.0541, 4: 0.1436, 5: 0.0614, 6: 0.0383}
+floor mmd2 {1: 0.06, 2: 0.103, 3: 0.266, 4: 0.209, 5: 0.075, 6: 0.028}
+floor map_r {1: 0.9777, 2: 0.9978, 3: 0.9819, 4: 0.9975, 5: 0.9978, 6: 0.9984} summary {'n': 6, 'median': 0.9976369576873787, 'min': 0.9777412055380084, 'max': 0.9983582102419511}
+vs_day1 n 60 median 0.144389 min 0.0568405 (4.0, 7.0) max 0.677991
+n <= pooled floor median 1 ; n <= floor max 30
+<= own-subject floor [(2, 2, 0.0657), (2, 4, 0.0686), (4, 2, 0.0838), (4, 3, 0.0624), (4, 4, 0.1294), (4, 6, 0.0941), (4, 7, 0.0568), (4, 11, 0.088)]
+<= 2x own floor n 24
+mmd2 <= floor max [(1, 2), (1, 4), (1, 8), (1, 10)]
+S1 rms_dlog n=10 rho=0.115 p=0.7514 kendall_tau=0.067 p=0.8618 median=0.1047
+S2 rms_dlog n=10 rho=0.697 p=0.0251 kendall_tau=0.511 p=0.0466 median=0.1147
+S3 rms_dlog n=10 rho=0.273 p=0.4458 kendall_tau=0.200 p=0.4843 median=0.1219
+S4 rms_dlog n=10 rho=0.418 p=0.2291 kendall_tau=0.289 p=0.2912 median=0.1117
+S5 rms_dlog n=10 rho=0.527 p=0.1173 kendall_tau=0.422 p=0.1083 median=0.2592
+S6 rms_dlog n=10 rho=0.818 p=0.0038 kendall_tau=0.644 p=0.0091 median=0.3967
+S1 mmd2 n=10 rho=0.188 p=0.6032 kendall_tau=0.111 p=0.7275 median=0.3176
+S2 mmd2 n=10 rho=0.115 p=0.7514 kendall_tau=0.067 p=0.8618 median=1.2239
+S3 mmd2 n=10 rho=0.042 p=0.9074 kendall_tau=0.022 p=1.0000 median=1.1982
+S4 mmd2 n=10 rho=-0.164 p=0.6515 kendall_tau=-0.111 p=0.7275 median=1.2216
+S5 mmd2 n=10 rho=0.442 p=0.2004 kendall_tau=0.333 p=0.2164 median=1.1936
+S6 mmd2 n=10 rho=0.818 p=0.0038 kendall_tau=0.644 p=0.0091 median=1.2657
+holm12 {'S1_rms_dlog': np.float64(1.0), 'S2_rms_dlog': np.float64(0.251), 'S3_rms_dlog': np.float64(1.0), 'S4_rms_dlog': np.float64(1.0), 'S5_rms_dlog': np.float64(1.0), 'S6_rms_dlog': np.float64(0.0458), 'S1_mmd2': np.float64(1.0), 'S2_mmd2': np.float64(1.0), 'S3_mmd2': np.float64(1.0), 'S4_mmd2': np.float64(1.0), 'S5_mmd2': np.float64(1.0), 'S6_mmd2': np.float64(0.0458)}
+bonf12 {'S1_rms_dlog': np.float64(1.0), 'S2_rms_dlog': np.float64(0.3012), 'S3_rms_dlog': np.float64(1.0), 'S4_rms_dlog': np.float64(1.0), 'S5_rms_dlog': np.float64(1.0), 'S6_rms_dlog': np.float64(0.0458), 'S1_mmd2': np.float64(1.0), 'S2_mmd2': np.float64(1.0), 'S3_mmd2': np.float64(1.0), 'S4_mmd2': np.float64(1.0), 'S5_mmd2': np.float64(1.0), 'S6_mmd2': np.float64(0.0458)}
+S6 rms series [0.239, 0.203, 0.362, 0.181, 0.339, 0.465, 0.49, 0.564, 0.432, 0.678]
+S6 gain series [-0.225, -0.043, 0.344, 0.142, 0.323, 0.449, 0.463, 0.559, 0.424, 0.677]
+S1-S3 30 {'rms_dlog': 0.1168, 'mmd2': 1.1869, 'map_r': 0.8735}
+S4-S6 30 {'rms_dlog': 0.2208, 'mmd2': 1.2216, 'map_r': 0.781}
+ratios rms 2.4991280943994667 mmd2 13.470575674680504
+subject-level median of per-subject medians 0.11831175000000001
+vs_prev n 60 rms med/min/max 0.1479185 0.058461 0.381456 mmd2 1.0407899999999999 auc min 0.700997
+auc vs_day1 min 0.90375 n>=0.9995 58 auc_shape min 0.966037 n>=0.9995 59
+floor auc {1: 0.445, 2: 0.719, 3: 0.604, 4: 0.595, 5: 0.604, 6: 0.496}
+S1 vs_day1 med 0.1047 vs_prev med 0.1320
+S3 vs_day1 med 0.1219 vs_prev med 0.1549
+S4 vs_day1 med 0.1117 vs_prev med 0.1257
+mmd2 range per subject {1: (0.209, 0.986), 2: (0.691, 1.295), 3: (1.153, 1.299), 4: (1.165, 1.261), 5: (1.16, 1.319), 6: (0.98, 1.407)}

@@ -1,0 +1,48 @@
+PR #9 files: docs/ba15-testplan.md docs/ba15_numbers.json scripts/ba15_numcheck.py scripts/ba15_testplan.template.md tests/test_ba15_numcheck.py 
+== origin/main
+  docs/ba15-testplan.md 4eddc93478823fdcd1d89b16457cbf48e6ba1b3c
+  docs/ba15_numbers.json e9fb8476060ba40ee8a41a2c46f7c8996100558c
+  scripts/ba15_numcheck.py 8ae831826fc27c2e4927f4fb50d440fb0a03ab1e
+  scripts/ba15_testplan.template.md dc2bd3914f38b94677c120be1299a2d4e6d2c0a1
+  tests/test_ba15_numcheck.py 4691cca97a8ec1cd1d4ee6db86c1c4464e3b83de
+== 335d4e58
+  docs/ba15-testplan.md 4eddc93478823fdcd1d89b16457cbf48e6ba1b3c
+  docs/ba15_numbers.json e9fb8476060ba40ee8a41a2c46f7c8996100558c
+  scripts/ba15_numcheck.py 8ae831826fc27c2e4927f4fb50d440fb0a03ab1e
+  scripts/ba15_testplan.template.md dc2bd3914f38b94677c120be1299a2d4e6d2c0a1
+  tests/test_ba15_numcheck.py 4691cca97a8ec1cd1d4ee6db86c1c4464e3b83de
+== afafe8b
+  docs/ba15-testplan.md ABSENT
+  docs/ba15_numbers.json ABSENT
+  scripts/ba15_numcheck.py ABSENT
+  scripts/ba15_testplan.template.md ABSENT
+  tests/test_ba15_numcheck.py ABSENT
+== 38b65ed
+  docs/ba15-testplan.md ABSENT
+  docs/ba15_numbers.json ABSENT
+  scripts/ba15_numcheck.py ABSENT
+  scripts/ba15_testplan.template.md ABSENT
+  tests/test_ba15_numcheck.py ABSENT
+== 6c7069e
+  docs/ba15-testplan.md ABSENT
+  docs/ba15_numbers.json ABSENT
+  scripts/ba15_numcheck.py ABSENT
+  scripts/ba15_testplan.template.md ABSENT
+  tests/test_ba15_numcheck.py ABSENT
+== files touched by PR #14 (afafe8b..6c7069e):
+docs/angle_detector_risk.md
+results/angle_detector_risk.json
+scripts/angle_detector_risk.py
+scripts/angle_detector_risk.template.md
+tests/test_angle_detector_risk.py
+== overlap with PR #9 files:
+  (end)
+== merged tree main+PR14 (001ce42) vs main on PR #9 files:
+  rc 0 (empty = identical)
+== PR #9 budget constants vs PR #14 hard-coded constants
+  origin/main 0.1599868492362151 0.026270778655533122 160.37267871298388 15 17 0.019048484011547375
+  335d4e58 0.1599868492362151 0.026270778655533122 160.37267871298388 15 17 0.019048484011547375
+  38b65ed: FS_REQ = 15000.0  # Hz BITS_REQ = 17 U_T_S = 0.1599868492362151e-3  # proven timing uncertainty used in the score GUARD_DEG = 0.026270778655533122  # angle uncertainty added to the measured peak drop 
+  6c7069e: FS_REQ = 15000.0  # Hz BITS_REQ = 17 U_T_S = 0.1599868492362151e-3  # proven timing uncertainty used in the score GUARD_DEG = 0.026270778655533122  # angle uncertainty added to the measured peak drop W10_MIN_PR9 = 160.37267871298388  # deg/s, PR #9 docs/ba15_numbers.json syn.hw.budget.w10_min (main, 335d4e5) 
+== 38b65ed..6c7069e diff lines touching these constants:
+  (end)

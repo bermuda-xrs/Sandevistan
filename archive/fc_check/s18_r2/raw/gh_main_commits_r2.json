@@ -1,0 +1,258 @@
+[
+  {
+    "sha": "c3e8efe80842a33ad8f045a277f67b364f28ce6b",
+    "node_id": "C_kwDOVd3uxdoAKGMzZThlZmU4MDg0MmEzM2FkOGYwNDVhMjc3ZjY3YjM2NGYyOGNlNmI",
+    "commit": {
+      "author": {
+        "name": "bermuda-xrs",
+        "email": "bermuda_xrs@proton.me",
+        "date": "2026-12-01T17:09:04Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-01T17:09:04Z"
+      },
+      "message": "Merge pull request #17 from bermuda-xrs/fix/final-cleanup\n\nFinal cleanup after #14, #15, #16 (FC leftovers)",
+      "tree": {
+        "sha": "61480032372930e07a0f63399a1a45bc8aee69f9",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/git/trees/61480032372930e07a0f63399a1a45bc8aee69f9"
+      },
+      "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/git/commits/c3e8efe80842a33ad8f045a277f67b364f28ce6b",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDv8wCRC1aQ7uu5UhlAAA2NEQAAdJOvr2QDcgMkOWdCi7xbAK\nzf4HMnAw9Rf4O35ed94UsKpDs7+2jPpQKwYw2X1L7Ajc66LYd1CPJC8e3+Wj7QB5\n/M3FLpS3CTRi2SS/jYQ02JhiSZaWplrj9+sblIeJP4vcfLaIRvfjaZSNrrEquGmn\nN6xAINnXdj2EJShbdXYQjeSvJZXM0SRD0yfScb908swoyOqDIY3yTNZhCkKavE2L\nMs4OQ5jbxLYHygBcVC+lD9NaMdPbTB9d7rv56ogxzc6Zhju59ATWblzpDN+yyfNT\n6ANuG0Qhiq6oHophIPRZ+JFttYS5Qjnmi+gC1NM8jL0StttXwhQ6mDYBxehbLyH1\nOU9WekqcpxzmPnJp3yjMrNwZ38mb/s7WjOg2mFnYbBVX0JjSLd/D5W5/Gj7Ryljm\nyqIN+XT+dJeDJNS3wutjCTzRR1zqhRqx3bMeH6cd518gsNBWB3RgazOD3OlvEFHJ\n0MvrlC7lFY9yKqyCHDYU8+60mMfYYs5CEnRLdC8q+B14K5tVFI+div8RY1ZI6D0b\nrTLEMyVvJMAFpywkWOxlHZ20uHHupKJNmlIss6F2gYFgdIhJ3TxigF5fvHdrg5UC\nGaPKRLy/wDxbqT2qTjwPPwNBcmcfpYFafQ6EnpUy71wcTmWPt9ZOWldPnqWiPIUT\noWLrsNBdtsmNWLq2kh8W\n=GbOx\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 61480032372930e07a0f63399a1a45bc8aee69f9\nparent 3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5\nparent a32f2058ae2904e75c7cc39d591433f8e0124548\nauthor bermuda-xrs <bermuda_xrs@proton.me> 1796144944 +0900\ncommitter GitHub <noreply@github.com> 1796144944 +0900\n\nMerge pull request #17 from bermuda-xrs/fix/final-cleanup\n\nFinal cleanup after #14, #15, #16 (FC leftovers)",
+        "verified_at": "2026-12-01T17:09:04Z"
+      }
+    },
+    "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/c3e8efe80842a33ad8f045a277f67b364f28ce6b",
+    "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/c3e8efe80842a33ad8f045a277f67b364f28ce6b",
+    "comments_url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/c3e8efe80842a33ad8f045a277f67b364f28ce6b/comments",
+    "author": {
+      "login": "bermuda-xrs",
+      "id": 340828577,
+      "node_id": "U_kgDOFFChoQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/340828577?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bermuda-xrs",
+      "html_url": "https://github.com/bermuda-xrs",
+      "followers_url": "https://api.github.com/users/bermuda-xrs/followers",
+      "following_url": "https://api.github.com/users/bermuda-xrs/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bermuda-xrs/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bermuda-xrs/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bermuda-xrs/subscriptions",
+      "organizations_url": "https://api.github.com/users/bermuda-xrs/orgs",
+      "repos_url": "https://api.github.com/users/bermuda-xrs/repos",
+      "events_url": "https://api.github.com/users/bermuda-xrs/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bermuda-xrs/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+        "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5"
+      },
+      {
+        "sha": "a32f2058ae2904e75c7cc39d591433f8e0124548",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/a32f2058ae2904e75c7cc39d591433f8e0124548",
+        "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/a32f2058ae2904e75c7cc39d591433f8e0124548"
+      }
+    ]
+  },
+  {
+    "sha": "a32f2058ae2904e75c7cc39d591433f8e0124548",
+    "node_id": "C_kwDOVd3uxdoAKGEzMmYyMDU4YWUyOTA0ZTc1YzdjYzM5ZDU5MTQzM2Y4ZTAxMjQ1NDg",
+    "commit": {
+      "author": {
+        "name": "Claude",
+        "email": "noreply@anthropic.com",
+        "date": "2026-11-30T22:41:38Z"
+      },
+      "committer": {
+        "name": "Claude",
+        "email": "noreply@anthropic.com",
+        "date": "2026-11-30T22:41:38Z"
+      },
+      "message": "Final cleanup after #14, #15, #16 (FC leftovers)\n\n#14: angle_detector_risk.py gets a fine 41-k crossing sweep (4001 x 512 x 512).\n Headline count is now \"at least 5 of 41 k fail, worst 0.16121 ms at k 1.2257\"\n (coarse grid 4 of 41 / 0.16094 kept and labelled a lower bound). A10 stays\n an unsourced ASSUMPTION. PR #9 thresholds untouched. SYNTHETIC.\n#15: reword \"every threshold pinned from both sides\" (brackets, not values;\n FC's 22 surviving mutants disclosed), two-survivor equivalence is status only,\n 5 wording nits fixed from code (scripts/final_cleanup_t10_probes.py), three\n non-zero-baseline tests kill two more FC mutants.\n#16: tests for the sensitivity command (all rows, margin grid, committed\n sensitivity.md), 0.8-power sentence scoped per row (12/4/10: 8-9 ms with bias\n 10 ms rise, 7.5-8 ms no detector).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "61480032372930e07a0f63399a1a45bc8aee69f9",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/git/trees/61480032372930e07a0f63399a1a45bc8aee69f9"
+      },
+      "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/git/commits/a32f2058ae2904e75c7cc39d591433f8e0124548",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/a32f2058ae2904e75c7cc39d591433f8e0124548",
+    "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/a32f2058ae2904e75c7cc39d591433f8e0124548",
+    "comments_url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/a32f2058ae2904e75c7cc39d591433f8e0124548/comments",
+    "author": {
+      "login": "claude",
+      "id": 81847,
+      "node_id": "MDQ6VXNlcjgxODQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/claude",
+      "html_url": "https://github.com/claude",
+      "followers_url": "https://api.github.com/users/claude/followers",
+      "following_url": "https://api.github.com/users/claude/following{/other_user}",
+      "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+      "organizations_url": "https://api.github.com/users/claude/orgs",
+      "repos_url": "https://api.github.com/users/claude/repos",
+      "events_url": "https://api.github.com/users/claude/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/claude/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "claude",
+      "id": 81847,
+      "node_id": "MDQ6VXNlcjgxODQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/claude",
+      "html_url": "https://github.com/claude",
+      "followers_url": "https://api.github.com/users/claude/followers",
+      "following_url": "https://api.github.com/users/claude/following{/other_user}",
+      "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+      "organizations_url": "https://api.github.com/users/claude/orgs",
+      "repos_url": "https://api.github.com/users/claude/repos",
+      "events_url": "https://api.github.com/users/claude/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/claude/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+        "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5"
+      }
+    ]
+  },
+  {
+    "sha": "3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+    "node_id": "C_kwDOVd3uxdoAKDNlYzRlZjhjYjNiZDE3ZTZhM2U2OTFlNTk3NzYwNTQ3OGFlMmI3YzU",
+    "commit": {
+      "author": {
+        "name": "bermuda-xrs",
+        "email": "bermuda_xrs@proton.me",
+        "date": "2026-11-27T13:36:19Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-27T13:36:19Z"
+      },
+      "message": "Merge pull request #16 from bermuda-xrs/sim/sd-stress\n\nSD stress runs for the row-12 gate: 12/4/10 and subject SD 8-16 ms (synthetic)",
+      "tree": {
+        "sha": "4bc5558e2aeb65becb6445ce7d3e01fe2adb3cd6",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/git/trees/4bc5558e2aeb65becb6445ce7d3e01fe2adb3cd6"
+      },
+      "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/git/commits/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrCYdTCRC1aQ7uu5UhlAAAkgsQAEzHrTbyyOiiAIHkZG7M8rvi\nAzggErbSV6tPAA/6uPk1rxELW9lBw++4aPmKQVdqIwyMjNS31G9Hfuw1jzWHc9fF\nNEaTBXPpRRrlmVOZaYbnF621lET3gZI0nvy2klMdoQ0NtlDoMVjj36j6ATLUnRDy\nU0ErqNj3t0Y6qjWCGT/f9e03vt1BgwmzlAYl7ticTPmeRmAXqrc7fM8YmnFst/Ll\nsctKfaicbsC1cYHYBe4J7doCAWzR/ZoUgSXldwx7FV6iYTSMuGs4qulFcWcZHyd3\nZREauA0xORT8NAqtFabfnd19PMNBvvuwxm0/Fx+oSVSGWLOd3on6baSDtJLJqCWF\n6vLxkBT4Jw98uQVBvp0d8PREOp2r9SOGl5/uGcGdXqII4WwHPl1BDmD3ZU45TA6o\n/CQjJP8P3b0wOmKvw+4ZUoRWx7obCBV65bMooJen8D7Xd08Rz/2aPCJFk5Idc07p\nTL5dQtIby62f4dRb/xdWsiueFsImHaWHgBP0gdGh1eKYyoEVpbn3OGPkrdWXRLqf\nYIFnAkuvCj8Lo+LO72kVbwED47CHYGjryVEDbVLnrQn0WvKP7rXCH/G6Wpx68TUQ\nY2QtviIZXEkkY2QI5CyaJrnSNhpAMeZSkqaYtRr8Y0Sarp61tecMewf+ZmpfILst\n9UG7FBcBrJdp1bprrzyw\n=o2Dl\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 4bc5558e2aeb65becb6445ce7d3e01fe2adb3cd6\nparent 4773ffb590a3013ed9ad02a0cb790a4b200d728b\nparent fed38af3d670936af481cec6be52fcc3da296ad4\nauthor bermuda-xrs <bermuda_xrs@proton.me> 1795786579 +0900\ncommitter GitHub <noreply@github.com> 1795786579 +0900\n\nMerge pull request #16 from bermuda-xrs/sim/sd-stress\n\nSD stress runs for the row-12 gate: 12/4/10 and subject SD 8-16 ms (synthetic)",
+        "verified_at": "2026-11-27T13:36:20Z"
+      }
+    },
+    "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+    "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5",
+    "comments_url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/3ec4ef8cb3bd17e6a3e691e5977605478ae2b7c5/comments",
+    "author": {
+      "login": "bermuda-xrs",
+      "id": 340828577,
+      "node_id": "U_kgDOFFChoQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/340828577?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bermuda-xrs",
+      "html_url": "https://github.com/bermuda-xrs",
+      "followers_url": "https://api.github.com/users/bermuda-xrs/followers",
+      "following_url": "https://api.github.com/users/bermuda-xrs/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bermuda-xrs/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bermuda-xrs/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bermuda-xrs/subscriptions",
+      "organizations_url": "https://api.github.com/users/bermuda-xrs/orgs",
+      "repos_url": "https://api.github.com/users/bermuda-xrs/repos",
+      "events_url": "https://api.github.com/users/bermuda-xrs/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bermuda-xrs/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "4773ffb590a3013ed9ad02a0cb790a4b200d728b",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/4773ffb590a3013ed9ad02a0cb790a4b200d728b",
+        "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/4773ffb590a3013ed9ad02a0cb790a4b200d728b"
+      },
+      {
+        "sha": "fed38af3d670936af481cec6be52fcc3da296ad4",
+        "url": "https://api.github.com/repos/bermuda-xrs/Sandevistan/commits/fed38af3d670936af481cec6be52fcc3da296ad4",
+        "html_url": "https://github.com/bermuda-xrs/Sandevistan/commit/fed38af3d670936af481cec6be52fcc3da296ad4"
+      }
+    ]
+  }
+]

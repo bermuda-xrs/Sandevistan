@@ -1,0 +1,38 @@
+{
+ "buggy_40.0": {
+  "passed": false,
+  "lb": 27.824534029861802
+ },
+ "buggy_62.0": {
+  "passed": false,
+  "lb": 49.88478280133158
+ },
+ "buggy_120.0": {
+  "passed": true,
+  "lb": 107.54187873174648
+ },
+ "offfix_40.0": {
+  "passed": false,
+  "lb": 34.387232618839086
+ },
+ "offfix_62.0": {
+  "passed": false,
+  "lb": 56.25051736659688
+ },
+ "offfix_120.0": {
+  "passed": true,
+  "lb": 114.12234829844141
+ },
+ "fullfix_40.0": {
+  "passed": false,
+  "lb": 34.93001637140555
+ },
+ "fullfix_62.0": {
+  "passed": false,
+  "lb": 56.64513414908535
+ },
+ "fullfix_120.0": {
+  "passed": true,
+  "lb": 114.92440997897812
+ }
+}

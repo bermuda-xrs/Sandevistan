@@ -1,0 +1,159 @@
+== 1. scored.json vs my recomputation (all 60 cells + 12 no-detector cells) ==
+count mismatches: {'k': 0, 'sweep': 0, 'nct': 0, 'check': 0, 'miss': 0}
+max abs diffs: {'bias': 0.0, 'med': 0.0, 'sd': 0.0, 'n80': 4.97e-06, 'lo': 0.0201, 'hi': 0.00723, 'mean': 0.0, 'sdm': 0.0, 'eff': 0.0} (lo/hi are relative; my bootstrap seed differs)
+[OK ] scored.json counts identical
+[OK ] scored.json point estimates (bias, n80, effect) within 0.05
+[OK ] bootstrap CI ends within 8% with an independent seed :: 0.020/0.007
+[OK ] realised 12/4/10 matches :: max diff 0.0e+00
+[OK ] realised 8/6/10 matches :: max diff 0.0e+00
+[OK ] realised 10/6/10 matches :: max diff 0.0e+00
+[OK ] realised 12/6/10 matches :: max diff 0.0e+00
+[OK ] realised 14/6/10 matches :: max diff 0.0e+00
+[OK ] realised 16/6/10 matches :: max diff 0.0e+00
+
+== 2. exact replication of the author's bootstrap CI (their seed 20261123, nearest percentile, my fit) ==
+[OK ] 12/4/10 10 ms raw: lo/hi 27.40/32.08 vs author 27.40/32.08
+[OK ] 16/6/10 40 ms raw: lo/hi 279.02/475.25 vs author 279.02/475.25
+[OK ] 8/6/10 10 ms unb: lo/hi 14.43/16.19 vs author 14.43/16.19
+
+== 3. LeadStats.summarize on borderline studies (|my lower bound - gate| < 0.3 ms) ==
+[OK ] my gate == LeadStats.summarize on 122 borderline studies :: 0 mismatches
+
+== 4. docs/sd_stress.md tables vs my values ==
+[OK ] docs: Summary: Power at 16 subjects, with bias :: []
+[OK ] docs: Summary: Power at 16 subjects, bias removed :: []
+[OK ] docs: Summary: Subjects for 0.8 power, with bias :: []
+[OK ] docs: Summary: Subjects for 0.8 power, bias removed :: []
+[OK ] docs: Summary: False pass at 68.67 ms, with bias :: []
+[OK ] docs: Summary: False pass at 68.67 ms, bias removed :: []
+[OK ] tables.md: Summary: Power at 16 subjects, with bias :: []
+[OK ] tables.md: Summary: Power at 16 subjects, bias removed :: []
+[OK ] tables.md: Summary: Subjects for 0.8 power, with bias :: []
+[OK ] tables.md: Summary: Subjects for 0.8 power, bias removed :: []
+[OK ] tables.md: Summary: False pass at 68.67 ms, with bias :: []
+[OK ] tables.md: Summary: False pass at 68.67 ms, bias removed :: []
+[OK ] docs: realised spread table :: []
+[OK ] docs: detector error table (design config) :: []
+[BAD] docs: 'other configs differ by at most 0.01 ms' (bias, median, SD) :: {'bias': 0.0063, 'med': 0.0129, 'sd': 0.0039}
+[OK ] 87 missed / 13 early / 1 late in every cell
+[OK ] docs: bias range sentence :: 10 ms -0.26 to -0.25; 20 ms -1.39 to -1.38; 30 ms -3.01 to -3.00; 40 ms -3.95 to -3.94; 80 ms -7.95 to -7.94
+
+== 5. prose claims ==
+Fisher p: {'power 10': np.float64(0.319), 'power 20': np.float64(0.604), 'power 30': np.float64(0.272), 'power 40': np.float64(0.258), 'power 80': np.float64(0.468), 'fp 10': np.float64(0.169), 'fp 20': np.float64(0.108), 'fp 30': 1.0, 'fp 40': 1.0, 'fp 80': 1.0}
+[OK ] Fisher p range 0.11-1.00, smallest = false pass 20 ms
+power here minus row-12 doc, by rise: [-0.029, -0.018, -0.039, -0.034, -0.004] | all lower: True
+8/6/10 10 ms raw power 807 CP (0.7811499964179454, 0.8310278967302052)
+12/4/10 no detector power 610 CP [0.579, 0.64]
+[OK ] 12/4/10 no-detector 0.610 (0.579-0.640)
+80 ms with-bias mean lead minus gate by config: [-1.872, -1.917, -1.899, -1.88, -1.863, -1.849]
+[OK ] 80 ms: 1.87 ms below gate at 12/4/10; 1.85-1.92 over configs
+12/4/10 nct (bias removed 10 ms, no detector): 28 28
+[OK ] 'noncentral-t 28 here' at 12/4/10 bias removed
+bias removed: max power spread over rises 0.009; max n80 spread 0.46; max |power - no-detector| 0.013 at 12/4/10 40 ms
+[OK ] 'same at every rise to within 0.01 in power and 0.5 subjects' :: 0.009, 0.46
+[BAD] 'within 0.01 of the no-detector values' :: max 0.013 at 12/4/10 40 ms
+[OK ] false pass with bias 0.000-0.036
+[OK ] false pass bias removed 0.038-0.048
+16/6/10 bias-removed FP max 48 CP [0.036, 0.063]
+bias-removed FP: CP upper > 0.05 in 30 of 30 cells; max upper 0.063; min upper 0.0518
+with-bias FP: CP upper > 0.05 in 0 of 30 cells; max upper 0.0495
+[BAD] docs: 'intervals include 0.05 at the larger SDs' (bias removed) :: they include 0.05 in every cell, incl. 12/4/10 and 8/6/10
+no-detector false pass k by config: [44, 39, 43, 43, 43, 45] pooled over configs (paired, not independent)
+nct/fit - 1: min [0.0058, '8/6/10', 'nodet', 'true', 15, 14.9] max [0.0981, '16/6/10', 40, 'raw', 368, 335.1]
+[BAD] 'noncentral-t counts are 1% to 10% above the fit' :: 1 cells below +1%: 8/6/10 nodet true nct 15 vs fit 14.9 (+0.6%)
+largest nct: ('16/6/10', 40, 'raw', 368, 335.1)
+[OK ] largest nct 368 vs 335 at 16/6/10 40 ms
+power at ceil(n): 0.750-0.846 over 54 cells
+[OK ] power at ceil(n) 0.75-0.85
+[OK ] largest fitted count 335.1, none above 512
+[OK ] 31 studies at n=512; 47 at ceil(335.1)
+[OK ] chi2 p<0.01 in 0 of 54 fits :: 0 of 54; min p 0.026
+[OK ] 0 non-rising bootstrap fits (my bootstrap)
+[OK ] no subject without usable trials
+[OK ] max missed fraction 0.00018
+
+-- count vs variance of a subject mean (bias removed, 10 ms; 6/10 sweep) --
+8/6/10: n80 15.1, sd_mean 8.93, n80/sd_mean^2 0.1887, n80/subject SD^2 0.2353
+10/6/10: n80 20.8, sd_mean 10.77, n80/sd_mean^2 0.1792, n80/subject SD^2 0.2080
+12/6/10: n80 27.7, sd_mean 12.66, n80/sd_mean^2 0.1729, n80/subject SD^2 0.1925
+14/6/10: n80 36.5, sd_mean 14.59, n80/sd_mean^2 0.1714, n80/subject SD^2 0.1861
+16/6/10: n80 46.5, sd_mean 16.53, n80/sd_mean^2 0.1702, n80/subject SD^2 0.1817
+
+-- session-4 analytic 28 at 12/4/10 (power 0.582 at 16) --
+['| Recommended 12/4/10 | 12.37 ms | 0.582 | 28 |']
+my nct at SD 12.37, effect 6: 28 | at design 12.356: 28
+
+== 6. cross-document number agreement (REPORT.md, PR body, DONE.txt, docs) ==
+{'power_124': ['0.569', '0.418', '0.223', '0.127', '0.010'], 'n80_124_10': '28.8', 'n80_124_20': '43.9'}
+[OK ] REPORT: 12/4/10 power string
+[OK ] REPORT: 28.8 (27.4-32.1) and 43.9 (40.5-49.1)
+[OK ] PR body: 12/4/10 power string
+[OK ] PR body: 28.8 (27.4-32.1) and 43.9 (40.5-49.1)
+[BAD] DONE: 12/4/10 power string
+[BAD] DONE: 28.8 (27.4-32.1) and 43.9 (40.5-49.1)
+[OK ] PR body: bias range -0.26 to -7.95 :: all-cell range is -7.95..-0.25; design config -0.26..-7.95
+[OK ] PR body: bias removed 0.832 to 0.406, 15.1 to 46.5
+[OK ] PR body: Fisher p >= 0.11
+[OK ] PR body: 0.610 with no detector
+[OK ] REPORT: 12/4/10 bias removed 0.597-0.606, 26.5-26.6
+REPORT: 'no-detector 12/4/10 ... 26.3 (25.1-29.3)': mine 26.3 (25.4–29.3) (CI from my seed); author 26.3 (25.1-29.3)
+[OK ] REPORT: realised 12.40 (12.27-12.54) design 12.36; 8.93 (8.84-9.03) design 8.91
+code constants: ROW12_DOC in sd_stress.py vs docs/row12_power_sim.md table:
+[OK ] ROW12_DOC constants == row-12 doc table
+[OK ] row-12 doc: 14.7 (12.4-16.8) and about 17 at 10 ms
+
+== 7. sensitivity sweep (point estimates; shift = change of the true margin, applied to detected leads) ==
+margin  5.0 ms | power@16 12/4/10 10: 0.424 | 12/4/10 nodet: 0.451 | 8/6/10 10: 0.667 | 8/6/10 20: 0.470 | 12/4/10 80: 0.006
+margin  5.5 ms | power@16 12/4/10 10: 0.495 | 12/4/10 nodet: 0.537 | 8/6/10 10: 0.738 | 8/6/10 20: 0.563 | 12/4/10 80: 0.008
+margin  6.0 ms | power@16 12/4/10 10: 0.569 | 12/4/10 nodet: 0.610 | 8/6/10 10: 0.807 | 8/6/10 20: 0.650 | 12/4/10 80: 0.010
+margin  6.5 ms | power@16 12/4/10 10: 0.626 | 12/4/10 nodet: 0.659 | 8/6/10 10: 0.858 | 8/6/10 20: 0.722 | 12/4/10 80: 0.016
+margin  7.0 ms | power@16 12/4/10 10: 0.686 | 12/4/10 nodet: 0.725 | 8/6/10 10: 0.906 | 8/6/10 20: 0.785 | 12/4/10 80: 0.019
+margin  8.0 ms | power@16 12/4/10 10: 0.796 | 12/4/10 nodet: 0.811 | 8/6/10 10: 0.953 | 8/6/10 20: 0.893 | 12/4/10 80: 0.045
+margin  9.0 ms | power@16 12/4/10 10: 0.871 | 12/4/10 nodet: 0.891 | 8/6/10 10: 0.974 | 8/6/10 20: 0.950 | 12/4/10 80: 0.081
+margin 10.0 ms | power@16 12/4/10 10: 0.927 | 12/4/10 nodet: 0.941 | 8/6/10 10: 0.989 | 8/6/10 20: 0.973 | 12/4/10 80: 0.128
+-- probit fit choices for n80 (with bias; author CI in brackets) --
+12/4/10 10 ms: {'all': np.float64(28.8), 'n<=64': np.float64(28.8), 'n>=16': np.float64(28.8), 'n in 0.2-0.98 power': np.float64(28.7), 'logit': 28.1} [author 28.8 (27.4-32.1)]
+8/6/10 10 ms: {'all': np.float64(16.4), 'n<=64': np.float64(16.4), 'n>=16': np.float64(15.7), 'n in 0.2-0.98 power': np.float64(16.3), 'logit': 15.8} [author 16.4 (15.6-17.5)]
+16/6/10 40 ms: {'all': np.float64(335.1), 'n<=64': np.float64(310.2), 'n>=16': np.float64(331.7), 'n in 0.2-0.98 power': np.float64(345.1), 'logit': 322.4} [author 335.1 (279.0-475.3)]
+12/4/10 40 ms: {'all': np.float64(203.1), 'n<=64': np.float64(190.5), 'n>=16': np.float64(201.3), 'n in 0.2-0.98 power': np.float64(209.2), 'logit': 194.2} [author 203.1 (171.9-257.1)]
+
+== 8. round-2 items (text of fed38af docs / tables.md / sensitivity.md / PR body / REPORT) ==
+[OK ] Claim checks FP with bias: 'False pass at 68.67 ms, with bias: 30 cells, point 0.000-0.036, CP upper bound 0.0037-0.0495; upper bound above 0.05 in 0 of 30 cells.' in tables.md
+[OK ] Claim checks FP bias removed: 'False pass at 68.67 ms, bias removed: 30 cells, point 0.038-0.048, CP upper bound 0.0518-0.0631; upper bound above 0.05 in 30 of 30 cells.' in tables.md
+[OK ] Claim checks FP no detector: 'False pass at 68.67 ms, no detector: 6 cells, point 0.039-0.045, CP upper bound 0.0529-0.0598; upper bound above 0.05 in 6 of 6 cells.' in tables.md
+[OK ] Claim checks gap 0.013 (12/4/10, 40 ms)
+[OK ] Claim checks nct with bias: with bias: 24 cells, +1.5% to +9.8%.
+[OK ] Claim checks nct bias removed: bias removed: 30 cells, +1.1% to +6.3%.
+[OK ] Claim checks nct no detector: no detector: 6 cells, +0.6% to +6.4%.
+[OK ] Claim checks detector dev 0.006/0.013/0.004 ms :: 0.0063/0.0129/0.0039
+[OK ] docs: 'within 0.013 of the no-detector power (largest gap 12/4/10, 40 ms rise'
+[OK ] docs: old 'within 0.01 of the no-detector values' gone
+[OK ] docs: nct '+0.6% to +9.8%'
+[OK ] docs: detector header 0.006 mean / 0.013 median / 0.004 SD
+[OK ] docs: false-pass reworded (bias removed 0.0518-0.0631 all 30, consistent, not shown <=0.05)
+[OK ] docs: no-detector FP 0.0529-0.0598 in all 6
+[OK ] PR body: FP wording (<=0.0495 shown; 0.0518-0.0631 consistent, not shown)
+[OK ] PR body: old 'False pass is at or below nominal at every SD' gone
+[OK ] smoke.json: 8 studies, ids 900000-, head afafe8b, same configs and grid as c818622
+[OK ] docs/PR body/REPORT disclose smoke run (900000-900007, afafe8b)
+[OK ] docs: heading no longer 'fixed before any result existed'
+[OK ] S4 caveat quoted in docs: 'midrange 10.85 ms, median 11.45 ms' (S4_verdict has 'midrange **10.85**, median **11.45**')
+[OK ] S4 caveat quoted in docs: 'about 11.3 ms' (S4_verdict has 'pure ≈ 11.3 ms')
+[OK ] S4 caveat quoted in docs: '(2.3-4.9 ms)' (S4_verdict has '2.3–4.9 ms')
+[OK ] S4 caveat quoted in docs: '0.74, which fits 8/6/10 (0.72), not 12/4/10 (0.505)' (S4_verdict has '0.505')
+[OK ] S4 caveat quoted in docs: 'keeping 6 ms costs nothing' (S4_verdict has 'Keeping 6 costs nothing')
+[OK ] docs: 12/4/10 vs 12/6/10 0.569 vs 0.555 matches data
+[OK ] REPORT: every line that says DIAG.md was accepted also says UNCONFIRMED :: 1 line(s)
+[OK ] docs/PR body: no unqualified 'accepted by Charlie'
+[OK ] sensitivity.md: all 288 cells recomputed by my gate :: []
+[OK ] sensitivity at 6.0 ms reproduces the main power tables
+my sensitivity points: {'12/4/10 10 5.5': 495, '12/4/10 10 6.0': 569, '12/4/10 10 7.5': 752, '12/4/10 10 8.0': 796, '12/4/10 10 9.0': 871, '12/4/10 nodet 5.5': 537, '12/4/10 nodet 6.0': 610, '12/4/10 nodet 7.5': 780, '12/4/10 nodet 8.0': 811, '12/4/10 nodet 9.0': 891, '8/6/10 10 5.5': 738, '8/6/10 10 6.0': 807, '8/6/10 10 7.5': 936, '8/6/10 10 8.0': 953, '8/6/10 10 9.0': 974, '8/6/10 nodet 5.5': 775, '8/6/10 nodet 6.0': 839, '8/6/10 nodet 7.5': 953, '8/6/10 nodet 8.0': 967, '8/6/10 nodet 9.0': 985}
+[OK ] docs: 8/6/10 0.807 (0.781-0.831) at 6 ms, 0.738 (0.710-0.765) at 5.5 ms
+[OK ] docs: 12/4/10 with bias 0.796 (0.770-0.821) at 8 ms, 0.871 at 9 ms; no detector 0.811 at 8 ms
+12/4/10 no detector first margin with power >= 0.8: 8.0 ms (7.5 ms: 780/1000)
+[BAD] docs/PR body: '12/4/10 crosses / reaches 0.8 between 8 and 9 ms' holds for every 12/4/10 row incl. no detector :: no-detector row crosses between 7.5 and 8 ms (780 -> 811); the 8-9 ms statement is for the 10 ms with-bias row only
+[OK ] docs: 'This PR does not claim the design reaches 0.8'
+[BAD] REPORT: no stale pre-push status lines :: **Status: fixes committed locally, NOT PUSHED.** `GITHUB_TOKEN` is not set in this session; - Local checks at fed38af: `ruff check .` clean; `pytest -q` **230 passed, 7 xfailed** (Py; Open after round 2: push + PR body + CI (blocked on the token); everything in "Open items"
+[OK ] PR body test count 230 passed, 7 xfailed
+
+FLAGS: ["docs: 'other configs differ by at most 0.01 ms' (bias, median, SD)", "'within 0.01 of the no-detector values'", "docs: 'intervals include 0.05 at the larger SDs' (bias removed)", "'noncentral-t counts are 1% to 10% above the fit'", 'DONE: 12/4/10 power string', 'DONE: 28.8 (27.4-32.1) and 43.9 (40.5-49.1)', "docs/PR body: '12/4/10 crosses / reaches 0.8 between 8 and 9 ms' holds for every 12/4/10 row incl. no detector", 'REPORT: no stale pre-push status lines']

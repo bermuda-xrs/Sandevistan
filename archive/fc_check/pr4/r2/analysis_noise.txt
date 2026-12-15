@@ -1,0 +1,33 @@
+noise level = post-baseline noise SD / baseline SD (threshold set on baseline)
+
+r2/raw/noise_l100_s1.json: level 1.0 seed 1 hours 249.6; hold-triggers 94 (0.377/h); above-thr at commit 0; max peak (decayed) 1.461; top5 [1.319 1.339 1.359 1.396 1.461]
+  factor 1.40: accepted false onsets    1 -> 0.0040/h  (95% CI 0.0001-0.0223); per 1000 trials of 4 s (3 s scanned) 0.003
+  factor 1.45: accepted false onsets    1 -> 0.0040/h  (95% CI 0.0001-0.0223); per 1000 trials of 4 s (3 s scanned) 0.003
+  factor 1.50: accepted false onsets    0 -> 0.0000/h  (95% CI 0.0000-0.0148); per 1000 trials of 4 s (3 s scanned) 0.000
+  factor 1.55: accepted false onsets    0 -> 0.0000/h  (95% CI 0.0000-0.0148); per 1000 trials of 4 s (3 s scanned) 0.000
+  factor 1.60: accepted false onsets    0 -> 0.0000/h  (95% CI 0.0000-0.0148); per 1000 trials of 4 s (3 s scanned) 0.000
+  factor 1.70: accepted false onsets    0 -> 0.0000/h  (95% CI 0.0000-0.0148); per 1000 trials of 4 s (3 s scanned) 0.000
+
+r2/raw/noise_l100_s2.json: level 1.0 seed 2 hours 249.6; hold-triggers 154 (0.617/h); above-thr at commit 0; max peak (decayed) 1.728; top5 [1.566 1.601 1.606 1.701 1.728]
+  factor 1.40: accepted false onsets   14 -> 0.0561/h  (95% CI 0.0307-0.0941); per 1000 trials of 4 s (3 s scanned) 0.047
+  factor 1.45: accepted false onsets   11 -> 0.0441/h  (95% CI 0.0220-0.0789); per 1000 trials of 4 s (3 s scanned) 0.037
+  factor 1.50: accepted false onsets    8 -> 0.0321/h  (95% CI 0.0138-0.0632); per 1000 trials of 4 s (3 s scanned) 0.027
+  factor 1.55: accepted false onsets    7 -> 0.0280/h  (95% CI 0.0113-0.0578); per 1000 trials of 4 s (3 s scanned) 0.023
+  factor 1.60: accepted false onsets    4 -> 0.0160/h  (95% CI 0.0044-0.0410); per 1000 trials of 4 s (3 s scanned) 0.013
+  factor 1.70: accepted false onsets    2 -> 0.0080/h  (95% CI 0.0010-0.0289); per 1000 trials of 4 s (3 s scanned) 0.007
+
+r2/raw/noise_l110_s3.json: level 1.1 seed 3 hours 99.8; hold-triggers 2380 (23.840/h); above-thr at commit 14; max peak (decayed) 2.045; top5 [1.712 1.735 1.823 1.907 2.045]
+  factor 1.40: accepted false onsets  113 -> 1.1319/h  (95% CI 0.9328-1.3608); per 1000 trials of 4 s (3 s scanned) 0.943
+  factor 1.45: accepted false onsets   84 -> 0.8414/h  (95% CI 0.6711-1.0417); per 1000 trials of 4 s (3 s scanned) 0.701
+  factor 1.50: accepted false onsets   60 -> 0.6010/h  (95% CI 0.4586-0.7736); per 1000 trials of 4 s (3 s scanned) 0.501
+  factor 1.55: accepted false onsets   39 -> 0.3907/h  (95% CI 0.2778-0.5340); per 1000 trials of 4 s (3 s scanned) 0.326
+  factor 1.60: accepted false onsets   28 -> 0.2805/h  (95% CI 0.1864-0.4054); per 1000 trials of 4 s (3 s scanned) 0.234
+  factor 1.70: accepted false onsets   20 -> 0.2003/h  (95% CI 0.1224-0.3094); per 1000 trials of 4 s (3 s scanned) 0.167
+
+r2/raw/noise_l120_s4.json: level 1.2 seed 4 hours 49.9; hold-triggers 27645 (553.823/h); above-thr at commit 1573; max peak (decayed) 2.465; top5 [2.264 2.284 2.284 2.364 2.465]
+  factor 1.40: accepted false onsets 4633 -> 92.8147/h  (95% CI 90.1611-95.5265); per 1000 trials of 4 s (3 s scanned) 77.346
+  factor 1.45: accepted false onsets 3774 -> 75.6060/h  (95% CI 73.2129-78.0574); per 1000 trials of 4 s (3 s scanned) 63.005
+  factor 1.50: accepted false onsets 3121 -> 62.5242/h  (95% CI 60.3497-64.7571); per 1000 trials of 4 s (3 s scanned) 52.104
+  factor 1.55: accepted false onsets 2697 -> 54.0301/h  (95% CI 52.0100-56.1085); per 1000 trials of 4 s (3 s scanned) 45.025
+  factor 1.60: accepted false onsets 2353 -> 47.1386/h  (95% CI 45.2530-49.0825); per 1000 trials of 4 s (3 s scanned) 39.282
+  factor 1.70: accepted false onsets 1957 -> 39.2053/h  (95% CI 37.4874-40.9817); per 1000 trials of 4 s (3 s scanned) 32.671

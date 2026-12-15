@@ -1,0 +1,1 @@
+Fix round 2 of 3 on PR #16. Read the Fix round 2 ADDENDUM at the end of /workspace/claude_sessions/9_sd-stress/TASK.md and do it fully, following /workspace/claude_sessions/COMMON_RULES.md. Do not rerun the sim.

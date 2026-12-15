@@ -1,0 +1,30 @@
+FFFFFF...                                                                [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ['subject-mea... 0) = +1.000'] == []
+      
+      Left contains 2 more items, first extra item: 'subject-mean SD 10.480 vs 8.907'
+      Use -v to get more diff
+/tmp/fc_oldtest/test_synthetic_source_seeds.py:90: AssertionError: assert ['subject-mea... 0) = +1.000'] == []
+E   assert 16 == 0
+     +  where 16 = _shared_first_draws(SyntheticSource, 0)
+/tmp/fc_oldtest/test_synthetic_source_seeds.py:95: assert 16 == 0
+E   assert 16 == 0
+     +  where 16 = _shared_first_draws(SyntheticSource, 1)
+/tmp/fc_oldtest/test_synthetic_source_seeds.py:95: assert 16 == 0
+E   assert 16 == 0
+     +  where 16 = _shared_first_draws(SyntheticSource, 7)
+/tmp/fc_oldtest/test_synthetic_source_seeds.py:95: assert 16 == 0
+E   assert 16 == 0
+     +  where 16 = _shared_first_draws(SyntheticSource, 4294967295)
+/tmp/fc_oldtest/test_synthetic_source_seeds.py:95: assert 16 == 0
+E   assert 16 == 0
+     +  where 16 = _shared_first_draws(SyntheticSource, 1099511627776)
+/tmp/fc_oldtest/test_synthetic_source_seeds.py:95: assert 16 == 0
+=========================== short test summary info ============================
+FAILED test_synthetic_source_seeds.py::test_variance_components_match_design
+FAILED test_synthetic_source_seeds.py::test_no_stream_is_used_twice[0] - asse...
+FAILED test_synthetic_source_seeds.py::test_no_stream_is_used_twice[1] - asse...
+FAILED test_synthetic_source_seeds.py::test_no_stream_is_used_twice[7] - asse...
+FAILED test_synthetic_source_seeds.py::test_no_stream_is_used_twice[4294967295]
+FAILED test_synthetic_source_seeds.py::test_no_stream_is_used_twice[1099511627776]
+6 failed, 3 passed in 7.93s

@@ -1,0 +1,13 @@
+N QUIET_TOL 0.10 -> 0.06         | ramp -8/100 (T0 offset 0.081)                              | head PASS    t50   42.50 | mutant INVALID | differs True
+N tail tol 0.15 -> 0.10          | 0.86 at 20 + 0.14 at 560                                   | head PASS    t50   20.50 | mutant INVALID | differs True
+N tail one-sided                 | step 1 at 20, then -0.6 drop at 560 (torque falls away)    | head INVALID t50   20.50 | mutant PASS    | differs True
+N TAIL starts 20 samples later   | step 1 at 20 + pulse +1.0 550-558 ms                       | head INVALID t50   20.50 | mutant PASS    | differs True
+N CONFIRM_LEVEL 0.75 -> 0.5      | ramp 40/140 (true 110, FAIL) + spike at 80 ms              | head INVALID t50   80.00 | mutant PASS    | differs True
+N CONFIRM_LEVEL 0.75 -> 0.25     | ramp 40/140 + spike at 70 ms                               | head INVALID t50   70.00 | mutant PASS    | differs True
+N CONFIRM_MS 10 -> 5             | slow ramp 150/150 + 3 ms burst 8x at 10 ms                 | head INVALID t50   10.00 | mutant PASS    | differs True
+N CONFIRM_MS 10 -> 20            | slow ramp 150/150 + 6 ms burst 8x at 10 ms                 | head PASS    t50   10.00 | mutant INVALID | differs True
+N median -> mean                 | slow ramp 150/150 + 1-sample spike 80x at 10 ms            | head INVALID t50   10.00 | mutant PASS    | differs True
+N held frac 0.5 -> 0.4           | ramp 40/140 + spike at 85 ms                               | head INVALID t50   85.00 | mutant PASS    | differs True
+R2 floor > -> >=                 | clean step of exactly 0.5 at 20 ms                         | head INVALID t50   20.50 | mutant INVALID | differs False
+CONFIRM_LEVEL 0.9 vs 0.75, M=10 noise 5%: INVALID head 0/1500, mutant 0/1500
+CONFIRM_LEVEL 0.9 vs 0.75, M=10 noise 10%: INVALID head 1/1500, mutant 4/1500

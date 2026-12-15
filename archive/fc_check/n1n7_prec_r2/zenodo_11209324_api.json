@@ -1,0 +1,151 @@
+{
+ "created": "2024-05-27T12:52:21.615077+00:00",
+ "modified": "2026-03-24T10:07:59.206712+00:00",
+ "id": 11209324,
+ "conceptrecid": "11209323",
+ "doi": "10.5281/zenodo.11209324",
+ "conceptdoi": "10.5281/zenodo.11209323",
+ "doi_url": "https://doi.org/10.5281/zenodo.11209324",
+ "metadata": {
+  "title": "A dataset for the investigation of upper limb torque prediction from EMG signals",
+  "doi": "10.5281/zenodo.11209324",
+  "publication_date": "2024-05-17",
+  "description": "<h1>Motivation</h1>\n<div>EMG-driven exoskeleton assistance requires the use of intention detection models to associate electromyographic signals with some feature of human movement, such as angular position, velocity, or joint torque. The goal of this dataset is to provide data that allows the benchmarking of such models for a variety of movements.</div>\n<h1>Short description</h1>\n<div>This dataset includes kinematic, dynamic and electromyographic data from 17 participants (11 males, age 28.2 &plusmn; 7 years, height 175.4 &plusmn; 7 cm, weight 70 &plusmn; 11 kg). These data were collected during the performance of a sagittal plane upper limb tracking task for single joint (elbow flexion/extension) and multiple joint (elbow and shoulder flexion/extension).</div>\n<h1>Methodology</h1>\n<div>A detailed description of the data collection methodology can be found here: <a href=\"https://doi.org/10.1177/02783649251414884\">https://doi.org/10.1177/0278364925141488</a></div>\n<h1>Data Description</h1>\n<div>The data set consists of 17 folders, one for each participant. Inside each folder you will find</div>\n<div>- A metadata file (<strong>SXX.json</strong>) containing information about the subject: age, sex, weight, height, and upper limb masses and lengths.</div>\n<div>- An OpenSim model file (<strong>scaledModel.osim</strong>) containing a scaled upper limb model of the given subject.</div>\n<div>- A&nbsp;<strong>MVC</strong>&nbsp;folder containing EMG data from maximal voluntary contraction trials</div>\n<div>- A&nbsp;<strong>SJ</strong>&nbsp;folder containing trial folders for the single joint condition (elbow flexion/extension).</div>\n<div>- A&nbsp;<strong>MJ</strong>&nbsp;folder containing test folders for the multi-joint condition (elbow and shoulder flexion/extension)</div>\n<h2>EMG Data</h2>\n<div>The files containing EMG data have the following header</div>\n<div><code>TIME,DELTAnt,DELTMed,DELTPost,PECT,LATI,TRILong,TRILat,TRIMed,BICLong,BICShort,BRA,BRD</code></div>\n<div>This corresponds to a time stamp and EMG signals from the anterior, median and posterior detloids, pectoralis major, latissimus dorsi, long, lateral and median triceps, long and short biceps, brachioradialis and brachialis.</div>\n<h2>MVC data</h2>\n<div>The MVC folder contains two files:&nbsp;<strong>emgMVCElbow.csv</strong>&nbsp;and&nbsp;<strong>emgMVCShoulder.csv</strong>. They were collected during the realisation of maximum voluntary contraction tasks and contain raw EMG data sampled at 2 kHz.</div>\n<h2>Trial data</h2>\n<h3>Single-joint condition</h3>\n<div>Single-joint trials contain 5 files:</div>\n<div>-&nbsp;<strong>emgFilt.csv</strong>: Filtered EMG signals, using a 20-450 Hz bandpass filter, a rectification, a 3Hz lowpass filter and normalized with MVC. Sampled at 100 Hz.</div>\n<div>-&nbsp;<strong>emgRaw.csv</strong>: Raw EMG signals. Sampled at 2 kHz.</div>\n<div>-&nbsp;<strong>humanPositions.csv</strong>: Angular position of the elbow in rad. Sampled at 100 Hz.</div>\n<div>-&nbsp;<strong>humanVelocities.csv</strong>: Angular velocity of the elbow in rad/s. Sampled at 100 Hz.</div>\n<div>-&nbsp;<strong>muscleTorque.csv</strong>: Joint torque of the elbow in N.m. Sampled at 100 Hz.</div>\n<h3>Multi-joint condition</h3>\n<div>Multi-joint trials contain 5 files:</div>\n<div>-&nbsp;<strong>emgFilt.csv</strong>: Filtered EMG signals, using a 20-450 Hz bandpass filter, a rectification, a 3Hz lowpass filter and normalized with MVC. Sampled at 100 Hz.</div>\n<div>-&nbsp;<strong>emgRaw.csv</strong>: Raw EMG signals. Sampled at 2 kHz.</div>\n<div>-&nbsp;<strong>humanPositions.csv</strong>: Angular positions of the upper limb in rad. Sampled at 100 Hz.</div>\n<div>-&nbsp;<strong>humanVelocities.csv</strong>: Angular velocities of the upper limb rad/s. Sampled at 100 Hz.</div>\n<div>-&nbsp;<strong>muscleTorque.csv</strong>: Joint torques of the upper limb in N.m. Sampled at 100 Hz.</div>\n<div>For this trial, kinematic and torque files use the following headers:</div>\n<div><code>TIME,elv_angle,shoulder_elv,shoulder_rot,elbow_flexion,pro_sup,deviation,flexion</code></div>\n<div>The columns correspond to the OpenSim model coordinates. For sagittal plane movement, columns of interest are <strong>shoulder_elv</strong> for shoulder flexion/extension and&nbsp;<strong>elbow_flexion</strong>&nbsp;for elbow flexion/extension.</div>",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "Quesada, Lucas",
+    "affiliation": "Universit\u00e9 Paris-Saclay",
+    "orcid": "0000-0002-9431-8153"
+   },
+   {
+    "name": "Verdel, Dorian",
+    "affiliation": "Imperial College London",
+    "orcid": "0000-0001-7307-1086"
+   },
+   {
+    "name": "Bruneau, Olivier",
+    "affiliation": "Laboratoire Universitaire de Recherche en Production Automatis\u00e9e",
+    "orcid": "0000-0002-3485-2186"
+   },
+   {
+    "name": "Berret, Bastien",
+    "affiliation": "Universit\u00e9 Paris-Saclay",
+    "orcid": "0000-0002-0779-7724"
+   },
+   {
+    "name": "Amorim, Michel-Ange",
+    "affiliation": "Universit\u00e9 Paris-Saclay",
+    "orcid": "0000-0002-8455-1437"
+   },
+   {
+    "name": "Vignais, Nicolas",
+    "affiliation": "Universit\u00e9 Rennes 2",
+    "orcid": "0000-0002-7267-0236"
+   }
+  ],
+  "keywords": [
+   "exoskeleton",
+   "electromyography",
+   "emg",
+   "upper limb",
+   "intention detection",
+   "movement prediction",
+   "human-machine interaction"
+  ],
+  "related_identifiers": [
+   {
+    "identifier": "10.1101/2024.01.11.575155",
+    "relation": "isDescribedBy",
+    "resource_type": "publication-preprint",
+    "scheme": "doi"
+   }
+  ],
+  "language": "eng",
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  },
+  "license": {
+   "id": "cc-by-sa-4.0"
+  },
+  "relations": {
+   "version": [
+    {
+     "index": 0,
+     "is_last": true,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "11209323"
+     }
+    }
+   ]
+  }
+ },
+ "title": "A dataset for the investigation of upper limb torque prediction from EMG signals",
+ "links": {
+  "self": "https://zenodo.org/api/records/11209324",
+  "self_html": "https://zenodo.org/records/11209324",
+  "preview_html": "https://zenodo.org/records/11209324?preview=1",
+  "doi": "https://doi.org/10.5281/zenodo.11209324",
+  "self_doi": "https://doi.org/10.5281/zenodo.11209324",
+  "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11209324",
+  "reserve_doi": "https://zenodo.org/api/records/11209324/draft/pids/doi",
+  "parent": "https://zenodo.org/api/records/11209323",
+  "parent_html": "https://zenodo.org/records/11209323",
+  "parent_doi": "https://doi.org/10.5281/zenodo.11209323",
+  "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11209323",
+  "self_iiif_manifest": "https://zenodo.org/api/iiif/record:11209324/manifest",
+  "self_iiif_sequence": "https://zenodo.org/api/iiif/record:11209324/sequence/default",
+  "files": "https://zenodo.org/api/records/11209324/files",
+  "media_files": "https://zenodo.org/api/records/11209324/media-files",
+  "latest": "https://zenodo.org/api/records/11209324/versions/latest",
+  "latest_html": "https://zenodo.org/records/11209324/latest",
+  "versions": "https://zenodo.org/api/records/11209324/versions",
+  "draft": "https://zenodo.org/api/records/11209324/draft",
+  "access_links": "https://zenodo.org/api/records/11209324/access/links",
+  "access_grants": "https://zenodo.org/api/records/11209324/access/grants",
+  "access_users": "https://zenodo.org/api/records/11209324/access/users",
+  "access_request": "https://zenodo.org/api/records/11209324/access/request",
+  "access": "https://zenodo.org/api/records/11209324/access",
+  "communities": "https://zenodo.org/api/records/11209324/communities",
+  "communities-suggestions": "https://zenodo.org/api/records/11209324/communities-suggestions",
+  "request_deletion": "https://zenodo.org/api/records/11209324/request-deletion",
+  "file_modification": "https://zenodo.org/api/records/11209324/file-modification",
+  "quota_increase": "https://zenodo.org/api/records/11209324/quota-increase",
+  "requests": "https://zenodo.org/api/records/11209324/requests"
+ },
+ "updated": "2026-03-24T10:07:59.206712+00:00",
+ "recid": "11209324",
+ "revision": 6,
+ "files": [
+  {
+   "id": "aec196bd-026c-426c-99b8-9ae5ee647db1",
+   "key": "data.zip",
+   "size": 1407005034,
+   "checksum": "md5:ea2dd9d26ec61a5870b6455b8abe5918",
+   "links": {
+    "self": "https://zenodo.org/api/records/11209324/files/data.zip/content"
+   }
+  }
+ ],
+ "swh": {},
+ "owners": [
+  {
+   "id": "72149"
+  }
+ ],
+ "status": "published",
+ "stats": {
+  "downloads": 2679,
+  "unique_downloads": 722,
+  "views": 1243,
+  "unique_views": 1127,
+  "version_downloads": 2679,
+  "version_unique_downloads": 722,
+  "version_unique_views": 1127,
+  "version_views": 1243
+ },
+ "state": "done",
+ "submitted": true
+}

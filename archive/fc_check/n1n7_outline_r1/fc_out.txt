@@ -1,0 +1,118 @@
+
+=== 1 schedule arithmetic (OUTLINE s1)
+days [1, 3, 5, 8, 15] span 14 d; >=14: True
+consecutive gaps [2, 2, 3, 7] set [2, 3, 7] | outline claims gaps {1,2,3,7}
+claimed gaps match: False
+gaps from session1 [2, 4, 7, 14] | with day22 span 21 d = 3.0 wk
+Akataki: 8 sessions, 2 rest days between -> spacing 3 d, span 21 d = 3.0 wk (if 2-day spacing: span 14 d)
+
+=== 2 Critique Panel p^n (independence) and sources of p
+p=0.9: p^5=0.5905 (CP 0.59) round2 match=True
+p=0.8: p^5=0.3277 (CP 0.33) round2 match=True
+p=0.65: p^5=0.1160 (CP 0.12) round2 match=True
+p=0.47: p^5=0.0229 (CP 0.02) round2 match=True
+p=0.65/0.47 source: fc_check/pr4/REPORT_pr4_r3.md (40 studies/cell, pre seed-fix); fixed-seed row-12 (sv-followups/docs/row12_power_sim.md): 0.836 @10ms, 0.668 @20ms rise, 16x3x10 STUDY-level
+outline mentions 74.67: False | mentions 0.65/0.47/0.836/0.668: False
+outline states trials/block 'to be fixed by simulation' (s4/s7): True
+
+=== 3 H1 per-session pass and P(all sessions pass), shared subject effects (MC) vs independence
+n= 8 T=10: per-session power analytic 0.427 MC 0.433 | indep p^5 0.015 | MC P(all 5 pass) 0.133
+n= 8 T=20: per-session power analytic 0.440 MC 0.441 | indep p^5 0.017 | MC P(all 5 pass) 0.141
+n=16 T=10: per-session power analytic 0.705 MC 0.701 | indep p^5 0.170 | MC P(all 5 pass) 0.402
+n=16 T=20: per-session power analytic 0.722 MC 0.729 | indep p^5 0.205 | MC P(all 5 pass) 0.431
+n=24 T=10: per-session power analytic 0.859 MC 0.862 | indep p^5 0.475 | MC P(all 5 pass) 0.640
+n=24 T=20: per-session power analytic 0.872 MC 0.875 | indep p^5 0.512 | MC P(all 5 pass) 0.674
+n=32 T=10: per-session power analytic 0.936 MC 0.938 | indep p^5 0.726 | MC P(all 5 pass) 0.808
+n=32 T=20: per-session power analytic 0.945 MC 0.945 | indep p^5 0.754 | MC P(all 5 pass) 0.835
+boundary (true lead 68.67) n=16,T=10: per-session false pass 0.052, P(all 5 false-pass) 0.0010
+
+=== 3b sensitivity sweep, n=16, T=10, K=5 (P all pass)
+subjSD 4 sessSD 3: m3:0.24 m6:0.94 m9:1.00
+subjSD 4 sessSD 6: m3:0.05 m6:0.63 m9:0.99
+subjSD 4 sessSD 9: m3:0.01 m6:0.24 m9:0.80
+subjSD 8 sessSD 3: m3:0.14 m6:0.63 m9:0.95
+subjSD 8 sessSD 6: m3:0.07 m6:0.41 m9:0.84
+subjSD 8 sessSD 9: m3:0.02 m6:0.18 m9:0.61
+subjSD 12 sessSD 3: m3:0.12 m6:0.41 m9:0.76
+subjSD 12 sessSD 6: m3:0.07 m6:0.27 m9:0.61
+subjSD 12 sessSD 9: m3:0.02 m6:0.16 m9:0.45
+
+=== 3c existing gate method (main_ref LeadStats.summarize) on per-session and 5-session inputs
+PLANNED_SHAPE (16, 3); input 16x1 lead~120 ms: pooled pass={'subjects': 16, 'sessions_per_subject_max': 1} keys | overall passed= False | matches_planned_shape= False
+PLANNED_SHAPE (16, 3); input 16x3 lead~120 ms: pooled pass={'subjects': 16, 'sessions_per_subject_max': 3} keys | overall passed= True | matches_planned_shape= True
+PLANNED_SHAPE (16, 3); input 16x5 lead~120 ms: pooled pass={'subjects': 16, 'sessions_per_subject_max': 5} keys | overall passed= False | matches_planned_shape= False
+
+=== 4 onset timestamp: hold-confirmed usable lead (OUTLINE gives only the 30 ms hold; filter delays from main_ref detect.py)
+EMG 8 Hz 2nd-order Butterworth envelope group delay ms @0.5/2/5 Hz: {0.5: np.float64(28.24), 2: np.float64(29.78), 5: np.float64(33.95)}
+IMU 10 Hz 2nd-order smoothing @150 Hz group delay ms: {0.5: np.float64(22.23), 2: np.float64(23.05), 5: np.float64(26.33)}
+EMG 20-450 Hz band-pass group delay ms @100 Hz: 0.91
+true lead 74.67: usable if hold-confirmed = L-30 = 44.67; L-30-env_delay(28.24) = 16.43; vs gate 68.67 -> short by 52.24
+true lead 98.67: usable if hold-confirmed = L-30 = 68.67; L-30-env_delay(28.24) = 40.43; vs gate 68.67 -> short by 28.24
+true lead 126.91: usable if hold-confirmed = L-30 = 96.91; L-30-env_delay(28.24) = 68.67; vs gate 68.67 -> short by 0.00
+lead needed for hold-confirmed >= 68.67: 68.67+30 = 98.67 ; +env delay = 126.91
+latency.py: proportional mode required=68.67 (ignores confirmation delay); triggered: 68.67 + measured confirmation delay
+outline defines onset timestamp (back-dated / trigger_s / hold-confirmed / confirmation delay): False
+outline numeric filter delay stated: False
+COMPARISON raises timestamp question: True
+
+=== 5 opinion torque arithmetic (pint)
+30 ms x 20 N*m/s = 0.600 m⋅N
+68.67 ms x 20 N*m/s = 1.373 m⋅N
+74.67 ms x 20 N*m/s = 1.493 m⋅N
+as fraction of 10 N*m cap (30 ms): 0.06
+'20 N' in OPINION: True | source: exo/SN5_BenchC_rules_RevU.md = e-stop/comm-loss DOWN-ramp, not an onset up-ramp
+
+=== 6 H2 equivalence (TOST via 90% CI) under ZERO true drift, design SDs, E=6 ms
+n=8: P(all 4 changes in +-6) 0.002 | P(slope CI in +-6 'ms' as written) 1.000 | P(slope*14d in +-6) 0.197 | P(H2 both) 0.001
+n=16: P(all 4 changes in +-6) 0.131 | P(slope CI in +-6 'ms' as written) 1.000 | P(slope*14d in +-6) 0.667 | P(H2 both) 0.123
+n=24: P(all 4 changes in +-6) 0.522 | P(slope CI in +-6 'ms' as written) 1.000 | P(slope*14d in +-6) 0.901 | P(H2 both) 0.514
+n=32: P(all 4 changes in +-6) 0.789 | P(slope CI in +-6 'ms' as written) 1.000 | P(slope*14d in +-6) 0.973 | P(H2 both) 0.786
+true drift 0.5 ms/day (7 ms over 14 d > E), n=16: slope check as written passes 1.000; slope*span 0.022; changes 0.004
+per-subject session change SD = 9.59 ms; P(|change|<6) per subject per session = 0.468; P(all 4, one subject, indep approx) = 0.048
+design ICC across sessions = 8^2/(8^2+6^2) = 0.64 | Akataki between-day ICC ~0.80 is EMG AMPLITUDE (isometric), not onset lead
+
+=== 7 mixed model recovery (statsmodels MixedLM), one synthetic dataset 16 subj x 5 sess x 3 dons x 10 trials
+converged: False
+design SD subj/sess/don/resid = 8/6/3/10; fitted: subj 10.03 | vc {'don': np.float64(1.85), 'sess': np.float64(6.8)} | resid 10.36
+
+=== 8 catch trials (OPINION idea 3 / COMPARISON): 10-20% of step trials
+T=10 step trials/block, 10% catch -> 1 catch trials; per-subject early-vs-late MDD (80%/a.05) 39.6 ms; pooled n=16 9.9 ms
+T=10 step trials/block, 20% catch -> 2 catch trials; per-subject early-vs-late MDD (80%/a.05) 28.0 ms; pooled n=16 7.0 ms
+T=20 step trials/block, 10% catch -> 2 catch trials; per-subject early-vs-late MDD (80%/a.05) 28.0 ms; pooled n=16 7.0 ms
+T=20 step trials/block, 20% catch -> 4 catch trials; per-subject early-vs-late MDD (80%/a.05) 19.8 ms; pooled n=16 5.0 ms
+T=40 step trials/block, 10% catch -> 4 catch trials; per-subject early-vs-late MDD (80%/a.05) 19.8 ms; pooled n=16 5.0 ms
+T=40 step trials/block, 20% catch -> 8 catch trials; per-subject early-vs-late MDD (80%/a.05) 14.0 ms; pooled n=16 3.5 ms
+
+=== 9 citation tagging and quoted numbers vs abstracts
+P21 Rainoldi: 3 cites, untagged 0
+P17 Waris: 3 cites, untagged 0
+P6 Vidovic: 4 cites, untagged 0
+P3 Kyranou: 2 cites, untagged 0
+P1 Lenzi: 3 cites, untagged 0
+P5 Lobo-Prat: 3 cites, untagged 0
+Hashemi/Young/Hargrove cited (excluding the Round-2 note): []
+Missiroli line says NOT a reach precedent: True | self-donning lines: ['- MyoPro home-use study **[NEW, UNVERIFIED]**: it has no daily self-do', '3. **MyoPro (no daily self-donning, no EMG signal analysis):** r1 did ']
+Sommer line: UNVERIFIED + not relied on: True
+Croskery cited: False | Lenzi NEUROExos/1-DOF claimed: False | Suguru55 used: True
+  abstract contains 'approximately 10% within the same day and 25% between days': True
+  abstract contains 'between-day ICC of 0.80': True
+  abstract contains '8 times over 3 weeks with a 2-day rest': True
+  abstract contains 'ICC>.7': True
+  abstract contains 'ICC=.8-.92': True
+  abstract contains '-33% ± 4%': True
+  abstract contains '-31% ± 6%': True
+  abstract contains 'seven different performance metrics': True
+  abstract contains 'around 1 cm electrode shift': True
+  abstract contains 'across 5 days': True
+  abstract contains 'three day online': True
+  abstract contains 'less than 1 min': True
+  abstract contains 'sweating': True
+  abstract contains 'seven days': True
+  abstract contains 'a resting time of 5 minutes may not be sufficient after a co': True
+  abstract contains 'fatigue-related increase in EMG root-mean-squared': True
+  abstract contains 'learning effect': True
+  abstract contains 'discrete position-tracking task': True
+  abstract contains 'without requiring any retraining or recalibration': True
+  abstract contains 'adapt almost instantaneously': True
+  abstract contains 'mechanomyogram': True
+  abstract contains '35% and 16% of the models had an R2 > 0.5 and >0.7': True

@@ -1,0 +1,19 @@
+T09 k0.4138            author 177.396608  FC 177.396557  diff 5.18e-05
+T09 k1.0000            author 195.106532  FC 195.106502  diff 2.98e-05
+T09 k1.2660            author 197.732914  FC 197.732884  diff 2.98e-05
+T09 k1.5862            author 199.726205  FC 199.726177  diff 2.83e-05
+T09 worst              author 199.726205  FC 199.726177  diff 2.83e-05
+clamp-need             author 1.466225  FC 1.466224  diff 1.19e-06
+gate t all             author 0.040510  FC 0.040510  diff 4.72e-08
+rej both 0.01          author 0.207921  FC 0.207921  diff 2.50e-16
+rej both 0.02          author 0.411765  FC 0.411765  diff -9.99e-16
+rej both 0.03          author 0.611650  FC 0.611650  diff -1.78e-15
+rej both 0.04          author 0.980200  FC 0.980202  diff -1.83e-06
+rej both 0.05          author 1.000000  FC 1.000000  diff 0.00e+00
+P1 charge 100          author 0.573333  FC 0.573333  diff 0.00e+00
+P1 charge 470          author 2.694667  FC 2.694667  diff 0.00e+00
+P1 charge 1000         author 5.733333  FC 5.733333  diff 0.00e+00
+P6 hold                author 7.898894  FC 7.898894  diff 0.00e+00
+P6 src                 author 9.478673  FC 9.478673  diff 0.00e+00
+P6 src cons            author 9.952607  FC 9.952607  diff 0.00e+00
+stall arm k1.266       author 10.500000  FC 10.500000  diff 0.00e+00

@@ -1,0 +1,166 @@
+........FFFF.F.F.FF.....                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_late_change_after_plateau_window_invalid _________________
+
+    def test_late_change_after_plateau_window_invalid():
+        # FC #10: 40 % at 20 ms, the other 60 % at 560 ms (after the 350-550 ms plateau window, in the record).
+        # True t50 is 560 ms; the plateau sees only the first 40 %, so t50 read 20.5 ms and PASSED.
+        r = t10.assist_arrived(run(step_at(20, 0.8) + step_at(560, 1.2), noise_sd=0.02))
+>       check_invalid(r, "after T0+550")
+
+tests/test_t10_guard.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r = {'t10': 20.499999999999964, 't50': 20.499999999999964, 't90': 20.499999999999964, 'n': 10, ...}
+reason = 'after T0+550'
+
+    def check_invalid(r, reason):
+>       assert r["passed"] is False
+E       assert True is False
+
+tests/test_t10_guard.py:35: AssertionError
+_________________ test_late_change_just_over_tolerance_invalid _________________
+
+    def test_late_change_just_over_tolerance_invalid():
+        # 20 % of the total arriving after the plateau window: tail 0.2 of the step, over SETTLE_TOL 0.15
+        r = t10.assist_arrived(run(step_at(20, 0.8) + step_at(560, 0.2)))
+>       check_invalid(r, "after T0+550")
+
+tests/test_t10_guard.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r = {'t10': 20.499999999999964, 't50': 20.499999999999964, 't90': 20.499999999999964, 'n': 10, ...}
+reason = 'after T0+550'
+
+    def check_invalid(r, reason):
+>       assert r["passed"] is False
+E       assert True is False
+
+tests/test_t10_guard.py:35: AssertionError
+__________________ test_late_pulse_inside_tail_window_invalid __________________
+
+    def test_late_pulse_inside_tail_window_invalid():
+        # a +0.5 pulse from 560 to 590 ms that is gone again by 590 ms: only the whole 550-600 ms window sees it
+        pulse = 0.5 * ((tm >= T0 + 0.56) & (tm < T0 + 0.59))
+        r = t10.assist_arrived(run(step_at(20) + pulse))
+>       check_invalid(r, "after T0+550")
+
+tests/test_t10_guard.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r = {'t10': 20.499999999999964, 't50': 20.499999999999964, 't90': 20.499999999999964, 'n': 10, ...}
+reason = 'after T0+550'
+
+    def check_invalid(r, reason):
+>       assert r["passed"] is False
+E       assert True is False
+
+tests/test_t10_guard.py:35: AssertionError
+__________________________ test_dip_before_T0_invalid __________________________
+
+    def test_dip_before_T0_invalid():
+        # a dip of -0.3 of the step ending on the T0 sample: the offset counts in both directions
+        dip = -0.3 * ((tm >= T0 - 0.03) & (tm < T0 + 0.01))
+        r = t10.assist_arrived(run(step_at(20) + dip, noise_sd=0.005))
+>       check_invalid(r, "T0 sample")
+
+tests/test_t10_guard.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r = {'t10': 20.499999999999964, 't50': 20.499999999999964, 't90': 20.499999999999964, 'n': 10, ...}
+reason = 'T0 sample'
+
+    def check_invalid(r, reason):
+>       assert r["passed"] is False
+E       assert True is False
+
+tests/test_t10_guard.py:35: AssertionError
+_________________________ test_rise_before_T0_invalid __________________________
+
+    def test_rise_before_T0_invalid():
+        # FC #13: torque starts 30 ms before T0 (ramp -30/100). It is 0.28 of the step on the T0 sample.
+        r = t10.assist_arrived(run(ramp(-30, 100), noise_sd=0.01))
+>       check_invalid(r, "T0 sample")
+
+tests/test_t10_guard.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r = {'t10': 0.0, 't50': 21.499999999999964, 't90': 60.5, 'n': 10, ...}
+reason = 'T0 sample'
+
+    def check_invalid(r, reason):
+>       assert r["passed"] is False
+E       assert True is False
+
+tests/test_t10_guard.py:35: AssertionError
+_______________________ test_single_sample_spike_invalid _______________________
+
+    def test_single_sample_spike_invalid():
+        # FC #12: slow ramp (150 ms delay, 150 ms rise, true t50 225 ms) + a spike of 8x the step on 1 sample of
+        # 1 repeat at 10 ms. The mean is 0.8 of the step there, so the first crossing was 10.0 ms and PASSED.
+        x = run(ramp(150, 150), noise_sd=0.01)
+        x[0, int(round((T0 + 0.01) * t10.FS))] = 8.0
+        r = t10.assist_arrived(x)
+>       check_invalid(r, "does not hold")
+
+tests/test_t10_guard.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r = {'t10': 9.999999999999954, 't50': 9.999999999999954, 't90': 284.5, 'n': 10, ...}
+reason = 'does not hold'
+
+    def check_invalid(r, reason):
+>       assert r["passed"] is False
+E       assert True is False
+
+tests/test_t10_guard.py:35: AssertionError
+______________ test_random_walk_noise_not_passed[independent-218] ______________
+
+kind = 'independent', seed = 218
+
+    @pytest.mark.parametrize("kind, seed", [("independent", 218), ("common", 760)])
+    def test_random_walk_noise_not_passed(kind, seed):
+        # FC #11: no assist, noise is a random walk (outside the Gaussian assumption). These two draws PASSED the
+        # first guard (t50 49.0 and 77.0 ms); both are already off their baseline on the T0 sample.
+        if kind == "independent":  # FC section E: cumulative sum of N(0,1) in every repeat, seed 1000 + i
+            g = np.random.default_rng(1000 + seed)
+            x = np.cumsum(g.standard_normal((REPS, tm.size)), axis=1)
+        else:  # FC: the same random walk (x 0.05) in every repeat plus 0.001 noise, seed 5000 + i
+            g = np.random.default_rng(5000 + seed)
+            w = np.cumsum(g.standard_normal(tm.size)) * 0.05
+            x = np.tile(w, (REPS, 1)) + g.standard_normal((REPS, tm.size)) * 0.001
+        r = t10.assist_arrived(x)
+>       assert r["passed"] is False and r["status"] == "INVALID"
+E       assert (True is False)
+
+tests/test_t10_guard.py:175: AssertionError
+________________ test_random_walk_noise_not_passed[common-760] _________________
+
+kind = 'common', seed = 760
+
+    @pytest.mark.parametrize("kind, seed", [("independent", 218), ("common", 760)])
+    def test_random_walk_noise_not_passed(kind, seed):
+        # FC #11: no assist, noise is a random walk (outside the Gaussian assumption). These two draws PASSED the
+        # first guard (t50 49.0 and 77.0 ms); both are already off their baseline on the T0 sample.
+        if kind == "independent":  # FC section E: cumulative sum of N(0,1) in every repeat, seed 1000 + i
+            g = np.random.default_rng(1000 + seed)
+            x = np.cumsum(g.standard_normal((REPS, tm.size)), axis=1)
+        else:  # FC: the same random walk (x 0.05) in every repeat plus 0.001 noise, seed 5000 + i
+            g = np.random.default_rng(5000 + seed)
+            w = np.cumsum(g.standard_normal(tm.size)) * 0.05
+            x = np.tile(w, (REPS, 1)) + g.standard_normal((REPS, tm.size)) * 0.001
+        r = t10.assist_arrived(x)
+>       assert r["passed"] is False and r["status"] == "INVALID"
+E       assert (True is False)
+
+tests/test_t10_guard.py:175: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_t10_guard.py::test_late_change_after_plateau_window_invalid
+FAILED tests/test_t10_guard.py::test_late_change_just_over_tolerance_invalid
+FAILED tests/test_t10_guard.py::test_late_pulse_inside_tail_window_invalid - ...
+FAILED tests/test_t10_guard.py::test_dip_before_T0_invalid - assert True is F...
+FAILED tests/test_t10_guard.py::test_rise_before_T0_invalid - assert True is ...
+FAILED tests/test_t10_guard.py::test_single_sample_spike_invalid - assert Tru...
+FAILED tests/test_t10_guard.py::test_random_walk_noise_not_passed[independent-218]
+FAILED tests/test_t10_guard.py::test_random_walk_noise_not_passed[common-760]
+8 failed, 16 passed, 1 deselected in 1.26s

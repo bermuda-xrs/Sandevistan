@@ -1,0 +1,6 @@
+keys stored ['fit', 'gain', 'imu', 'off', 'studies'] rerun ['fit', 'gain', 'imu', 'off', 'studies']
+fit: shape (12, 20, 16, 3, 10, 3) vs (12, 20, 16, 3, 10, 3); bit-identical True; max |diff| 0.0
+gain: shape (12, 16, 3) vs (12, 16, 3); bit-identical True; max |diff| 0.0
+imu: shape (12, 2, 16, 3, 10) vs (12, 2, 16, 3, 10); bit-identical True; max |diff| 0.0
+off: shape (12, 16, 3, 10) vs (12, 16, 3, 10); bit-identical True; max |diff| 0.0
+studies: shape (12,) vs (12,); bit-identical True; max |diff| 0.0

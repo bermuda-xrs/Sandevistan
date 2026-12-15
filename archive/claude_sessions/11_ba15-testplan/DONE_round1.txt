@@ -1,0 +1,6 @@
+DONE
+Fix round 1 pushed to PR #9 (still draft): new head 58cce8df01b9c092c57650dc33dadab194497105; CI green (test 3.11 and 3.12, push and pull request).
+Items 1-7 all done and reproduced from code with tests: U_t 0.160 ms of 0.190 ms, 117 cells x 10 = 1,170 drops (19.5 h), absorber 9.82 J / 56.3 / 84.4 N*m / 422 N, flips and calibration limits, firmware test mode marked "must be verified", extra logged channels.
+HE script: 927 of 1,014 tokens match (all new item numbers match); direct compare: all 117 cells within 2.3e-9, new numbers within 2.7e-7 relative; no numeric disagreement.
+Clarifications for HE/Charlie: the 9.82 J case hits the stop at 342 deg/s (free fall is 229 deg/s, 4.35 J); per-trial pass uses "or" as written.
+Open: Charlie on human trials and 33x10 vs 59x1; HE on test-mode verification and Rev U row 14 vs decision 1a; 10 deg limit and 200 ms catch remain ASSUMPTIONS.

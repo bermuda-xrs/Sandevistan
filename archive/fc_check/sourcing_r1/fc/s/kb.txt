@@ -1,0 +1,731 @@
+University of Birmingham
+
+
+Assessing the physical load of wearable computers
+Knight, James; Baber, Christopher
+
+DOI:
+10.1016/j.apergo.2005.12.008
+
+
+
+
+Document Version
+Early version, also known as pre-print
+
+Citation for published version (Harvard):
+Knight, J & Baber, C 2007, 'Assessing the physical load of wearable computers', Applied Ergonomics, vol. 38,
+pp. 237-247. https://doi.org/10.1016/j.apergo.2005.12.008
+
+
+
+
+Link to publication on Research at Birmingham portal
+
+
+
+
+General rights
+Unless a licence is specified above, all rights (including copyright and moral rights) in this document are retained by the authors and/or the
+copyright holders. The express permission of the copyright holder must be obtained for any use of this material other than for purposes
+permitted by law.
+
+•Users may freely distribute the URL that is used to identify this publication.
+•Users may download and/or print one copy of the publication from the University of Birmingham research portal for the purpose of private
+study or non-commercial research.
+•User may use extracts from the document in line with the concept of ‘fair dealing’ under the Copyright, Designs and Patents Act 1988 (?)
+•Users may not further distribute the material nor use it for the purposes of commercial gain.
+
+Where a licence is displayed above, please note the terms and conditions of the licence govern your use of this document.
+
+When citing, please reference the published version.
+Take down policy
+While the University of Birmingham exercises care and attention in making items available there are rare occasions when an item has been
+uploaded in error or has been deemed to be commercially or otherwise sensitive.
+
+If you believe that this is the case for this document, please contact UBIRA@lists.bham.ac.uk providing details and we will remove access to
+the work immediately and investigate.
+
+
+
+
+Download date: 02. Dec. 2026
+                                                           ARTICLE IN PRESS
+
+
+
+                                                   Applied Ergonomics 38 (2007) 237–247
+                                                                                                                  www.elsevier.com/locate/apergo
+
+
+
+
+                  Assessing the physical loading of wearable computers
+                                                  James F. Knight, Chris Baber
+                 School of Electronic, Electrical and Computer Engineering, The University of Birmingham, Birmingham B15 2TT, UK
+                                                 Received 4 October 2004; accepted 5 December 2005
+
+
+
+
+Abstract
+
+  Wearable computers enable workers to interact with computer equipment in situations where previously they were unable. Attaching a
+computer to the body though has an unknown physical effect. This paper reports a methodology for addressing this, by assessing
+postural effects and the effect of added weight. Using the example of arm-mounted computers (AMCs), the paper shows that adopting a
+posture to interact with an AMC generates fatiguing levels of stress and a load of 0.54 kg results in increased level of stress and increased
+rate of fatigue. The paper shows that, due to poor postures adopted when wearing and interacting with computers and the weight of the
+device attached to the body, one possible outcome for prolonged exposure is the development of musculoskeletal disorders.
+r 2006 Elsevier Ltd. All rights reserved.
+
+Keywords: Arm-mounted computer; Ergonomics; Fatigue; Musculoskeletal disorders; EMG; Posture; Perceived exertion; Pain; Discomfort
+
+
+
+1. Introduction                                                            Bodine and Gemperle, 2003; Knight and Baber, 2005).
+                                                                           Here, the comfort may be measured in terms of the direct
+   Wearable computers are intended to be devices that are                  physical sensation of the device on the body, which may
+attached to the body in such a way that they are considered                include some level of pain, but may also include
+as being part of the wearer, both by the wearer and by                     psychological responses such as embarrassment and
+others (Mann, 1997). Wearable computers should be                          anxiety. In addition, wearable systems can make the wearer
+designed to exist within the corporeal envelope of the user                feel awkward, such that they make conscious modiﬁcations
+(Bass, 1997) and behave as extensions of the user’s mind                   to their movement (Knight et al., 2002; Knight and Baber,
+(Mann, 1997). These deﬁnitions are useful in terms of                      2005).
+understanding the interactional and symbiotic relationship                    Wearable computers may force the wearer to adopt
+that wearing a computer is intended to have with the                       speciﬁc postures, ﬁrstly so that they are able to view and
+wearer, but they fail to deﬁne the ‘wearing’ aspect, with                  interact with the wearable device, and secondly as a
+respect to its inherent physical nature.                                   consequence of the device inhibiting the wearer from
+   In deﬁning the term ‘wearable’ Gemperle et al. (1998)                   assuming their normal posture. Certain postures have been
+demonstrated the physicality of wearable computers, by                     shown to result in localised muscle fatigue (Chafﬁn, 1973),
+highlighting the use of the human body as a support for                    where long term exposure can have a degenerative effect
+some product. They went on to state that, the long-term                    and result in the development of musculoskeletal disorders
+use of wearable computers has an unknown physiological                     (Hagberg et al., 1995; European Agency for Safety and
+effect on the human body and that it will be important to                  Health at Work, 1999; NIOSH, 1997). It is therefore
+test their [wearable computers] effect on the human body.                  important to assess the postural effects of wearing and
+   Studies with wearable computers have shown that the                     interacting with wearable computers.
+weight and positioning of the devices can have a signiﬁcant                   There are a number of studies that have demonstrated
+effect on the wearer’s comfort (Gemperle et al., 1998;                     physiological and biomechanical costs when carrying or
+                                                                           wearing loads (Bobet and Norman, 1984; Knapik et al.,
+  Corresponding author. Tel.: +44 121 414 3141; fax: +44 121 414 4291.    1996; Pandolf, 1997). This research however, often focuses
+   E-mail address: j.f.knight@bham.ac.uk (J.F. Knight).                    on large masses (e.g. 410 kg, 10–40% body weight).
+
+0003-6870/$ - see front matter r 2006 Elsevier Ltd. All rights reserved.
+doi:10.1016/j.apergo.2005.12.008
+                                                   ARTICLE IN PRESS
+238                                  J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247
+
+
+Wearable computer systems may not weigh as much as                   of the arm about the elbow, as well as pronation
+this, but as they may be worn on sites other than the trunk          and supination of the forearm. For an assessment of
+(Lin, 1994; Gemperle et al., 1998; Legg, 1985) it is possible        muscular control the review highlighted the muscles
+that they can still have a detrimental effect on the wearer,         involved in arm movement, speciﬁcally highlighting the
+especially if they are worn for prolonged periods of time. It        prime movers for arm ﬂexion and abduction (e.g. the
+is therefore important to determine what weights of                  different aspects of the deltoid) elbow ﬂexion (e.g. biceps
+wearable devices will not have a detrimental effect on the           brachii, brachialis and brachioradialis) and pronation
+wearer, and as such be deemed acceptable.                            (pronator quadratus).
+   In the ﬁrst instance, an appropriate weight for a                    Stage 3. Literature review of the postural risk factors of
+wearable computer may be one that does not result in a               the body part or segment to which the wearable computer is
+signiﬁcant increase in musculoskeletal loading (Knight               attached: A review of the postural risk factors for the area
+and Baber, 2004). In addition, muscle fatigue is considered          of the body to which the wearable is attached will highlight
+to be a major factor in the development of muscle                    the postures that have been found to result in localised
+damage (Hagberg et al., 1995; European Agency for Safety             muscle fatigue and incidences of musculoskeletal disorder.
+and Health at Work, 1999). Therefore, a weight                       For the arm, considerable research has shown that
+of wearable computer that results in an earlier onset,               abducted and ﬂexed arm positions are detrimental and
+or increased rate of fatigue should also be deemed                   should not be adopted for prolonged periods of time
+inappropriate.                                                       (Chafﬁn, 1973; Herberts et al., 1980; Bjelle et al., 1981;
+                                                                     Hagberg, 1981; Kilbom et al., 1986; Aarås et al., 1988;
+2. Risk assessment of wearable computers: applied to arm-            Järvholm et al., 1988; Wiker et al., 1989). In addition,
+mounted computers                                                    pronation of the forearm can result in signiﬁcant increases
+                                                                     in forearm muscle activity (Zipp et al., 1983) and
+   Based on the two risk factors of posture and weight of            discomfort (O’Sullivan and Gallwey, 2005). This review
+the wearable computer, this paper proposes a seven-stage             in stage 3 will relate considerably to stages 4 and 5.
+risk assessment to determine if, and how, wearable                      Stage 4. Determine factors inherent in the wearable
+computers pose risks for developing musculoskeletal                  computer that requires the adoption of specific or altered
+disorders. In discussing these assessment activities, the            postures: This paper proposes that wearable computers
+paper uses an example of an assessment of arm-mounted                have the potential to generate postural risk factors by two
+computer (AMC) technologies.                                         methods. The ﬁrst is by forcing the user to adopt postures
+   Stage 1. Review of the wearable computer: The ﬁrst aspect         so that the wearer is able to view or interact with the
+of the assessment involves a review of the type of wearable          device. The second is as a consequence of the device
+computer in question. This includes a description of where           inhibiting normal performance in some way such that the
+and how the technology is worn, how it is used and what it           wearer has to modify their posture or action.
+is used for. For arm-mounted computers this review                      For AMCs a quickly apparent postural effect is that the
+highlights that the technology appears to be developing              wearer will need to adopt a speciﬁc posture to enable
+along two fronts. The ﬁrst is to ﬁt as much technology as            interaction with the device. For a device worn around the
+possible into products with the form factor of a wristwatch          wrist or on the forearm, an AMC interaction position will
+(e.g. Narayanaswami and Raghunath, 2000). The second is              require the wearer to bring their arm out in front of their
+to take desktop or portable computer devices and adapt               body so that they can see and display and interact with it.
+them to be worn on the arm (e.g. TekGears forearm                    This will invariably involve the arm being abducted and
+keyboard, Orang-Otang Computer Inc.’s ‘Peel-It’ which                ﬂexed at the shoulder, the elbow ﬂexed and the arm rotated
+mounts a Palm PilotTM on the wrist, and BT’s ‘Ofﬁce on               so that the forearm is horizontal and parallel to the chest.
+the arm’). In both cases, the technology is designed to be           It may also involve some forearm pronation to turn the
+around the wrist of one arm (usually the non-dominant                display to the face.
+arm) so that it can easily be brought into view and enable              Stage 5. Determine if these postures (from stage 4) are
+interacting with the other hand.                                     pathomechanical: By combining stage 3 with stage 4 it may
+   Stage 2. Review of the biomechanics of the body segment           be possible to determine if the postures adopted when using
+to which the wearable computer is attached: This review              the wearable have been found to exert a signiﬁcant postural
+includes a discussion of the anatomy of the body segment             stress on the body.
+to which the device is attached and highlights the muscles              A posture that could be adopted to interact with an
+involved in movement and helps determine the structures              AMC is one that involves up to 451 of arm ﬂexion and
+that might be stressed by the attachment of a wearable               abduction, with the elbow ﬂexed at 901, and the upper arm
+computer. For AMCs this review involved understanding                medially rotated so that the forearm is horizontal and lies
+the movements of the arm about the shoulder, including               parallel to the chest. With this posture, the level of upper
+the movements of the shoulder girdle in ﬂexion, extension,           arm ﬂexion and abduction is one that is greater than the
+abduction, adduction, lateral ﬂexion and extension, and              levels that have been found to result in physically
+medial and lateral rotation. It also included the articulation       detrimental effects as determined by Chafﬁn (1973),
+                                                   ARTICLE IN PRESS
+                                     J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247                                        239
+
+
+Kilbom et al. (1986), Aarås et al. (1988), Järvholm et al.
+(1988) and Dul (1988). However, it is below the 601 level
+proposed as a possible border of acceptability by the
+European Agency for Safety and Health at Work (1999)
+and NIOSH (1997).
+   However, it may be that the postures required to interact
+with a wearable computers are novel with respect to those
+assessed in the musculoskeletal disorder research. For
+AMC interaction, the posture adopted requires some
+degree of arm ﬂexion and abduction and so places some
+stress on the musculoskeletal system of the shoulder and
+arm. However, as the elbow is ﬂexed at around 901 the
+hands are closer to the chest, which reduces the adductor
+and extensor torques generated by the weight of the arm
+about the shoulder, compared to the torques generated
+when the arms are straight. In addition, the possible
+pronation of the forearm may also impart some signiﬁcant
+stress. Indeed, pronation of the forearm may affect the
+effectiveness of the biceps brachii as an elbow ﬂexor,
+shifting much of this load to the brachialis and brachior-
+adialis (Rasch and Burke, 1978).
+   None of the studies referenced above have analysed
+speciﬁc postures similar to the proposed AMC interaction
+                                                                     Fig. 1. Model of the AMC interaction position. Wa and Wf represent the
+position. It may be that the interaction posture is unique           weight of the upper arm and forearm, respectively, and Wl represents the
+with respect to those currently used when working.                   weight of the AMC. These generate, extensor and adductor moments at
+Therefore, determining whether it places the wearer under            the shoulder that must be counteracted by shoulder ﬂexors Mdf (e.g.
+a level of musculoskeletal stress that will fatigue the system       anterior aspect of the deltoid) and shoulder abductors Mdl (e.g. lateral
+                                                                     aspect of the deltoid), respectively. Wf and Wl also generate elbow
+and possibly result in the development of disorders based            extensor moments that must by counteracted by elbow ﬂexors Mb (e.g.
+on the literature may not be appropriate.                            biceps brachii).
+   Stage 6. Assess the effects of added weight to the body
+segment to which the wearable computer is attached: In an
+AMC interaction position, Fig. 1 shows that the weight of
+the upper arm (Wa) and forearm (Wf) generate extensor                head (Knight and Baber, 2004). For AMCs, previous
+and adductor torques about the shoulder that must be                 research has shown that wrist weights ranging from
+counteracted by ﬂexor and abductor muscles, such as the              0.45 to 4.8 kg have resulted in a signiﬁcant increase in
+anterior or frontal aspect of the deltoid (Mdf) and                  energy expenditure when walking and running (Bhambhani
+the lateral or medial aspect of the deltoid (Mdl), and that          et al., 1989; Miller and Stamford, 1987; Claremont
+the weight of the forearm also generates an extensor torque          and Hall, 1988; Graves et al., 1988). Studies on hand
+about the elbow, which must be counteracted by ﬂexor                 tools have shown that increased hand held weight results
+muscles, such as the biceps brachii (Mb). Attaching weight           in an increase in musculoskeletal stress (Ulin et al.,
+to the arm in the form of an AMC (Wl) increases the                  1993, Putz-Anderson and Galinsky, 1993) and has
+workload on these muscles. In addition, as an AMC is                 resulted in recommendations that hand tools should not
+attached at the distal end of the arm (i.e. wrist, hand), the        be heavier than 0.4 kg (Wiker et al., 1989) and 0.45 kg
+moment arms of the load (Wl) about the centres of rotation           (Chafﬁn, 1973). However, as highlighted by Putz-Anderson
+at the shoulder and elbow are maximised, and as such, so             and Galinsky (1993), of more importance than the
+are the adductor and extensor torques generated by the               weight of the tool is the force required to perform the
+weight of the AMC, against which the abductor and ﬂexor              task. In that, the user often has to impart considerable
+muscles must counteract. A simple design solution for this           force to the tool in addition to that required to maintain it
+situation would be to move the load further up the arm,              in position (e.g. when screwing or hammering). For AMCs
+which would reduce the torques generated by the AMC,                 though, it is assumed that the magnitude of force exerted
+however in this position, it may not be easy to see or               by the muscles of the arm supporting the AMC is
+interact with the device.                                            determined predominantly on the level required to hold it
+   Stage 7. Determine what weight results in a significant           in position. The additional force required when interacting
+increase in musculoskeletal loading and increased rate of            with the device (i.e. during typing or pressing on a touch
+fatigue: A review of the literature may suggest acceptable           screen) is assumed to be negligible. Therefore, basing
+weights for loads attached to the body, speciﬁcally                  recommendation of AMC weight on tool weight data is
+for loads attached to the back (Knapik et al., 1996) and             inappropriate.
+                                                  ARTICLE IN PRESS
+240                                 J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247
+
+
+3. Assessment of AMC interaction position and AMC                   to digital converter (Computer Boards, Inc. A–D Board
+weight                                                              C10-DAS801). The signals were sampled at 2 kHz and fed
+                                                                    into Microsofts Excel by means of a DASWizard
+   The risk assessment of AMCs highlighted that because             computer package on a Pentium II computer for storage
+the AMC interaction position is novel with respect to               and analysis. Further processing of the signals took place
+working postures, and because issues of mounting weight             off-line.
+on to the forearm have not been previously addressed,                  Prior to testing each subject performed maximal
+determining the effect of wearing and interacting with              voluntary contractions (MVCs) for each of the three
+AMCs is difﬁcult with current knowledge. To address these           muscles. For each MVC condition, EMG was recorded
+issues, two experiments were carried out. The ﬁrst                  for 8 s during which the subject was requested to maintain
+examined an assumed AMC interaction position, and the               the MVC for a minimum of 3 s and a maximum of 5 s.
+effect of adding weight to the forearm. The second                  MVCs for the biceps and deltoid-anterior were performed
+experiment measured muscle activity, arm posture and                as the elbow was ﬂexed at 901 and the forearm was
+perceived pain and discomfort when users interacted with            positioned horizontally in front of the chest parallel to the
+AMCs of different weights.                                          frontal plane at a ﬂexed arm angle of approximately 451.
+                                                                    EMG recordings of the biceps and deltoid-anterior were
+3.1. Study 1: AMC interaction position and added forearm            recorded as the subjects attempted to ﬂex the elbow and
+load                                                                ﬂex the arm, respectively, with maximal force against a
+                                                                    ﬁxed resistance. MVCs for the deltoid-medial were
+   A method of normalising postural load is to refer the            performed as the elbow was ﬂexed at 901 and the forearm
+level of loading to a maximal level that can be voluntarily         positioned horizontally parallel to the sagittal plane at an
+achieved. Using maximal voluntary contraction (MVC)                 abducted arm angle of approximately 451. EMG was
+methods, attempts have been made to determine a load                recorded as the subject attempted to abduct the arm with
+level that will allow an unlimited duration of contraction          maximal force against a ﬁxed resistance. A rest period
+without risk of injury. Jörgensen et al. (1988) for example,       of 2 min between MVCs was used to allow for recovery
+demonstrated that muscle fatigue might be elicited by               (De Luca, 1997).
+sustained isometric contraction at 5–10% MVC and                       To determine a value for the MVC, the EMG data
+Jonsson (1982) has suggested that work load should not              samples were full wave rectiﬁed and smoothed with a
+be greater than 2–5% MVC for a prolonged period of time.            sliding window of 1-s using a macro written in Microsofts
+   The aim of this study was to determine the level of              Excel. The greatest value of the rectiﬁed and smoothed
+muscle activity generated to hold the arm in a static AMC           data was taken as the MVC (De Luca, 1997).
+interaction position by referring magnitudes of test EMG               Conditions and protocol: The testing procedure involved
+to those elicited when performing a MVC. In addition, this          the participants holding their arm in a static AMC
+study aimed to assess the affect of adding weight to the            interaction position for 10 s, during which samples of
+forearm and determine the weight at which the increase in           EMG were recorded. The AMC interaction position
+muscle loading becomes signiﬁcant and exceeds the                   involved the participants holding their forearm horizon-
+recommendations of Jörgensen et al. (1988) and Jonsson             tally, in front of the body and parallel to the chest. The
+(1982).                                                             upper arm was ﬂexed and abducted by 451. The partici-
+   Participants: Seven postgraduate research students               pants adopted this test position under 7-arm load condi-
+(5 male, 2 female) from the University of Birmingham                tions, which attempted to replicate the weight of a
+participated in the study. They had a mean age of 2773              proposed AMC. The seven load conditions were: no added
+years and weight of 73711 kg. None of the subjects                  load, 0.34, 0.68, 1.02, 1.36, 1.70 and 2.04 kg. The loads used
+reported any symptoms of musculoskeletal discomfort in              were lead weights sewn into padded wrist belts attached
+the upper body prior to testing.                                    around the wrist with Velcro. The order of the load
+   Experimental set-up: Each participant sat on a standard          conditions was randomised with an inter-condition rest
+chair without arm rests. Surface EMG electrodes were                period of 5 min.
+placed over the belly of the biceps brachii, anterior aspect           EMG analysis: The test EMG was processed using a root
+of the deltoid (deltoid-anterior) and medial aspect of the          mean square (RMS) macro written in Microsofts Excel 97
+deltoid (deltoid-medial) of the right arm. The electrodes           SR-1. A normalised EMG value was then calculated for
+were bipolar, silver, surface electrodes (10 mm diameter,           each muscle under the 7 load conditions by expressing the
+17 mm centre to centre), which were part of a skin-mounted          RMS value as a percentage of the MVC.
+pre-ampliﬁer (  1000) encapsulated in araldite (Johnson et
+al., 1977). The electrodes have a common mode rejection             3.1.1. Results
+ratio at 50 and 500 Hz of 100 and 80 dB, respectively, with            With an unloaded forearm, holding the arm in an AMC
+a ﬁlter pass-band from 10 to 1000 Hz. The noise to signal           interaction position required similar levels of muscle
+ratio of the EMG signals was o5%. EMG signals were fed              activity for the biceps (773%MVC) and the deltoid-medial
+via a variable ampliﬁer to separate channels of an analogue         (873%MVC), which were greater than the 5% cut-off of
+                                                                           ARTICLE IN PRESS
+                                                             J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247                                241
+
+                 30                                                                          was a PalmTM VIIx attached to the back of a glove and
+                          Biceps     Deltoid-medial   Deltoid-anterior
+                 25
+                                                                                             worn on the participants’ non-dominant hand enabling the
+RMS EMG (%MVC)
+
+
+
+
+                                                                                             dominant hand to be free for AMC interaction.
+                 20                                                                             The data input task required the participants to view a
+                 15
+                                                                                             computer monitor onto which a series of single words was
+                                                                                             displayed. Within the series of words were numbers
+                 10                                                                          displayed in text (e.g. ‘one’, ‘ﬁfteen’, etc). When a number
+                 5                                                                           was recognised, the participant had to tap the number onto
+                                                                                             the touch screen numeral pad of the palm pilot, using a
+                 0                                                                           stylus, which was held in the dominant hand. The words
+                      0            0.5           1             1.5               2
+                                          Forearm added load (kg)                            used came from a list of 100, and included the numbers
+                                                                                             ‘zero’ up to and including ‘twenty’, and 79 other non-
+Fig. 2. Arm EMG as the arm is held in the AMC interaction position with                      numeral words. The words were displayed in a randomised
+added forearm load.
+                                                                                             order, grouped into sets of 120, and presented with an
+                                                                                             inter-word refresh rate of 1 s. Each testing session consisted
+Jonsson (1982). For the deltoid-anterior the level of activity                               of 5 sets. Each set lasted 2 min, with an inter-set rest period
+was 2076%MVC with an unloaded forearm, greater than                                          of 30 s.
+double the level of the other muscles and greater than the                                      The data input task was performed under ﬁve condi-
+10% cut-off of Jörgensen et al. (1988).                                                     tions, to simulate different weights of AMC. These
+   Adding weight to the forearm resulted in a linear                                         conditions were the PalmTM VIIx (weighing 0.20 kg) only,
+increase in EMG for all three muscles (Fig. 2), where the                                    and the PalmTM VIIx with wrist weights to give total
+level of contraction can be approximated to: 3.14  added                                    forearm loads 0.54, 0.88, 1.56 and 2.24 kg. The wrist
+armload+6.4 MVC for the biceps, 2.62  added arm-                                            weights used were of the same design as those used in study
+load+7.8 MVC for the deltoid-medial and 3.03  added                                         1. The order the conditions were undertaken was rando-
+armload+19.8 MVC for the deltoid anterior. A load of                                         mised with testing sessions performed on separate days.
+1.02 kg resulted in the levels of EMG for the biceps and the                                    Measures of fatigue: As a result of increased action
+deltoid-medial joining the deltoid-anterior in exceeding the                                 potential ﬁring rate or the recruitment of additional motor
+10%MVC cut-off. For all three muscles the increase in                                        units, increases in EMG amplitude over time is often used
+muscle activity due to added forearm load became                                             as an indicator of fatigue (Herzog et al., 1994). The Borg
+signiﬁcant with a load of 1.7 kg [biceps: t(6) ¼ 3.4,                                        CR-10 score has been reliably used in assessing perceptions
+po0.05; deltoid-medial: t(6) ¼ 2.8, po0.05; deltoid-ante-                                    of pain and discomfort due to loading of joint structures
+rior: t(6) ¼ 3.9, po0.05].                                                                   (Harms-Ringdahl et al., 1986) and by assessing changes
+                                                                                             with time has been used as an index of fatigue (Oberg et al.,
+3.2. Study 2: responses to interacting with AMCs of                                          1994, Knight and Baber, 2004).
+different weights                                                                               Fatigue has been deﬁned as the inability to maintain the
+                                                                                             expected force or power output (Edwards, 1981) and as any
+   Study 1 showed that, in an assumed AMC interaction                                        reduction of the force generating capacity of the total
+position, fatiguing levels of muscle activity were generated,                                neuromuscular system, regardless of the force required in
+and that the levels of activity became signiﬁcantly greater                                  any given situation (Bigland-Richie, 1984). As such, so that
+when a load of 1.7 kg was added to the forearm. A second                                     the arm is less ﬂexed and abducted and the torques
+experiment was designed to measure the effects of actually                                   generated by the weight of the arm are less, lowering the
+interacting with AMCs of different weights. The aim was to                                   arm over time could be inferred as being a postural
+determine, if when interacting with these AMCs, partici-                                     response to a fatiguing musculoskeletal system.
+pants demonstrate any symptoms of fatigue. In addition, it                                      This study therefore used increases in the amplitude of
+was perceived by the experimenters, that a forearm load of                                   shoulder and arm EMG and perceived pain and discom-
+1.7 kg was excessive for a cut-off for AMC load. Therefore,                                  fort, and decreases of arm ﬂexion and abduction angles,
+the experiment aimed to determine if, using the criterion of                                 over time, as indices of fatigue.
+an increased rate of fatigue resulted in a lower cut-off                                        Electromyography: As well as the same muscles analysed
+weight.                                                                                      (biceps brachii, deltoid-anterior, deltoid-medial) the same
+   Participants: Fifteen postgraduate students (8 male, 7                                    equipment and protocol was used for recording EMG in
+female) from the University of Birmingham participated in                                    this study as used in study 1.
+the study. They had a mean age of 2473 years and weight                                         Due to equipment availability, EMG could not always
+of 69711 kg. None of the subjects reported any symptoms                                      be recorded from all three muscles in the same testing
+of shoulder or arm discomfort prior to testing.                                              session. The outcome being that for each muscle 8
+   Protocol: During each testing session the participant sat                                 participants provided samples of EMG.
+on a standard chair without arm rests and was required to                                       Due to the concern of the motivational factor required in
+perform a simple data input task onto an AMC. The AMC                                        generating a MVC, and as test conditions were performed
+                                                  ARTICLE IN PRESS
+242                                 J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247
+
+
+on separate days, a sub-maximal contraction of ﬁxed force           plane. With respect to this source of error, the angular
+was chosen to elicit a sample of EMG that could be used to          displacement must be interpreted cautiously.
+normalise the test EMG. Prior to each testing session, a               Due to equipment availability the participants were split
+calibration contraction for the biceps was recorded as the          into two groups, one group of 8 participants had
+participant held a 2.2 kg dumbbell at 901 of elbow ﬂexion,          measurements of angular displacement about the shoulder
+with the upper arm against the side of the body, for                taken, the other group of 7 participants had measurements
+approximately 5 s. Calibration contractions for the deltoid-        of angular displacement about the elbow taken. Measure-
+medial and deltoid-anterior were recorded as the partici-           ments of angular displacement were taken from a data
+pant held the 2.2 kg dumbbell at 901 of shoulder abduction          reader at the start (in the initial 0–10 s) and end (110–120 s)
+and shoulder ﬂexion, respectively, for approximately 5 s.           of each set.
+   Samples of EMG were recorded in 8-s blocks at the start             Perceived pain and discomfort (PPD): While performing
+(in the initial 0–10 s) and end (110–120 s) of each set, and        the tests, the participants were asked to rate their
+subsequently normalised. The test EMG was processed                 perceptions of PPD around the shoulder and arm using
+using a root mean square (RMS) macro written in                     the Borg CR-10 scale. Borg values for the forearm, upper
+Microsofts Excel 97 SR-1. A normalised EMG value                    arm, shoulder and neck were taken during the 30 s rest
+was then calculated, for each muscle under the 5 load               period between each set and at the end of the test.
+conditions, by expressing the RMS value as a percentage of
+the calibration EMG.                                                3.2.1. Results
+   Arm posture: Arm position was measured with respect to              Using the 0.20 kg condition as a baseline, effects due to
+angular displacement at the shoulder and the elbow using a          AMC weight were determined by paired comparisons with
+Biometrics XM180 bi-axial strain gauge goniometer. The              the other AMC load conditions. Effects due to time were
+goniometer was positioned over the shoulder such that the           determined on two levels. Between set effects, used the ﬁrst
+proximal end lay above the shoulder parallel to the frontal         set as a baseline and compared it with subsequent sets.
+plane and the distal end lay along the long axis of the upper       Within set effects, compared the results recorded at the
+arm parallel to the frontal plane. In this position, one axis       start and end of each set. Statistical signiﬁcance was set at
+of the goniometer measured angular displacement in the              po0.05.
+frontal plane as the arm abducted. The other axis though,              Electromyography: The EMG data shown in Table 1
+measured movement in a non-speciﬁc plane. If the arm is             represents the group mean value for the percentage change
+held by the side, the goniometer measures the angular               in RMS EMG for each data point with respect to the RMS
+displacement of the arm through ﬂexion. However, if the             EMG value for the 0.20 kg AMC condition at the start of
+arm were abducted by 901, the goniometer now measures               set 1. In representing the data this way, relative compar-
+angular displacement as the arm horizontally ﬂexed. The             isons between the AMC weight conditions are easier. It
+angle measured by the second axis of the goniometer was             must be noted that statistical analysis was carried out on
+thus the angular displacement of the arm in a plane                 the normalised data only, before it was adjusted to
+perpendicular to the abducted arm position in the frontal           represent a relative change.
+plane. This new angle involves displacement in the sagittal            Increases of AMC weight resulted in increases in RMS
+plane, and as such it can be used to determine displacement         EMG for all three muscles, though they only became
+of the arm in front of the body. Therefore, although it is          signiﬁcant from the 0.20 kg AMC condition when the
+not a measure of pure arm ﬂexion, it was still considered to        AMC weight was 1.56 kg, and only for the deltoid-anterior
+be a measure of ﬂexion. Prior to testing, the goniometer            and the biceps muscles.
+was calibrated to zero, when the arm was held tight along              There were apparent increases in RMS EMG due to
+the side of the body.                                               time, between and with sets, for all three muscles,
+   To measure the elbow angle, the distal end of the                speciﬁcally for the higher load conditions. However, these
+goniometer was attached along the long axis of the upper            increases were only signiﬁcant for within-set time effects
+arm and the proximal end attached along the long axis of            for the deltoid-medial when the AMC weight was 0.54 kg
+the lower arm. The goniometer was calibrated to zero,               or greater.
+when the elbow was held at full extension. For both the                Arm angle: Across all conditions and throughout the
+shoulder and the elbow, the ends of the goniometer were             tests, the average arm position was one where the upper
+attached to the skin using surgical tape.                           arm was abducted by 25771 and ﬂexed by 17771, and the
+   Placing a biaxial electro-goniometer over the shoulder to        elbow was ﬂexed by 95761. For arm position there were no
+measure abduction and ﬂexion angles offers a potential              signiﬁcant effects due to AMC weight, but there were for
+source of error. Due to medial rotation of the upper arm,           time effects (Table 2). Between sets and within sets, the
+when adopting the AMC interaction position, the goni-               general trend was for the arm abduction and ﬂexion angles
+ometer twists along its long axis. This means that the              to decrease due to time. The greater the weight of the
+abduction and ﬂexion angles given by the goniometer may             AMC, the more the arm angles decreased.
+not be pure angular displacements in one plane and may                 Perceived PPD: For all four areas of the body assessed
+incorporate an aspect of movement in a perpendicular                (forearm, upper arm, shoulder and neck), an increase of
+                                                                     ARTICLE IN PRESS
+                                                  J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247                                                                       243
+
+
+Table 1
+RMS EMG when interacting with an AMC
+
+                    0.2 kg AMC                 0.54 kg AMC                           0.88 kg AMC                       1.56 kg AMC                      2.24 kg AMC
+
+                    Start         End          Start            End                  Start            End              Start             End            Start             End
+
+Set                 Mean SD Mean SD Mean SD Mean SD                                  Mean SD Mean SD                   Mean SD Mean SD                  Mean SD Mean SD
+
+Biceps                                                                                                                       L                                  L
+1                     0       0    0      14   27         27    22         36        27         70    23     51        28          39    59      71     140          84   134   106
+2                    2      12   3      14   17         25    17         32        15         68    28     57        31          43    71      72     128          88   142   129
+3                     1      19   2      18   24         43    19         35        20         62    35     43        24          37    68      63     146          80   217   128
+4                    3      17   5      21   13         28    29         63        17         57    19     43        33          31    80      67     185         101   224   120
+5                     0       9   1      13   13         28    22         34        13         56    21     46        51          57    85      63     215         111   248   142
+Deltoid–medial
+1                     0       0    4       6   33         75    38         78        39          55 54       62 w      61          120   74      96      84          55   123   69 w
+2                    7      10   3      12   16         63    42         85 w      38          70 59       78 w      20           39   62      68 w    77          80    84   41
+3                     2      22    7      18   16         58    39         77 w      45         79   72      87        18          44    59      70 w    70          80   138   105 w
+4                    2      17   3      25   19         63    83         112 w     56         109 92       111 w     15           40   62      70 w    81          96   141   90 w
+5                    5      16   10      10   13         46    48         68 w      64         116 100      125 w     42           55   87      85 w    88         104   164   110 w
+
+Deltoidanterior                                                                                                             L                                  L
+1                  0          0    4      10   28         36    27         34        21         54    29     65        47          32    36      34      49          40    41   49
+2                11         15   4      11   25         28    29         34        12         64    19     60        40          30    39      36      32          27    45   41
+3                 6         15   1      17   34         36    32         43        16         57    22     52        48          42    53      51      25          31    34   51
+4                  2         24   4      24   46         48    48         57        11         50    16     51        44          45    46      48      34          34    57   62
+5                 2         20   1      16   38         57    33         54        16         48    27     66        65          48    47      64      41          39    59   61
+
+
+
+
+Table 2
+Arm posture when interacting with an AMC
+
+Set         0.2 kg AMC                    0.54 kg AMC                           0.88 kg AMC                       1.56 kg AMC                           2.24 kg AMC
+
+            Start           End           Start           End                   Start           End               Start             End                 Start             End
+
+            Mean SD Mean SD               Mean SD Mean SD                       Mean SD Mean SD                   Mean SD           Mean SD             Mean SD Mean SD
+
+Abduction
+1           28      4.9     27    4.6     29        6.5   28         7.8        31        7.0   29     5.9 w      28         9.1    25         8.7 w    26          3.5   22    1.9 w
+2           27      4.4     26    4.2     27        7.0   26         6.9 b      28        7.1   27     7.3 b      25         9.7    22         8.1 b    23          2.5   20    3.4 w
+3           26      5.1     26    5.2     27        6.9   25         7.2 w      27        7.2   25     6.5 bw     25        11.2    24        10.4      20          2.1   18    3.1 bw
+4           26      5.4     26    6.0     27        6.9   25         7.1        25        7.2   23     7.5 bw     25        11.0    21         9.6      20          4.4   17    5.2 bw
+5           25      5.6     24    6.4 w   25        7.3   24         7.9        24        8.4   24     8.8 b      24        10.9    20         8.1 w    19          5.7   17    6.0 bw
+
+Flexion
+1           22      6.4     20    8.5     18        6.2   16         5.1 w      20        5.7   18     5.2        19         4.7    16         4.4 w    21          3.6   15    3.7 w
+2           23      8.0     21    8.6     16        6.0   15         5.6 w      19        4.8   17     5.0 w      17         3.9    12         4.9 bw   18          3.4   15    3.6
+3           21      7.3     20    8.3     17        6.3   14         7.0 w      18        3.1   15     2.7 w      15         4.1    11         3.6 bw   17          4.9   13    4.7 bw
+4           21      7.4     20    7.0     16        7.2   14         7.1        19        4.0   16     3.9 w      15         5.0    11         4.5 w    17          2.9   13    6.4 w
+5           21      4.9     20    6.2 w   16        8.6   13         8.5 w      17        2.7   15     2.8        15         4.8    11         4.8 b    16          3.3   11    2.8 w
+Elbow
+1           95      5.4     95    4.4     93        5.5   96         5.5        95        6.0   96     6.4        96         6.1    97         6.1      98          6.0   97    4.7
+2           94      6.3     95    6.4     93        5.7   94         5.5        95        5.2   97     5.4        96         5.9    96         5.4      99          5.3   100   4.9
+3           95      6.4     94    6.6     93        6.0   91         7.0        95        6.4   96     5.4        96         6.1    96         5.7      97          5.3   98    6.3
+4           93      6.0     93    5.9     94        5.9   95         7.0        95        5.8   96     5.7        94         6.8    96         5.2      97          5.8   97    4.9
+5           95      6.5     94    6.3     94        5.5   96         5.3        96        6.1   96     7.1        96         5.1    97         5.2      97          5.6   98    5.1
+
+b indicates a signiﬁcant increase between sets, from set 1; w indicates a signiﬁcant increase within the set.
+
+
+
+AMC weight from 0.20 to 0.54 kg resulted in a signiﬁcant                                        and 2.24 for the neck. In the 0.20 kg AMC condition, the
+increase in Borg CR-10 score (Table 3). Further signiﬁcant                                      only signiﬁcant increase in Borg CR-10 score due to time
+increases due to AMC weight came when the AMC weight                                            was the increase given for the upper arm by the end of the
+was 1.56 kg for the forearm, upper arm, and the shoulder,                                       third set. In the 0.54 kg AMC condition, there were
+                                                           ARTICLE IN PRESS
+244                                         J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247
+
+
+Table 3
+Perceived pain and discomfort when interacting with an AMC
+
+Set              0.2 kg AMC                0.54 kg AMC L1                 0.88 kg AMC                1.56 kg AMC L2                 2.24 kg AMC
+
+                 Mean          SD          Mean            SD             Mean          SD           Mean            SD             Mean           SD
+
+Fore arm                                   L1                                                        L2                             L3
+1                0.5           0.7         1.1             1.0            1.0           1.1          1.9             1.2            2.7            2.1
+2                0.6           0.7         1.3             1.1            1.5           1.4 t        2.4             1.4 t          3.2            2.4
+3                0.7           0.9         1.6             1.4            1.8           2.0          2.4             1.9            3.5            2.5
+4                0.8           0.8         1.7             1.5            1.8           1.6          3.3             2.3            3.5            2.6
+5                0.9           0.9         1.7             1.4            1.6           1.5          3.3             2.8            3.8            2.9
+Upper arm                                  L1                                                        L2                             L3
+1                0.7           0.7         1.5             1.2            2.0           1.6          2.5             1.4            3.5            2.1
+2                0.8           0.5         2.2             1.5 t          2.2           1.5          3.0             1.8 t          4.4            2.2
+3                1.1           1.0 t       2.5             1.6            2.8           2.0 t        3.9             1.8            4.9            2.6
+4                1.3           0.9         3.0             1.9            3.4           2.5          4.3             1.7            5.1            2.7
+5                1.5           1.0         2.9             1.6            3.7           2.3          4.6             2.3            5.5            2.8
+
+Shoulder                                   L1                                                        L2
+1                0.5           0.7         0.8             0.9            1.5           1.2          2.1             1.1            3.2            1.9
+2                0.6           1.0         1.3             1.4 t          2.1           1.2 t        2.9             1.1 t          3.7            1.9
+3                0.7           1.0         1.5             1.5            2.3           1.9          3.6             1.9            4.5            2.6
+4                0.8           1.1         1.8             1.4            3.0           2.5          4.0             1.7            4.4            2.5
+5                0.8           1.0         2.3             1.5            3.1           1.5          4.4             1.8            5.0            2.4
+Neck                                       L1                                                                                       L2
+1                0.0           0.1         0.3             0.6            0.3           0.5          0.6             1.1            0.8            1.1
+2                0.1           0.3         0.7             0.9 t          0.7           0.9          1.3             1.7 t          1.7            1.8
+3                0.2           0.5         0.9             1.1            1.1           1.5 t        1.7             1.9            2.1            2.6
+4                0.4           0.9         1.0             1.2            1.4           1.4          2.2             2.4            2.3            2.6
+5                0.4           0.9         1.2             1.3            1.5           1.2          2.6             2.7            2.5            2.7
+
+L1 indicates a signiﬁcant increase from the 0.2 kg AMC condition. L2 indicates a signiﬁcant increase from L1. L3 indicates a signiﬁcant increase from L2.
+t indicates a signiﬁcant increase from set 1.
+
+
+
+
+signiﬁcant increases for all areas except the forearm. For                      signs that clearly indicate that the system was fatiguing.
+the greater AMC weight conditions, the general trend was                        With an AMC of 0.54 kg, deltoid-medial RMS EMG
+for the increases in Borg CR-10 score to become signiﬁcant                      increased within sets, arm ﬂexion and abduction angles
+by the end of the second set.                                                   decreased within sets, and between sets for abduction, and
+                                                                                perceptions of exertion increased with time in the upper
+3.3. Discussion of results                                                      arm, shoulder, and neck. When the AMC weight increased
+                                                                                to 0.88 kg the signs became more numerous, including signs
+   Wearing and interacting with an AMC has the potential                        of fatigue developing in the forearm region.
+to affect the musculoskeletal system of the whole arm and                          It was not until the AMC weight was 1.52 kg that a
+shoulder girdle. In the current study, participants experi-                     signiﬁcant increase in EMG activity between conditions
+enced pain and discomfort in the neck, shoulder, upper                          became signiﬁcant. These results show that using the
+arm and forearm. These perceptions increased due to time,                       criterion of a signiﬁcant increase of EMG as a cut-off for
+as did levels of muscle activity in the shoulder and upper                      AMC weight may induce type II errors. Using this
+arm muscles. In addition, participants made postural                            criterion, AMC weights of up to 1.5 kg would be
+adjustments, lowering the arm as time went on. These                            considered safe, whereas using a signiﬁcant increase in
+responses suggest that, in these conditions, the musculos-                      the rate of fatigue as a criterion, suggests that the weight of
+keletal system was fatiguing.                                                   an AMC should be less than 0.54 kg.
+   In the palm pilot only (0.20 kg) condition there were few
+signs of fatigue, though there were some. The EMG data                          4. Generating guidelines for wearable computer
+did not suggest fatigue, but a signiﬁcant decrease in                           musculoskeletal risk assessment
+abduction angle and increased upper arm Borg CR-10
+score suggest that perceptions of fatigue were being                              Workers who are predisposed to mechanical stresses, due
+experienced. If the palm pilot only condition displayed                         to the posture constraining and load inducing nature of
+signs that could tentatively imply that the musculoskeletal                     their working environments, are often recommended to
+system was fatiguing, then the 0.54 kg condition showed                         take frequent rest breaks to allow their bodies to recuperate
+                                                        ARTICLE IN PRESS
+                                         J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247                                          245
+
+
+Table 4
+Summary review of risk assessment of arm mounted computers
+
+Risk            Activity                                                                   Wearable computer
+assessment
+
+Stage 1         Review of the wearable computer                                            Arm Mounted Computers (AMCs)
+Stage 2         Review of the biomechanics of the body segment to which the wearable       Shoulder and arm musculoskeletal system
+                computer is attached
+Stage 3         Literature review of the postural risk factors of the body part or         Arm abduction and ﬂexion linked to disorders
+                segment to which the wearable computer is attached
+Stage 4         Determine factors inherent in the wearable computer that requires the      Adoption of an AMC interaction position
+                adoption of speciﬁc or altered postures
+Stage 5         Determine if these postures (from Stage 4) are pathomechanical             AMC interaction posture exerts fatiguing level of stress
+Stage 6         Assess the effects of added weight to the body segment to which the        Increased arm abductor and ﬂexor stress and elbow
+                wearable computer is attached                                              ﬂexor stress
+Stage 7         Determine what weight results in a signiﬁcant increase in                  0.54 kg AMC results in a signiﬁcant increase in rate of
+                musculoskeletal loading and increased rate of fatigue                      fatigue from a 0.2 kg AMC
+
+
+
+
+(Dul, 1988). The current philosophy within the wearable                       Recommending safe weights for wearable computers
+computer community however, may not allow for this. The                    may prove difﬁcult. This paper attempted to classify a
+intertwining tenet of wearable computers dictates that the                 weight as being safe, if it did not result in a signiﬁcant
+technology maintains operational and interactional con-                    increase in musculoskeletal loading or result in
+sistency (Mann, 1997), meaning that they are always worn.                  an increased rate of fatigue. These criteria, based on
+This philosophy, of person and machine in perfect                          responses in muscle activity, generally passed greater
+harmony, will have to be changed. Guidelines may have                      weights than those that passed as determined by
+to be drawn up, limiting computer exposure, solely to allow                perceived pain and discomfort. This suggests that the
+the wearer’s physical body to recover.                                     criterion should not be based solely on muscle activity
+   The stages, presented in this paper for a risk assessment               responses. Indeed, as perceived pain and discomfort results
+of wearable computers, attempt to develop a basis                          tended to be more sensitive, these are recommended over
+for generating guidelines for wearable computer usage.                     muscle activity.
+For AMCs, a summary of risk assessment might look                             Ultimately, the only method to determine if wearing and
+like Table 4. In Table 4 the ﬁndings are general to any                    interacting with a wearable computer results in long term
+type of AMC. However, to fully establish what effect                       problems, such as the development of musculoskeletal
+wearing a computer will have on the wearer, an under-                      disorders, is by prospective epidemiology (Sorock and
+standing of how and where the computer will be used, is                    Courtney, 1996). In prospective epidemiology studies,
+also needed.                                                               participants enter the study disease free and have no prior
+   Knowledge of body posture has been shown to be                          history of disease. They are then categorised by exposure
+important in determining the physical effect to the wearer.                status; in this case this will be a posture analysis, a record
+There are a number of methods for assessing working                        of where the wearable computer is attached, the weight of
+postures, from detailed 3D motion capture and video                        the computer, and the activities carried out by the wearer.
+analysis, to simple paper based posture targeting (Li and                  They are then followed up with periodic examinations and
+Buckle, 1999). Once working postures are known, it should                  interviews to assess the development of any symptoms of
+be determined whether, when wearing and interacting with                   disorder. Over time a picture will then emerge as to how the
+the computer, the wearer is required to adopt a modiﬁed                    wearer develops wearing the computer. With comparison
+posture. The biomechanical structures that are stressed can                to persons not wearing a computer, causal relationships
+be determined from simple biomechanical modelling.                         between risk factors and new cases of disorder can be
+Laboratory studies, followed up with ﬁeld-based studies,                   determined. It is proposed that, as wearable computers
+can measure the responses of these structures to working                   become incorporated into the work environment, prospec-
+with the wearable computer in actual work situations. In                   tive epidemiology studies be carried out.
+addition to the wearable computer interaction postures, it
+must be remembered that the devices may also be worn in                    5. Conclusion
+situations where other tasks are being performed. So, to
+produce a risk assessment that encapsulates the totality of                  Gemperle et al. (1998) stated that the long-term use of
+risk to which the wearer is exposed, a complete assessment                 wearable computers has an unknown physiological effect
+of all working postures will have to be undertaken,                        on the body and that it will be important to test their effect.
+including postures adopted when the computer is not                        This paper has shown that the postures adopted, to interact
+being used but is still being worn.                                        with wearable computers, can place a fatiguing level of
+                                                          ARTICLE IN PRESS
+246                                        J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247
+
+
+stress on the body and that the weight of the device can                    Herberts, P., Kadefors, R., Broman, H., 1980. Arm positioning in manual
+have a signiﬁcant effect. In the short term, these stresses                     tasks: an electromyographic study of localised muscle fatigue.
+can result in sensations of pain and discomfort. In the long                    Ergonomics 23 (7), 655–665.
+                                                                            Herzog, W., Guimaraes, A.C.S., Zhang, Y.T., 1994. EMG. In: Nigg,
+term, it is proposed that prolonged exposure to such                            B.M., Herzog, W. (Eds.), Biomechanics of the Musculoskeletal
+stresses may have serious pathomechanical effects, includ-                      System. Wiley, Chichester, England, pp. 308–336.
+ing the possibility of developing musculoskeletal disorders.                Järvholm, U., Palmerud, G., Styf, J., Herberts, P., Kadefors, R., 1988.
+Therefore, as wearable computers become incorporated                            Intramuscular pressure in the supraspinatus muscle. J. Orthop. Res. 6
+into the work environment, their physiological effect                           (2), 230–238.
+                                                                            Jonsson, B., 1982. Measurement and evaluation of local muscular strain in
+should be monitored.
+                                                                                the shoulder during constrained work. J. Hum. Ergol. 11, 73–88.
+                                                                            Johnson, S.W., Lynn, P.A., Miller, S., Reed, G.A.L., 1977. Miniature
+                                                                                skin-mounted preampliﬁer for measurement of surface electromyo-
+                                                                                graphic potentials. Med. Biol. Eng. Comput. 15, 710–711.
+References                                                                  Jörgensen, K., Fallentin, N., Krogh-Lund, C., Jensen, B., 1988.
+                                                                                Electromyography and fatigue during prolonged, low level static
+Aarås, A., Westgaard, R.H., Stranden, E., 1988. Postural angles as an          contraction. Eur. J. Appl. Physiol. 57, 316–321.
+   indicator of postural load and muscular injury in occupational work      Kilbom, Å., Persson, J., Jonsson, B., 1986. Risk factors for work-related
+   situations. Ergonomics 31 (6), 915–933.                                      disorders of the neck and shoulder—with special emphasis on work
+Bass, L., 1997. Conveners report of HCI ’07 Workshop on Wearable                postures and movements. In: Corlett, N., Wilson, J., Manenica, I.
+   Computers, Personal Communication to Attendees. March 22–27,                 (Eds.), The Ergonomics of Working Postures. Models, Methods and
+   Atlanta, USA.                                                                Cases. Taylor & Francis, London, pp. 44–53.
+Bhambhani, Y., Burnham, R., Singh, M., Gomes, P., 1989. Ankle and           Knapik, J., Harman, E., Reynolds, K., 1996. Load carriage using packs: a
+   wrist weights: their effect on physiologic responses during treadmill        review of physiological, biomechanical and medical aspects. Appl.
+   running. Arch. Physiol. Med. Rehabil. 70, 291–296.                           Ergon. 27 (3), 207–216.
+Bigland-Richie, B., 1984. Muscle fatigue and the inﬂuence of changing       Knight, J.F., Baber, C., 2004. Neck muscle activity and perceived pain and
+   neural drive. Clin. Chem. Med. 5, 21–34.                                     discomfort due to variations of head load and posture. Aviation Space
+Bjelle, A., Hagberg, M., Michealson, G., 1981. Occupational and                 Environ. Med. 75, 123–131.
+   individual factors in acute shoulder–neck disorders among industrial     Knight, J.F., Baber, C., 2005. A tool to assess the comfort of wearable
+   workers. Br. J. Ind. Med. 38, 356–363.                                       computer. Hum. Factors 47 (1), 77–91.
+Bobet, J., Norman, R.W., 1984. Effects of load placement on back muscle     Knight, J.F., Baber, C., Schwirtz, A., Bristow, H.W., 2002. The comfort
+   activity in load carriage. Eur. J. Appl. Physiol. 53, 71–75.                 assessment of wearable computers. The 6th International Symposium
+Bodine, K., Gemperle, F., 2003. Effects of functionality on perceived           of Wearable Computers. IEEE Computer Society, Los Alamitos, CA,
+   comfort of wearables. Proceedings of the 7th IEEE International              pp. 65–72.
+   Symposium on Wearable Computers. IEEE Computer Society, Los
+                                                                            Legg, S.J., 1985. Comparison of different methods of load carriage.
+   Alamitos, CA, pp. 57–61.
+                                                                                Ergonomics 28 (1), 197–212.
+Chafﬁn, D.B., 1973. Localized muscle fatigue: deﬁnition and measure-
+                                                                            Li, G., Buckle, P., 1999. Current techniques for assessing physical
+   ment. J. Occup. Med. 15, 346–354.
+                                                                                exposure to work-related musculoskeletal risks, with emphasis on
+Claremont, A.D., Hall, S.J., 1988. Effects of extremity loading upon
+                                                                                posture-based methods. Ergonomics 42 (5), 674–695.
+   energy expenditure and running mechanics. Med. Sci. Sports Exercise
+                                                                            Lin, R., 1994. An ergonomics approach to wearable computer design.
+   20 (2), 167–171.
+                                                                                Proceedings of the 3rd Pan-Paciﬁc Conference on Occupational
+De Luca, C.J., 1997. The use of surface electromyography in biomecha-
+                                                                                Ergonomics, Ergonomics for Quality Life, Seoul, Korea, November
+   nics. J. Appl. Biomech. 13, 135–163.
+                                                                                13–17, pp. 211–215.
+Dul, J., 1988. A biomechanical model to quantify shoulder load at the
+                                                                            Mann, S., 1997. An historical account of the ‘WearComp’ and ‘WearCam’
+   work place. Clin. Biomech. 3, 124–128.
+Edwards, R.H.T., 1981. Human muscle function and fatigue. In: Porter,           inventions developed for applications in ‘Personal Imaging’. First
+   R., Whelan, J. (Eds.), Human Muscle Fatigue: Physiological Mechan-           International Symposium on Wearable Computers, Cambridge, MA,
+   isms. Pitman Medical, London, pp. 1–18.                                      October 13–14, Digest of Papers. IEEE Computer Society, Los
+European Agency for Safety and Health at Work, 1999. Work-related               Alamitos, CA, pp. 66–77.
+   neck and upper limb musculoskeletal disorders. Luxembourg: Ofﬁce         Miller, J.F., Stamford, B.A., 1987. Intensity and energy cost of weighted
+   for Ofﬁcial Publications of the European Communities.                        walking vs. running for men and women. J. Appl. Physiol. 62 (4),
+Gemperle, F., Kasabach, C., Stivoric, J., Bauer, M., Martin, R., 1998.          1497–1501.
+   Design for wearability. 2nd IEEE International Symposium on              Narayanaswami, C., Raghunath, M.T., 2000, Application design for a
+   Wearable Computers: Digest of Papers Los Alamitos. IEEE Computer             smart watch with a high resolution display. In The Fourth Interna-
+   Society, California, pp. 116–122.                                            tional Symposium on Wearable Computers. IEEE Computer Society,
+Graves, J.E., Martin, A.D., Miltenberger, L.A., Pollock, M.L., 1988.            Los Alamitos, CA, pp. 7–14
+   Physiological responses to walking with hand weights, wrist weights,     NIOSH, 1997. Musculoskeletal disorders and workplace factors: a critical
+   and ankle weights. Med. Sci. Sports Exercise 20 (3), 265–271.                review of epidemiologic evidence for work-related musculoskeletal
+Hagberg, M., 1981. Electromyographic signs of shoulder muscular fatigue         disorders of the neck, upper extremity, and low back. In: Bernard,
+   in two elevated arm positions. Am. J. Phys. Med. 60 (3), 111–121.            B.P., Fine, J.L. (Eds.), DHHS (NIOSH) Publication No. 97B141,
+Hagberg, M., Silverstein, B., Wells, R., Smith, M.J., Hendrick, H.W.,           Cincinnati.
+   Carayon, P., Pérusse, M., 1995. In: Kuorinka, I., Forcier, L. (Eds.),   Oberg, T., Sandsjo, L., Kadefors, R., 1994. Subjective and objective
+   Work Related Musculoskeletal Disorders (WMSDs) : A Reference for             evaluation of shoulder muscle fatigue. Ergonomics 37 (8), 1323–1333.
+   Prevention. Taylor & Francis, London.                                    O’Sullivan, L.W., Gallwey, J.T., 2005. Forearm strengths and discomfort
+Harms-Ringdahl, K., Carlsson, A.M., Ekholm, J., Raustorp, A.,                   proﬁles in pronation and supination. Ergonomics 48 (6), 703–721.
+   Svensson, T., Toresson, H.G., 1986. Pain assessment with different       Pandolf, K.B., Givoni, B., Goldman, R.F., 1997. Predicting energy
+   intensity scales in response to loading of joint structures. Pain 27,        expenditure with loads while standing or walking very slowly. J. Appl.
+   401–411.                                                                     Physiol. 43 (4), 577–581.
+                                                            ARTICLE IN PRESS
+                                             J.F. Knight, C. Baber / Applied Ergonomics 38 (2007) 237–247                                         247
+
+
+Putz-Anderson, V., Galinsky, T.L., 1993. Psychophysically determined          Ulin, S.S., Armstrong, T.J., Snook, S.H., Monroe-Keyserling, W., 1993.
+   work duration for limiting shoulder girdle fatigue from elevated              Examination of the effect of tool mass and work postures on perceived
+   manual work. Int. J. Ind. Ergon. 11, 19–28.                                   exertion for a screw driving task. Int. J. Ind. Ergon. 12, 105–115.
+Rasch, P.J., Burke, R.K., 1978. Kinesiology and Applied Anatomy. Lea &        Wiker, S.F., Chafﬁn, D.B., Langolf, G.D., 1989. Shoulder posture and
+   Febiger, Philadelphia, USA.                                                   localised muscle fatigue and discomfort. Ergonomics 32 (2), 211–237.
+Sorock, G.S., Courtney, T.K., 1996. Epidemiological concerns for              Zipp, P., Haider, E., Halpern, N., Rohmert, W., 1983. Keyboard design
+   ergonomists: illustrations from the musculoskeletal disorder literature.      through physiological strain measurement. Appl. Ergon. 14 (2),
+   Ergonomics 39 (4), 562–578.                                                   117–122.
+

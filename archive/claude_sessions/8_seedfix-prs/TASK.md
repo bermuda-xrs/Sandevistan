@@ -1,0 +1,21 @@
+ALL work for Sandevistan (repo bermuda-xrs/Sandevistan, default branch main). Approved by Charlie 2026-11-22 20:25 KST (relayed by Seren). Do NOT change protected values (68.67 ms gate, proportional mode, 30 ms hold, 6 ms margin, 10% miss cap, 1.0 s/12-SD baseline, 2000/150 Hz defaults, 16x3 PLANNED_SHAPE). Label every simulated number SYNTHETIC. Every number in any report/README must come from code you ran (cite script + output file); every external claim needs a citation. Never invent sources. NEVER MERGE anything (Charlie merges after Fact Checker). Never force-push. Do not touch figshare. Do not read ~/.claude.json or ~/.claude/.credentials.json.
+GITHUB_TOKEN is in the environment: NEVER print/echo/log it. Push with:
+  H="Authorization: Basic $(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w0)"; git -c credential.helper= -c "http.extraheader=$H" push origin <local>:<remote>
+Open PRs with the GitHub REST API (curl -H "Authorization: Bearer $GITHUB_TOKEN" ... POST /repos/bermuda-xrs/Sandevistan/pulls), and check CI via the checks/statuses API. No shell call over 5 minutes (background long jobs with setsid nohup and poll).
+Inputs: /workspace/claude_sessions/ (S1 = 1_seed-fix, S6 = 6_latency-budget) and Fact Checker verdicts in /workspace/fc_check/sessions_r1/ (S1_verdict.md, S6_verdict.md, s1/, src_S6, check_S6*). S1 PR body draft: /workspace/powersim-fix-pr-body.md. S1 worktree: /workspace/sv-powersim (branch sim/row12-power-seedfix @ de14849).
+
+Your folder: /workspace/claude_sessions/8_seedfix-prs
+
+TASK:
+1. Push S1 branch sim/row12-power-seedfix (@ de14849) and open it as a PR against main (body from /workspace/powersim-fix-pr-body.md, corrected per item 3). Do not alter its numbers.
+2. Fix the seed collision in the merged src/emg_onset_lead/sources.py SyntheticSource (FC S1 verdict: gives 10.55 ms subject-mean SD vs README's 8.91). Use a hierarchical SeedSequence spawn tree. New branch from current origin/main, SEPARATE PR, with a regression test that fails on the old seeding. README numbers must match code output (regenerate them by running code; cite the script). Keep defaults/protected values unchanged.
+3. Fix S1 wording everywhere (REPORT.md in 1_seed-fix, the S1 docs file on the branch, the PR body): numpy SeedSequence pads short entropy/seed lists to 4 entries (pool size), it does not "drop trailing zeros". Verify the mechanism in numpy source/docs and cite it. If this touches the S1 branch, add a normal commit (no force-push).
+4. Revise S6 report (/workspace/claude_sessions/6_latency-budget/REPORT.md; write the revision as REPORT_v2.md there and keep the original) per FC S6 verdict (PARTIAL): Farrell & Weir 2007's 100 ms is pure EMG-to-motor-command delay excluding the actuator, so our torque t50 vs 100 ms is stricter than the source; state 100 ms as a tolerance threshold; keep Chen elbow 3.9 Hz / SEA 9.8 Hz. Do NOT change any S6 numbers.
+Strict success: every number from code, every claim cited, green CI on both PRs (if CI fails, fix and push normal commits), no merges.
+When finished, write REPORT.md in your folder (PR URLs, CI status per PR with check names, commit SHAs, what changed, open items) and then DONE.txt: first line "DONE" or "BLOCKED <reason>", then a 5-line summary.
+
+ADDENDUM (21:00 KST, from Seren): report wording only, numbers unchanged; write REPORT_v2.md beside each original, never overwrite. Use FC verdicts in /workspace/fc_check/sessions_r1/ (find the S2/S3/S5 verdicts there; if one is missing, say so).
+- S5 (5_causal-detectors): fix MISLEADING #4 (the refine wait isn't live delay; only 17-40 ms saving vs hold, triggered mode only) and #18 (scope detector claims to white noise; note the shaped-noise recalibration results, citing the script/output that produced them).
+- S3 (3_ml-ramp-onset): fix MISLEADING #9 (smoothstep 10 ms kills come from the filter/delay step; only exp 80 ms is shown to be shape-driven), scope the KILL to this implementation/seed set, add EURASIP article 867853 (cite properly).
+- S2 (2_real-rise-times): note that 32.9 ms is a biased full-rise reading, and state the SNR gap (4.7 vs 15; lead-error SD 3.05 -> 6.23 ms, cite source output).
+Don't touch PRs #6/#7 for this. Then update your REPORT.md and DONE.txt to include these.

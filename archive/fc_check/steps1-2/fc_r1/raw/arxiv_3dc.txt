@@ -1,0 +1,833 @@
+                                                                                                                                                                                    1
+
+
+
+
+                                                A Transferable Adaptive Domain Adversarial
+                                               Neural Network for Virtual Reality Augmented
+                                                     EMG-Based Gesture Recognition
+                                                                      Ulysse Côté-Allard, Gabriel Gagnon-Turcotte, Angkoon Phinyomark,
+                                                                     Kyrre Glette, Erik Scheme†, François Laviolette†, and Benoit Gosselin†
+arXiv:1912.09380v2 [cs.LG] 14 Feb 2021
+
+
+
+
+                                            Abstract—Within the field of electromyography-based (EMG)              investments required to record even a fraction of the permu-
+                                         gesture recognition, disparities exist between the offline accuracy       tations which arise from these dynamic factors. Another point
+                                         reported in the literature and the real-time usability of a classifier.   of concern is that creating more extensive recording protocols
+                                         This gap mainly stems from two factors: 1) The absence of a
+                                         controller, making the data collected dissimilar to actual control.       could be increasingly fatiguing for the participants [8]. Conse-
+                                         2) The difficulty of including the four main dynamic factors              quently, and to the best of the authors’ knowledge, an offline
+                                         (gesture intensity, limb position, electrode shift, and transient         dataset including all four dynamic factors simultaneously does
+                                         changes in the signal), as including their permutations drastically       not currently exist. At this point, it is important to highlight
+                                         increases the amount of data to be recorded. Contrarily, online           the fact that despite the associated difficulties, several studies
+                                         datasets are limited to the exact EMG-based controller used to
+                                         record them, necessitating the recording of a new dataset for             have investigated the effect of these dynamic factors within an
+                                         each control method or variant to be tested. Consequently, this           offline setting either individually (e.g. limb position [9], elec-
+                                         paper proposes a new type of dataset to serve as an intermediate          trode shift [10], gesture intensity [11], transient change [12])
+                                         between offline and online datasets, by recording the data using          or as a subset [8], [13]. Further, it was shown that including
+                                         a real-time experimental protocol. The protocol, performed in             these dynamic factors within the training dataset improves the
+                                         virtual reality, includes the four main dynamic factors and uses
+                                         an EMG-independent controller to guide movements. This EMG-               robustness of the classifier [7], [14]. These types of studies
+                                         independent feedback ensures that the user is in-the-loop during          are of the utmost importance to understand how these factors
+                                         recording, while enabling the resulting dynamic dataset to be used        affect the EMG signal and therefore how to create more robust
+                                         as an EMG-based benchmark. The dataset is comprised of 20                 controllers. However, in practice, it would not be desirable if
+                                         able-bodied participants completing three to four sessions over a         the user had to record an extensive dataset before being able
+                                         period of 14 to 21 days. The ability of the dynamic dataset to serve
+                                         as a benchmark is leveraged to evaluate the impact of different           to use the system [7]. As such, for real-world use, the system
+                                         recalibration techniques for long-term (across-day) gesture recog-        should ideally be able to learn to contend with untrained
+                                         nition, including a novel algorithm, named TADANN. TADANN                 conditions. Additionally, generally when recording offline
+                                         consistently and significantly (p<0.05) outperforms using fine-           datasets, participants cannot regulate their gestures through
+                                         tuning as the recalibration technique.                                    external feedback due to the absence of a controller. Therefore,
+                                            Index Terms—EMG, Myoelectric Control, Gesture Recogni-                 users are forced to rely on internal focus (i.e. focus on their
+                                         tion, Leap Motion, Transfer Learning, Virtual Reality.                    own movements/muscle activity), which affects their behavior,
+                                                                                                                   and consequently their EMG signals [15], [16]. This effect
+                                                                                                                   might be particularly noticeable when the participant needs to
+                                                                  I. I NTRODUCTION
+                                                                                                                   record multiple repetitions over a long period (user learning)
+                                            Muscle activity as a control interface has been extensively            as would be the case if one wants to record an offline dataset
+                                         applied to a wide range of domains from assistive robotics [1]            including all four main dynamic factors. Contrarily, online
+                                         to serious gaming for rehabilitation [2] and artistic perfor-             myoelectric control naturally provides external feedback to
+                                         mances [3]. This activity can be recorded non-invasively                  the participant. In turn, this feedback biases the recorded
+                                         through surface electromyography (sEMG), a widely adopted                 online dataset towards the algorithm used for control, as the
+                                         technique both in research and clinical settings [1], [4]. Intu-          participants will adapt their behavior in an effort to improve
+                                         itive interfaces can then be created by applying machine learn-           the system’s usability [17]–[19]. Consequently, the recording
+                                         ing on the sEMG signal to perform gesture recognition [5].                of a new dataset for each control method or variant to be tested
+                                            Despite decades of research in the field [6], an important             is required for a fair comparison. Recording such datasets,
+                                         gap still exists between offline classifiers’ performances and            however, is not only time-consuming but can also require
+                                         real-time applications’ usability [5]. This disconnect stems in           expensive hardware (e.g. prosthetic arm, robotic arms) [20].
+                                         large part from the difficulty of including, within an offline            A common alternative to using this costly equipment are
+                                         dataset, the four main dynamic factors [7]: gesture intensity,            computer simulations (e.g. Fitts’ law test [21]) running on a
+                                         limb position, electrode shift, and the transient nature of the           2D computer screen. Unfortunately, these types of simulations
+                                         EMG signal. This difficulty originates from the important time            limit the number of degrees of freedom that can be intuitively
+                                                                                                                   controlled. In contrast, virtual reality (VR) offers an attractive
+                                           † These authors share senior authorship                                 and affordable environment for EMG-based real-time 3D
+                                                                                                                                               2
+
+
+
+control simulations [22].                                          combining the transfer learning algorithm presented in [19],
+   As such, one of this work’s contributions is the creation of    [35] and the multi-domain learning algorithm presented
+a virtual reality environment from which a dynamic dataset,        in [36]. The ability of the dynamic dataset to be used as a
+featuring 20 participants and recorded specifically to contain     benchmark is leveraged to compare TADANN against fine-
+the four main dynamic factors, is made publicly available.         tuning [37], arguably the most prevalent transfer learning
+An important innovation of this dataset is that the real-time,     technique in deep learning [38]–[40]
+gesture recognition feedback is provided solely by a Leap             This paper is divided as follows; the VR experimental
+Motion camera [23] (stereo camera). This dynamic dataset           protocol and environment is first presented in Section II.
+thus serves as an intermediary between an offline and an           Section III then presents the deep learning classifiers and
+online dataset. That is, the experimental protocol was created     transfer learning method used in this work. Finally, the results
+to contain the four main dynamic factors and to also provide       and the associated discussion are covered in Section V and VI
+external feedback to the participant without biasing the dataset   respectively.
+towards a particular EMG-based controller. The dataset can
+therefore be used as a benchmark to compare new EMG-based                          II. L ONG - TERM S EMG DATASET
+algorithms. In addition, the VR environment, in conjunction           This work provides a new, publicly available
+with the Leap Motion, smoothly tracks the participant’s limb       (https://github.com/UlysseCoteAllard/LongTermEMG),
+orientation in 3D, which provides a more precise under-            multimodal dataset to study the four main dynamic factors in
+standing of the effect of limb position (compared to the           sEMG-based hand gesture recognition. The Dynamic Dataset
+pre-determined positions generally used when investigating         features 20 able-bodied participants (5F/15M) aged between
+this factor in the field [24]–[26]). Further, the Leap Motion      18 and 34 years old (average 26 ± 4 years old) performing
+allows the VR environment to easily and intuitively provide        the eleven hand/wrist gestures depicted in Figure 1. For each
+feedback (both continuous and discrete) to the participant         participant, the experiment was recorded in virtual reality
+independently of (or in conjunction with) any potential EMG-       over three sessions spanning 14 days (see Section II-C for
+based controller. For each user, the recorded data contains        details). In addition to this minimum requirement, six of them
+between three to four recording sessions (equally distant)         completed a fourth session, so that the experiment spanned
+spanning a period of 14 to 21 days. The recording sessions         21 days. 17 of the 20 participants had no prior experience
+were “gamified” within the VR environment, to better engage        with EMG systems, while the other three only had limited
+the participants.                                                  experience. Additionally, for 18 of the 20 participants, this was
+   Using the dynamic dataset, this work proposes an analysis of    their first time within a VR environment. Note that originally,
+the effect of the four main dynamic factors on a deep learning     22 persons took part in this study. However, two of them
+classifier. The feature learning paradigm offered by deep learn-   (both male) had to drop out, due to external circumstances.
+ing allows the classifier to directly receive the raw sEMG data    Consequently, these individuals are not included in the results
+as input and achieve classification results comparable with the    and analysis of this work.
+state of the art [19], [27], something considered “impractical”
+before [4]. This type of input (raw EMG) can be viewed as                                            Neutral
+a sequence of one-dimensional images. While ConvNets have
+been developed to encode spatial information, recurrent neural
+network-based (RNN) architectures have been particularly           Radial Deviation Wrist Flexion Ulnar Deviation Wrist Extension Supination
+
+successful in classifying sequences of information [28]. Hybrid
+architectures combining these two types of networks are par-
+ticularly well suited when working with sequences of spatial          Pronation    Power Grip      Open Hand       Chuck Grip     Pinch Grip
+information [29], [30]. In particular, such hybrid networks
+have been successfully applied to sEMG-based gesture recog-
+nition [31]. Temporal Convolutional Networks (TCN) [32],
+                                                                   Fig. 1: The eleven hand/wrist gestures recorded in the Dynamic
+[33] on the other hand are a purely convolutional approach to
+                                                                   Dataset (image from [41])
+the problem of sequence classification. Compared to the hybrid
+ConvNet-RNN, TCNs are parallelizable, less complex to train,
+                                                                      The data acquisition protocol was approved by the Comités
+and have low memory requirements. Within the context of real-
+                                                                   d’Éthique de la Recherche avec des êtres humains de
+time sEMG-based gesture recognition, especially if applied
+                                                                   l’Université Laval (approbation number: 2017-026 A2-R2/26-
+to prosthetic control, these computational advantages are par-
+                                                                   06-2019). Informed consent was obtained from all participants.
+ticularly important. Additionally, TCNs have been shown to
+outperform RNN-based architectures in a variety of domains
+and benchmarks using sequential data [34]. Consequently, this      A. sEMG Recording Hardware
+work proposes leveraging a TCN-based architecture to perform         The electromyographic activity of each participant’s forearm
+gesture recognition.                                               was recorded with the 3DC Armband [41]; a wireless, 10-
+   Another contribution of this work is a new transfer learn-      channel, dry-electrode, 3D printed sEMG armband. The de-
+ing algorithm for long-term recalibration, named Transferable      vice, which is shown in Figure 2, samples data at 1000 Hz per
+Adaptive Domain Adversarial Neural Network (TADANN),               channel, thus covering the full spectra of sEMG signals [42].
+                                                                                                                                  3
+
+
+
+In addition to the sEMG acquisition interface, the armband
+also features a 9-axis Magnetic, Angular Rate, and Gravity
+(MARG) sensor cadenced at 50 Hz. The dataset features the
+data of both the sEMG and MARG sensors at 1000 and 50
+Hz respectively for each session of every participant.
+
+
+
+                                                                    Fig. 3: The VR environment during the evaluation session.
+                                                                    The scenery (trees, horizon) helps orient the participants.
+                                                                    The requested gesture is written on the participant’s head-up
+                                                                    display and shown as an animation (the blue hand model). The
+Fig. 2: The 3DC Armband used in this work records elec-             ring indicates the desired hand’s position while its color (and
+tromyographic and orientation (9-axis Magnetic, Angular             the color of the blue hand) indicates the requested gesture’s
+Rate, and gravity sensor) data. The wireless, dry-electrode         intensity. The yellow hand represents the participant’s virtual
+armband features 10 channels, each cadenced at 1 kHz.               prosthetic hand and changes color based on the intensity at
+                                                                    which the participant is performing the gesture. The score
+                                                                    increases if the participant is performing the correct gesture.
+B. Stereo-Camera Recording Hardware                                 Bonus points are given if the participant is performing the
+   During the experiment, in addition to the 3DC Armband,           gesture in the right position and intensity. Note that the
+the Leap Motion camera [23] mounted on a VR head-                   software’s screenshot only shows the right eye’s view and thus
+set was also used for data recording. The Leap Motion               does not reflect the depth information seen by the participant.
+(https://www.ultraleap.com/) uses infrared emitters and two
+infrared cameras [43] to track a subject’s forearm, wrist,
+hand, and fingers in 3D. In addition to the software-generated      up until its circumference matched that of the participant’s
+representation of the hand, the Dynamic Dataset also contains       forearm. A picture was then taken to serve as a reference for
+the raw output of the stereo-camera recorded at ∼10 Hz.             the armband placement. In subsequent sessions, the participant
+                                                                    placed the armband on their forearm themselves, aided only
+C. Experimental Protocol in Virtual Reality                         with the reference picture. Hence, electrode displacement
+   Recording the Dynamic Dataset within the developed VR            between sessions is expected.
+environment, in conjunction with the Leap Motion camera,               1) Training Session: The training session’s main purpose
+provided the following advantages in addition to the lower bar-     was to generate labeled data, while familiarizing the partici-
+rier of entry (compared to a robotic arm) and reproducibility:      pants with the VR setup. To do so, the participants were asked
+(1) Enables the software to intuitively communicate gesture         to put on and adjust the VR headset to maximize comfort and
+intensity and position (in 3D) to the participant via the graphic   minimize blurriness. The VR platform employed in this work
+interface. (2) The arm of the participant was replaced within       is the Vive headset (https://www.vive.com). After a period of
+the VR environment by a virtual prosthetic providing direct,        adjustment of a few minutes, the recording started. All in all,
+intuitive feedback (gesture detected, intensity, and position)      the delay between a participant putting the armband on their
+to the participant. (3) Allows the experimental protocol to be      forearm and the start of the recording was approximately five
+easily gamified, which greatly aids both recruitment and par-       minutes.
+ticipant retention. Finally, (4) the Leap Motion, in conjunction       The VR environment showed the participant the gesture
+with a picture-based convolutional network (see Section III-A),     to perform using an animation of a 3D arm. In place of
+is used as the real-time controller to provide feedback to the      their arm, the participants see a virtual prosthetic driven by
+user without biasing the dataset toward a particular EMG-           the Leap Motion camera (as depicted by the yellow arm in
+based classifier. Note that synchronization between the dif-        Fig. 3). Therefore, the participants received continuous feed-
+ferent modalities is managed using the timestamps recorded          back on the Leap Motion’s perception of their arm. All gesture
+alongside each data-point for each modality and is provided         recordings were made with the participants standing up, with
+as part of the published dataset.                                   their forearm parallel to the floor, unsupported. Starting from
+   Each recording session is divided into two parts: the            the neutral gesture, they were instructed, with an auditory
+Training Session and the Evaluation Session, both of which          cue, to hold the depicted gesture for five seconds. The cue
+are conducted in VR. Figure 3 helps visualizes the gen-             given to the participants was in the following form: “Gesture
+eral interface of the software while the accompanying video         X, 3, 2, 1, Go”. The data recording began just before the
+(https://youtu.be/BnDwcw8ol6U) shows the experiment in ac-          movement was started by the participant to capture the ramp-
+tion. Note that for every training session, two evaluation          up segment of the muscle activity and always started with the
+sessions were performed. All three sessions were recorded           neutral gesture. The recording of the eleven gestures for five
+within the timespan of an hour.                                     seconds each was referred to as a cycle. A total of four cycles
+   Before any recording started, the 3DC Armband was placed         (220s of data) were recorded with no interruption between
+on the dominant arm of the participant. The armband was slid        cycles (unless requested by the participant). When recording
+                                                                                                                                   4
+
+
+
+the second cycle, the participants were asked to perform each      virtual prosthetic also change color (blue, yellow, or red)
+gesture (except the neutral gesture) with maximum intensity.       based on the currently detected gesture intensity from the
+This second cycle serves as a baseline for the maximum             armband. Finally, a score is shown to the participant in real-
+intensity of each gesture (computed using the mean absolute        time during the experiment. The score increases when the
+value (MAV) of the EMG signal) on a given day, on top of           detected gesture matches the requested gesture. Bonus points
+providing labeled data. For the other three cycles, a natural      are given when the participant correctly matches the requested
+level of intensity was requested from the participants. Note       gesture’s position and intensity.
+that while the participants interpreted the “natural intensity
+command” themselves, on average, the MAV of the signal
+recorded by each participant for each gesture during cycle 1, 3,   D. Data Pre-processing
+and 4 was 43.43%±23.02% of the MAV of the signal recorded             This work aims at studying the effect of the four main
+during cycle 2 of the corresponding participant and gesture.       dynamic factors in myoelectric control systems. Consequently,
+   2) Evaluation Session: The evaluation session’s main pur-       input latency is a critical factor to consider. As the optimal
+pose was to generate data containing the four main dynamic         guidance latency was found to be between 150 and 250
+factors within an online setting. The sessions took the form of    ms [44], within this work, the EMG data from each participant
+a “game”, where the participants were randomly requested to        is segmented into 150 ms frames with an overlap of 100 ms.
+hold a gesture at a given intensity and position in 3D. Figure 3   The raw data is then band-pass filtered between 20-495 Hz
+provides an overview of the evaluation session.                    using a fourth-order Butterworth filter.
+   The evaluation session always took place after a training
+session within the VR environment, without removing the
+armband between the two sessions. The participants were first      E. Experiments with the Dynamic Dataset
+asked to stand with their arm stretched forward to calibrate the
+                                                                      The training sessions will be used to compare the algorithms
+user’s maximum reach. Then, the participant was requested to
+                                                                   described in this work, in an offline setting. When using the
+bend their elbow 90 degrees, with their forearm parallel to the
+                                                                   training sessions for comparison, the classifiers will be trained
+floor (this was the starting position). Once the participant is
+                                                                   on the first and third cycle and tested on the fourth cycle.
+ready, the researcher starts the experiment which displays a
+                                                                   The second cycle, comprised of the maximal intensity gestures
+countdown to the participant in the game. When the game
+                                                                   recording, is omitted as to only take into account electrode
+starts, a random gesture is requested through text on the
+                                                                   shift/non-stationarity of the signal and to provide an easier
+participant’s head-up display. Additionally, a floating ring
+                                                                   comparison with the literature.
+appears at a random position within reach of the participant,
+                                                                      The evaluation session is employed to study the impact
+with a maximum angle of ±45 and ±70 degrees in pitch and
+                                                                   of the four main dynamic factors on EMG-based gesture
+yaw respectively. The floating ring’s color (blue, yellow, or
+                                                                   recognition. Classifiers will again be trained on cycle 1 and
+red) tells the participant at what level of intensity to perform
+                                                                   3 of the training sessions and tested on the two evaluation
+the requested gesture. Three levels of intensity were used: (1)
+                                                                   sessions.
+less than 25%, (2) between 25 to 45% and (3) above 45% of
+the participant’s maximal intensity as determined using cycle
+2 of the requested gesture from the participant’s first training   F. 3DC Dataset
+session. The current gesture intensity of the participant was
+computed using the mean absolute value of the signal and              A second dataset, referred to as the 3DC Dataset featuring
+a sliding window of 200 ms and updated every frame (∼80            22 able-bodied participants, is used for architecture build-
+frames per second). A new gesture, position, and intensity         ing, hyperparameter selection, and pre-training. This dataset
+are randomly requested every five seconds with a total of 42       presented in [41], features the same eleven gestures and is
+gestures asked during an evaluation session (210 seconds).         also recorded with the 3DC Armband. Its recording pro-
+   During the experiment and using the Leap Motion, a virtual      tocol closely matches the training session description (Sec-
+prosthetic arm is mapped to the participant’s arm, which           tion II-C1), with the difference being that two such sessions
+matches its position and pitch/yaw angles. The participant thus    were recorded for each participant (same day recording).
+intuitively knows where their arm is in the VR environment         This dataset was preprocessed as described in Section II-D.
+and how to best reach the floating ring. However, the virtual      Note that when recording the 3DC Dataset, participants were
+prosthetic does not match the participant’s hand/wrist move-       wearing both the Myo and 3DC Armband. In this work, only
+ments nor the forearm’s roll angle. Instead, the Leap Motion’s     the data from the 3DC Armband is considered.
+data is leveraged to predict the subject’s current gesture using
+a convNet (see Section III-A for details). The hand of the                      III. D EEP L EARNING C LASSIFIERS
+virtual prosthetic then moves to perform the predicted gesture
+(including supination/pronation with the roll angle) based            The following section presents the deep learning architec-
+on the data recorded during the training session, providing        tures employed for the classification of both EMG data and
+direct feedback to the participant. Note that the sEMG data        images from the Leap Motion camera. The PyTorch [45]
+does not influence the gesture’s prediction as to not bias the     implementation of the networks are readily available here
+dataset toward a particular EMG classification algorithm. The      (https://github.com/UlysseCoteAllard/LongTermEMG).
+                                                                                                                                                                                     5
+
+
+
+A. Leap Motion Convolutional Network                                      TABLE I: Leap motion ConvNet’s architecture
+                                                                           Level                   Input Dimension                          # Layers          # Layers
+                                                                                     Layer Type                        #Channels
+                                                                             n                      Height x Width                       Source Network    Target Network
+   For real-time myoelectric control, external feedback helps                1
+                                                                             2
+                                                                                     Conv3x3
+                                                                                   ConvBlock3x3
+                                                                                                      225 × 225
+                                                                                                      113 × 113
+                                                                                                                            33
+                                                                                                                            16
+                                                                                                                                                1
+                                                                                                                                                2
+                                                                                                                                                                  1
+                                                                                                                                                                  1
+                                                                             3     ConvBlock5x5        57 × 57              24                  2                 1
+the participant adapt to improve the system’s perfor-                        4     ConvBlock3x3        29 × 29              32                  2                 1
+                                                                             5     ConvBlock5x5        15 × 15              48                  2                 1
+mance [19], [46]. Such feedback is also natural to have as                   6     ConvBlock5x5         8×8                 64                  2                 1
+                                                                                    Conv1x1 &
+the participant should, in most cases, be able to see the                    7      Pooling &
+                                                                                       FC
+                                                                                                        4×4                 64                 1                 1
+
+effect of their actions. Consequently, to avoid biasing the          Each row describes the level n of the ConvNet. The pooling layer is a
+proposed dataset toward a particular EMG-based classification       global average pooling layer (giving one value per channel), while “FC”
+                                                                                        refers to a fully connected layer.
+algorithm, the gesture-feedback was provided using solely the
+Leap Motion.
+   Image classification is arguably the domain in which            B. EMG-based Temporal Convolutional Network
+ConvNet-based architecture had the greatest impact due, in            Temporal Convolutional Networks (TCN) generally differ
+part, to the vast amount of labeled data available [28]. How-      in two aspects from standard ConvNets. First, TCNs lever-
+ever, within this work, and to provide consistent feedback,        age stacked layers of dilated convolutions to achieve large
+training data was limited to the first Training Session of each    receptive fields with few layers. Dilated convolutions (also
+participant. Consequently, the network had to be trained with      known as convolution à trous or convolution with holes) is a
+a low amount of data (around 200 examples per gesture).            convolutional layer where the kernel is applied over a longer
+Additionally, while the training session was recorded with a       range by skipping input values by a constant amount [32].
+fixed point of view of the participant’s arm, the evaluation       Typically, the dilatation coefficient (d) is defined as d = 2i
+session, by design, introduced great variability in the limb’s     where i is the ith layer from the input (starting with i=0). The
+position, which the network had to contend with during             second difference is that TCNs are built with dilated causal
+inference. The variable point-of-view problem was addressed        convolutions where the causal part means that the output at
+using the capability of the Leap Motion camera to generate a       time t is convolved only with elements from outputs from
+3D model of the participant’s hand in the virtual environment.     time t or earlier. In practice, such behavior is achieved (in
+Three virtual depth-cameras were then placed around the arm’s      the 1D case with PyTorch) by padding the left side (assuming
+3D representation from three different and fixed points-of-view    time flows from left to right) of the vector to be convolved by
+(relative to the participant’s forearm) to capture images of the   (k − 1) ∗ d, where k is the kernel’s size. This also ensures a
+3D model (see Figure 4 (A) for an example). The three images       constant output size throughout the layers.
+were then merged by having each image encoded within one              The proposed TCN, receives the sEMG data with shape
+channel of a three-channel color image (see Figure 4 (B) for       Channel × Time (10 × 150). The TCN’s architecture (see
+examples). Finally, pixel intensity was inverted (so that a high   Figure 5) is based on [34], [36] and the PyTorch implemen-
+value corresponds to a part of the hand being close to the         tation is derived from [34]. The network is made of three
+camera) before being fed to the ConvNet. Note that one of          blocks followed by a global average pooling layer before
+the main reasons to utilize images as the input instead of a       the output layer. Each block encapsulates a dilated causal
+3D point cloud is to reduce the computational requirements         convolutional layer [32] followed by batch normalization [48],
+during both training and inference.                                leaky ReLU [49] and dropout [50].
+                                                                         Raw Input Example
+                                                                             1x10x150
+                                                                                                                                                           Global Average
+                                                                                                                                                               Pooling
+                                                                                                                                                                 64       Output
+                                                                                                        16x7x150           32x4x150            64x1x150
+                                                                                                                                                                           11
+
+
+
+                                                                                                                                                                               Softmax
+                                                                                                            B0                   B1                B2
+                              (A)
+                                                                                                                                 Bi, i∈{0,1,2}
+                                                                                                                          Conv
+                                                                                                  Zero Padding     {16,32,64}@4x10                      Leaky ReLU   Dropout
+                                                                                                                                          Batch Norm
+                                                                                                    (0, 9x2i)       Dilatation=(1, 2i)                   slope=0.1    p=0.5
+
+
+
+
+                              (B)
+Fig. 4: (A) The depth images (darker pixels are closer) of         Fig. 5: The ConvNet’s architecture employing 104 788 learn-
+the three virtual cameras taken at the same moment. The            able parameters. In this figure, Bi refers to the ith block
+gesture captured is Wrist Flexion. Note that, regardless of the    (i ∈ {0, 1, 2}). Conv refers to a convolutional layer. The
+participant’s movement, the three cameras are placed to have       padding is removed after the convolution.
+the same point-of-view relative to the forearm. (B) Examples
+                                                                      Adam [51] is employed for the TCN’s optimization with
+of images fed to the ConvNet. The represented gestures from
+                                                                   a batch size of 512. 10% of the training data is held out
+left to right: Wrist Flexion, Open Hand, and Radial Deviation.
+                                                                   as a validation set which is used for early stopping (with a
+                                                                   ten epochs threshold) and learning rate annealing (factor of
+  The Leap Motion ConvNet’s architecture is based on               five and a patience of five). The learning rate (lr=0.002233)
+EfficientNet-B0 [47] and presented in Table I.                     was selected by random search [52] using a uniform random
+                                                                                                                                                                                                   6
+
+
+
+distribution on a logarithmic scale between 10−5 and 101             are assigned the domain-label 0, while the domain-label 1 is
+and 50 candidates (each candidate was evaluated 5 times).            assigned to the examples from the second mini-batch. Then,
+All architecture choices and hyperparameter selection were           a gradient reversal layer [54] is used right after the domain-
+performed using the 3DC Dataset.                                     head during backpropagation, to force the network to learn a
+                                                                     session-independent feature representation. Note that the BN
+C. Calibration Training Methods                                      statistics used by the network correspond to the session from
+                                                                     which the source or target batch originate, but that they are
+   This work considers three calibration methods for long-term       updated only with the source batch. Similarly, the classification
+classification of sEMG signals: No Calibration, Recalibration,       head is used to backpropagate the loss only with the source
+and Delayed Calibration. In the first case, the network is           batch.
+trained solely from the data recorded during the first training
+                                                                        After pre-training, the learned weights are frozen, except for
+session for each participant. In the Recalibration case, the
+                                                                     the BN parameters, which allows the network to adapt to a new
+model is re-trained for each participant with the data recorded
+                                                                     session. Then, a second network is initialized (in this work,
+from each new training session. To leverage previous data,
+                                                                     the second network is identical to the pre-trained network)
+fine-tuning [53] is applied. That is, during recalibration, the
+                                                                     and connected with an element-wise summation operation in a
+weights of the network are first initialized with the weights
+                                                                     layer-by-layer fashion to the pre-trained network (see [19] for
+found from the previous training. Note that TADANN (see
+                                                                     details). Additionally, all outputs from the pre-trained network
+Section IV) will also use the Recalibration setting. Delayed
+                                                                     are multiplied by a learnable coefficient (clamped between 0
+Calibration is similar to Recalibration, but the network is
+                                                                     and 2) before the summation, as to provide an easy mechanism
+recalibrated on the data recorded from the previous training
+                                                                     to neuter or increase the influence of the pre-trained network
+session instead of the newest one. The purpose of Delayed
+                                                                     at a layer-wise level.
+Calibration is to evaluate the degradation in performance over
+the full experiment when using a classifier that is outdated by
+a constant amount of time at each session.                                                                                                        V. R ESULTS
+                                                                     A. Training Sessions: Over time classification accuracy
+                 IV. T RANSFER L EARNING
+                                                                       Figure 6 shows the average accuracy over time across all
+   Over multiple training sessions, a large amount of labeled        participants for TADANN, Recalibration, Delayed Calibration,
+data is recorded. However, standard training methods are             and No Calibration.
+limited to the data from the most recent session, as they cannot
+take into account the signal drift between each recording.                               
+Transfer learning algorithms on the other hand can be devel-                              
+oped to account for such signal disparity. Consequently, this
+                                                                                          
+work proposes to combine the Adaptive Domain Adversarial
+                                                                    $ F F X U D F \
+
+
+
+
+Neural Network (ADANN) training presented in [36], which                                  
+tries to learn a domain-independent (in this case session-                                               $ O J R U L W K P
+                                                                                                         7 $ ' $ 1 1
+independent) feature space representation, with the transfer                                           5 H F D O L E U D W L R Q
+learning algorithm presented in [19] for inter-session gesture                                           ' H O D \ H G  & D O L E U D W L R Q
+                                                                                                       1 R  & D O L E U D W L R Q
+recognition. This new algorithm is referred to as Transferable
+Adaptive Domain Adversarial Neural Network (TADANN).                                                                                                                                    
+                                                                                                                                                           7 L P H   G D \ V 
+For simplicity’s sake, the ensemble of calibration sessions
+before the most recent one is referred to as the pre-calibration     Fig. 6: Long-term EMG Classification on Training Session
+sessions, whereas the most recent one is referred to as the          Experiment: Average accuracy over time calculated on the
+calibration session.                                                 last cycle of the training sessions (classifiers trained on cycle
+   The proposed algorithm contains a pre-training (ADANN)            one and three). The values given on the x-axis represent the
+and a training step. During pre-training, each session within        average time (in days) elapsed between the current session and
+the pre-calibration sessions is considered as a separate labeled     the first session across all participants.
+domain dataset. At each epoch, pre-training is performed by
+sharing the weights of a network across all the domains (i.e.           Table II presents the average accuracy across all participants
+pre-calibration sessions), while the Batch-Normalization (BN)        (classifier trained on cycle one and three) for each session
+statistics are learned independently for each session [36]. The      for the Recalibration, TADANN, No Calibration and Delayed
+idea behind ADANN is then to extract a general feature               Calibration training scheme. Additionally, Cohen’s Dz [55],
+representation from this multi-domain setting. To do so, a           [56] is given to help determine the effect size by providing
+domain classification head (with two neurons) is added to the        a measure of standardized mean difference between using
+network. At each epoch, for each step, a mini-batch is created       the fine-tuning recalibration method or the other recalibration
+containing examples from a single, randomly selected session         schemes. Conventionally, the effect size is referred to as
+at a time. A second mini-batch is then created from an also          small (=0.2), medium (=0.5), or large (=0.8). It is important
+randomly selected session (different than the one used to create     to note however that these values should not be interpreted
+the source batch). The examples from the first mini-batch            rigidly [56]. Using the Wilcoxon signed-rank test [57] shows
+                                                                                                                                                                                                                                                                  7
+
+
+
+that TADANN significantly outperforms Recalibration (p-                                                                     
+value = 0.00194, 0.00025 and 0.02771 for session two (n=20),                                                                
+three (n=20) and four (n=6) respectively).
+                                                                                                                            
+
+
+
+
+                                                                                                        $ F F X U D F \
+TABLE II: Offline accuracy for eleven gestures over multiple                                                                
+days                                                                                                                                     $ O J R U L W K P
+                                                                                                                                     7 $ ' $ 1 1
+                                 Recalibration   TADANN       No Calibration   Delayed Calibration                                     5 H F D O L E U D W L R Q
+                                                                                                                                     ' H O D \ H G  & D O L E U D W L R Q
+               Session 1             N\A          N\A             86.26%                N\A
+                 STD                 N\A          N\A              8.75%                N\A
+                                                                                                                                     1 R  & D O L E U D W L R Q
+            Session 2              82.78%        86.70%           60.22%                N\A
+              STD                  13.10%        12.11%           24.94%                N\A
+                                                                                                                                                                                                                                                 
+           Cohen’s Dz               N\A            0.58            -1.23                N\A
+                                                                                                                                                                                          7 L P H   G D \ V 
+            Session 3              81.20%        88.44%           55.89%               66.82%           Fig. 8: Long-term EMG Classification on Evaluation Session
+              STD                  13.09%         7.50%           22.01%               20.18%
+           Cohen’s Dz               N\A            0.83            -1.51                -0.78           Experiment: Average accuracy over time on the evaluation
+            Session 4
+              STD
+                                   78.60%
+                                   8.30%
+                                                 88.16%
+                                                  5.24%
+                                                                  50.05%
+                                                                  19.14%
+                                                                                       57.20%
+                                                                                       19.14%
+                                                                                                        sessions (classifiers trained on cycle one and three). The values
+           Cohen’s Dz               N\A            2.02            -1.43                -0.93           given on the x-axis represent the average time (in days) elapsed
+                                                                                                        between the current session and the first session across all
+                                                                                                        participants.
+B. Evaluation Session                                                                                   TABLE III: Online accuracy for eleven gestures over multiple
+   Figure 7 shows the scores obtained for all participants on                                           days
+the evaluation sessions with respect to TADANN’s accuracy                                                                                           Recalibration               TADANN               No Calibration            Delayed Calibration
+from the corresponding session. The Pearson r correlation                                                                         Session 1
+                                                                                                                                    STD
+                                                                                                                                                       N\A
+                                                                                                                                                       N\A
+                                                                                                                                                                                  N\A
+                                                                                                                                                                                  N\A
+                                                                                                                                                                                                        48.38%
+                                                                                                                                                                                                        10.04%
+                                                                                                                                                                                                                                      N\A
+                                                                                                                                                                                                                                      N\A
+coefficient between the score and accuracy is 0.52. The                                                                           Session 2           49.96%                     52.45%                 39.70%                        N\A
+                                                                                                                                    STD               13.65%                     11.96%                 17.70%                        N\A
+average score obtained during the first recording session was                                                                    Cohen’s Dz            N\A                         0.66                  -1.22                        N\A
+                                                                                                                                  Session 3           48.24%                     52.69%                 37.66%                      41.49%
+5634±1521, which increased to 6615±1661 on session three,                                                                           STD               13.19%                     12.45%                 16.37%                      16.02%
+                                                                                                                                 Cohen’s Dz            N\A                         0.79                  -1.27                       -0.75
+showing that the participants improved over time.                                                                                 Session 4           51.18%                     57.14%                 37.52%                      43.85%
+                                                                                                                                    STD               13.96%                     13.59%                 17.16%                       7.82%
+                                                                                                                                 Cohen’s Dz            N\A                         1.19                  -0.95                       -0.63
+                
+                                                                                                    was requested were removed from the data used to generate
+                                                                                                        Figure 9, to reduce the impact of the gesture transition.
+   6 F R U H
+
+
+
+
+                   
+                                                                                                                                                                 20o
+                                                                                                                                                                                               0o
+                                                                                                                                                                                                                   -20o
+
+                                                                                                                                             40o                                64         64        65
+                                                                                                                                                                                                                       62
+                                                                                                                                                                                                                                     -40o
+                                                                                                                                                                       65
+                                                                                                                                                                                                                              60
+                                                                                                                                                  63                        63 63          61
+                                                                                                                                                                               60                         65
+                                                           $ F F X U D F \                                                          60o                                                                                 65                      -60o
+                                                                                                                                                                     62
+                                                                                                                                                 60
+
+
+
+
+                                                                                                                                                                                                                                    56
+                                                                                                                                                                                          67 54
+                                                                                                                                                                                    67 61       53
+                                                                                                                                                              62
+
+
+
+
+                                                                                                                                                                                                                  58
+                                                                                                                                                                                                                             60
+
+Fig. 7: The score obtained by each participant at each eval-                                                                                                                   61                                                         59
+                                                                                                                                            67
+
+
+
+
+                                                                                                                                                                                                                                                   o
+                                                                                                                                                                                                                                58
+                                                                                                                                                       63
+
+
+                                                                                                                                                                     59
+
+
+
+
+uation session with respect to TADANN’s accuracy on the                                                                                                                                                                                        o 40
+                                                                                                                                                                                                                                      o   20
+                                                                                                                                                                   64
+
+
+
+
+                                                                                                                                                                                                                                   o 0
+evaluation sessions. The translucent bar around the regression                                                                                                                                                              o -20
+                                                                                                                                                                                                                       -40
+represents the standard deviation. The Pearson r correlation
+coefficient between the score and accuracy is 0.52                                                      Fig. 9: Limb Position Experiment: Accuracy with respect to
+                                                                                                        the pitch and yaw angles. The dotted line indicates the neutral
+   1) Over time classification accuracy: Figure 8 shows the                                             orientation. Note that, a minimum threshold of 500 examples
+average accuracy over time on the evaluation sessions, across                                           per pitch/yaw combination was set to show the accuracy.
+all participants for TADANN, Recalibration, Delayed Calibra-
+tion, and No Calibration.                                                                                  3) Gesture intensity: Figure 10 shows the impact of the
+   Table III presents the average accuracy for each session                                             gesture’s intensity on the Recalibration classifier’s accuracy.
+on the Evaluation Sessions across all participants (classifier                                          Accuracies were computed on the online dataset across all
+trained on cycle one and three) for all calibration methods.                                            sessions and all participants (excluding the neutral gesture).
+TADANN again significantly outperformed the Recalibra-                                                  The first 1.5s after a new gesture was requested were again
+tion scheme using the Wilcoxon signed-rank test (p-value                                                removed from the data to reduce the impact of gesture transi-
+= 0.00194, 0.002204 and 0.04640 for session two (n=20),                                                 tion.
+three (n=20) and four (n=6) respectively.
+   2) Limb orientation: The impact of the limb’s position on                                                                                                          VI. D ISCUSSION
+the Recalibrated ConvNet’s accuracy is shown in Figure 9.                                                  This paper leverages the Leap Motion for gesture recogni-
+Accuracies were computed on the online dataset across all                                               tion, to avoid biasing the dynamic dataset toward a particular
+sessions and all participants. The first 1.5s after a new gesture                                       sEMG-based algorithm. Figure 7 shows that the score obtained
+                                                                                                                                                                                                                                                                                                                8
+
+
+
+
+                                                                                                                                                                                                                                            more akin to the no feedback or the EMG-based continuous
+                                                                                                                                                                                                                                            feedback. Fig. 11 shows both the MAV and MSA computed
+                                                                                                                                                                                                                                            on day 0 and day 14 for both the Training and Evaluation
+ $ F F X U D F \
+
+
+
+
+                                                                                                                                                                                                                                            Sessions, averaged across all participants. For both metrics and
+                                                                                                                                                                                                                                            session types, there is no significant difference between day
+                                                                                                                                                                                                                                            0 and day 14 using the Wilcoxon Signed-Rank test [57]. This
+                                                                                                                                                                                                                                            would indicate that the user’s adaptation within the proposed
+                           >         >  >         >  >         >  >         >  >         >  >         >  >         >  >         >  >         >  >         @
+                                                                                                                                                                                                                                              VR environment generates EMG signals whose properties over
+                                                                                               ) U D F W L R Q  R I  0 D [ L P X P  $ F W L Y D W L R Q                                                                                    time match more closely to the type of EMG signal (for
+Fig. 10: Gesture Intensity Experiment: Average accuracy ob-                                                                                                                                                                                   amplitude and pattern variability) generated when the user is
+tained from the recalibrated ConvNet with respect to the per-                                                                                                                                                                                 receiving continuous feedback. Thus, the feedback provided
+centage of the maximum myoelectric activity when performing                                                                                                                                                                                   by the Leap Motion seems to act as a good proxy, while also
+the gestures over all evaluation sessions across all participants.                                                                                                                                                                            removing the bias normally present in online datasets.
+
+
+from a session correlates with the accuracy obtained from the
+same session. Note that the three lowest scores come from
+sessions where the Leap Motion lost tracking of the hand
+particularly often. Qualitatively, the participants enjoyed the
+experiment gamification as almost all of them were trying to
+                                                                                                                                                                                                                                              Fig. 11: Comparison between Day 0 and Day 14 of the MAV
+beat their high-score and to climb to the top of the leaderboard.
+                                                                                                                                                                                                                                              and MSA averaged across all participants. Error bars show the
+Additionally, several participants requested to do “one more
+                                                                                                                                                                                                                                              standard deviation. Cycle 2 (maximal intensity) of the training
+try” to attempt to achieve a new high-score (only authorized
+                                                                                                                                                                                                                                              session is excluded from the computation. Note that both the
+after their last session). As such, virtual reality can provide an
+                                                                                                                                                                                                                                              MAV and MSA are higher during the Evaluation Sessions
+entertaining environment, from which to perform complex 3D
+                                                                                                                                                                                                                                              than the Training Sessions. This is expected as the Evaluation
+tasks [22] at an affordable cost when compared to the use of
+                                                                                                                                                                                                                                              Sessions includes variation both in limb position and gesture
+robotic arms or myoelectric prosthesis.
+                                                                                                                                                                                                                                              intensity, which is not the case for the Training Sessions.
+   The inter-day classification was shown to have a substantial
+impact on both offline and online. With standard classifica-
+tion algorithms, the need for periodic recalibration is thus
+apparent. The proposed TADANN algorithm was shown to                                                                                                                                                                                          B. Limb Orientation
+consistently achieve higher accuracy than using fine-tuning to                                                                                                                                                                                   Figure 9 shows that gestures that were performed while the
+recalibrate the network. In this particular dataset, on a per-                                                                                                                                                                                participant’s arm was externally rotated were the hardest in
+subject basis, TADANN routinely outperformed fine-tuning by                                                                                                                                                                                   general for the classifier to correctly predict. This is likely due
+more than 5%, whereas for the opposite 1% or less was the                                                                                                                                                                                     to the fact that the origin of the brachioradialis muscle (which
+most common. The difference between the two also grew as                                                                                                                                                                                      is under the area of recording) is the lateral supracondylar
+TADANN could pre-train on more sessions. Thus future work                                                                                                                                                                                     ridge of the humerus. It is possible, therefore, that as the
+will consider even more sessions per participant to evaluate                                                                                                                                                                                  humerus becomes more externally rotated that it changes the
+TADANN.                                                                                                                                                                                                                                       geometry of the brachioradialis, affecting the observed signals.
+                                                                                                                                                                                                                                              In addition, the arm may tend to supinate slightly for higher
+                                                                                                                                                                                                                                              levels of external humeral rotation, which is known to create
+A. Controller feedback and user adaptation                                                                                                                                                                                                    a worse limb position effect than the overall arm position. In
+   Comparing the Delayed Calibration with the No Calibration                                                                                                                                                                                  contrast, when the participant’s arm was internally rotated, no
+from Figure 6 and 8 show that participants were able to learn                                                                                                                                                                                 such drastic drop in performance was noted. As shown in [60],
+to produce more easily distinguishable gestures across sessions                                                                                                                                                                               training a classifier by including multiple limb-positions can
+(from an EMG-based classifier perspective) without receiving                                                                                                                                                                                  improve inter-position performances. Consequently, it might
+feedback from an EMG-based controller. In a user-training                                                                                                                                                                                     be beneficial for future studies to focus on yaw-rotated forearm
+study, Kristoffersen et al. [16] have shown that when com-                                                                                                                                                                                    positions within the training dataset. Note, however, that while
+pared with EMG-based continuous feedback, training with no                                                                                                                                                                                    the participants were instructed to limit any torso rotation
+feedback increases the amplitude (measured by the MAV) and                                                                                                                                                                                    as much as possible, they were not restrained and conse-
+pattern variability (measured by the mean semi-principal axis                                                                                                                                                                                 quently such rotation is likely present within the dataset. This
+(MSA) [58], [59]) of the EMG signal over time (measured over                                                                                                                                                                                  might explain the decrease→increase→decrease in accuracy
+several days). In this study, however, the gesture’s feedback                                                                                                                                                                                 observed for the external rotation. Participants accepted an
+was based on the Leap Motion. Further, continuous feedback                                                                                                                                                                                    external rotation up to when they felt uncomfortable and then
+was only provided during the Training Sessions, as during                                                                                                                                                                                     rotated their torso. This also explains the lower number of
+the Evaluation Sessions, the feedback provided came from the                                                                                                                                                                                  examples with an external yaw and a downward pitch, as
+Leap Motion-based classifier. Therefore, it is important to see                                                                                                                                                                               such combinations tend to be uncomfortable (the software
+if, within the dynamic dataset, the participants’ behavior was                                                                                                                                                                                considered all angle combination with equal probability).
+                                                                                                                                                  9
+
+
+
+C. Gesture Intensity                                                du travail (IRSST), and the Research Council of Norway
+   The impact of the gesture’s intensity obtained within this       under Grant 262762 and Grant 274996. Cette recherche a été
+study corroborates past findings in the literature [7]. The         financée par le Conseil de recherches en sciences naturelles
+classifier is relatively unaffected by different levels of ges-     et en génie du Canada (CRSNG) [numéros de références
+ture intensity between 20 and 70%. Additionally, at lower           401220434, 376091307, 114090, 201404920].
+intensity, the main error factor comes from classifying the                                        R EFERENCES
+neutral gesture. However, it has been shown that rejection-
+                                                                     [1] M. Hakonen, H. Piitulainen, and A. Visala, “Current state of digital
+based classifiers can improve controller’s usability [61]. The           signal processing in myoelectric interfaces and related applications,”
+problematic intensities are thus all above 70% of maximal                Biomedical Signal Processing and Control, vol. 18, pp. 334–359, 2015.
+gesture intensity.                                                   [2] M. Ghassemi, K. Triandafilou, A. Barry, M. E. Stoykov, E. Roth, F. A.
+                                                                         Mussa-Ivaldi, D. G. Kamper, and R. Ranganathan, “Development of
+                                                                         an emg-controlled serious game for rehabilitation,” IEEE Transactions
+D. Limitations                                                           on Neural Systems and Rehabilitation Engineering, vol. 27, no. 2, pp.
+                                                                         283–292, 2019.
+   The main limitation of this study is the relatively important     [3] D. St-Onge, U. Côté-Allard, K. Glette, B. Gosselin, and G. Beltrame,
+                                                                         “Engaging with robotic swarms: Commands from expressive motion,”
+gap between sessions. While such a scenario is realistic (e.g.           ACM Transactions on Human-Robot Interaction (THRI), vol. 8, no. 2,
+for a consumer-grade armband used to play video games [2]                p. 11, 2019.
+or artistic performances [3]) it is not possible to smoothly         [4] M. A. Oskoei and H. Hu, “Myoelectric control systems—a survey,”
+                                                                         Biomedical signal processing and control, vol. 2, no. 4, pp. 275–294,
+evaluate the change in signals within days. As such, future              2007.
+works will expand upon the current dataset to include more           [5] A. Phinyomark, F. Quaine, S. Charbonnier, C. Serviere, F. Tarpin-
+frequent evaluation sessions for each participant (and multiple          Bernard, and Y. Laurillau, “Emg feature evaluation for improving
+                                                                         myoelectric pattern recognition robustness,” Expert Systems with ap-
+within the same day).                                                    plications, vol. 40, no. 12, pp. 4832–4840, 2013.
+   Another limitation of this work is that it only considers dis-    [6] P. Parker, K. Englehart, and B. Hudgins, “Myoelectric signal processing
+crete gesture feedback during the Evaluation Sessions. Within            for control of powered limb prostheses,” Journal of electromyography
+                                                                         and kinesiology, vol. 16, no. 6, pp. 541–548, 2006.
+the context of myoelectric control, it is easier for the user to     [7] E. Scheme and K. Englehart, “Electromyogram pattern recognition for
+positively adapt (i.e. improve system usability) when using              control of powered upper-limb prostheses: state of the art and challenges
+a continuous (regressor) controller compared to a discrete               for clinical use.” Journal of Rehabilitation Research & Development,
+                                                                         vol. 48, no. 6, 2011.
+(classifier) one [62]. What is unclear however, is how the user      [8] R. N. Khushaba, A. Al-Timemy, S. Kodagoda, and K. Nazarpour,
+learning on a controller using a different modality (e.g. stereo-        “Combined influence of forearm orientation and muscular contraction
+images) affects the performance of the EMG-based controller              on emg pattern recognition,” Expert Systems with Applications, vol. 61,
+                                                                         pp. 154–161, 2016.
+and if the type of controller (discrete or continuous) has an        [9] J. L. Betthauser, C. L. Hunt, L. E. Osborn, M. R. Masters, G. Lévay,
+impact on this cross-modality adaptation. These questions,               R. R. Kaliki, and N. V. Thakor, “Limb position tolerant pattern recog-
+alongside the usability of the proposed dynamic dataset as               nition for myoelectric prosthesis control with adaptive sparse repre-
+                                                                         sentations from extreme learning,” IEEE Transactions on Biomedical
+a benchmark for EMG-based regressors, will be explored in                Engineering, vol. 65, no. 4, pp. 770–778, 2017.
+future works.                                                       [10] J. He and X. Zhu, “Combining improved gray-level co-occurrence matrix
+                                                                         with high density grid for myoelectric control robustness to electrode
+                                                                         shift,” IEEE Transactions on Neural Systems and Rehabilitation Engi-
+                       VII. C ONCLUSION                                  neering, vol. 25, no. 9, pp. 1539–1548, 2016.
+   This paper presents a new VR experimental protocol for           [11] A. H. Al-Timemy, R. N. Khushaba, G. Bugmann, and J. Escudero,
+                                                                         “Improving the performance against force variation of emg controlled
+sEMG-based gesture recognition, leveraging the Leap Motion               multifunctional upper-limb prostheses for transradial amputees,” IEEE
+camera so as to not bias the online dataset. Quantitatively              Transactions on Neural Systems and Rehabilitation Engineering, vol. 24,
+and qualitatively, the participants were shown to improve over           no. 6, pp. 650–661, 2015.
+                                                                    [12] J. He, D. Zhang, N. Jiang, X. Sheng, D. Farina, and X. Zhu, “User
+time and were motivated in taking part in the experiment.                adaptation in long-term, open-loop myoelectric training: implications
+Overall, TADANN was shown to significantly outperform fine-              for emg pattern recognition in prosthesis control,” Journal of neural
+tuning. The VR environment in conjunction with the Leap                  engineering, vol. 12, no. 4, p. 046005, 2015.
+                                                                    [13] Y. Gu, D. Yang, Q. Huang, W. Yang, and H. Liu, “Robust emg pattern
+Motion allowed for the quantification of the impact of limb              recognition in the presence of confounding factors: features, classifiers
+position with, to the best of the authors’ knowledge, the                and adaptive learning,” Expert Systems with Applications, vol. 96, pp.
+highest resolution yet.                                                  208–217, 2018.
+                                                                    [14] R. J. Beaulieu, M. R. Masters, J. Betthauser, R. J. Smith, R. Kaliki, N. V.
+                                                                         Thakor, and A. B. Soares, “Multi-position training improves robustness
+                     ACKNOWLEDGMENT                                      of pattern recognition and reduces limb-position effect in prosthetic
+                                                                         control,” Journal of prosthetics and orthotics: JPO, vol. 29, no. 2, p. 54,
+  The authors would like to thank Alexandre Campeau-                     2017.
+Lecours for his support, without which this manuscript would        [15] J. Vance, G. Wulf, T. Töllner, N. McNevin, and J. Mercer, “Emg activity
+                                                                         as a function of the performer’s focus of attention,” Journal of motor
+not have been possible.                                                  behavior, vol. 36, no. 4, pp. 450–459, 2004.
+                                                                    [16] M. B. Kristoffersen, A. W. Franzke, C. K. van der Sluis, A. Murgia,
+                           F UNDING                                      and R. M. Bongers, “The effect of feedback during training sessions
+                                                                         on learning pattern-recognition-based prosthesis control,” IEEE Transac-
+   This research was funded by the Natural Sciences and Engi-            tions on Neural Systems and Rehabilitation Engineering, vol. 27, no. 10,
+neering Research Council of Canada (NSERC) [funding refer-               pp. 2087–2096, 2019.
+                                                                    [17] S. M. Radhakrishnan, S. N. Baker, and A. Jackson, “Learning a novel
+ence numbers 401220434, 376091307, 114090, 201404920],                   myoelectric-controlled interface task,” Journal of neurophysiology, vol.
+the Institut de recherche Robert-Sauvé en sante et en sécurité        100, no. 4, pp. 2397–2408, 2008.
+                                                                                                                                                                10
+
+
+
+[18] M. A. Powell, R. R. Kaliki, and N. V. Thakor, “User training for            [39] J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are
+     pattern recognition-based myoelectric prostheses: Improving phantom              features in deep neural networks?” in Advances in neural information
+     limb movement consistency and distinguishability,” IEEE Transactions             processing systems, 2014, pp. 3320–3328.
+     on Neural Systems and Rehabilitation Engineering, vol. 22, no. 3, pp.       [40] M. Huh, P. Agrawal, and A. A. Efros, “What makes imagenet good for
+     522–532, 2013.                                                                   transfer learning?” arXiv preprint arXiv:1608.08614, 2016.
+[19] U. Côté-Allard, C. L. Fall, A. Drouin, A. Campeau-Lecours, C. Gosselin,   [41] U. Côté-Allard, G. Gagnon-Turcotte, F. Laviolette, and B. Gosselin, “A
+     K. Glette, F. Laviolette, and B. Gosselin, “Deep learning for electromyo-        low-cost, wireless, 3-d-printed custom armband for semg hand gesture
+     graphic hand gesture signal classification using transfer learning,” IEEE        recognition,” Sensors, vol. 19, no. 12, p. 2811, 2019.
+     Transactions on Neural Systems and Rehabilitation Engineering, vol. 27,     [42] A. Phinyomark and E. Scheme, “A feature extraction issue for myo-
+     no. 4, pp. 760–771, 2019.                                                        electric control based on wearable emg sensors,” in 2018 IEEE Sensors
+[20] U. C. Allard, F. Nougarou, C. L. Fall, P. Giguère, C. Gosselin, F. Lavi-        Applications Symposium (SAS). IEEE, 2018, pp. 1–6.
+     olette, and B. Gosselin, “A convolutional neural network for robotic        [43] F. Weichert, D. Bachmann, B. Rudak, and D. Fisseler, “Analysis of the
+     arm guidance using semg based frequency-features,” in 2016 IEEE/RSJ              accuracy and robustness of the leap motion controller,” Sensors, vol. 13,
+     International Conference on Intelligent Robots and Systems (IROS).               no. 5, pp. 6380–6393, 2013.
+     IEEE, 2016, pp. 2464–2470.                                                  [44] L. H. Smith, L. J. Hargrove, B. A. Lock, and T. A. Kuiken, “Determining
+[21] A. Ameri, M. A. Akhaee, E. Scheme, and K. Englehart, “Real-time,                 the optimal window length for pattern recognition-based myoelectric
+     simultaneous myoelectric control using a convolutional neural network,”          control: balancing the competing effects of classification error and con-
+     PloS one, vol. 13, no. 9, p. e0203835, 2018.                                     troller delay,” IEEE Transactions on Neural Systems and Rehabilitation
+[22] D. Blana, T. Kyriacou, J. M. Lambrecht, and E. K. Chadwick, “Fea-                Engineering, vol. 19, no. 2, pp. 186–192, 2010.
+     sibility of using combined emg and kinematic signals for prosthesis         [45] A. Paszke, S. Gross, S. Chintala, G. Chanan, E. Yang, Z. DeVito, Z. Lin,
+     control: A simulation study using a virtual reality environment,” Journal        A. Desmaison, L. Antiga, and A. Lerer, “Automatic differentiation in
+     of Electromyography and Kinesiology, vol. 29, pp. 21–27, 2016.                   pytorch,” in NIPS-W, 2017.
+[23] Ultrahaptics, “Leap motion.” [Online]. Available: https://www.ultraleap.    [46] T. Pistohl, D. Joshi, G. Ganesh, A. Jackson, and K. Nazarpour, “Artificial
+     com/                                                                             proprioceptive feedback for myoelectric control,” IEEE Transactions on
+[24] Y. Geng, P. Zhou, and G. Li, “Toward attenuating the impact of                   Neural Systems and Rehabilitation Engineering, vol. 23, no. 3, pp. 498–
+     arm positions on electromyography pattern-recognition based motion               507, 2014.
+     classification in transradial amputees,” Journal of neuroengineering and    [47] M. Tan and Q. V. Le, “Efficientnet: Rethinking model scaling for
+     rehabilitation, vol. 9, no. 1, p. 74, 2012.                                      convolutional neural networks,” arXiv preprint arXiv:1905.11946, 2019.
+[25] A. Radmand, E. Scheme, and K. Englehart, “A characterization of the         [48] S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep
+     effect of limb position on emg features to guide the development of              network training by reducing internal covariate shift,” arXiv preprint
+     effective prosthetic control schemes,” in 2014 36th Annual International         arXiv:1502.03167, 2015.
+     Conference of the IEEE Engineering in Medicine and Biology Society.         [49] B. Xu, N. Wang, T. Chen, and M. Li, “Empirical evaluation of rectified
+     IEEE, 2014, pp. 662–667.                                                         activations in convolutional network,” arXiv preprint arXiv:1505.00853,
+[26] M. Jochumsen, A. Waris, and E. N. Kamavuako, “The effect of arm                  2015.
+     position on classification of hand gestures with intramuscular emg,”        [50] Y. Gal and Z. Ghahramani, “Dropout as a bayesian approximation:
+     Biomedical Signal Processing and Control, vol. 43, pp. 1–8, 2018.                Representing model uncertainty in deep learning,” in international
+[27] M. Zia ur Rehman, A. Waris, S. Gilani, M. Jochumsen, I. Niazi,                   conference on machine learning, 2016, pp. 1050–1059.
+     M. Jamil, D. Farina, and E. Kamavuako, “Multiday emg-based classifi-        [51] D. P. Kingma and J. Ba, “Adam: A method for stochastic optimization,”
+     cation of hand motions with deep learning techniques,” Sensors, vol. 18,         arXiv preprint arXiv:1412.6980, 2014.
+     no. 8, p. 2497, 2018.                                                       [52] J. Bergstra and Y. Bengio, “Random search for hyper-parameter opti-
+[28] Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” nature, vol. 521,           mization,” Journal of machine learning research, vol. 13, no. Feb, pp.
+     no. 7553, pp. 436–444, 2015.                                                     281–305, 2012.
+[29] Y. Fan, X. Lu, D. Li, and Y. Liu, “Video-based emotion recognition          [53] J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are
+     using cnn-rnn and c3d hybrid networks,” in Proceedings of the 18th               features in deep neural networks?” in Advances in neural information
+     ACM International Conference on Multimodal Interaction. ACM, 2016,               processing systems, 2014, pp. 3320–3328.
+     pp. 445–450.                                                                [54] Y. Ganin, E. Ustinova, H. Ajakan, P. Germain, H. Larochelle, F. Lavio-
+[30] Y. Guo, Y. Liu, E. M. Bakker, Y. Guo, and M. S. Lew, “Cnn-rnn:                   lette, M. Marchand, and V. Lempitsky, “Domain-adversarial training of
+     a large-scale hierarchical image classification framework,” Multimedia           neural networks,” The Journal of Machine Learning Research, vol. 17,
+     Tools and Applications, vol. 77, no. 8, pp. 10 251–10 271, 2018.                 no. 1, pp. 2096–2030, 2016.
+[31] Y. Hu, Y. Wong, W. Wei, Y. Du, M. Kankanhalli, and W. Geng, “A              [55] J. Cohen, Statistical power analysis for the behavioral sciences. Rout-
+     novel attention-based hybrid cnn-rnn architecture for semg-based gesture         ledge, 2013.
+     recognition,” PloS one, vol. 13, no. 10, p. e0206049, 2018.                 [56] D. Lakens, “Calculating and reporting effect sizes to facilitate cumu-
+[32] A. v. d. Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves,          lative science: a practical primer for t-tests and anovas,” Frontiers in
+     N. Kalchbrenner, A. Senior, and K. Kavukcuoglu, “Wavenet: A gener-               psychology, vol. 4, p. 863, 2013.
+     ative model for raw audio,” arXiv preprint arXiv:1609.03499, 2016.          [57] J. Demšar, “Statistical comparisons of classifiers over multiple data sets,”
+[33] A. v. d. Oord, N. Kalchbrenner, and K. Kavukcuoglu, “Pixel recurrent             Journal of Machine learning research, vol. 7, no. Jan, pp. 1–30, 2006.
+     neural networks,” arXiv preprint arXiv:1601.06759, 2016.                    [58] N. E. Bunderson and T. A. Kuiken, “Quantification of feature space
+[34] S. Bai, J. Z. Kolter, and V. Koltun, “An empirical evaluation of generic         changes with experience during electromyogram pattern recognition
+     convolutional and recurrent networks for sequence modeling,” arXiv               control,” IEEE Transactions on Neural Systems and Rehabilitation
+     preprint arXiv:1803.01271, 2018.                                                 Engineering, vol. 20, no. 3, pp. 239–246, 2012.
+[35] U. Cote-Allard, C. L. Fall, A. Campeau-Lecours, C. Gosselin, F. Lavio-      [59] N. E. Krausz, B. H. Hu, and L. J. Hargrove, “Subject-and environment-
+     lette, and B. Gosselin, “Transfer learning for semg hand gestures recog-         based sensor variability for wearable lower-limb assistive devices,”
+     nition using convolutional neural networks,” in 2017 IEEE International          Sensors, vol. 19, no. 22, p. 4887, 2019.
+     Conference on Systems, Man, and Cybernetics (SMC). IEEE, 2017, pp.          [60] E. Scheme, A. Fougner, Ø. Stavdahl, A. D. Chan, and K. Englehart,
+     1663–1668.                                                                       “Examining the adverse effects of limb position on pattern recognition
+[36] U. Côté-Allard, E. Campbell, A. Phinyomark, F. Laviolette, B. Gosselin,        based myoelectric control,” in 2010 Annual International Conference
+     and E. Scheme, “Interpreting deep learning features for myoelectric              of the IEEE Engineering in Medicine and Biology. IEEE, 2010, pp.
+     control: A comparison with handcrafted features,” Frontiers in Bioengi-          6337–6340.
+     neering and Biotechnology, vol. 8, p. 158, 2020.                            [61] E. J. Scheme, B. S. Hudgins, and K. B. Englehart, “Confidence-based
+[37] G. E. Hinton and R. R. Salakhutdinov, “Reducing the dimensionality of            rejection for improved pattern recognition myoelectric control,” IEEE
+     data with neural networks,” science, vol. 313, no. 5786, pp. 504–507,            Transactions on Biomedical Engineering, vol. 60, no. 6, pp. 1563–1570,
+     2006.                                                                            2013.
+[38] Y. Bengio, “Deep learning of representations for unsupervised and           [62] J. M. Hahne, M. Markovic, and D. Farina, “User adaptation in myoelec-
+     transfer learning,” in Proceedings of ICML workshop on unsupervised              tric man-machine interfaces,” Scientific reports, vol. 7, no. 1, pp. 1–10,
+     and transfer learning, 2012, pp. 17–36.                                          2017.
+

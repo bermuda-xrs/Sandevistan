@@ -1,0 +1,1051 @@
+diff --git a/README.md b/README.md
+index 0730b9b..17df9f3 100644
+--- a/README.md
++++ b/README.md
+@@ -53,8 +53,12 @@ on the slow, low-SNR cells (synthetic):
+ - A uniform prior on R. A log-spaced grid weights short rises and read about +2.5 ms late at
+   80-150 ms rise, SNR 3.
+ 
+-The `refine_s` wait gives the fit more of the rise. At 150 ms / SNR 3 the per-trial SD is 24 ms
+-without the wait and 14 ms with it (synthetic, 200 trials). A wait beyond 0.1 s did not help further.
++The `refine_s` wait gives the fit more of the rise. It cuts the spread, not the bias: at 150 ms / SNR 3
++`RampOnset`'s per-trial SD is about 19-20 ms without it (19.2 and 20.0 ms; `refine_s` = 0.5 ms, one sample
++after the hold) and about 14-15 ms with the 0.1 s wait (13.8 and 15.0 ms), with a mean error within 1.6 ms
++either way (synthetic, 200 trials on each of 2 seeds; `scripts/refine_wait_sd.py`). `refine_s` = 0 is not
++"`RampOnset` without the wait": the detector then falls back to the line fit at the hold, which reads
++about 36 ms late there. Waiting 0.15 or 0.2 s did not help further (SD 14.9-16.1 ms, same script).
+ 
+ At the commit sample the trigger is checked:
+ - The envelope is still above threshold: a burst is on, and the fit runs to the commit.
+diff --git a/docs/ml-ramp-onset-results.md b/docs/ml-ramp-onset-results.md
+new file mode 100644
+index 0000000..f84082c
+--- /dev/null
++++ b/docs/ml-ramp-onset-results.md
+@@ -0,0 +1,204 @@
++# ML ramp-model EMG onset fit: row-12 kill test (ALL DATA SYNTHETIC)
++
++**Verdict: KILL.** 12 of 20 cells have a false-pass rate at 68.67 ms whose one-sided 95% Clopper-Pearson lower bound is above 0.05. The rule needs only one. The worst cell is exponential, 80 ms, SNR 3: 145/1000 = 0.145 (0.124–0.168). All 10 exponential cells fail, and so do both smoothstep 10 ms cells. Do not use this estimator as a row-12 gate method.
++
++No recorded EMG or motion was used. `src/` is unchanged, and so are all protected values: 68.67 ms gate, proportional mode, 30 ms hold, 6 ms margin, 10% miss cap, 1.0 s / 12-SD baseline, 16x3 `PLANNED_SHAPE`.
++
++## What was built
++`scripts/ml_ramp_onset.py`:
++1. Whiten the band-passed EMG with an AR(10) filter estimated on the baseline (Yule-Walker), scaled to unit baseline SD.
++2. Model: amplitude 1 before t0, then 1 + (G − 1)·clip((t − t0)/R, 0, 1). Gaussian likelihood on 2 ms energy blocks.
++3. (t0, R, G) is the likelihood arg-max: an FFT grid over every t0 (14 rises, 12 gains), then a continuous local search.
++4. Reported onset: where the fitted ramp crosses 10% of its plateau, t0 + 0.10·R, minus the energy delay of band-pass plus whitener.
++
++This differs from `RampOnset` in `src/`, which reports the posterior mean of the ramp start on the unwhitened band-passed signal.
++
++## True onset (one definition, stated before any gate result)
++The **first time the noise-free amplitude crosses P = 0.10 of its plateau excursion**, (a − 1)/(G − 1) = 0.10, for every shape. True lead is the true IMU onset minus that time. This is later than the row-12 sim's definition (the rise start), so these numbers are not directly comparable with that sim's uncorrected baseline table.
++
++## Design
++- **Shapes:** smoothstep of full duration R, and exponential 1 − exp(−t/tau) with tau = 0.6084·R/ln 9. Both have the same 10–90% span, 0.6084·R. "Rise" is R.
++- **Cells:** 2 shapes × rise 10/20/30/40/80 ms × SNR 3/5. SNR is the plateau/baseline amplitude ratio, times the per-session gain U(0.7, 1.3).
++- **Studies:** 1000 per cell, each 16x3x10. Subject/session/trial SD 8/6/10 ms. True leads 74.67 and 68.67 ms.
++- **Seeds:** the fixed SeedSequence spawn-key tree of `scripts/row12_power_sim.py` (commit eb339a1, branch `sim/row12-power-seedfix`), root 20261122, studies 0–999. The design draws are identical to that script's (study 0, `prechecks.txt`). The drawn EMG time is used as the P-crossing instead of the ramp start.
++- **Reuse:** noise and IMU onsets are shared by all cells, and each EMG fit serves both leads. Cells are therefore paired, so 12 kills are not 12 independent pieces of evidence.
++- **Detection:** trigger, rest check and IMU onset are the repo's. The batch trigger equals `EmgOnsetDetector` (480 of 480 in `prechecks.txt`, plus a test). The fit reads the repo's causal window: trigger − 0.4 s to trigger + 0.1 s (last 1000 samples).
++- **Gate:** `LeadStats.summarize` at its defaults.
++- **Interpretation choices (mine, not in the task text):** P = 0.10, AR order 10, 2 ms blocks, the matched 10–90% span for the exponential, and the grid limits. One configuration was run; nothing was tuned on gate results.
++
++## Results
++Studies per cell: 1000, each 16x3x10. ALL SYNTHETIC. True onset = first crossing of 0.10 of the plateau excursion, every shape.
++
++### Primary table (P = 0.10)
++
++Lead error = measured minus true lead (positive = reads high = unsafe). Bias = mean over studies of the study-mean error, with its Monte-Carlo SE. Spread = SD across studies of the study-mean error. Both use the 74.67 ms studies. EMG columns are the onset-estimate error alone (estimated minus true onset; an early estimate is negative and makes the lead read high). Rare IMU noise triggers (hundreds of ms early) are left in and enter the lead columns only. Pass rates carry two-sided 95% Clopper-Pearson intervals; 'CP 1-s LB' is the one-sided 95% lower bound the kill rule uses.
++
++| Shape | Rise (ms) | SNR | Lead bias (ms) | Spread across studies (ms) | EMG onset bias (ms) | EMG spread across studies (ms) | EMG per-trial SD (ms) | Missed trials | Power @ 74.67 | False pass @ 68.67 | CP 1-s LB | Kill? |
++|---|---|---|---|---|---|---|---|---|---|---|---|---|
++| smooth | 10 | 3 | +0.65 ± 0.01 | 0.31 | -0.71 | 0.21 | 4.52 | 0.0002 | 892/1000 = 0.892 (0.871–0.911) | 79/1000 = 0.079 (0.063–0.097) | 0.0654 | **KILL** |
++| smooth | 10 | 5 | +0.42 ± 0.01 | 0.27 | -0.48 | 0.12 | 2.75 | 0.0002 | 875/1000 = 0.875 (0.853–0.895) | 69/1000 = 0.069 (0.054–0.087) | 0.0563 | **KILL** |
++| smooth | 20 | 3 | -0.02 ± 0.01 | 0.33 | -0.04 | 0.24 | 5.32 | 0.0002 | 823/1000 = 0.823 (0.798–0.846) | 44/1000 = 0.044 (0.032–0.059) | 0.0338 | no |
++| smooth | 20 | 5 | +0.11 ± 0.01 | 0.28 | -0.17 | 0.14 | 3.19 | 0.0002 | 842/1000 = 0.842 (0.818–0.864) | 51/1000 = 0.051 (0.038–0.067) | 0.0401 | no |
++| smooth | 30 | 3 | -0.36 ± 0.01 | 0.36 | +0.30 | 0.27 | 6.04 | 0.0002 | 789/1000 = 0.789 (0.762–0.814) | 34/1000 = 0.034 (0.024–0.047) | 0.0251 | no |
++| smooth | 30 | 5 | -0.00 ± 0.01 | 0.29 | -0.06 | 0.16 | 3.58 | 0.0002 | 827/1000 = 0.827 (0.802–0.850) | 46/1000 = 0.046 (0.034–0.061) | 0.0356 | no |
++| smooth | 40 | 3 | -0.54 ± 0.01 | 0.39 | +0.48 | 0.30 | 6.68 | 0.0002 | 764/1000 = 0.764 (0.736–0.790) | 28/1000 = 0.028 (0.019–0.040) | 0.0200 | no |
++| smooth | 40 | 5 | -0.03 ± 0.01 | 0.30 | -0.04 | 0.17 | 3.90 | 0.0002 | 823/1000 = 0.823 (0.798–0.846) | 45/1000 = 0.045 (0.033–0.060) | 0.0347 | no |
++| smooth | 80 | 3 | -0.74 ± 0.01 | 0.46 | +0.68 | 0.39 | 8.69 | 0.0002 | 733/1000 = 0.733 (0.704–0.760) | 26/1000 = 0.026 (0.017–0.038) | 0.0183 | no |
++| smooth | 80 | 5 | +0.08 ± 0.01 | 0.33 | -0.15 | 0.22 | 4.93 | 0.0002 | 832/1000 = 0.832 (0.807–0.855) | 43/1000 = 0.043 (0.031–0.057) | 0.0330 | no |
++| exp | 10 | 3 | +1.32 ± 0.01 | 0.31 | -1.39 | 0.20 | 4.43 | 0.0002 | 939/1000 = 0.939 (0.922–0.953) | 135/1000 = 0.135 (0.114–0.158) | 0.1175 | **KILL** |
++| exp | 10 | 5 | +0.93 ± 0.01 | 0.27 | -0.99 | 0.12 | 2.63 | 0.0002 | 921/1000 = 0.921 (0.903–0.937) | 101/1000 = 0.101 (0.083–0.121) | 0.0857 | **KILL** |
++| exp | 20 | 3 | +1.05 ± 0.01 | 0.32 | -1.12 | 0.23 | 4.95 | 0.0002 | 923/1000 = 0.923 (0.905–0.939) | 109/1000 = 0.109 (0.090–0.130) | 0.0932 | **KILL** |
++| exp | 20 | 5 | +0.75 ± 0.01 | 0.27 | -0.81 | 0.13 | 2.89 | 0.0002 | 902/1000 = 0.902 (0.882–0.920) | 88/1000 = 0.088 (0.071–0.107) | 0.0737 | **KILL** |
++| exp | 30 | 3 | +0.98 ± 0.01 | 0.34 | -1.04 | 0.25 | 5.44 | 0.0002 | 920/1000 = 0.920 (0.901–0.936) | 100/1000 = 0.100 (0.082–0.120) | 0.0848 | **KILL** |
++| exp | 30 | 5 | +0.70 ± 0.01 | 0.27 | -0.77 | 0.14 | 3.11 | 0.0002 | 901/1000 = 0.901 (0.881–0.919) | 83/1000 = 0.083 (0.067–0.102) | 0.0691 | **KILL** |
++| exp | 40 | 3 | +1.00 ± 0.01 | 0.36 | -1.06 | 0.27 | 5.88 | 0.0002 | 918/1000 = 0.918 (0.899–0.934) | 103/1000 = 0.103 (0.085–0.124) | 0.0876 | **KILL** |
++| exp | 40 | 5 | +0.73 ± 0.01 | 0.28 | -0.79 | 0.15 | 3.30 | 0.0002 | 902/1000 = 0.902 (0.882–0.920) | 84/1000 = 0.084 (0.068–0.103) | 0.0700 | **KILL** |
++| exp | 80 | 3 | +1.39 ± 0.01 | 0.41 | -1.46 | 0.32 | 7.25 | 0.0002 | 944/1000 = 0.944 (0.928–0.957) | 145/1000 = 0.145 (0.124–0.168) | 0.1270 | **KILL** |
++| exp | 80 | 5 | +0.97 ± 0.01 | 0.30 | -1.03 | 0.17 | 3.88 | 0.0002 | 920/1000 = 0.920 (0.901–0.936) | 101/1000 = 0.101 (0.083–0.121) | 0.0857 | **KILL** |
++
++**Verdict by the stated rule (any cell with CP one-sided 95% LB > 0.05): KILL.** 12 of 20 cells exceed.
++Cells over the line: smooth 10 ms SNR 3: 79/1000, LB 0.0654; smooth 10 ms SNR 5: 69/1000, LB 0.0563; exp 10 ms SNR 3: 135/1000, LB 0.1175; exp 10 ms SNR 5: 101/1000, LB 0.0857; exp 20 ms SNR 3: 109/1000, LB 0.0932; exp 20 ms SNR 5: 88/1000, LB 0.0737; exp 30 ms SNR 3: 100/1000, LB 0.0848; exp 30 ms SNR 5: 83/1000, LB 0.0691; exp 40 ms SNR 3: 103/1000, LB 0.0876; exp 40 ms SNR 5: 84/1000, LB 0.0700; exp 80 ms SNR 3: 145/1000, LB 0.1270; exp 80 ms SNR 5: 101/1000, LB 0.0857.
++
++### Sensitivity to the onset definition (same trials, true lead and IMU onset kept relative to each definition's own crossing; not the kill test)
++
++| Shape | Rise | SNR | P=0: bias / power / false pass | P=0.05: bias / power / false pass | P=0.1: bias / power / false pass | P=0.25: bias / power / false pass | P=0.5: bias / power / false pass |
++|---|---|---|---|---|---|---|---|
++| smooth | 10 | 3 | -0.26 / 0.807 / 0.034 | +0.57 / 0.884 / 0.074 | +0.65 / 0.892 / 0.079 | +0.38 / 0.871 / 0.063 | -0.50 / 0.772 / 0.028 |
++| smooth | 10 | 5 | -0.62 / 0.761 / 0.027 | +0.27 / 0.858 / 0.059 | +0.42 / 0.875 / 0.069 | +0.35 / 0.870 / 0.062 | -0.20 / 0.801 / 0.037 |
++| smooth | 20 | 3 | -2.29 / 0.489 / 0.005 | -0.40 / 0.785 / 0.032 | -0.02 / 0.823 / 0.044 | +0.12 / 0.840 / 0.051 | -0.54 / 0.769 / 0.028 |
++| smooth | 20 | 5 | -2.19 / 0.500 / 0.005 | -0.29 / 0.797 / 0.032 | +0.11 / 0.842 / 0.051 | +0.30 / 0.866 / 0.061 | -0.26 / 0.799 / 0.037 |
++| smooth | 30 | 3 | -3.91 / 0.225 / 0.000 | -1.01 / 0.706 / 0.017 | -0.36 / 0.789 / 0.034 | +0.07 / 0.835 / 0.050 | -0.53 / 0.772 / 0.027 |
++| smooth | 30 | 5 | -3.52 / 0.294 / 0.001 | -0.64 / 0.759 / 0.024 | -0.00 / 0.827 / 0.046 | +0.38 / 0.873 / 0.064 | -0.29 / 0.793 / 0.035 |
++| smooth | 40 | 3 | -5.34 / 0.076 / 0.000 | -1.45 / 0.629 / 0.011 | -0.54 / 0.764 / 0.028 | +0.12 / 0.843 / 0.048 | -0.52 / 0.773 / 0.029 |
++| smooth | 40 | 5 | -4.74 / 0.133 / 0.000 | -0.89 / 0.729 / 0.020 | -0.03 / 0.823 / 0.045 | +0.52 / 0.886 / 0.073 | -0.32 / 0.793 / 0.032 |
++| smooth | 80 | 3 | -10.37 / 0.000 / 0.000 | -2.56 / 0.434 / 0.003 | -0.74 / 0.733 / 0.026 | +0.64 / 0.884 / 0.081 | -0.57 / 0.759 / 0.028 |
++| smooth | 80 | 5 | -9.37 / 0.000 / 0.000 | -1.65 / 0.599 / 0.010 | +0.08 / 0.832 / 0.043 | +1.21 / 0.934 / 0.125 | -0.43 / 0.787 / 0.030 |
++| exp | 10 | 3 | +2.03 / 0.965 / 0.218 | +1.67 / 0.956 / 0.174 | +1.32 / 0.939 / 0.135 | +0.33 / 0.865 / 0.060 | -1.04 / 0.701 / 0.018 |
++| exp | 10 | 5 | +1.44 / 0.947 / 0.146 | +1.18 / 0.932 / 0.124 | +0.93 / 0.921 / 0.101 | +0.23 / 0.853 / 0.058 | -0.65 / 0.760 / 0.024 |
++| exp | 20 | 3 | +1.92 / 0.961 / 0.207 | +1.48 / 0.944 / 0.146 | +1.05 / 0.923 / 0.109 | -0.11 / 0.817 / 0.042 | -1.48 / 0.630 / 0.011 |
++| exp | 20 | 5 | +1.42 / 0.946 / 0.143 | +1.07 / 0.928 / 0.111 | +0.75 / 0.902 / 0.088 | -0.12 / 0.809 / 0.041 | -1.01 / 0.706 / 0.017 |
++| exp | 30 | 3 | +2.02 / 0.961 / 0.222 | +1.49 / 0.945 / 0.154 | +0.98 / 0.920 / 0.100 | -0.38 / 0.786 / 0.030 | -1.80 / 0.581 / 0.010 |
++| exp | 30 | 5 | +1.54 / 0.954 / 0.155 | +1.11 / 0.930 / 0.119 | +0.70 / 0.901 / 0.083 | -0.35 / 0.790 / 0.029 | -1.27 / 0.670 / 0.012 |
++| exp | 40 | 3 | +2.23 / 0.966 / 0.252 | +1.60 / 0.949 / 0.171 | +1.00 / 0.918 / 0.103 | -0.58 / 0.770 / 0.027 | -2.08 / 0.532 / 0.006 |
++| exp | 40 | 5 | +1.74 / 0.958 / 0.178 | +1.22 / 0.939 / 0.126 | +0.73 / 0.902 / 0.084 | -0.53 / 0.774 / 0.026 | -1.49 / 0.633 / 0.010 |
++| exp | 80 | 3 | +3.38 / 0.988 / 0.428 | +2.35 / 0.967 / 0.267 | +1.39 / 0.944 / 0.145 | -1.05 / 0.698 / 0.017 | -2.86 / 0.393 / 0.002 |
++| exp | 80 | 5 | +2.62 / 0.976 / 0.314 | +1.76 / 0.960 / 0.186 | +0.97 / 0.920 / 0.101 | -0.98 / 0.712 / 0.018 | -1.96 / 0.545 / 0.007 |
++
++## Check tables (`ml_ramp_row12_checks.py`)
++
++Studies: 1000. ALL SYNTHETIC.
++
++### Oracle floor (gate pass rates with perfect EMG onsets)
++
++| Case | Power @ 74.67 | False pass @ 68.67 |
++|---|---|---|
++| no EMG or IMU error | 833/1000 = 0.833 (0.808–0.856) | 44/1000 = 0.044 (0.032–0.059) |
++| no EMG error; simulated IMU error | 822/1000 = 0.822 (0.797–0.845) | 42/1000 = 0.042 (0.030–0.056) |
++| no EMG error; IMU error, |IMU error| > 100 ms trials dropped | 828/1000 = 0.828 (0.803–0.851) | 42/1000 = 0.042 (0.030–0.056) |
++
++IMU errors beyond 100 ms: 32 of 960000 IMU onsets (2 leads share noise); trial miss fraction 0.00000; IMU error SD excluding those 1.99 ms.
++
++### False pass vs 0.05: one-sided binomial p, unadjusted and Holm over 20 cells
++
++| Cell | False pass | CP 1-s LB | p | Holm p | Kill rule (LB > 0.05) |
++|---|---|---|---|---|---|
++| smooth 10 ms SNR 3 | 79/1000 = 0.079 (0.063–0.097) | 0.0654 | 5.9e-05 | 0.00059 | KILL |
++| smooth 10 ms SNR 5 | 69/1000 = 0.069 (0.054–0.087) | 0.0563 | 0.0051 | 0.046 | KILL |
++| smooth 20 ms SNR 3 | 44/1000 = 0.044 (0.032–0.059) | 0.0338 | 0.83 | 1 | no |
++| smooth 20 ms SNR 5 | 51/1000 = 0.051 (0.038–0.067) | 0.0401 | 0.46 | 1 | no |
++| smooth 30 ms SNR 3 | 34/1000 = 0.034 (0.024–0.047) | 0.0251 | 0.99 | 1 | no |
++| smooth 30 ms SNR 5 | 46/1000 = 0.046 (0.034–0.061) | 0.0356 | 0.74 | 1 | no |
++| smooth 40 ms SNR 3 | 28/1000 = 0.028 (0.019–0.040) | 0.0200 | 1 | 1 | no |
++| smooth 40 ms SNR 5 | 45/1000 = 0.045 (0.033–0.060) | 0.0347 | 0.79 | 1 | no |
++| smooth 80 ms SNR 3 | 26/1000 = 0.026 (0.017–0.038) | 0.0183 | 1 | 1 | no |
++| smooth 80 ms SNR 5 | 43/1000 = 0.043 (0.031–0.057) | 0.0330 | 0.86 | 1 | no |
++| exp 10 ms SNR 3 | 135/1000 = 0.135 (0.114–0.158) | 0.1175 | 5.3e-25 | 1e-23 | KILL |
++| exp 10 ms SNR 5 | 101/1000 = 0.101 (0.083–0.121) | 0.0857 | 3.9e-11 | 6.3e-10 | KILL |
++| exp 20 ms SNR 3 | 109/1000 = 0.109 (0.090–0.130) | 0.0932 | 5.8e-14 | 1e-12 | KILL |
++| exp 20 ms SNR 5 | 88/1000 = 0.088 (0.071–0.107) | 0.0737 | 3.5e-07 | 4.5e-06 | KILL |
++| exp 30 ms SNR 3 | 100/1000 = 0.100 (0.082–0.120) | 0.0848 | 8.4e-11 | 1.2e-09 | KILL |
++| exp 30 ms SNR 5 | 83/1000 = 0.083 (0.067–0.102) | 0.0691 | 6.8e-06 | 7.5e-05 | KILL |
++| exp 40 ms SNR 3 | 103/1000 = 0.103 (0.085–0.124) | 0.0876 | 8.2e-12 | 1.4e-10 | KILL |
++| exp 40 ms SNR 5 | 84/1000 = 0.084 (0.068–0.103) | 0.0700 | 3.8e-06 | 4.6e-05 | KILL |
++| exp 80 ms SNR 3 | 145/1000 = 0.145 (0.124–0.168) | 0.1270 | 6.1e-30 | 1.2e-28 | KILL |
++| exp 80 ms SNR 5 | 101/1000 = 0.101 (0.083–0.121) | 0.0857 | 3.9e-11 | 6.3e-10 | KILL |
++
++Cells with Holm p < 0.05: 12.
++
++### Fitted ramp vs truth, all trials (EMG only)
++
++| Cell | start error mean ± SD (ms) | fitted rise mean (ms) | true rise to plateau | fitted gain mean | P=0.10 crossing error: mean / SD / 1st-99th pct (ms) |
++|---|---|---|---|---|---|
++| smooth 10 SNR 3 | +0.20 ± 5.50 | 10.5 | 10 | 3.03 | -0.71 / 4.53 / -16.3..+6.2 |
++| smooth 10 SNR 5 | +0.56 ± 3.16 | 9.2 | 10 | 5.04 | -0.48 / 2.75 / -6.7..+3.7 |
++| smooth 20 SNR 3 | +2.22 ± 6.50 | 16.5 | 20 | 3.03 | -0.04 / 5.32 / -17.0..+9.7 |
++| smooth 20 SNR 5 | +2.13 ± 3.77 | 16.1 | 20 | 5.04 | -0.17 / 3.20 / -7.4..+6.0 |
++| smooth 30 SNR 3 | +3.85 ± 7.42 | 23.2 | 30 | 3.03 | +0.30 / 6.05 / -18.0..+12.7 |
++| smooth 30 SNR 5 | +3.46 ± 4.28 | 23.5 | 30 | 5.04 | -0.06 / 3.58 / -8.1..+7.7 |
++| smooth 40 SNR 3 | +5.28 ± 8.23 | 30.4 | 40 | 3.03 | +0.48 / 6.69 / -18.8..+15.3 |
++| smooth 40 SNR 5 | +4.68 ± 4.71 | 31.1 | 40 | 5.04 | -0.04 / 3.90 / -8.7..+8.9 |
++| smooth 80 SNR 3 | +10.30 ± 10.78 | 60.4 | 80 | 3.03 | +0.68 / 8.70 / -22.5..+23.1 |
++| smooth 80 SNR 5 | +9.31 ± 6.03 | 62.1 | 80 | 5.04 | -0.15 / 4.94 / -11.2..+11.7 |
++| exp 10 SNR 3 | -2.09 ± 5.42 | 10.0 | asymptotic, tau 2.8 | 3.03 | -1.39 / 4.43 / -17.1..+5.4 |
++| exp 10 SNR 5 | -1.50 ± 3.03 | 8.0 | asymptotic, tau 2.8 | 5.03 | -0.99 / 2.63 / -7.3..+2.6 |
++| exp 20 SNR 3 | -1.98 ± 6.14 | 14.5 | asymptotic, tau 5.5 | 3.02 | -1.12 / 4.95 / -18.1..+7.4 |
++| exp 20 SNR 5 | -1.48 ± 3.44 | 12.5 | asymptotic, tau 5.5 | 5.02 | -0.81 / 2.89 / -8.0..+3.9 |
++| exp 30 SNR 3 | -2.08 ± 6.82 | 19.1 | asymptotic, tau 8.3 | 3.01 | -1.04 / 5.45 / -19.3..+9.1 |
++| exp 30 SNR 5 | -1.61 ± 3.79 | 17.1 | asymptotic, tau 8.3 | 5.00 | -0.77 / 3.11 / -8.7..+4.8 |
++| exp 40 SNR 3 | -2.29 ± 7.45 | 24.0 | asymptotic, tau 11.1 | 3.01 | -1.06 / 5.89 / -20.5..+10.5 |
++| exp 40 SNR 5 | -1.80 ± 4.09 | 21.8 | asymptotic, tau 11.1 | 4.99 | -0.79 / 3.30 / -9.3..+5.5 |
++| exp 80 SNR 3 | -3.44 ± 9.44 | 43.2 | asymptotic, tau 22.2 | 2.97 | -1.46 / 7.26 / -24.3..+14.6 |
++| exp 80 SNR 5 | -2.69 ± 5.02 | 39.9 | asymptotic, tau 22.2 | 4.91 | -1.03 / 3.88 / -11.4..+7.1 |
++
++## Why it fails
++- The model is a straight ramp. In this implementation, on an exponential burst the fit starts early (mean start error −1.5 to −3.4 ms) and its 10% crossing is 0.8–1.5 ms early, so the lead reads 0.7–1.4 ms high. At 10 ms smoothstep the crossing is 0.5–0.7 ms early.
++- A bias that small is enough. The spread across studies is only 0.27–0.46 ms, and the analytic one-sided t false pass is 0.072 / 0.086 / 0.147 at a bias of +0.42 / +0.65 / +1.39 ms. The simulated values are 0.069 / 0.079 / 0.145 (`out/audit.txt`).
++- The gate itself is not the cause. With perfect EMG onsets on the same studies, false pass is 0.044 (no error) or 0.042 (simulated IMU error).
++- Smoothstep at 20–80 ms survives: bias −0.74 to +0.11 ms, false pass 0.026–0.051. "Unbiased" holds only for that shape and range.
++- **Cause of the early reading.** The filter/delay step of this pipeline (band-pass, whitener and energy-delay subtraction) moves the reading earlier in every cell checked. The shape of the burst is shown to be a cause only at exponential 80 ms. The linear-ramp control in `prechecks.txt` (+0.1 to +1.0 ms late) fed white noise straight into `MlRamp` and skipped that step, so it can't separate the two. Fact Checker (FC) ran the full pipeline and the unfiltered fit on the same bursts (`/workspace/fc_check/sessions_r1/check_S3_diag.py` -> `check_S3_diag_out.txt`; 400 trials per cell, SYNTHETIC; 10% crossing error, mean ± SE, SNR 3 / SNR 5):
++
++  | Burst | Full pipeline (ms) | Unfiltered `MlRamp` (ms) |
++  |---|---|---|
++  | linear 10 ms | -0.26 ± 0.18 / -0.23 ± 0.09 | +0.29 ± 0.16 / +0.37 ± 0.08 |
++  | smoothstep 10 ms | -0.34 ± 0.16 / -0.60 ± 0.09 | +0.28 ± 0.14 / +0.08 ± 0.09 |
++  | exponential 10 ms | -1.51 ± 0.19 / -1.07 ± 0.08 | -0.50 ± 0.14 / -0.44 ± 0.07 |
++  | exponential 40 ms | -1.39 ± 0.24 / -0.65 ± 0.13 | -0.67 ± 0.21 / -0.07 ± 0.11 |
++  | exponential 80 ms | -2.07 ± 0.30 / -1.13 ± 0.16 | -1.31 ± 0.26 / -0.51 ± 0.15 |
++
++  - The pipeline reads earlier than the unfiltered fit in all 18 cells FC ran, by 0.09 to 1.01 ms (median 0.605; `/workspace/claude_sessions/8_seedfix-prs/scripts/s3_pipeline_shift.py` -> `out/s3_pipeline_shift.txt`).
++  - **The two smoothstep 10 ms kills come from the filter/delay step**: without it the same bursts read late, in the author's `MlRamp` and in FC's own fit. The diagnostic does not separate the three parts of the step. Its unfiltered arm also used a fixed window, where the full-pipeline arm used the trigger window.
++  - **Only exponential 80 ms is shown to be shape-driven**: it stays early without the pipeline in both `MlRamp` and FC's own fit (-1.23 ± 0.24 / -0.62 ± 0.12 ms). Exponential 10 and 40 ms are mixed: unfiltered `MlRamp` still reads early at 10 ms and at 40 ms SNR 3, but FC's own fit reads -0.16 ± 0.12 / -0.02 ± 0.06 ms at 10 ms and was not run at 40 ms for SNR 3 and 5. Exponential 20 and 30 ms are in the kill grid but were not in the diagnostic, so their cause is not established.
++- **Scope of the KILL:** this implementation (AR(10) whitener, band-pass, delay subtraction, arg-max linear-ramp fit, P = 0.10) on this seed set (root 20261122, studies 0-999) and this grid. It is not a verdict on ML ramp-onset methods. The KILL is robust on this seed set (study bootstrap 11-13 cells over the limit, median 12, at least one every time); the count is not (13 with FC's control variate; smoothstep 10 ms SNR 5 would trip in a replicate with probability about 0.79; FC, `check_S3_out.txt` section 5).
++- Power in the killed cells (0.875–0.944) is inflated by the same bias and must not be quoted as a gain.
++
++## Onset-definition sensitivity (post hoc, not the kill test)
++Cells over the kill line by P (`out/audit.txt`): 10/20 at P = 0, 11/20 at 0.05, **12/20 at 0.10**, 5/20 at 0.25, 0/20 at 0.50. P = 0.50 is not a rescue. Choosing it after seeing this table would be tuning on the kill test, it reads late in every cell (−0.20 to −2.86 ms), and only 1 of 20 cells reaches 0.8 power.
++
++## Checks
++- An independent numpy gate agrees with `LeadStats` on 40,000 of 40,000 decisions. Studies 3 and 617 re-run bit-identically (`audit.txt`).
++- Realised SD subject/session/trial 7.961/5.994/9.985 ms, subject mean 8.832 ms (design 8.907). Subject–session correlations are within ±0.013, so the old seed collision is absent.
++- 96 of 480,000 trials are missed, the same ones in every cell. All 96 are rejected by the unchanged baseline rest check (`miss_cause.txt`). The largest per-study miss fraction is 0.0042 (cap 0.10).
++- 32 of 960,000 IMU onsets are more than 100 ms off, all early (−1233 to −540 ms, `prechecks.txt`), consistent with noise triggers in the unchanged IMU detector. They are kept. They push the lead down, the safe direction.
++- All 12 killed cells also have Holm-adjusted p < 0.05 (largest: smoothstep 10 ms SNR 5, p = 0.046).
++
++## Process disclosures
++- **Pilot:** 12 studies on seeds 100000–100011, outside the main run. I saw its bias and gate tables before the full run. The estimator did not change afterwards; only EMG-only columns were added to the report. The estimator's one fix (half-sample block-centre time) came earlier, from linear-ramp smoke tests.
++- **Aborted start:** the first full-run launch was stopped for lint fixes before any shard finished. The run used a frozen copy of commit b175d36. `ml_ramp_row12_checks.py` (1c8c247) was committed before any full-run result.
++- **Runtime:** pilot forecast about 95 min (12 studies in 68 s on 6 processes; console output only, not saved to a file). Actual: 6571 s (110 min), summed over shards in `run_full.log`, plus 4 min scoring (`out/score.log`).
++
++## Sources
++- Staude GH. "Precise onset detection of human motor responses using a whitening filter and the log-likelihood-ratio test." *IEEE Trans Biomed Eng* 2001;48(11):1292–1305. https://doi.org/10.1109/10.959325 (PMID 11686628). **Abstract read; full text not read.** The abstract is about kinematic signals (e.g. joint angle), not EMG. It supports the whitening + likelihood idea only.
++- Staude G, Flachenecker C, Daumer M, Wolf W. "Onset Detection in Surface Electromyographic Signals: A Systematic Comparison of Methods." *EURASIP Journal on Advances in Signal Processing* 2001, volume 2001, issue 2, article 867853. https://doi.org/10.1155/S1110865701000191. (Volume, issue and article number checked in Crossref and on the Springer page: `/workspace/claude_sessions/8_seedfix-prs/src_cache/`.) **Abstract read on the Springer page; full text not obtained.** It reports that detection depends on onset rise time, SNR and background activity, and uses a maximum-likelihood estimator as its reference.
++- **Not found:** I could not verify in either paper a page or equation for a ramp amplitude profile. The ramp model is this repo's (`RampOnset`) with the whitening and arg-max changes above. Do not cite it as Staude's published equation, and do not read this kill as a verdict on Staude's own methods or on other ML ramp-fit implementations.
++
++## Limits
++Synthetic only: white noise, sustained bursts, minimum-jerk angle. No real EMG, no linear-ramp or other shapes at the gate, SNR 3 and 5 only, one AR order. The test covers the offline back-dated lead and says nothing about live detection delay. The incumbent `RampOnset` was not re-run under the P = 0.10 definition, so there is no paired comparison.
++
++## Reproduce
++```
++python scripts/ml_ramp_row12_sim.py simulate --studies 0:25 --out out/ml/raw_0000.npz --procs 6   # ... to 975:1000
++python scripts/ml_ramp_row12_sim.py score out/ml/raw_*.npz --out out/ml/scored.json
++python scripts/ml_ramp_row12_sim.py report out/ml/scored.json --out out/ml/tables.md
++python scripts/ml_ramp_row12_checks.py --raw 'out/ml/raw_*.npz' --scored out/ml/scored.json --out out/ml/checks.md
++```
++Raw data, scored results, audit scripts and logs: `/workspace/claude_sessions/3_ml-ramp-onset/` (`out/`, `audit.py`, `miss_cause.py`, `prechecks.py`, `run_full.sh`, `run_full.log`). They are not committed.
+diff --git a/scripts/ml_ramp_onset.py b/scripts/ml_ramp_onset.py
+new file mode 100644
+index 0000000..712c94c
+--- /dev/null
++++ b/scripts/ml_ramp_onset.py
+@@ -0,0 +1,117 @@
++"""Maximum-likelihood ramp-model EMG onset fit. Research code; not used by the detectors in src/.
++
++Model (adapted; see docs/ml-ramp-onset-results.md for what is and is not verified in the sources):
++  1. The band-passed EMG is whitened with an AR(``AR_ORDER``) filter estimated on the calibration
++     baseline (Yule-Walker), and scaled to unit baseline SD. The whitening filter plus likelihood
++     approach follows Staude 2001 (IEEE TBME 48(11):1292-1305, doi:10.1109/10.959325), which is
++     about kinematic signals.
++  2. Whitened samples are N(0, 1) before the ramp start t0, then N(0, a(t)^2) with
++     a(t) = 1 + (G - 1) * clip((t - t0) / R, 0, 1).
++  3. (t0, R, G) is the arg-max of the Gaussian likelihood: coarse grid (FFT correlation over every
++     t0 for each (R, G)), then a local continuous search. It is the arg-max, not the posterior mean
++     that src/emg_onset_lead/detect.py::RampOnset reports.
++  4. The onset reported is where the FITTED ramp crosses ``ONSET_FRACTION`` of the plateau excursion,
++     t0 + ONSET_FRACTION * R, minus the energy delay of band-pass + whitener.
++
++Energy is pooled over ``BLOCK_S`` blocks; (t0, R, G) are continuous in the refinement.
++"""
++
++from __future__ import annotations
++
++import numpy as np
++from scipy import fft, linalg, signal
++
++ONSET_FRACTION = 0.10
++AR_ORDER = 10
++BLOCK_S = 0.002
++RISE_GRID_S = np.array([0, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 130, 160, 200]) / 1e3
++RISE_MAX_S = 0.25
++GAIN_GRID = np.geomspace(1.3, 14.0, 12)
++GAIN_MIN, GAIN_MAX = 1.05, 30.0
++N_REFINE = 6
++
++
++def ar_whitener(base: np.ndarray, order: int = AR_ORDER) -> tuple[np.ndarray, float]:
++    """(FIR prediction-error filter [1, -a1, ...], residual SD) from a baseline segment."""
++    x = np.asarray(base, float) - np.mean(base)
++    n = x.size
++    r = np.array([np.dot(x[: n - k], x[k:]) for k in range(order + 1)]) / n
++    a = linalg.solve_toeplitz(r[:-1], r[1:])
++    A = np.concatenate(([1.0], -a))
++    res = signal.lfilter(A, [1.0], x)[order:]
++    return A, float(np.std(res, ddof=1))
++
++
++def filter_delay_s(bp_impulse: np.ndarray, A: np.ndarray, fs: float) -> float:
++    """Energy centroid (s) of the band-pass impulse response followed by the whitener."""
++    e = np.convolve(bp_impulse, A) ** 2
++    return float(np.dot(np.arange(e.size), e) / e.sum() / fs)
++
++
++class MlRamp:
++    """Vectorised over rows: ``fit(z)`` takes (rows, n) whitened unit-baseline samples."""
++
++    def __init__(self, fs: float, n: int, block_s: float = BLOCK_S):
++        self.fs, self.m = fs, max(1, round(block_s * fs))
++        self.B = n // self.m
++        self.h = self.m / fs  # block length, s
++        B, m = self.B, self.m
++        # time of a block's mean sample: samples sit at i/fs, so this is half a sample before (b+0.5)*h
++        self.c = (np.arange(B) * m + 0.5 * (m - 1)) / fs
++        u = self.c
++        rows = []
++        self.tmpl = [(R, G) for R in RISE_GRID_S for G in GAIN_GRID]
++        for R, G in self.tmpl:
++            s = np.ones(B) if R <= 0 else np.clip(u / R, 0, 1)
++            rows.append(1 + (G - 1) * s)
++        a = np.array(rows)
++        self.cum_log = np.cumsum(m * np.log(a), axis=1)  # (T, B): first B-j terms
++        q = 0.5 * (1 / a**2 - 1)
++        self.nfft = fft.next_fast_len(2 * B - 1, real=True)
++        self.qf = fft.rfft(q, self.nfft, axis=1)
++        self.tR = np.array([t[0] for t in self.tmpl])
++        self.tG = np.array([t[1] for t in self.tmpl])
++
++    def block_energy(self, z: np.ndarray) -> np.ndarray:
++        z = np.atleast_2d(z)[:, : self.B * self.m]
++        return (z**2).reshape(z.shape[0], self.B, self.m).sum(axis=2)
++
++    def coarse_loglik(self, e: np.ndarray) -> np.ndarray:
++        """(rows, T, B) log-likelihood relative to 'no onset', for a ramp start at block j."""
++        ee = fft.rfft(e[:, ::-1], self.nfft, axis=1)
++        corr = fft.irfft(self.qf[None] * ee[:, None, :], self.nfft, axis=2)[:, :, : self.B][:, :, ::-1]
++        j = np.arange(self.B)
++        ll = -(self.cum_log[:, self.B - 1 - j][None] + corr)
++        ll[:, :, :2] = -np.inf
++        ll[:, :, -3:] = -np.inf
++        return ll
++
++    def loglik(self, e, t0, R, G) -> np.ndarray:
++        """Exact block log-likelihood; e (rows, B); t0/R/G (rows, K) -> (rows, K). t0 in s."""
++        s = np.clip((self.c - t0[..., None]) / np.maximum(R[..., None], 1e-5), 0, 1)
++        a = 1 + (G[..., None] - 1) * s
++        return -(self.m * np.log(a) + e[:, None, :] * 0.5 * (1 / (a * a) - 1)).sum(axis=2)
++
++    def fit(self, z: np.ndarray):
++        """-> (t0_s from window start, R_s, G, loglik) arrays, one per row."""
++        e = self.block_energy(z)
++        n = e.shape[0]
++        ll = self.coarse_loglik(e).reshape(n, -1)
++        k = np.argmax(ll, axis=1)
++        T, j = np.unravel_index(k, (len(self.tmpl), self.B))
++        t0, R, G = j * self.h, self.tR[T].copy(), self.tG[T].copy()
++        st, sr, sg = self.h, 0.005, 0.10
++        d = np.array(np.meshgrid([-1, 0, 1], [-1, 0, 1], [-1, 0, 1], indexing="ij")).reshape(3, -1)
++        best = None
++        for _ in range(N_REFINE):
++            T0 = t0[:, None] + st * d[0]
++            RR = np.clip(R[:, None] + (sr + 0.15 * R[:, None]) * (d[1] * (st / self.h)), 0, RISE_MAX_S)
++            GG = np.clip(G[:, None] * np.exp(sg * d[2]), GAIN_MIN, GAIN_MAX)
++            L = self.loglik(e, T0, RR, GG)
++            i = np.argmax(L, axis=1)
++            r = np.arange(n)
++            t0, R, G, best = T0[r, i], RR[r, i], GG[r, i], L[r, i]
++            st *= 0.7  # shrink all three search steps together
++            sg *= 0.75
++            sr *= 0.8
++        return t0, R, G, best
+diff --git a/scripts/ml_ramp_row12_checks.py b/scripts/ml_ramp_row12_checks.py
+new file mode 100644
+index 0000000..a709a10
+--- /dev/null
++++ b/scripts/ml_ramp_row12_checks.py
+@@ -0,0 +1,117 @@
++"""Checks on the ML ramp kill-test outputs. SYNTHETIC DATA ONLY.
++
++1. Oracle floor: score the same studies with zero EMG error (true onset known exactly) and the IMU error
++   as simulated, and with zero error in both. The zero-error false pass is the gate's own rate; the kill
++   limit 0.05 should be read against it.
++2. One-sided binomial p against 0.05 per cell and Holm-adjusted across the cells, for context. The kill
++   rule itself is the stated one (any cell's one-sided 95% Clopper-Pearson lower bound > 0.05), unadjusted.
++3. Where the bias comes from: the fitted ramp start, rise and gain against the truth.
++4. What the rare IMU noise triggers do: their count, and oracle pass rates with those trials dropped.
++
++  python scripts/ml_ramp_row12_checks.py --raw 'out/raw/raw_*.npz' \
++      --scored out/scored.json --out out/checks.md
++"""
++
++from __future__ import annotations
++
++import argparse
++import glob
++import json
++import sys
++from multiprocessing import Pool
++from pathlib import Path
++
++import numpy as np
++from scipy import stats
++
++HERE = Path(__file__).resolve().parent
++sys.path[:0] = [str(HERE.parent / "src"), str(HERE)]
++
++import ml_ramp_row12_sim as sim  # noqa: E402
++
++
++def load(files):
++    Z = [dict(np.load(f)) for f in sorted(files)]
++    return {k: np.concatenate([z[k] for z in Z]) for k in ("off", "imu", "studies", "fit")}
++
++
++def _gate_job(a):
++    off, err, L = a
++    tr = L + off
++    return sim.gate(tr + err, tr)[0]
++
++
++def holm(p):
++    p = np.asarray(p, float)
++    o = np.argsort(p)
++    adj = np.maximum.accumulate(p[o] * (p.size - np.arange(p.size)))
++    out = np.empty_like(p)
++    out[o] = np.minimum(adj, 1)
++    return out
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--raw", required=True)
++    ap.add_argument("--scored", required=True)
++    ap.add_argument("--out", required=True)
++    ap.add_argument("--procs", type=int, default=4)
++    a = ap.parse_args()
++    D = load(glob.glob(a.raw))
++    S = json.load(open(a.scored))
++    n = len(D["studies"])
++    assert n == len(S)
++    out = [f"Studies: {n}. ALL SYNTHETIC.", ""]
++    variants = {}
++    with Pool(a.procs) as p:
++        for name, errs in (("no EMG or IMU error", lambda li: np.zeros((n, 16, 3, 10))),
++                           ("no EMG error; simulated IMU error",
++                            lambda li: np.where(np.isnan(D["imu"][:, li]), np.nan, D["imu"][:, li])),
++                           ("no EMG error; IMU error, |IMU error| > 100 ms trials dropped",
++                            lambda li: np.where(np.abs(D["imu"][:, li]) > 100, np.nan, D["imu"][:, li]))):
++            for li, L in enumerate(sim.LEADS):
++                E = errs(li)
++                k = sum(p.map(_gate_job, [(D["off"][s], E[s], L) for s in range(n)], chunksize=32))
++                variants[(name, L)] = k
++    out += ["### Oracle floor (gate pass rates with perfect EMG onsets)", "",
++            "| Case | Power @ 74.67 | False pass @ 68.67 |", "|---|---|---|"]
++    for name in dict.fromkeys(k[0] for k in variants):
++        out.append(f"| {name} | {sim.fmt(variants[(name, sim.LEADS[0])], n)} | "
++                   f"{sim.fmt(variants[(name, sim.LEADS[1])], n)} |")
++    im = D["imu"]
++    big = int((np.abs(im) > 100).sum())
++    out += ["", f"IMU errors beyond 100 ms: {big} of {im.size} IMU onsets (2 leads share noise); "
++            f"trial miss fraction {np.isnan(im).mean():.5f}; IMU error SD excluding those "
++            f"{np.nanstd(np.where(np.abs(im) > 100, np.nan, im)):.2f} ms.", ""]
++    # multiplicity
++    names = [f"{sh} {r} ms SNR {q}" for sh, r, q in sim.CELLS]
++    kf = [int(sum(s[f"{sh}_{r}_{q}_{sim.LEADS[1]}_{sim.P}"][0] for s in S)) for sh, r, q in sim.CELLS]
++    p1 = [stats.binomtest(k, n, 0.05, alternative="greater").pvalue for k in kf]
++    adj = holm(p1)
++    out += ["### False pass vs 0.05: one-sided binomial p, unadjusted and Holm over 20 cells", "",
++            "| Cell | False pass | CP 1-s LB | p | Holm p | Kill rule (LB > 0.05) |",
++            "|---|---|---|---|---|---|"]
++    for nm, k, p, h in zip(names, kf, p1, adj):
++        lb = sim.cp_lower_1s(k, n)
++        out.append(f"| {nm} | {sim.fmt(k, n)} | {lb:.4f} | {p:.2g} | {h:.2g} | "
++                   f"{'KILL' if lb > 0.05 else 'no'} |")
++    out += ["", f"Cells with Holm p < 0.05: {int((adj < 0.05).sum())}.", ""]
++    # fitted parameters
++    out += ["### Fitted ramp vs truth, all trials (EMG only)", "",
++            "| Cell | start error mean ± SD (ms) | fitted rise mean (ms) | true rise to plateau | "
++            "fitted gain mean | P=0.10 crossing error: mean / SD / 1st-99th pct (ms) |",
++            "|---|---|---|---|---|---|"]
++    for c, (sh, r, q) in enumerate(sim.CELLS):
++        f = D["fit"][:, c].astype(float).reshape(-1, 3)
++        e = sim.emg_error_ms(f, sh, r, sim.P)
++        rise = f"{r}" if sh == "smooth" else f"asymptotic, tau {sim.TAU_PER_R * r:.1f}"
++        out.append(f"| {sh} {r} SNR {q} | {np.nanmean(f[:, 0]):+.2f} ± {np.nanstd(f[:, 0]):.2f} | "
++                   f"{np.nanmean(f[:, 1]):.1f} | {rise} | {np.nanmean(f[:, 2]):.2f} | "
++                   f"{np.nanmean(e):+.2f} / {np.nanstd(e):.2f} / "
++                   f"{np.nanpercentile(e, 1):+.1f}..{np.nanpercentile(e, 99):+.1f} |")
++    Path(a.out).write_text("\n".join(out) + "\n")
++    print("\n".join(out))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/scripts/ml_ramp_row12_sim.py b/scripts/ml_ramp_row12_sim.py
+new file mode 100644
+index 0000000..e9e694d
+--- /dev/null
++++ b/scripts/ml_ramp_row12_sim.py
+@@ -0,0 +1,424 @@
++"""Row-12 kill test of the ML ramp-model EMG onset fit. SYNTHETIC DATA ONLY.
++
++No recorded EMG or motion is read. Estimator: scripts/ml_ramp_onset.py. Nothing in src/ is changed and
++no protected value is set here: the gate is LeadStats.summarize at its defaults (68.67 ms, 10% miss cap,
++16x3 shape, proportional mode).
++
++True onset (one definition, every shape): the FIRST time the noise-free amplitude crosses P = 0.10 of its
++plateau excursion, (a - 1)/(G - 1) = 0.10. Every row-12 lead is true IMU onset minus THAT time. P was set
++before any gate result; other P are scored post hoc from the same trials (``P_SENS``).
++
++Shapes (x = (t - t0)/R for the nominal rise R; both have the same 10-90% span, 0.6084 R):
++  smooth  a smoothstep of full duration R:  x^2 (3 - 2x)
++  exp     1 - exp(-(t - t0)/tau), tau = 0.6084 R / ln 9
++
++Design and seeds are the fixed scheme of scripts/row12_power_sim.py (commit eb339a1, branch
++sim/row12-power-seedfix): ROOT_ENTROPY and spawn keys study -> subject -> 1+session -> 1+trial, with
++children 0 (design draws), 1 (EMG noise), 2 (angle noise). The one change: the drawn EMG time U(1.5, 2.5)
++is the P-crossing (the true onset), and the ramp start is placed before it. All cells share the noise and
++the IMU signals (common random numbers), so cells are paired, not independent.
++
++EMG path per trial and cell: the repo's band-pass, 8 Hz envelope, 6-SD threshold and 30 ms hold (batch
++re-implementation, checked against EmgOnsetDetector, which also handles every non-trivial trial) decide
++the trigger; the fit reads the same causal window as the repo detector (trigger - 0.4 s .. trigger + 0.1 s,
++last 1000 samples). A trial with a rest failure, no trigger, or an onset before 1.0 s is missed.
++IMU path: ImuOnsetDetector unchanged, once per (trial, true lead).
++
++  python scripts/ml_ramp_row12_sim.py simulate --studies 0:25 --out out/ml/raw_000.npz [--procs 6]
++  python scripts/ml_ramp_row12_sim.py score out/ml/raw_*.npz --out out/ml/scored.json
++  python scripts/ml_ramp_row12_sim.py report out/ml/scored.json --out docs/ml-ramp-onset-tables.md
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import os
++import sys
++import time
++from multiprocessing import Pool
++from pathlib import Path
++
++os.environ.setdefault("OMP_NUM_THREADS", "1")
++os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
++
++import numpy as np  # noqa: E402
++from scipy import optimize, signal, stats  # noqa: E402
++
++HERE = Path(__file__).resolve().parent
++sys.path[:0] = [str(HERE.parent / "src"), str(HERE)]
++
++from ml_ramp_onset import ONSET_FRACTION, MlRamp, ar_whitener, filter_delay_s  # noqa: E402
++
++from emg_onset_lead.detect import (  # noqa: E402
++    BaselineRest,
++    EmgOnsetDetector,
++    EmgParams,
++    ImuOnsetDetector,
++    ImuParams,
++)
++from emg_onset_lead.harness import TrialResult  # noqa: E402
++from emg_onset_lead.latency import LatencyConfig  # noqa: E402
++from emg_onset_lead.stats import LeadStats  # noqa: E402
++
++ROOT_ENTROPY = 20261122
++SD_SUBJECT, SD_SESSION, SD_TRIAL = 8.0, 6.0, 10.0
++N_SUB, N_SESSIONS, N_TRIALS = 16, 3, 10
++FS, FS_IMU, T_LEN = 2000.0, 150.0, 4.0
++N = int(T_LEN * FS)
++GATE_MS = LatencyConfig().total_ms
++LEADS = (74.67, 68.67)
++P = ONSET_FRACTION
++P_SENS = (0.0, 0.05, 0.10, 0.25, 0.50)
++SHAPES, RISES, SNRS = ("smooth", "exp"), (10, 20, 30, 40, 80), (3, 5)
++CELLS = [(s, r, q) for s in SHAPES for r in RISES for q in SNRS]
++EP = EmgParams()
++assert abs(GATE_MS - 68.67) < 1e-9 and EP.short_burst_peak == 1.6 and EP.hold_s == 0.03
++
++
++def _smooth_x(p):
++    return 0.0 if p <= 0 else optimize.brentq(lambda x: 3 * x * x - 2 * x**3 - p, 0, 1)
++
++
++FRAC_1090 = _smooth_x(0.9) - _smooth_x(0.1)
++TAU_PER_R = FRAC_1090 / np.log(9)
++
++
++def q_cross(shape: str, p: float) -> float:
++    """Time from ramp start to the first crossing of plateau fraction p, in units of R."""
++    return _smooth_x(p) if shape == "smooth" else -TAU_PER_R * np.log1p(-p)
++
++
++# ------------------------------------------------------------------ seeds (as row12_power_sim.py)
++def node(*key):
++    return np.random.SeedSequence(ROOT_ENTROPY, spawn_key=tuple(int(k) for k in key))
++
++
++def rng_at(*key):
++    return np.random.default_rng(node(*key))
++
++
++def draw_design(study, n_sub=N_SUB):
++    so, se, gain = np.empty(n_sub), np.empty((n_sub, N_SESSIONS)), np.empty((n_sub, N_SESSIONS))
++    eps, ton = (np.empty((n_sub, N_SESSIONS, N_TRIALS)) for _ in range(2))
++    for i in range(n_sub):
++        so[i] = rng_at(study, i, 0).normal(0, SD_SUBJECT)
++        for j in range(N_SESSIONS):
++            r = rng_at(study, i, 1 + j, 0)
++            se[i, j], gain[i, j] = r.normal(0, SD_SESSION), r.uniform(0.7, 1.3)
++            for k in range(N_TRIALS):
++                r = rng_at(study, i, 1 + j, 1 + k, 0)
++                eps[i, j, k], ton[i, j, k] = r.normal(0, SD_TRIAL), r.uniform(1.5, 2.5)
++    return dict(so=so, se=se, gain=gain, eps=eps, ton=ton)
++
++
++# ------------------------------------------------------------------ EMG path
++_BAND = [EP.band_hz[0], min(EP.band_hz[1], 0.45 * FS)]
++BP = signal.butter(EP.order, _BAND, btype="bandpass", fs=FS, output="sos")
++LP = signal.butter(EP.order, EP.envelope_hz, btype="lowpass", fs=FS, output="sos")
++BASE_N, SETTLE_N = round(EP.baseline_s * FS), round(EP.settle_s * FS)
++HOLD_N, REFINE_N, LOOK_N = round(EP.hold_s * FS), round(EP.refine_s * FS), round(EP.lookback_s * FS)
++WIN = LOOK_N + REFINE_N
++_imp = np.zeros(1000)
++_imp[0] = 1.0
++BP_IMP = signal.sosfilt(BP, _imp)
++TE = np.arange(N) / FS
++
++
++def stream_filter(sos, x):
++    """Causal filter along the last axis, started like the repo's _sos_stream."""
++    zi = signal.sosfilt_zi(sos)[:, None, :] * x[None, :, :1]
++    return signal.sosfilt(sos, x, axis=-1, zi=zi)[0]
++
++
++class _Probe(EmgOnsetDetector):
++    """The repo detector, recording which trigger and fit end it settles on."""
++
++    probe = None
++
++    def _onset_samples(self, commit_idx):
++        end = commit_idx if self._fit_end is None else min(commit_idx, self._fit_end)
++        self.probe = (self._trig_idx, end)
++        return float(commit_idx)  # any valid onset: the caller does its own fit
++
++
++def slow_trigger(x):
++    """(trigger, fit end) from the repo detector, or None when it misses / rejects the baseline."""
++    det = _Probe(FS, EP)
++    for i in range(0, x.size, 100):
++        det.process(x[i:i + 100])
++    return det.probe if det.result.onset_s is not None else None
++
++
++def triggers(x, b, f):
++    """Per row: (trigger, fit end) or None. x raw, b band-passed, f envelope, all (rows, N)."""
++    out = []
++    seg = f[:, SETTLE_N:BASE_N]
++    mean, thr = seg.mean(axis=1), EP.k * np.maximum(seg.std(axis=1, ddof=1), 1e-12)
++    above = (f[:, BASE_N:] - mean[:, None]) > thr[:, None]
++    c = np.cumsum(above, axis=1, dtype=np.int32)
++    run = c[:, HOLD_N - 1:].copy()
++    run[:, 1:] -= c[:, :-HOLD_N]
++    full = run == HOLD_N  # HOLD_N consecutive samples above, ending at BASE_N + HOLD_N - 1 + idx
++    first = np.argmax(full, axis=1)
++    for r in range(x.shape[0]):
++        t = BASE_N + HOLD_N - 1 + first[r]
++        commit = t + REFINE_N
++        if not BaselineRest.at_rest(f[r], FS, EP.settle_s, EP.baseline_s, EP.rest_ratio):
++            out.append(None)
++        elif full[r, first[r]] and commit < N and above[r, commit - BASE_N]:
++            out.append((int(t), int(commit)))
++        else:
++            out.append(slow_trigger(x[r]))
++    return out
++
++
++_ML = {}
++
++
++def ml_fit(z):
++    n = z.shape[1]
++    if n not in _ML:
++        _ML[n] = MlRamp(FS, n)
++    return _ML[n].fit(z)
++
++
++def emg_fit(x):
++    """(t0_s, R_s, G) per row of raw EMG (rows, N); NaN rows are missed. Rows share one baseline."""
++    b = stream_filter(BP, x)
++    f = stream_filter(LP, np.abs(b))
++    tr = triggers(x, b, f)
++    out = np.full((x.shape[0], 3), np.nan)
++    # every row carries the same baseline noise up to the earliest ramp start, so one whitener serves all
++    A, sd = ar_whitener(b[0, SETTLE_N:BASE_N])
++    w = signal.lfilter(A, [1.0], b, axis=1) / sd
++    delay = filter_delay_s(BP_IMP, A, FS)
++    groups = {}
++    for r, t in enumerate(tr):
++        if t is None:
++            continue
++        end = t[1] + 1
++        w0 = max(BASE_N, t[0] - LOOK_N + 1, end - WIN)
++        if end - w0 >= 64:
++            groups.setdefault(end - w0, []).append((r, w0, end))
++    for rows in groups.values():
++        z = np.stack([w[r, a:e] for r, a, e in rows])
++        t0, R, G, _ = ml_fit(z)
++        for q, (r, a, _e) in enumerate(rows):
++            ts = a / FS + t0[q] - delay
++            if ts + P * R[q] >= EP.baseline_s:
++                out[r] = ts, R[q], G[q]
++    return out
++
++
++def burst(shape, t, t0, R):
++    if shape == "smooth":
++        u = np.clip((t - t0) / R, 0, 1)
++        return u * u * (3 - 2 * u)
++    return np.where(t >= t0, -np.expm1(-(np.maximum(t - t0, 0)) / (TAU_PER_R * R)), 0.0)
++
++
++def ramp_start(shape, R_s, ton):
++    """Ramp start for a burst whose P-crossing is at ``ton``."""
++    return ton - q_cross(shape, P) * R_s
++
++
++def emg_rows(noise, ton, gain):
++    rows = np.empty((len(CELLS), N))
++    for c, (sh, r, snr) in enumerate(CELLS):
++        R = r / 1e3
++        rows[c] = (1 + (snr * gain - 1) * burst(sh, TE, ramp_start(sh, R, ton), R)) * noise
++    return rows
++
++
++def _minjerk(x):
++    x = np.clip(x, 0, 1)
++    return x**3 * (10 - 15 * x + 6 * x * x)
++
++
++def imu_error_ms(noise, tm):
++    """IMU onset error (ms) vs the true move start ``tm``; NaN if missed or rest-rejected."""
++    ti = np.arange(int(T_LEN * FS_IMU)) / FS_IMU
++    ang = 20 + 60 * _minjerk((ti - tm) / 0.5) + noise
++    res = ImuOnsetDetector.run(ang, FS_IMU, ImuParams(), max(1, round(0.05 * FS_IMU)))
++    ok = res.baseline_rest_ok and res.onset_s is not None
++    return (res.onset_s - tm) * 1e3 if ok else np.nan
++
++
++def simulate_study(study):
++    d = draw_design(study)
++    off = d["so"][:, None, None] + d["se"][:, :, None] + d["eps"]
++    nc = len(CELLS)
++    shp = (N_SUB, N_SESSIONS, N_TRIALS)
++    fit = np.full((nc,) + shp + (3,), np.nan, np.float32)  # t0 error vs ramp start (ms), R (ms), G
++    imu = np.full((len(LEADS),) + shp, np.nan, np.float32)
++    R0 = np.array([r / 1e3 for _, r, _ in CELLS])
++    for i in range(N_SUB):
++        for j in range(N_SESSIONS):
++            for k in range(N_TRIALS):
++                ton, g = d["ton"][i, j, k], d["gain"][i, j]
++                noise = rng_at(study, i, 1 + j, 1 + k, 1).normal(0, 1, N)
++                est = emg_fit(emg_rows(noise, ton, g))
++                start = np.array([ramp_start(sh, R, ton) for (sh, _r, _s), R in zip(CELLS, R0)])
++                fit[:, i, j, k, 0] = (est[:, 0] - start) * 1e3
++                fit[:, i, j, k, 1] = est[:, 1] * 1e3
++                fit[:, i, j, k, 2] = est[:, 2]
++                an = rng_at(study, i, 1 + j, 1 + k, 2).normal(0, 0.3, int(T_LEN * FS_IMU))
++                for li, L in enumerate(LEADS):
++                    imu[li, i, j, k] = imu_error_ms(an, ton + (L + off[i, j, k]) / 1e3)
++    return dict(study=study, off=off, gain=d["gain"], fit=fit, imu=imu)
++
++
++def cmd_simulate(a):
++    lo, hi = (int(v) for v in a.studies.split(":"))
++    t = time.time()
++    with Pool(a.procs) as p:
++        res = p.map(simulate_study, range(lo, hi), chunksize=1)
++    out = {k: np.stack([r[k] for r in res]) for k in ("off", "gain", "fit", "imu")}
++    out["studies"] = np.arange(lo, hi)
++    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
++    np.savez_compressed(a.out, **out)
++    print(f"done {a.out} {hi - lo} studies in {time.time() - t:.0f} s", flush=True)
++
++
++# ------------------------------------------------------------------ scoring
++def emg_error_ms(fit, shape, r_ms, p):
++    """EMG onset error (ms) at plateau fraction p: fitted crossing minus true first crossing."""
++    return fit[..., 0] + p * fit[..., 1] - q_cross(shape, p) * r_ms
++
++
++def gate(lead, true_ms):
++    """Project gate on one study; lead (16, 3, 10) -> (pass, lower bound, missed fraction)."""
++    res = [TrialResult(f"S{i}", f"S{i}-D{j}", f"T{k}", np.nan, np.nan, float(lead[i, j, k]),
++                       float(lead[i, j, k]) - GATE_MS, float(true_ms[i, j, k]))
++           for i in range(N_SUB) for j in range(N_SESSIONS) for k in range(N_TRIALS)]
++    s = LeadStats.summarize(res, n_boot=1)
++    lb = s["pooled"]["lower_bound_ms"]
++    return bool(s["pass"]), float("nan") if lb is None else float(lb), s["pooled"]["miss_fraction"]
++
++
++def score_study(Z):
++    out = dict(study=int(Z["studies"]))
++    for c, (sh, r, snr) in enumerate(CELLS):
++        fit = Z["fit"][c].astype(float)
++        for p in P_SENS:
++            ee = emg_error_ms(fit, sh, r, p)
++            for li, L in enumerate(LEADS):
++                tr = L + Z["off"]
++                lead = tr + Z["imu"][li] - ee
++                ok, lb, miss = gate(lead, tr)
++                e = lead - tr
++                out[f"{sh}_{r}_{snr}_{L}_{p}"] = (ok, float(np.nanmean(e)), float(np.nanstd(e)), lb, miss,
++                                                  float(np.nanmean(ee)), float(np.nanstd(ee)))
++    return out
++
++
++def cmd_score(a):
++    rows = []
++    for f in sorted(a.raw):
++        Z = dict(np.load(f))
++        per = [{k: v[i] for k, v in Z.items()} for i in range(len(Z["studies"]))]
++        with Pool(a.procs) as p:
++            rows += p.map(score_study, per, chunksize=1)
++        print(f, len(rows), flush=True)
++    ids = [r["study"] for r in rows]
++    assert len(ids) == len(set(ids)), "duplicate studies"
++    json.dump(sorted(rows, key=lambda r: r["study"]), open(a.out, "w"))
++
++
++# ------------------------------------------------------------------ report
++def cp(k, n, alpha=0.05):
++    lo = 0.0 if k == 0 else stats.beta.ppf(alpha / 2, k, n - k + 1)
++    hi = 1.0 if k == n else stats.beta.ppf(1 - alpha / 2, k + 1, n - k)
++    return float(lo), float(hi)
++
++
++def cp_lower_1s(k, n):
++    return 0.0 if k == 0 else float(stats.beta.ppf(0.05, k, n - k + 1))
++
++
++def fmt(k, n):
++    lo, hi = cp(k, n)
++    return f"{k}/{n} = {k / n:.3f} ({lo:.3f}–{hi:.3f})"
++
++
++def cmd_report(a):
++    S = json.load(open(a.scored))
++    n = len(S)
++
++    def col(sh, r, snr, L, p, i):
++        return np.array([s[f"{sh}_{r}_{snr}_{L}_{p}"][i] for s in S], float)
++
++    out = [f"Studies per cell: {n}, each {N_SUB}x{N_SESSIONS}x{N_TRIALS}. ALL SYNTHETIC. "
++           f"True onset = first crossing of {P:.2f} of the plateau excursion, every shape.", "",
++           "### Primary table (P = 0.10)", "",
++           "Lead error = measured minus true lead (positive = reads high = unsafe). Bias = mean over studies "
++           "of the study-mean error, with its Monte-Carlo SE. Spread = SD across studies of the study-mean "
++           "error. Both use the 74.67 ms studies. EMG columns are the onset-estimate error alone (estimated "
++           "minus true onset; an early estimate is negative and makes the lead read high). Rare IMU noise "
++           "triggers (hundreds of ms early) are left in and enter the lead columns only. Pass rates carry "
++           "two-sided 95% Clopper-Pearson intervals; 'CP 1-s LB' is the one-sided 95% lower bound the kill "
++           "rule uses.", "",
++           "| Shape | Rise (ms) | SNR | Lead bias (ms) | Spread across studies (ms) | EMG onset bias (ms) | "
++           "EMG spread across studies (ms) | EMG per-trial SD (ms) | Missed trials | "
++           "Power @ 74.67 | False pass @ 68.67 | CP 1-s LB | Kill? |",
++           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
++    killed, worst = [], []
++    for sh, r, snr in CELLS:
++        e = col(sh, r, snr, LEADS[0], P, 1)
++        ee = col(sh, r, snr, LEADS[0], P, 5)
++        sd = col(sh, r, snr, LEADS[0], P, 6)
++        m = col(sh, r, snr, LEADS[0], P, 4)
++        kp = int(col(sh, r, snr, LEADS[0], P, 0).sum())
++        kf = int(col(sh, r, snr, LEADS[1], P, 0).sum())
++        lb = cp_lower_1s(kf, n)
++        if lb > 0.05:
++            killed.append((sh, r, snr, kf, lb))
++        worst.append((kf, sh, r, snr))
++        out.append(f"| {sh} | {r} | {snr} | {e.mean():+.2f} ± {e.std(ddof=1) / np.sqrt(n):.2f} | "
++                   f"{e.std(ddof=1):.2f} | {ee.mean():+.2f} | {ee.std(ddof=1):.2f} | "
++                   f"{np.sqrt(np.mean(sd**2)):.2f} | {m.mean():.4f} | {fmt(kp, n)} | "
++                   f"{fmt(kf, n)} | {lb:.4f} | {'**KILL**' if lb > 0.05 else 'no'} |")
++    out += ["", f"**Verdict by the stated rule (any cell with CP one-sided 95% LB > 0.05): "
++            f"{'KILL' if killed else 'SURVIVES'}.** {len(killed)} of {len(CELLS)} cells exceed."]
++    if killed:
++        out.append("Cells over the line: " + "; ".join(
++            f"{sh} {r} ms SNR {q}: {k}/{n}, LB {b:.4f}" for sh, r, q, k, b in killed) + ".")
++    out += ["", "### Sensitivity to the onset definition (same trials, true lead and IMU onset kept "
++            "relative to each definition's own crossing; not the kill test)", "",
++            "| Shape | Rise | SNR | "
++            + " | ".join(f"P={p:g}: bias / power / false pass" for p in P_SENS) + " |",
++            "|---|---|---|" + "---|" * len(P_SENS)]
++    for sh, r, snr in CELLS:
++        cells = []
++        for p in P_SENS:
++            b = col(sh, r, snr, LEADS[0], p, 1).mean()
++            kp = int(col(sh, r, snr, LEADS[0], p, 0).sum())
++            kf = int(col(sh, r, snr, LEADS[1], p, 0).sum())
++            cells.append(f"{b:+.2f} / {kp / n:.3f} / {kf / n:.3f}")
++        out.append(f"| {sh} | {r} | {snr} | " + " | ".join(cells) + " |")
++    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
++    Path(a.out).write_text("\n".join(out) + "\n")
++    print("\n".join(out))
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    sub = ap.add_subparsers(dest="cmd", required=True)
++    s = sub.add_parser("simulate")
++    s.add_argument("--studies", required=True)
++    s.add_argument("--out", required=True)
++    s.add_argument("--procs", type=int, default=6)
++    s = sub.add_parser("score")
++    s.add_argument("raw", nargs="+")
++    s.add_argument("--out", required=True)
++    s.add_argument("--procs", type=int, default=4)
++    s = sub.add_parser("report")
++    s.add_argument("scored")
++    s.add_argument("--out", required=True)
++    a = ap.parse_args(argv)
++    {"simulate": cmd_simulate, "score": cmd_score, "report": cmd_report}[a.cmd](a)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/scripts/refine_wait_sd.py b/scripts/refine_wait_sd.py
+new file mode 100644
+index 0000000..60a56c8
+--- /dev/null
++++ b/scripts/refine_wait_sd.py
+@@ -0,0 +1,70 @@
++"""EMG onset error against the wait after the hold (``refine_s``). SYNTHETIC DATA ONLY.
++
++README "EMG onset": what the 0.1 s wait buys at 150 ms rise, SNR 3. No recorded EMG is read. Trials are
++Fact Checker's linear-ramp generator (``tests/fc_synthetic.py``), 200 per generator seed, seeded
++``default_rng([gen, 150, 3, i])`` as in FC's reconcile_24.py. The same trials are used for every wait.
++
++``refine_s`` = 0 is not "RampOnset without the wait": the detector then uses the line-fit fallback at the
++hold (``EmgOnsetDetector``, ``if self._refine_n <= 0``). RampOnset without a wait is ``refine_s`` = 0.5 ms,
++one sample at 2000 Hz. Columns: onset error (detected minus true) mean and SD per generator seed. Production
++is ``refine_s`` = 100 ms; nothing is changed here.
++
++Usage (repo root):  python scripts/refine_wait_sd.py [--gens 1 2] [--out out.md]     (1 process)
++"""
++
++from __future__ import annotations
++
++import argparse
++import sys
++from pathlib import Path
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
++
++from fc_synthetic import fc_trial  # noqa: E402
++
++from emg_onset_lead import EmgOnsetDetector, EmgParams  # noqa: E402
++
++RISE_MS, SNR, N = 150, 3, 200
++WAITS_S = (0.0, 0.0005, 0.01, 0.025, 0.05, 0.1, 0.15, 0.2)
++
++
++def errors(gen: int, refine_s: float) -> np.ndarray:
++    out = []
++    for i in range(N):
++        t_on, _, emg, _, fs, _ = fc_trial(np.random.default_rng([gen, RISE_MS, SNR, i]), 75.0, RISE_MS / 1e3,
++                                          float(SNR))
++        r = EmgOnsetDetector.run(emg, fs, EmgParams(refine_s=refine_s), chunk=100)
++        out.append(np.nan if r.onset_s is None else (r.onset_s - t_on) * 1e3)
++    return np.array(out)
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--gens", type=int, nargs="+", default=[1, 2])
++    ap.add_argument("--out", type=Path)
++    a = ap.parse_args(argv)
++    assert EmgParams().refine_s == 0.1, "production wait"
++    L = [f"## EMG onset error vs refine_s (SYNTHETIC; linear ramp {RISE_MS} ms, SNR {SNR}, {N} trials per "
++         f"generator seed, numpy {np.__version__})", "",
++         "| refine_s (ms) | estimator | " + " | ".join(f"gen {g}: n, mean (SD) ms" for g in a.gens) + " |",
++         "|---:|---|" + "---|" * len(a.gens)]
++    for w in WAITS_S:
++        cells = []
++        for g in a.gens:
++            e = errors(g, w)
++            ok = e[np.isfinite(e)]
++            cells.append(f"{ok.size}, {ok.mean():+.2f} ({ok.std(ddof=1):.2f})")
++        est = "line fit at the hold" if w == 0 else "RampOnset"
++        L.append(f"| {w * 1e3:g} | {est} | " + " | ".join(cells) + " |")
++    text = "\n".join(L) + "\n"
++    print(text)
++    if a.out:
++        a.out.write_text(text)
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tests/test_ml_ramp_onset.py b/tests/test_ml_ramp_onset.py
+new file mode 100644
+index 0000000..8e74a45
+--- /dev/null
++++ b/tests/test_ml_ramp_onset.py
+@@ -0,0 +1,64 @@
++"""ML ramp-model onset research code (scripts/). SYNTHETIC data only."""
++
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
++
++import ml_ramp_row12_sim as sim  # noqa: E402
++from ml_ramp_onset import MlRamp, ar_whitener  # noqa: E402
++
++
++@pytest.mark.parametrize("rise", [0.02, 0.08])
++def test_fit_recovers_a_linear_ramp(rise):
++    fs, n, rng = 2000.0, 1000, np.random.default_rng(1)
++    t = np.arange(n) / fs
++    z = rng.normal(size=(200, n)) * (1 + 4 * np.clip((t - 0.35) / rise, 0, 1))
++    t0, rhat, gain, _ = MlRamp(fs, n).fit(z)
++    assert abs(np.mean(t0 + 0.1 * rhat) - (0.35 + 0.1 * rise)) < 1.5e-3
++    assert abs(gain.mean() - 5) < 0.25
++
++
++def test_whitener_leaves_unit_variance_and_less_correlation_than_the_bandpassed_baseline():
++    b = sim.stream_filter(sim.BP, np.random.default_rng(2).normal(size=(1, sim.N)))[0]
++    A, sd = ar_whitener(b[sim.SETTLE_N:sim.BASE_N])
++    w = np.convolve(b, A)[sim.BASE_N:sim.N] / sd
++
++    def lag_corr(v):
++        return np.array([np.mean(v[:-k] * v[k:]) for k in range(1, 6)]) / np.mean(v * v)
++
++    assert abs(w.std() - 1) < 0.1
++    assert np.abs(lag_corr(w)).max() < 0.15
++    assert np.abs(lag_corr(b[sim.BASE_N:])).max() > 0.3
++
++
++@pytest.mark.parametrize("shape", sim.SHAPES)
++@pytest.mark.parametrize("rise", [0.01, 0.08])
++def test_true_onset_is_one_plateau_fraction_for_every_shape(shape, rise):
++    t0 = sim.ramp_start(shape, rise, 2.0)
++    v = float(sim.burst(shape, np.array([2.0]), t0, rise)[0])
++    assert abs(v - sim.P) < 1e-9
++
++
++def test_batch_trigger_equals_the_repo_detector():
++    x = sim.emg_rows(np.random.default_rng(3).normal(size=sim.N), 2.0, 0.8)
++    b = sim.stream_filter(sim.BP, x)
++    f = sim.stream_filter(sim.LP, np.abs(b))
++    for r, tr in enumerate(sim.triggers(x, b, f)):
++        assert tr == sim.slow_trigger(x[r])
++
++
++def test_seed_tree_is_fixed_and_session_offset_is_not_tied_to_the_subject_offset():
++    a, b = sim.draw_design(0, 2), sim.draw_design(0, 2)
++    assert all(np.array_equal(a[k], b[k]) for k in a)
++    # the old [seed, i] / [seed, i, 0] collision made session 0 exactly 0.75 x the subject offset
++    so = np.array([sim.rng_at(0, i, 0).normal() for i in range(200)])
++    se = np.array([sim.rng_at(0, i, 1, 0).normal() for i in range(200)])
++    assert abs(np.corrcoef(so, se)[0, 1]) < 0.3
++
++
++def test_gate_values_are_the_protected_ones():
++    assert sim.GATE_MS == 68.67 and sim.N_SUB == 16 and sim.N_SESSIONS == 3

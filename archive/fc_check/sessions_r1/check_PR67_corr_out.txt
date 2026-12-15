@@ -1,0 +1,8 @@
+seeds 0..39 n=640 corr(subj, sess0) +0.046 p=0.250
+seeds 0..39 n=640 corr(subj, sess1) +0.089 p=0.024
+seeds 0..39 n=640 corr(subj, sess2) +0.027 p=0.490
+   Holm-min p over 3: 0.073
+seeds 0..399 n=6400 corr(subj, sess0) +0.022 p=0.075
+seeds 0..399 n=6400 corr(subj, sess1) +0.013 p=0.313
+seeds 0..399 n=6400 corr(subj, sess2) +0.003 p=0.781
+   Holm-min p over 3: 0.225

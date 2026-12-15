@@ -1,0 +1,5 @@
+5x20 ms + 5x400 ms: t50 20.50 status INVALID ['not settled by T0+350 ms: drift 0.25 > 0.15 x step']
+6x20 ms + 4x400 ms: t50 20.50 status INVALID ['not settled by T0+350 ms: drift 0.2 > 0.15 x step']
+6x20 ms + 4x200 ms: t50 20.50 status PASS []
+6x20 ms + 4x300 ms: t50 20.50 status PASS []
+6x20 ms + 4x340 ms: t50 20.50 status PASS []

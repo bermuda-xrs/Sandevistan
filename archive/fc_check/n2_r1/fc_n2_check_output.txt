@@ -1,0 +1,75 @@
+======================================================================
+A. Cup and forearm torques (horizontal forearm, worst case)
+de Leva: forearm 1.183 kg -> 1.426 m⋅N; hand 0.445 kg -> 1.472 m⋅N; forearm+hand 2.898 m⋅N
+Winter BM 70 kg H 1.75 m: L 0.256 m; forearm 1.207 m⋅N; forearm+hand 2.632 m⋅N
+Winter BM 80 kg H 1.8 m: L 0.263 m; forearm 1.418 m⋅N; forearm+hand 3.093 m⋅N
+Project RevU Rule A M_el_lim = 1.5 kg device mass at 0.43*0.27 m = 1.708 m⋅N (this is the DEVICE mass budget, not forearm gravity)
+0.5 kg cup at 0.3 m: 1.471 m⋅N
+0.5 kg cup at 0.33 m: 1.618 m⋅N
+0.5 kg cup at 0.3507 m: 1.720 m⋅N
+0.5 kg cup at 0.36 m: 1.765 m⋅N
+cup/Innovator forearm-only (1.71) = +101% load
+cup/de Leva forearm+hand (2.90) = +59% load
+======================================================================
+B. Symbolic dither derivation
+B1 linear, full hold: dlogEMG/dd = -a*k/(a*k + 1) | depends on s? False TL? False
+B2 power law e~tau^p: dlogEMG/dd = -kappa*p/(kappa + 1) -> estimate scaled by p (does not cancel)
+B3 offset b: dlogEMG/dd = -a*k*tau_L/((a*k + 1)*(b*(a*k + 1) + tau_L)) | depends on TL? True
+B4 coupled co-contraction c: dlogEMG/dd = -a*k/(a*k - c + 1)
+B5 constant antagonist: dlogEMG/dd = -a*k/(a*k + 1)
+B6 partial neural compensation beta: dlogEMG/dd = -beta*kappa/(1+kappa); kappa_hat = beta*k/(1+k-beta*k)... at kappa=1:
+   beta=1.0: m=-0.500 -> kappa_hat=1.000
+   beta=0.9: m=-0.450 -> kappa_hat=0.818
+   beta=0.8: m=-0.400 -> kappa_hat=0.667
+   beta=0.5: m=-0.250 -> kappa_hat=0.333
+   beta=0.0: m=-0.000 -> kappa_hat=0.000
+B7 EMG-torque exponent p (kappa=1, true m=-0.5):
+   p=1.0: m=-0.50 kappa_hat=1.000
+   p=1.3: m=-0.65 kappa_hat=1.857
+   p=1.6: m=-0.80 kappa_hat=4.000
+   p=2.0: m=-1.00 kappa_hat=inf
+B8 offset b=0.1*tau_h at kappa=1 -> m= -0.45454545454545453 kappa_hat= 0.8333333333333334
+======================================================================
+C. Shares
+k=1, a=0.6: share = 0.3750
+k=1, a=1.0: share = 0.5000
+k=1, a=1.4: share = 0.5833
+Note: nominal a=1 gives share 0.500, i.e. AT the ~0.5 level Kwon 2014 / arXiv 2611.03418 associate with degraded stability
+======================================================================
+D. Dither torque swing (assist), tau_L chosen so nominal assist = 5 N.m at kappa=1
+d=+0.2: closed-loop (user re-balances) assist 5.455 N.m (+0.455); open-loop (user torque frozen) 6.00 (+1.00)
+d=-0.2: closed-loop (user re-balances) assist 4.444 N.m (-0.556); open-loop (user torque frozen) 4.00 (-1.00)
+Torque basis: if 5 N.m is JOINT torque, peak 6.0 N.m joint vs 6.304 joint cap: margin 0.304 N.m (4.8%); at k_hi 1.5862: arm 9.52 N.m vs 8 N.m felt / 10 N.m arm limits
+If 5 N.m is ARM torque: peak 6.0 arm; joint = 3.78-6.00
+======================================================================
+E. Monte Carlo lock-in detection
+noiseless bias (log nonlinearity) delta=0.1: kappa_hat=1.0013
+noiseless bias (log nonlinearity) delta=0.2: kappa_hat=1.0050
+tau_c = envelope noise correlation time (white at fs=10 Hz if 0). threshold kappa_hat<0.8 = 'reduced'.
+   T    CV  dlt tau_c |     FA   miss   bias1    sd1  bias.6 sd.6rel
+ 240  0.15  0.2   0.0 |  0.003  0.001  +0.007  0.086  -0.000   0.092
+ 240  0.15  0.2   0.1 |  0.032  0.013  +0.006  0.126  +0.005   0.132
+ 240  0.15  0.2   0.3 |  0.110  0.068  +0.010  0.196  -0.012   0.204
+ 240  0.15  0.2   1.0 |  0.096  0.059  +0.006  0.187  -0.005   0.196
+ 240  0.15  0.2   3.0 |  0.027  0.008  +0.002  0.125  +0.001   0.125
+ 240  0.15  0.1   0.0 |  0.102  0.054  +0.011  0.174  +0.003   0.188
+ 240  0.15  0.1   0.1 |  0.184  0.123  -0.002  0.266  -0.006   0.277
+ 240  0.15  0.1   0.3 |  0.264  0.224  +0.008  0.440  +0.002   0.437
+ 120  0.25  0.2   0.0 |  0.135  0.080  +0.004  0.211  -0.001   0.217
+ 120  0.25  0.2   0.1 |  0.215  0.163  +0.009  0.318  -0.002   0.318
+ 120  0.25  0.2   0.3 |  0.279  0.275  +0.024  0.614  -0.000   0.537
+ 240  0.25  0.2   0.1 |  0.135  0.083  +0.015  0.221  -0.002   0.219
+ 120  0.15  0.2   0.1 |  0.101  0.068  +0.014  0.187  +0.003   0.194
+Effect of incomplete neural compensation (beta) at 240 s, CV .15, delta .2, tau_c .1:
+  beta=0.9: FA 0.411 miss 0.001 median kappa_hat(1.0) 0.823 median kappa_hat(0.6) 0.514
+  beta=0.8: FA 0.915 miss 0.000 median kappa_hat(1.0) 0.668 median kappa_hat(0.6) 0.427
+Effect of EMG exponent p=1.5 (equivalent to beta=1.5 in log-slope):
+  p=1.5: FA 0.000 miss 1.000 median kappa_hat(1.0) 3.009 (0.6) 1.287
+======================================================================
+F. Normalisation update closed loop (running-mean EMG normaliser)
+nominal TL=10, s=1                  : final tau_h  5.020 assist  5.000 share  0.50 decoder gain      0.99 (start 1.00)
+electrode amplitude -50% (s=0.5)    : final tau_h  5.039 assist  5.000 share  0.50 decoder gain      1.97 (start 1.00)
+full lead-off (s=0.001)             : final tau_h  8.508 assist  5.000 share  0.50 decoder gain    175.39 (start 1.00)
+lighter task TL=8                   : final tau_h  3.033 assist  5.000 share  0.62 decoder gain      1.64 (start 1.00)
+lighter task TL=5                   : final tau_h  0.369 assist  4.881 share  0.98 decoder gain     12.55 (start 1.00)
+lighter task TL=3                   : final tau_h  0.000 assist  5.000 share  1.67 decoder gain    250.00 (start 1.00)

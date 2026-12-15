@@ -1,0 +1,54 @@
+A. S-N3 algebra: intent = g_hat(E) + tau_a_hat ; tau_a = k*intent
+  k=0.3: equivalent proportional gain on g_hat = 0.429; torque-estimate error eps enters with gain 0.429; filtered-feedback time constant x1.43
+  k=0.5: equivalent proportional gain on g_hat = 1.000; torque-estimate error eps enters with gain 1.000; filtered-feedback time constant x2.00
+  k=0.7: equivalent proportional gain on g_hat = 2.333; torque-estimate error eps enters with gain 2.333; filtered-feedback time constant x3.33
+  with eps=0.3 N*m (guess): added assist error at k=0.5: 0.30 N*m, k=0.7: 0.70 N*m; zero if tau_a_hat = commanded torque
+  proportional equilibrium share 1/(1+kappa) is a fixed point (no runaway): kappa=1 -> 0.5
+B. statics, known-load hold: L = forearm+hand+cup = 4.352-4.813 N*m; tau_h = L - tau_a, so at fixed assist tau_h is pinned; EMG drift there = mapping drift, not effort
+C. additive N*m probe: tau_h_est = P/(dlnE/dtau_h); ratio to true tau_h (median, sd per 240 s block) | plain decoder ratio
+  open tc 0.0: nominal                    est/true 0.991 sd 0.021 | decoder/true 1.011
+  open tc 0.0: electrode a=0.6            est/true 0.990 sd 0.020 | decoder/true 0.607
+  open tc 0.0: half load                  est/true 0.993 sd 0.020 | decoder/true 1.012
+  open tc 0.0: P true 1.2, assumed 1.0    est/true 0.826 sd 0.015 | decoder/true 1.198
+  open tc 0.0: offset b=0.128*tau_h0      est/true 1.120 sd 0.027 | decoder/true 1.140
+  open tc 0.0: offset b=0.20*tau_h0       est/true 1.189 sd 0.031 | decoder/true 1.214
+  open tc 0.1: nominal                    est/true 0.986 sd 0.033 | decoder/true 1.011
+  open tc 0.1: electrode a=0.6            est/true 0.990 sd 0.031 | decoder/true 0.607
+  open tc 0.1: half load                  est/true 0.987 sd 0.030 | decoder/true 1.012
+  open tc 0.1: P true 1.2, assumed 1.0    est/true 0.822 sd 0.021 | decoder/true 1.197
+  open tc 0.1: offset b=0.128*tau_h0      est/true 1.118 sd 0.036 | decoder/true 1.140
+  open tc 0.1: offset b=0.20*tau_h0       est/true 1.190 sd 0.043 | decoder/true 1.214
+  open tc 0.3: nominal                    est/true 0.999 sd 0.051 | decoder/true 1.011
+  open tc 0.3: electrode a=0.6            est/true 0.990 sd 0.045 | decoder/true 0.607
+  open tc 0.3: half load                  est/true 0.991 sd 0.046 | decoder/true 1.009
+  open tc 0.3: P true 1.2, assumed 1.0    est/true 0.827 sd 0.032 | decoder/true 1.197
+  open tc 0.3: offset b=0.128*tau_h0      est/true 1.106 sd 0.053 | decoder/true 1.140
+  open tc 0.3: offset b=0.20*tau_h0       est/true 1.199 sd 0.069 | decoder/true 1.212
+  loop tc 0.0: nominal                    est/true 0.995 sd 0.043 | decoder/true 1.000
+  loop tc 0.0: electrode a=0.6            est/true 1.001 sd 0.047 | decoder/true 0.601
+  loop tc 0.0: half load                  est/true 0.994 sd 0.043 | decoder/true 1.000
+  loop tc 0.0: P true 1.2, assumed 1.0    est/true 0.831 sd 0.032 | decoder/true 1.162
+  loop tc 0.0: offset b=0.128*tau_h0      est/true 1.135 sd 0.053 | decoder/true 1.137
+  loop tc 0.0: offset b=0.20*tau_h0       est/true 1.223 sd 0.060 | decoder/true 1.221
+  loop tc 0.1: nominal                    est/true 1.002 sd 0.066 | decoder/true 1.000
+  loop tc 0.1: electrode a=0.6            est/true 0.995 sd 0.065 | decoder/true 0.602
+  loop tc 0.1: half load                  est/true 1.000 sd 0.065 | decoder/true 1.001
+  loop tc 0.1: P true 1.2, assumed 1.0    est/true 0.832 sd 0.045 | decoder/true 1.162
+  loop tc 0.1: offset b=0.128*tau_h0      est/true 1.146 sd 0.080 | decoder/true 1.136
+  loop tc 0.1: offset b=0.20*tau_h0       est/true 1.220 sd 0.086 | decoder/true 1.222
+  loop tc 0.3: nominal                    est/true 0.998 sd 0.089 | decoder/true 1.000
+  loop tc 0.3: electrode a=0.6            est/true 0.999 sd 0.090 | decoder/true 0.602
+  loop tc 0.3: half load                  est/true 1.018 sd 0.090 | decoder/true 1.001
+  loop tc 0.3: P true 1.2, assumed 1.0    est/true 0.831 sd 0.067 | decoder/true 1.163
+  loop tc 0.3: offset b=0.128*tau_h0      est/true 1.130 sd 0.102 | decoder/true 1.138
+  loop tc 0.3: offset b=0.20*tau_h0       est/true 1.229 sd 0.119 | decoder/true 1.223
+D. separating electrode loss (a=0.6) from half load: r = decoder/tau_h_est, threshold 0.8, 1 vs 3 blocks
+  open tc 0.0: 1 block(s): FA 0.000 miss 0.000 | 3 block(s): FA 0.000 miss 0.000
+  open tc 0.1: 1 block(s): FA 0.000 miss 0.000 | 3 block(s): FA 0.000 miss 0.000
+  open tc 0.3: 1 block(s): FA 0.000 miss 0.000 | 3 block(s): FA 0.000 miss 0.000
+  loop tc 0.0: 1 block(s): FA 0.000 miss 0.000 | 3 block(s): FA 0.000 miss 0.000
+  loop tc 0.1: 1 block(s): FA 0.000 miss 0.000 | 3 block(s): FA 0.000 miss 0.000
+  loop tc 0.3: 1 block(s): FA 0.000 miss 0.000 | 3 block(s): FA 0.000 miss 0.000
+E. torque limits (joint): open probe peak = L/2 + 0.2*L/2 at L_max
+  peak 2.888 N*m vs need 4.838 (margin 1.950); at arm x1.5862 = 4.58 vs 8 felt; smooth command, no EMG ripple
+  inertial term at 0.3 Hz, 2 deg (guess): 0.0161 N*m vs probe 0.435 N*m (3.7%), encoder-correctable

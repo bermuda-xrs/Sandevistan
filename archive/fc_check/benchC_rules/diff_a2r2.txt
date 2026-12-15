@@ -1,0 +1,41 @@
+rate_dn_max_B9                       author 48.686321  FC 48.896183  diff -2.10e-01
+rate_dn_max_B9 vs FC Euler replica   author 48.686321  FC 48.686321  diff 8.78e-08
+rate_dn_min_T09                      author 50.026330  FC 50.026330  diff 0.00e+00
+opt1 Tst k0.4138                     author 7.208397  FC 7.208398  diff -8.77e-07
+opt1 Tst k1.0000                     author 6.500000  FC 6.500000  diff 0.00e+00
+opt1 Tst k1.2660                     author 6.394945  FC 6.394945  diff 0.00e+00
+opt1 Tst k1.5862                     author 6.315213  FC 6.315213  diff 5.97e-08
+opt1 uniform                         author 6.315213  FC 6.315213  diff 5.97e-08
+opt2 worst                           author 237.598736  FC 237.598736  diff 0.00e+00
+P6 source                            author 12.608523  FC 12.608520  diff 2.39e-06
+TVS VC/block                         author 1.628549  FC 1.628549  diff 0.00e+00
+uniTVS 18.0                          author 397.250738  FC 397.250738  diff 0.00e+00
+uniTVS 21.6                          author 466.005673  FC 466.005673  diff 0.00e+00
+uniTVS 25.2                          author 534.760609  FC 534.760609  diff 0.00e+00
+gate lo 0.01                         author 4.886416  FC 4.886416  diff 0.00e+00
+gate hi 0.01                         author 5.632700  FC 5.632699  diff 1.07e-06
+rej frac 0.01                        author 0.207921  FC 0.207921  diff 2.78e-16
+gate lo 0.02                         author 4.934797  FC 4.934797  diff 0.00e+00
+gate hi 0.02                         author 5.575804  FC 5.575803  diff 1.06e-06
+rej frac 0.02                        author 0.411765  FC 0.411765  diff -9.99e-16
+gate lo 0.03                         author 4.983177  FC 4.983177  diff 0.00e+00
+gate hi 0.03                         author 5.518908  FC 5.518907  diff 1.04e-06
+rej frac 0.03                        author 0.611650  FC 0.611650  diff -1.78e-15
+gate lo 0.04                         author 5.031558  FC 5.031558  diff 0.00e+00
+gate hi 0.04                         author 5.462012  FC 5.462011  diff 1.03e-06
+rej frac 0.04                        author 0.807692  FC 0.807692  diff -3.00e-15
+gate lo 0.05                         author 5.079938  FC 5.079938  diff 0.00e+00
+gate hi 0.05                         author 5.405116  FC 5.405115  diff 1.02e-06
+rej frac 0.05                        author 1.000000  FC 1.000000  diff -1.67e-15
+chain 1 ms                           author 191.218537  FC 191.218501  diff 3.62e-05
+chain 2 ms                           author 95.609268  FC 95.609250  diff 1.81e-05
+chain 5 ms                           author 38.243707  FC 38.243700  diff 7.24e-06
+chain 10 ms                          author 19.121854  FC 19.121850  diff 3.62e-06
+chain 20 ms                          author 9.560927  FC 9.560925  diff 1.81e-06
+drift bd max                         author 6.773455  FC 6.773453  diff 1.28e-06
+drift arm khi                        author 10.744248  FC 10.744248  diff 3.55e-15
+stop conv %                          author 0.290046  FC 0.289865  diff 1.82e-04
+stop area %                          author 0.426140  FC 0.425965  diff 1.74e-04
+ecap 141.3                           author 31.875072  FC 31.875072  diff 2.99e-09
+ecap exact                           author 31.847845  FC 31.847845  diff 1.42e-09
+tol max                              author 0.051248  FC 0.051248  diff 1.39e-17

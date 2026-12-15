@@ -1,0 +1,6 @@
+DONE
+1. PR #6 (S1, f26fd42 = de14849 + wording commit) https://github.com/bermuda-xrs/Sandevistan/pull/6 and PR #7 (SyntheticSource seed fix, 524059c) https://github.com/bermuda-xrs/Sandevistan/pull/7: open, CI test (3.11) and test (3.12) all success on both; not merged.
+2. SYNTHETIC: SyntheticSource subject-mean SD 10.553 -> 9.138 ms (640 subjects), 10.586 -> 8.961 (6400), design 8.907; regression test fails 6 of 9 on the old seeding; suite 103 passed, 7 xfailed. SeedSequence wording (zero-padding to the 4-word pool) corrected in S1 docs, docstrings, REPORT.md and PR body; no S1 number changed.
+3. S6 REPORT_v2.md: 100 ms = tolerance threshold for a pure EMG-to-command delay excluding the actuator; Chen elbow 3.9 Hz / SEA 9.8 Hz; no S6 computed number changed.
+4. ADDENDUM: REPORT_v2.md written for S2, S3 and S5 (originals untouched, numbers unchanged; all three FC verdicts found). S5 #4/#18, S3 #9 + KILL scope + EURASIP article 867853, S2 32.9 ms bias + SNR gap 4.7 vs 15 (lead-error SD 3.05 -> 6.23 ms, SYNTHETIC; same-seed check 3.05 -> 6.28 and 3.01 -> 6.23).
+5. No merges, no force-push, protected values and figshare untouched. Open: S2/S3/S5 PR_BODY.md, DONE.txt and committed docs keep the old wording; FC minor items outside scope listed in each v2; two S1 commit messages keep the old wording; see REPORT.md.

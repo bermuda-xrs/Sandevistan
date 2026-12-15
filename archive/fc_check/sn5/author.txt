@@ -1,0 +1,184 @@
+cap 6.3191153238546605
+cap_hard 7.898894154818326
+T_arm_cap 8.0
+T_arm_hardcap 10.0014
+T_arm_clutch 18.990000000000002
+J1 0.3374572702080001
+Mr1 1.0430080000000002
+J0 0.09245727020800004
+Mr0 0.3430080000000001
+Mrm 0.30700800000000006
+drain 2.69606639138974
+E_max 4.0440995870846095
+n_Tc_max 4.805782768513671
+n_clip 0.003464818763326226
+n_dev_max 1.5991618800883993
+n_drain 2.69606639138974
+n_Tm 0.9374999999999999
+n_Emin 2.5634708962896493
+n_empty 0
+ra_flex0_wmax 3.650081037395872
+ra_flex0_Tarm 8.0
+ra_flex0_KE 0.29441807977796514
+ra_flex0_hit True
+ra_flex0_empty 0
+ns_flex0_wmax 10.689015366588576
+ns_flex0_Tarm 8.0
+ns_flex0_KE 5.310255020214465
+ns_flex0_hit True
+ns_flex0_empty 0
+off_flex0_wmax 1.8210832362453488
+off_flex0_Tarm 0.0
+off_flex0_KE 0.15351488439552516
+off_flex0_hit True
+off_flex0_empty 0
+ra_flex1_wmax 1.5498441247249848
+ra_flex1_Tarm 8.0
+ra_flex1_KE 0.0
+ra_flex1_hit False
+ra_flex1_empty 0
+ns_flex1_wmax 1.5325179990303062
+ns_flex1_Tarm 8.0
+ns_flex1_KE 0.0
+ns_flex1_hit False
+ns_flex1_empty 0
+off_flex1_wmax 1.7923124084920339
+off_flex1_Tarm 0.0
+off_flex1_KE 0.5433039697928223
+off_flex1_hit True
+off_flex1_empty 0
+ra_ext0_wmax 4.538761138281965
+ra_ext0_Tarm 8.0
+ra_ext0_KE 0.6169442701409308
+ra_ext0_hit True
+ra_ext0_empty 0
+ns_ext0_wmax 17.264678364441096
+ns_ext0_Tarm 8.0
+ns_ext0_KE 13.864252076614491
+ns_ext0_hit True
+ns_ext0_empty 0
+off_ext0_wmax 8.49602956582532
+off_ext0_Tarm 0.0
+off_ext0_KE 3.2924633788295767
+off_ext0_hit True
+off_ext0_empty 0
+ra_ext1_wmax 6.240923382141366
+ra_ext1_Tarm 8.0
+ra_ext1_KE 5.093178216253915
+ra_ext1_hit True
+ra_ext1_empty 0
+ns_ext1_wmax 11.837556287523046
+ns_ext1_Tarm 8.0
+ns_ext1_KE 23.715772302988352
+ns_ext1_hit True
+ns_ext1_empty 0
+off_ext1_wmax 8.608723881146762
+off_ext1_Tarm 0.0
+off_ext1_KE 12.50494687495859
+off_ext1_hit True
+off_ext1_empty 0
+nd_Ein 0.7248439577121405
+nd_wmax 4.006631739581496
+nd_empty 0
+nd_bound 10.04409958708461
+ndraw_Ein 4.761800074855993
+ndraw_wmax 9.731276948365128
+ndraw_empty 0
+ndraw_bound 10.04409958708461
+demo_Ein 0.19819273848776228
+demo_wmax 2.2434986825668655
+demo_empty 369
+demo_bound 0.2
+f_comm_T0 5.1142072016
+f_comm_t_det 0.003
+f_comm_t_off 0.09700000000000007
+f_comm_drop 9.573147441660288
+f_emg_T0 5.1142072016
+f_emg_t_det 0.05
+f_emg_t_off 0.1440000000000001
+f_emg_drop 4.652427791389516
+f_estop_T0 5.1142072016
+f_estop_t_det 0.0
+f_estop_t_off 0.09400000000000007
+f_estop_drop 9.948615055515729
+t_ramp_full 0.1263823064770932
+T_resid_dev 0.3949447077409163
+f_comm_t_off_cap 0.12148341232227489
+f_emg_t_off_cap 0.16848341232227487
+t_rise_cap 0.042127435492364404
+t_half 0.021063717746182202
+lat_margin 0.03133333333333333
+I_lim 1.6048546854234056
+Tj_bd_max 6.3191153238546605
+Tj_fwd_min 3.9106296547054837
+Tj_fwd_nom 4.116452268111036
+As_need 4.805782768513671
+I_lim_fwd 2.4635927188517197
+Tj_bd_fwdsized 9.700396330478647
+Tarm_bd_fwdsized 12.280701754385968
+fwd_short 0.8951531138081874
+fwd_frac 0.8137341704928873
+Tarm_bd_max 8.0
+V_bemf_bd 18.84955592153876
+P_regen 39.70417255721698
+E_regen_100ms 3.970417255721698
+V_rise_100ms 67.4060176848319
+V_cap 1.4781556313110318
+w0_vcap 0.4927185437703439
+Tfwd_at_wpk 0.0
+Tbd_vcap 86.90096688843285
+cold_fac 1.1865211200759374
+Tstall_cold 7.497763791949051
+Tstall_regfail 107.73000000000002
+KE_rotor_wh 0.03947841760435743
+KE_arm0_wh 0.8111259386289645
+n_win 299
+t_buf 2990
+t_roll 0.001
+log_peak 32000.0
+log_sess_worst 345600000.0
+log_sum 345600
+{'cap_ok': True, 'normal_clip': True, 'normal_tank': True, 'run_speed': True, 'run_arm': True, 'run_stopKE': True, 'tank_bound': np.True_, 'tank_demo': True, 'bd_cap': True, 'fwd_assist': np.False_, 'vcap_assist': np.False_, 'rise_vs_lat': True, 'comm_off': True, 'emg_off': True, 'estop_drop': True, 'comm_drop': True, 'emg_drop': True}
+k100 1.5862286754583168
+k_ratio 1.0 ['vcap_assist']
+k_ratio 1.266 ['fwd_assist', 'vcap_assist']
+k_ratio 1.586 ['fwd_assist', 'vcap_assist']
+b_h 0 meter * newton * second / radian ['fwd_assist', 'vcap_assist', 'estop_drop']
+b_h 0.1 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+b_h 0.5 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+tank_fac 1.1 ['fwd_assist', 'vcap_assist']
+tank_fac 1.5 ['fwd_assist', 'vcap_assist']
+tank_fac 3.0 ['fwd_assist', 'vcap_assist']
+c_neg 0.5 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+c_neg 1 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+c_neg 3 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+P_refill 0.5 watt ['fwd_assist', 'vcap_assist']
+P_refill 2 watt ['fwd_assist', 'vcap_assist']
+P_refill 8 watt ['fwd_assist', 'vcap_assist']
+rate_up 50 meter * newton / second ['normal_clip', 'fwd_assist', 'vcap_assist', 'rise_vs_lat']
+rate_up 150 meter * newton / second ['fwd_assist', 'vcap_assist']
+rate_up 300 meter * newton / second ['fwd_assist', 'vcap_assist']
+rate_dn 30 meter * newton / second ['fwd_assist', 'vcap_assist', 'comm_off', 'emg_off']
+rate_dn 50 meter * newton / second ['fwd_assist', 'vcap_assist']
+rate_dn 150 meter * newton / second ['fwd_assist', 'vcap_assist', 'estop_drop', 'comm_drop']
+i_tol 0.0 ['fwd_assist', 'vcap_assist']
+i_tol 0.05 ['fwd_assist', 'vcap_assist']
+i_tol 0.15 ['fwd_assist', 'vcap_assist']
+eta_bd 0.6 ['fwd_assist', 'vcap_assist']
+eta_bd 0.8 ['fwd_assist', 'vcap_assist']
+eta_bd 1.0 ['vcap_assist']
+rate_cut 150 meter * newton / second ['fwd_assist', 'vcap_assist']
+rate_cut 1000 meter * newton / second ['fwd_assist', 'vcap_assist']
+rate_cut 5000 meter * newton / second ['fwd_assist', 'vcap_assist']
+b_sh 0 meter * newton * second / radian ['run_speed', 'fwd_assist', 'vcap_assist']
+b_sh 2 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+b_sh 5 meter * newton * second / radian ['fwd_assist', 'vcap_assist']
+t_react 150 millisecond ['fwd_assist', 'vcap_assist']
+t_react 200 millisecond ['fwd_assist', 'vcap_assist']
+t_react 300 millisecond ['fwd_assist', 'vcap_assist', 'estop_drop', 'comm_drop', 'emg_drop']
+t_emg_det 20 millisecond ['fwd_assist', 'vcap_assist']
+t_emg_det 50 millisecond ['fwd_assist', 'vcap_assist']
+t_emg_det 100 millisecond ['fwd_assist', 'vcap_assist', 'emg_off']
+w_hard 200 degree / second ['fwd_assist', 'vcap_assist']
+w_hard 240 degree / second ['fwd_assist', 'vcap_assist']
+w_hard 300 degree / second ['fwd_assist', 'vcap_assist']

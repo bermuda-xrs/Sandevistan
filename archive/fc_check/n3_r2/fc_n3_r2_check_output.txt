@@ -1,0 +1,148 @@
+========================================================================
+A. Conditional decoder algebra (sympy)
+  intent = -ghat/(k - 1) ; tau_a = -ghat*k/(k - 1) ; gain on ghat = -k/(k - 1)
+   k=0.3: gain 0.4286; human share 1-k=0.70 = 1/(1+kappa) 0.70; current-error assist k/(1-k)*0.3 = 0.129 N*m; filtered-loop slowdown 1/(1-k) = 1.43x
+   k=0.5: gain 1.0000; human share 1-k=0.50 = 1/(1+kappa) 0.50; current-error assist k/(1-k)*0.3 = 0.300 N*m; filtered-loop slowdown 1/(1-k) = 2.00x
+   k=0.7: gain 2.3333; human share 1-k=0.30 = 1/(1+kappa) 0.30; current-error assist k/(1-k)*0.3 = 0.700 N*m; filtered-loop slowdown 1/(1-k) = 3.33x
+  with current error e: tau_a = -k*(e + ghat)/(k - 1) -> extra assist k*e/(1-k)
+  k>=1: algebraic loop gain >=1 -> no finite fixed point (unstable). The 'coefficient = 1' is a property of the LABEL (total torque) only;
+  if EMG->tau_h mapping itself depends on tau_a (co-contraction, assist-dependent synergy), ghat(EMG, tau_a) has content to learn.
+========================================================================
+B. Statics on a fixed-load hold
+  prop. control kappa 0.25, EMG/torque gain x1.0: tau_h 3.664, tau_a 0.916, share 0.200, EMG ~ 3.664
+  prop. control kappa 0.25, EMG/torque gain x0.8: tau_h 3.817, tau_a 0.763, share 0.167, EMG ~ 3.053
+  prop. control kappa 0.5, EMG/torque gain x1.0: tau_h 3.053, tau_a 1.527, share 0.333, EMG ~ 3.053
+  prop. control kappa 0.5, EMG/torque gain x0.8: tau_h 3.271, tau_a 1.309, share 0.286, EMG ~ 2.617
+  prop. control kappa 1.0, EMG/torque gain x1.0: tau_h 2.290, tau_a 2.290, share 0.500, EMG ~ 2.290
+  prop. control kappa 1.0, EMG/torque gain x0.8: tau_h 2.544, tau_a 2.036, share 0.444, EMG ~ 2.036
+  -> EMG down 20% at fixed load raises tau_h (less assist); 'slacking' (lower tau_h) needs MORE EMG/torque gain -> co-contraction (wildcard)
+========================================================================
+C. Idea 1 probe: accuracy and sd per 240 s block (kappa=1, 1x load)
+  open   tau_c 0: ratio median 0.9822 mean 0.9825 sd 0.0155
+  open   tau_c 0.1: ratio median 0.9830 mean 0.9833 sd 0.0232
+  open   tau_c 0.3: ratio median 0.9827 mean 0.9835 sd 0.0336
+  inloop tau_c 0: ratio median 0.9972 mean 0.9974 sd 0.0327
+  inloop tau_c 0.1: ratio median 0.9974 mean 0.9971 sd 0.0458
+  inloop tau_c 0.3: ratio median 0.9932 mean 0.9970 sd 0.0695
+  log-linearisation: probe/tau_h = 0.262; noiseless ratio 0.9825 (approx 1/(1+x^2/4) = 0.9831)
+========================================================================
+D. Electrode loss (a=0.6, 1x) vs half load (a=1, 0.5x), one block; rule: electrode loss if plain/probe < 0.8
+  open   tau_c 0: a=0.6 probe ratio median 0.982 plain/true 0.607; miss 0.0000, FA 0.0000 (4000 each)
+  open   tau_c 0.1: a=0.6 probe ratio median 0.984 plain/true 0.607; miss 0.0000, FA 0.0000 (4000 each)
+  open   tau_c 0.3: a=0.6 probe ratio median 0.982 plain/true 0.607; miss 0.0000, FA 0.0000 (4000 each)
+  inloop tau_c 0: a=0.6 probe ratio median 1.242 plain/true 0.751; miss 0.0000, FA 0.0000 (4000 each)
+  inloop tau_c 0.1: a=0.6 probe ratio median 1.245 plain/true 0.751; miss 0.0000, FA 0.0000 (4000 each)
+  inloop tau_c 0.3: a=0.6 probe ratio median 1.242 plain/true 0.751; miss 0.0000, FA 0.0000 (4000 each)
+  0/100 95% Clopper-Pearson upper bound: 0.0362  (rule of three ~0.03)
+========================================================================
+F. Sensitivity (open-loop, white, kappa 1, 1x)
+  P true 1.2, assumed 1.0: ratio 0.819 (exact 1/1.2 = 0.833)
+  EMG floor b = 12.8% of tau_h: ratio 1.113 (exact (th+b)/th = 1.128)
+  EMG floor b = 20.0% of tau_h: ratio 1.185 (exact (th+b)/th = 1.200)
+  beta (share of probe carried by EMG-driven torque) 1.0: ratio 0.982 (exact 1/beta 1.000)
+  beta (share of probe carried by EMG-driven torque) 0.9: ratio 1.095 (exact 1/beta 1.111)
+  beta (share of probe carried by EMG-driven torque) 0.8: ratio 1.236 (exact 1/beta 1.250)
+  beta (share of probe carried by EMG-driven torque) 0.7: ratio 1.417 (exact 1/beta 1.429)
+  probe amplitude 0.2: ratio median 0.997 sd 0.050
+  probe amplitude 0.4: ratio median 0.993 sd 0.024
+  probe amplitude 0.6: ratio median 0.983 sd 0.016
+  probe amplitude 1.0: ratio median 0.949 sd 0.009
+  probe amplitude 1.5: ratio median 0.878 sd 0.005
+========================================================================
+G. Kill test: P from 2 load levels/day (0.5L, 1L), 30 s holds, 3 days, pass if sample sd(P) <= 0.1
+  tau_c 0, hold-to-hold lnEMG jitter 0: within-day sd(P_hat) 0.018
+  tau_c 0, hold-to-hold lnEMG jitter 0.03: within-day sd(P_hat) 0.063
+  tau_c 0, hold-to-hold lnEMG jitter 0.05: within-day sd(P_hat) 0.103
+  tau_c 0.3, hold-to-hold lnEMG jitter 0: within-day sd(P_hat) 0.043
+  tau_c 0.3, hold-to-hold lnEMG jitter 0.03: within-day sd(P_hat) 0.075
+  tau_c 0.3, hold-to-hold lnEMG jitter 0.05: within-day sd(P_hat) 0.110
+  true day-to-day sd(P) 0.05: P(sample sd of 3 days <= 0.1) = 0.982  (measurement noise excluded)
+  true day-to-day sd(P) 0.1: P(sample sd of 3 days <= 0.1) = 0.632  (measurement noise excluded)
+  true day-to-day sd(P) 0.15: P(sample sd of 3 days <= 0.1) = 0.359  (measurement noise excluded)
+  true day-to-day sd(P) 0.2: P(sample sd of 3 days <= 0.1) = 0.221  (measurement noise excluded)
+========================================================================
+C2. Probe with Innovator's r2 rule (depth 0.2*tau_h), open/in-loop, kappa 1, 1x
+  open   tau_c 0: ratio median 0.9898 sd 0.0212
+  open   tau_c 0.1: ratio median 0.9889 sd 0.0295
+  open   tau_c 0.3: ratio median 0.9890 sd 0.0460
+  inloop tau_c 0: ratio median 0.9971 sd 0.0431
+  inloop tau_c 0.1: ratio median 0.9969 sd 0.0625
+  inloop tau_c 0.3: ratio median 0.9979 sd 0.0920
+========================================================================
+I. #12 hold/stiffness bias and encoder gate (derivation: d tau_active = -D + K*theta -> slope x (1-K*theta/D))
+  est/true = Delta/(Delta - K*theta) (>1: overestimate when arm moves with the probe)
+  K 1.0 theta 2 deg: est/true 1.087
+  K 1.0 theta 1 deg: est/true 1.042
+  K 1.0 theta 0.5 deg: est/true 1.020
+  K 1.0 theta 0.25 deg: est/true 1.010
+  K 1.65 theta 2 deg: est/true 1.153
+  K 1.65 theta 1 deg: est/true 1.071
+  K 1.65 theta 0.5 deg: est/true 1.034
+  K 1.65 theta 0.25 deg: est/true 1.017
+  K 2.3 theta 2 deg: est/true 1.226
+  K 2.3 theta 1 deg: est/true 1.102
+  K 2.3 theta 0.5 deg: est/true 1.048
+  K 2.3 theta 0.25 deg: est/true 1.024
+  gate uncorrected K 2.3: theta <= 0.516 deg ; corrected |dK| 0.65: theta <= 1.827 deg (D 0.435)
+  corrected at gate 1.83 deg: K 1.0 -> est/true 0.954; K 2.3 -> 1.050
+  if true K = 3.5 (outside PMC2724331's 1.0-2.3, e.g. short-range stiffness at <1 deg or tau_h > 3 N*m): uncorrected 0.52 deg -> est/true 1.079; corrected 1.83 deg -> 1.157
+  if true K = 5.0 (outside PMC2724331's 1.0-2.3, e.g. short-range stiffness at <1 deg or tau_h > 3 N*m): uncorrected 0.52 deg -> est/true 1.116; corrected 1.83 deg -> 1.326
+  encoder 0.1 deg LSB, 0.05 deg dither: lock-in amplitude of 0.5 deg probe motion: 0.5001 +- 0.0016 deg
+  no dither, true 0.04 deg (< LSB/2): lock-in reads 0.0000 deg (quantisation hides sub-LSB motion)
+========================================================================
+J. #23 kill-test power by Monte Carlo (sample sd of n daily P_hat, each P_hat = P_day + meas noise sd_m1/sqrt(m))
+  r1 test 3 days, c 0.1, sd_m1 0.064, sd_P 0.05: pass 0.785
+  r1 test 3 days, c 0.1, sd_m1 0.064, sd_P 0.15: pass 0.312
+  r1 test 3 days, c 0.1, sd_m1 0.111, sd_P 0.05: pass 0.493
+  r1 test 3 days, c 0.1, sd_m1 0.111, sd_P 0.15: pass 0.249
+  Innovator design sd_m1 0.064: 9 days, c 0.105: stable pass 0.900, drifting pass 0.088
+  Innovator design sd_m1 0.111: 20 days, c 0.146: stable pass 0.903, drifting pass 0.099
+  fewest DAYS (any holds/level m <= 12) meeting stable>=0.90, drifting<=0.10:
+   sd_m1 0.064, m 1: 9 days, c 0.105, analytic drifting pass 0.087, MC stable 0.901 drifting 0.085; holds 18
+   sd_m1 0.064, m 2: 7 days, c 0.090, analytic drifting pass 0.078, MC stable 0.901 drifting 0.078; holds 28
+   sd_m1 0.064, m 4: 6 days, c 0.081, analytic drifting pass 0.074, MC stable 0.900 drifting 0.074; holds 48
+   sd_m1 0.064, m 8: 5 days, c 0.077, analytic drifting pass 0.093, MC stable 0.899 drifting 0.092; holds 80
+   sd_m1 0.064, m 12: 5 days, c 0.074, analytic drifting pass 0.085, MC stable 0.899 drifting 0.086; holds 120
+   sd_m1 0.111, m 1: 20 days, c 0.146, analytic drifting pass 0.097, MC stable 0.897 drifting 0.096; holds 40
+   sd_m1 0.111, m 2: 11 days, c 0.118, analytic drifting pass 0.098, MC stable 0.899 drifting 0.097; holds 44
+   sd_m1 0.111, m 4: 8 days, c 0.098, analytic drifting pass 0.082, MC stable 0.898 drifting 0.081; holds 64
+   sd_m1 0.111, m 8: 6 days, c 0.086, analytic drifting pass 0.093, MC stable 0.899 drifting 0.093; holds 96
+   sd_m1 0.111, m 12: 6 days, c 0.081, analytic drifting pass 0.074, MC stable 0.902 drifting 0.074; holds 144
+========================================================================
+K. #22 per-session recalibration: tau_h error from that session's P_hat (2 levels, m holds/level)
+  sd_m1 0.064, m 1: sd(P_hat) 0.064 -> tau_h estimate sd from calibration alone 6.4% (P=1)
+  sd_m1 0.064, m 4: sd(P_hat) 0.032 -> tau_h estimate sd from calibration alone 3.2% (P=1)
+  sd_m1 0.064, m 8: sd(P_hat) 0.023 -> tau_h estimate sd from calibration alone 2.3% (P=1)
+  sd_m1 0.111, m 1: sd(P_hat) 0.111 -> tau_h estimate sd from calibration alone 11.1% (P=1)
+  sd_m1 0.111, m 4: sd(P_hat) 0.056 -> tau_h estimate sd from calibration alone 5.5% (P=1)
+  sd_m1 0.111, m 8: sd(P_hat) 0.039 -> tau_h estimate sd from calibration alone 3.9% (P=1)
+========================================================================
+L. Limits under RevU reading (ii): L arm-side (forearm+hand+cup about elbow), joint = arm/k. Open-loop peak arm = s*L + 0.2*(1-s)*L
+  k 1.0 a 1.0 share 0.500 1x: assist 2.406 arm, peak 2.888 arm (<=7.67, <=8) | joint at lever k1.5862:1.821 k1.266:2.281 k1.0:2.888 k0.4138:6.979!!!
+  k 1.0 a 1.0 share 0.500 2x: assist 4.813 arm, peak 5.776 arm (<=7.67, <=8) | joint at lever k1.5862:3.641 k1.266:4.562 k1.0:5.776!!! k0.4138:13.957!!!
+  k 1.0 a 1.4 share 0.583 1x: assist 2.808 arm, peak 3.209 arm (<=7.67, <=8) | joint at lever k1.5862:2.023 k1.266:2.534 k1.0:3.209 k0.4138:7.754!!!
+  k 1.0 a 1.4 share 0.583 2x: assist 5.615 arm, peak 6.417 arm (<=7.67, <=8) | joint at lever k1.5862:4.046 k1.266:5.069! k1.0:6.417!!! k0.4138:15.508!!!
+  k 0.58 a 1.0 share 0.367 1x: assist 1.767 arm, peak 2.376 arm (<=7.67, <=8) | joint at lever k1.5862:1.498 k1.266:1.877 k1.0:2.376 k0.4138:5.742!!!
+  k 0.58 a 1.0 share 0.367 2x: assist 3.534 arm, peak 4.752 arm (<=7.67, <=8) | joint at lever k1.5862:2.996 k1.266:3.754 k1.0:4.752 k0.4138:11.484!!!
+  k 0.58 a 1.4 share 0.448 1x: assist 2.157 arm, peak 2.688 arm (<=7.67, <=8) | joint at lever k1.5862:1.695 k1.266:2.123 k1.0:2.688 k0.4138:6.496!!!
+  k 0.58 a 1.4 share 0.448 2x: assist 4.314 arm, peak 5.376 arm (<=7.67, <=8) | joint at lever k1.5862:3.389 k1.266:4.247 k1.0:5.376!!! k0.4138:12.992!!!
+  k 0.5 a 1.0 share 0.333 1x: assist 1.604 arm, peak 2.246 arm (<=7.67, <=8) | joint at lever k1.5862:1.416 k1.266:1.774 k1.0:2.246 k0.4138:5.428!!!
+  k 0.5 a 1.0 share 0.333 2x: assist 3.209 arm, peak 4.492 arm (<=7.67, <=8) | joint at lever k1.5862:2.832 k1.266:3.548 k1.0:4.492 k0.4138:10.856!!!
+  k 0.5 a 1.4 share 0.412 1x: assist 1.982 arm, peak 2.548 arm (<=7.67, <=8) | joint at lever k1.5862:1.606 k1.266:2.013 k1.0:2.548 k0.4138:6.158!!!
+  k 0.5 a 1.4 share 0.412 2x: assist 3.964 arm, peak 5.096 arm (<=7.67, <=8) | joint at lever k1.5862:3.213 k1.266:4.025 k1.0:5.096! k0.4138:12.315!!!
+  k 0.58 a 1.4 2x: lever needed for joint<=4.838: k>=1.111; for <=5.148: k>=1.044
+  k 1.0 a 1.4 2x: lever needed for joint<=4.838: k>=1.326; for <=5.148: k>=1.247
+  k 0.58 a 1.0 2x: lever needed for joint<=4.838: k>=0.982; for <=5.148: k>=0.923
+  at lever k=1 (joint=arm), k 0.58 a 1.4 2x: probe depth for peak<=4.838: 0.099
+  FC r1 numbers re-read: 2.888 -> arm, joint 1.821 (k_hi); 5.776 (2x) -> arm, joint 3.641 (k_hi) / 4.562 (k 1.266) / 5.776 (k 1)
+  anthropometric check: forearm+hand 2.632-3.093 N*m; 0.5 kg cup term 1.720 -> lever 0.3508 m
+  Winter (0.022 M, COM 0.682 of elbow-ulnar styloid 0.146 H): M 70 H 1.75: 2.632 N*m
+  Winter (0.022 M, COM 0.682 of elbow-ulnar styloid 0.146 H): M 80 H 1.8: 3.093 N*m
+========================================================================
+M. #2: section-A k is the assist FRACTION (tau_a = k*intent); kappa = k/(1-k)
+  k 0.5: kappa 1.0; loop gain k <1: fixed point
+  k 0.9: kappa 9.0; loop gain k <1: fixed point
+  k 0.99: kappa 99.0; loop gain k <1: fixed point
+  k 1.0: kappa inf; loop gain k >=1: no finite fixed point
+  k 1.2: kappa inf; loop gain k >=1: no finite fixed point
+  HE's default k (=kappa, share kappa/(1+kappa)) has a fixed point at any kappa>0; k=0.58 (kappa) = fraction 0.367

@@ -1,0 +1,30 @@
+baseline: 0 11 passed in 9.80s
+KILLED  | t quantile 0.95->0.975 | 1 failed, 6 passed in 7.45s
+SURVIVED | bound > gate -> >= | 11 passed in 9.56s
+KILLED  | miss cap <= -> < | 1 failed, 6 passed in 7.73s
+KILLED  | SD ddof c-1 -> c | 1 failed, 6 passed in 8.21s
+KILLED  | miss cap dropped | 1 failed, 6 passed in 8.03s
+KILLED  | MAX_MISSED 0.10 -> 0.20 | 1 failed, 6 passed in 7.42s
+SURVIVED | c>=2 check dropped | 11 passed in 9.25s
+SURVIVED | subject mean = mean of all trials (not of session means) | 11 passed, 1 warning in 9.24s
+KILLED  | subject SD scaled by session ratio | 1 failed, 2 passed in 2.08s
+SURVIVED | trial SD not rescaled | 11 passed in 9.88s
+SURVIVED | every config uses design offsets | 11 passed in 9.64s
+SURVIVED | baseline_rest_ok ignored | 11 passed in 9.35s
+SURVIVED | bias removed with wrong sign | 11 passed in 9.11s
+SURVIVED | detector error sign flipped | 11 passed in 9.13s
+KILLED  | POWER_TARGET 0.8 -> 0.85 | 1 failed, 8 passed in 9.05s
+SURVIVED | effect off by 1 ms | 11 passed in 9.37s
+SURVIVED | bootstrap percentiles 2.5/97.5 -> 5/95 | 11 passed in 9.38s
+SURVIVED | bootstrap resample size halved | 11 passed in 9.42s
+KILLED  | nct alpha 0.05 -> 0.10 | 1 failed, 10 passed in 9.12s
+KILLED  | crossing in n not sqrt(n) | 1 failed, 8 passed in 9.20s
+KILLED  | probit fit stops after 1 Fisher-scoring iteration | 1 failed, 8 passed in 8.92s
+SURVIVED | load: duplicate/missing chunk check dropped | 11 passed in 9.29s
+SURVIVED | realised session var: no trial correction | 11 passed in 9.32s
+SURVIVED | Fisher two-sided -> greater | 11 passed in 9.43s
+SURVIVED | ROW12_DOC 10 ms power 209 -> 199 | 11 passed in 9.11s
+SURVIVED | N_GRID drops 512 | 11 passed in 9.36s
+SURVIVED | CHUNK 25 -> 24 (overlap-free still?) | 11 passed in 9.37s
+KILLED  | STUDY0 1000 -> 0 (reuses row-12 ids) | 1 failed, 1 passed in 0.67s
+killed 11 of 28

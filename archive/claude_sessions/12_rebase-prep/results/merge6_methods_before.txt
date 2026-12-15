@@ -1,0 +1,12 @@
+squash order #10,#11,#12: OK tree=54b9c79
+squash order #10,#12,#11: OK tree=54b9c79
+squash order #11,#10,#12: OK tree=54b9c79
+squash order #11,#12,#10: OK tree=54b9c79
+squash order #12,#10,#11: OK tree=54b9c79
+squash order #12,#11,#10: OK tree=54b9c79
+rebase order #10,#11,#12: OK tree=54b9c79
+rebase order #10,#12,#11: OK tree=54b9c79
+rebase order #11,#10,#12: OK tree=54b9c79
+rebase order #11,#12,#10: OK tree=54b9c79
+rebase order #12,#10,#11: OK tree=54b9c79
+rebase order #12,#11,#10: OK tree=54b9c79
